@@ -207,16 +207,17 @@ Caption diversa dal carousel di lancio: qui l'hook è "è uscito", non gli artic
 
 **Caption:**
 ```
-A Roma quasi tutti hanno paura di andare in bici. E hanno ragione: nessuno ti insegna come si sopravvive tra portiere che si aprono, motorini e incroci senza regole.
+Hai paura di andare in bici a Roma? Hai ragione. 🚲
 
-Per questo ho scritto un libro 📕: ho messo nero su bianco le regole che ripeto sempre durante i miei tour, un manuale per pedalare a Roma in sicurezza. Soprattutto per i più piccoli: da leggere insieme ai vostri figli prima di portarli in bici in città.
+Portiere che si aprono all'improvviso, motorini ovunque, incroci senza regole. E nessuno ti insegna come sopravvivere.
 
-📖 16 articoli, tascabile a colori + Kindle
-🇮🇹 In italiano · 🇬🇧 in inglese (Italian Cycling Survival Guide)
-😂 Fa ridere, ma ogni regola ti tiene vivo davvero
+Così ho scritto le regole che ripeto ogni giorno nei miei tour in bici: 16 articoli per pedalare a Roma e tornare a casa interi. Da leggere insieme ai tuoi figli, prima di portarli in bici in città.
+
+📕 Il Codice della Sopravvivenza
+📖 Tascabile a colori + Kindle, in italiano e in inglese
+🎁 Il regalo di Natale per chi pedala (o vorrebbe farlo)
 
 Commenta CODICE e ti mando il link in DM 👇
-(o link in bio)
 
-#StreetSmart #IlCodiceDellaSopravvivenza #Roma #RomaInBici #biciconibambini #ciclistiurbani #sicurezzastradale #libri #KindleItalia #regaloNatale
+#RomaInBici #biciconibambini #sicurezzastradale #ciclistiurbani #StreetSmart
 ```
