@@ -247,6 +247,19 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   Immagine "Disponibile su Amazon" (1080×1350, copertina IT + bande colorate): `amazon-ad.png`,
   sorgente `amazon-ad.html` (render Playwright a deviceScaleFactor 2).
 
+- **Carousel "Hai paura di andare in bici a Roma?"** (novembre 2026, libro): 5 slide, prompt Gemini
+  in `social/2026-11-lancio-libro/carousel-amazon-prompts.md`, caption + 5 hashtag nel README della stessa
+  cartella (sezione Post "Disponibile su Amazon"). Arco: domanda → "Hai ragione." → "Così ho scritto le
+  regole." → "16 regole." → `amazon-ad.png` ("È uscito.", SEMPRE ultima slide, mai la prima). Perché del
+  libro: a Roma tutti hanno paura di andare in bici, è un manuale per pedalare sicuri, soprattutto coi
+  bambini (posizionato "da leggere insieme ai figli": il tono resta satirico, il compratore è il genitore).
+  Lezioni: (1) stessa famiglia (padre giacca navy/zaino senape, bici verde scuro; figlia 9 anni impermeabile
+  rosso, casco bianco, bici azzurra), stesso quartiere e luce in tutte le slide, generare nella stessa chat
+  allegando la slide 1 come riferimento — prompt indipendenti davano foto incoerenti; (2) testo sulle foto
+  obbligatorio e nel brand: fascia travertino #EDE8DF in alto, titolo serif tipo EB Garamond nero con parola
+  chiave rosso mattone #B8352A, occhiello maiuscolo spaziato, banda 5 colori in fondo (come `amazon-ad.png`)
+  — mai testo bianco sans-serif generico; (3) frasi ≤7 parole o Gemini le storpia. Stato: foto da generare.
+
 - **Banca prompt copertine reel** (novembre 2026): `social/reel-cover-prompts.md` — 10 prompt Gemini
   POV bici a Roma (stagioni/meteo/ambienti diversi, terzo superiore libero per il titolo), da ruotare
   invece di rigenerarne di nuovi ogni volta. Colonna "Last used" per non ripetere.
