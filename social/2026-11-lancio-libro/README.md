@@ -197,3 +197,26 @@ Link in the first comment · Link nel primo commento.
 
 Metriche: commenti "CODICE" (= lead), tap sul link in bio (Insights → Attività profilo),
 salvataggi del carousel, vendite KDP giorno per giorno sulla dashboard KDP.
+
+---
+
+## Post "Disponibile su Amazon" (`amazon-ad.png`)
+
+Carousel 3 slide: `amazon-ad.png` → `slide-7.png` (copertine IT + EN) → `slide-8.png` (CTA CODICE).
+Caption diversa dal carousel di lancio: qui l'hook è "è uscito", non gli articoli.
+
+**Caption:**
+```
+È uscito. 📕
+
+Il Codice della Strada a Roma lo rispettano in pochi. Così ne ho scritto uno che serve davvero: 16 articoli per uscire vivi da una pedalata in città.
+
+📖 Cartaceo tascabile a colori + Kindle
+🇮🇹 In italiano · 🇬🇧 in inglese (Italian Cycling Survival Guide)
+🎁 Regalo perfetto per chi va in bici a Roma — o per chi ci vuole provare
+
+Commenta CODICE e ti mando il link in DM 👇
+(o link in bio)
+
+#StreetSmart #IlCodiceDellaSopravvivenza #Roma #RomaInBici #ciclistiurbani #bici #libri #umorismo #KindleItalia #regaloNatale
+```
