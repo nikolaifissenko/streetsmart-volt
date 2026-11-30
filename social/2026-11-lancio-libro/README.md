@@ -207,11 +207,9 @@ Caption diversa dal carousel di lancio: qui l'hook è "è uscito", non gli artic
 
 **Caption:**
 ```
-A Roma quasi tutti hanno paura di andare in bici. Per questo ho scritto un libro. 📕
+A Roma quasi tutti hanno paura di andare in bici. E hanno ragione: nessuno ti insegna come si sopravvive tra portiere che si aprono, motorini e incroci senza regole.
 
-E hanno ragione: nessuno ti insegna come si sopravvive tra portiere che si aprono, motorini e incroci senza regole.
-
-Così ho messo nero su bianco le regole che ripeto sempre durante i miei tour: un manuale per pedalare a Roma in sicurezza. Soprattutto per i più piccoli: da leggere insieme ai vostri figli prima di portarli in bici in città.
+Per questo ho scritto un libro 📕: ho messo nero su bianco le regole che ripeto sempre durante i miei tour, un manuale per pedalare a Roma in sicurezza. Soprattutto per i più piccoli: da leggere insieme ai vostri figli prima di portarli in bici in città.
 
 📖 16 articoli, tascabile a colori + Kindle
 🇮🇹 In italiano · 🇬🇧 in inglese (Italian Cycling Survival Guide)
