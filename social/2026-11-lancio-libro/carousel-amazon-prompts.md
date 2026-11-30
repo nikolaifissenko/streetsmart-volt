@@ -1,43 +1,31 @@
-# Prompt Gemini — carousel "Disponibile su Amazon" (v2, coerenza)
+# Prompt Gemini — carousel "Disponibile su Amazon" (v3, testo sulle foto)
 
-Struttura (5 slide, 4:5): 1-4 Gemini (stessa famiglia) → 5 `amazon-ad.png` ("È uscito." + "Disponibile su Amazon", la rivelazione finale).
-CTA "Commenta CODICE" solo in caption: `slide-8.png` non serve più.
+5 slide 4:5: 1-4 Gemini (stessa famiglia, testo generato da Gemini) → 5 `amazon-ad.png` ("È uscito.").
+Arco: domanda → "hai ragione" (pericolo) → soluzione (il libro) → risultato (sicuri) → rivelazione.
+Testi corti (max ~7 parole): Gemini storpia le frasi lunghe. Stesso stile di testo su tutte.
+Generare in ordine nella stessa chat; dalla 2 in poi allegare la slide 1. Slide 3: allegare anche `libro/cover-it.jpg`.
 
-**Una storia, una famiglia, un quartiere, una luce.** Gli stessi due personaggi in tutte le slide.
-Generare le slide nell'ordine 1 → 4.
-Testi NON generati da Gemini: li aggiungo dopo in overlay (stesso font/posizione su tutte = coerenza garantita).
-
-Come generare:
-1. Tutte e 4 nella STESSA chat Gemini, in ordine.
-2. Dalla slide 2 in poi allegare l'immagine della slide 1 e aggiungere in fondo al prompt:
-   "Same two characters, same clothes, same bikes, same light and color grading as the attached image."
-3. Slide 3: allegare anche `libro/cover-it.jpg`.
-
-## Blocco stile (incollare IDENTICO all'inizio di ogni prompt)
+## Slide 1
 ```
-Photorealistic editorial photo, vertical 4:5, shot on 35mm lens, eye level. Location: Trastevere, Rome — cobblestones, ochre and terracotta walls, green shutters. Time: late morning, soft warm sunlight, same light in every image. Color grading: warm, slightly desaturated, cream/travertine tones (similar to #EDE8DF), film look. Characters (always identical): a father in his late 30s with a navy jacket, jeans and a mustard-yellow backpack, and his 9-year-old daughter in a red raincoat and a white helmet, both always seen from behind or in profile with faces not visible. Bikes: his is a dark green city bike, hers is a small sky-blue bike. Top third of the frame left clean and uncluttered for a text overlay. No text, no letters, no logos in the image.
+Photorealistic editorial photo, vertical 4:5, 35mm lens, eye level. Trastevere, Rome: cobblestones, ochre and terracotta walls, green shutters. Late morning, soft warm sunlight. Warm, slightly desaturated film look, cream/travertine tones. Characters, seen from behind, faces not visible: a father in his late 30s (navy jacket, jeans, mustard-yellow backpack) with a dark green city bike, and his 9-year-old daughter (red raincoat, white helmet) with a small sky-blue bike. Scene: they stand at the curb holding their bikes, facing a chaotic street — white taxis, scooters, double-parked cars, slightly motion-blurred. The daughter holds her father's sleeve, hesitant. Text in the top third, large, bold, white, clean sans-serif, centered, with a soft dark shadow, spelled exactly: "Hai paura di andare in bici a Roma?" Small white arrow "→" in the bottom right corner. No other text, no logos.
 ```
 
-## Slide 1 — La paura (genera PER PRIMA: è il riferimento per tutte le altre)
+## Slide 2
 ```
-[BLOCCO STILE] Scene: father and daughter standing at the curb holding their bikes, about to enter a busy street. In front of them: chaotic Italian traffic — white taxis, scooters, double-parked cars, slightly motion-blurred. The daughter holds her father's sleeve, hesitant. Shot from behind them.
+Same style, same characters, same clothes, same bikes, same light as the attached image. Scene: tight shot from just behind the father riding along a row of parked cars; a car door swings open right in front of him and he brakes hard. His daughter rides safely behind him, further from the cars. A white taxi passes on the left. Text in the top third, same font and style as the attached image, spelled exactly, on two lines: "Hai ragione." (large) and "Nessuno ti insegna a sopravvivere." (smaller). Small white arrow "→" bottom right. No other text, no logos.
 ```
-Testo overlay: **"A Roma hai paura di andare in bici?"**
 
-## Slide 2 — Il pericolo
+## Slide 3
 ```
-[BLOCCO STILE] Scene: tight shot from just behind the father riding his dark green bike along a row of parked cars; a car door is swinging open right in front of him and he is braking. The daughter on her sky-blue bike is safely behind him, further from the cars. A white taxi passes on the left.
+Same style, same characters, same clothes, same bikes, same light as the first attached image. Scene: Piazza di Santa Maria in Trastevere; father and daughter sit on the steps of the fountain, seen from behind and slightly to the side, reading a small pocket paperback together; she points at a page. Their bikes lean against the fountain, her white helmet on the handlebar. The book is the attached cover. Text in the top third, same font and style, spelled exactly, on two lines: "Così ho scritto le regole." (large) and "Da leggere insieme ai tuoi figli." (smaller). Small white arrow "→" bottom right. No other text, no logos.
 ```
-Testo overlay: **"Art. 13 — Ogni auto parcheggiata contiene una portiera che sta per aprirsi"**
 
-## Slide 3 — Il libro, insieme
+## Slide 4
 ```
-[BLOCCO STILE] Scene: father and daughter sitting on the steps of the fountain in Piazza di Santa Maria in Trastevere, seen from behind and slightly to the side, reading a small pocket paperback together; she points at a page. Their two bikes lean against the fountain, her white helmet hanging on the handlebar. Use the attached book cover exactly.
+Same style, same characters, same clothes, same bikes, same light as the attached image. Scene: Lungotevere, Rome; father and daughter ride side by side on a green bike lane, seen from behind, the father on the traffic side protecting her. Plane trees, the Tiber on the right, light traffic far behind. Confident, joyful mood. Text in the top third, same font and style, spelled exactly, on two lines: "16 regole." (large) and "Per tornare a casa interi." (smaller). Small white arrow "→" bottom right. No other text, no logos.
 ```
-Testo overlay: **"Le regole per pedalare a Roma in sicurezza. Da leggere insieme."**
 
-## Slide 4 — Sicuri
-```
-[BLOCCO STILE] Scene: father and daughter riding side by side on the green bike lane along the Tiber embankment (Lungotevere), seen from behind; the father rides on the traffic side, protecting her. Plane trees, the river on the right, light traffic far behind.
-```
-Testo overlay: **"16 regole. Per tornare a casa interi."**
+## Slide 5
+`amazon-ad.png` (già pronta).
+
+Se una scritta esce storpiata: rigenerare solo quella con "fix only the text, spelled exactly: ...". Se non si sistema, mandami la foto e la scrivo io sopra.
