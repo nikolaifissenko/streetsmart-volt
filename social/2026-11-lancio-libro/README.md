@@ -202,14 +202,14 @@ salvataggi del carousel, vendite KDP giorno per giorno sulla dashboard KDP.
 
 ## Post "Disponibile su Amazon" (`amazon-ad.png`)
 
-Carousel 3 slide: `amazon-ad.png` → `slide-7.png` (copertine IT + EN) → `slide-8.png` (CTA CODICE).
+Carousel 5 slide: 4 foto Gemini (vedi `carousel-amazon-prompts.md`) → `amazon-ad.png` come ultima slide.
 Caption diversa dal carousel di lancio: qui l'hook è "è uscito", non gli articoli.
 
 **Caption:**
 ```
-È uscito. 📕
+A Roma quasi tutti hanno paura di andare in bici. Per questo ho scritto un libro. 📕
 
-Perché l'ho scritto? Perché a Roma quasi tutti hanno paura di andare in bici. E hanno ragione: nessuno ti insegna come si sopravvive tra portiere che si aprono, motorini e incroci senza regole.
+E hanno ragione: nessuno ti insegna come si sopravvive tra portiere che si aprono, motorini e incroci senza regole.
 
 Così ho messo nero su bianco le regole che ripeto sempre durante i miei tour: un manuale per pedalare a Roma in sicurezza. Soprattutto per i più piccoli: da leggere insieme ai vostri figli prima di portarli in bici in città.
 
