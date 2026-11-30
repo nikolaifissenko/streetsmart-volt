@@ -209,14 +209,16 @@ Caption diversa dal carousel di lancio: qui l'hook è "è uscito", non gli artic
 ```
 È uscito. 📕
 
-Il Codice della Strada a Roma lo rispettano in pochi. Così ne ho scritto uno che serve davvero: 16 articoli per uscire vivi da una pedalata in città.
+Perché l'ho scritto? Perché a Roma quasi tutti hanno paura di andare in bici. E hanno ragione: nessuno ti insegna come si sopravvive tra portiere che si aprono, motorini e incroci senza regole.
 
-📖 Cartaceo tascabile a colori + Kindle
+Così ho messo nero su bianco le regole che ripeto sempre durante i miei tour: un manuale per pedalare a Roma in sicurezza. Soprattutto per i più piccoli: da leggere insieme ai vostri figli prima di portarli in bici in città.
+
+📖 16 articoli, tascabile a colori + Kindle
 🇮🇹 In italiano · 🇬🇧 in inglese (Italian Cycling Survival Guide)
-🎁 Regalo perfetto per chi va in bici a Roma — o per chi ci vuole provare
+😂 Fa ridere, ma ogni regola ti tiene vivo davvero
 
 Commenta CODICE e ti mando il link in DM 👇
 (o link in bio)
 
-#StreetSmart #IlCodiceDellaSopravvivenza #Roma #RomaInBici #ciclistiurbani #bici #libri #umorismo #KindleItalia #regaloNatale
+#StreetSmart #IlCodiceDellaSopravvivenza #Roma #RomaInBici #biciconibambini #ciclistiurbani #sicurezzastradale #libri #KindleItalia #regaloNatale
 ```
