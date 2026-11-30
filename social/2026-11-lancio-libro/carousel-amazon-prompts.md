@@ -1,20 +1,28 @@
 # Prompt Gemini — carousel "Disponibile su Amazon" (v2, coerenza)
 
-Struttura (6 slide, 4:5): 1 `amazon-ad.png` → 2-5 Gemini → 6 `slide-8.png` (CTA CODICE).
+Struttura (6 slide, 4:5): 1-5 Gemini (stessa famiglia) → 6 `amazon-ad.png` (prodotto + "Disponibile su Amazon").
+CTA "Commenta CODICE" solo in caption: `slide-8.png` non serve più.
 
 **Una storia, una famiglia, un quartiere, una luce.** Gli stessi due personaggi in tutte le slide.
+Nomi file: generare le slide nell'ordine 1 → 5.
 Testi NON generati da Gemini: li aggiungo dopo in overlay (stesso font/posizione su tutte = coerenza garantita).
 
 Come generare:
 1. Tutte e 4 nella STESSA chat Gemini, in ordine.
-2. Dalla slide 3 in poi allegare l'immagine della slide 2 e aggiungere in fondo al prompt:
+2. Dalla slide 2 in poi allegare l'immagine della slide 1 e aggiungere in fondo al prompt:
    "Same two characters, same clothes, same bikes, same light and color grading as the attached image."
-3. Slide 4: allegare anche `libro/cover-it.jpg`.
+3. Slide 1 e 4: allegare anche `libro/cover-it.jpg`.
 
 ## Blocco stile (incollare IDENTICO all'inizio di ogni prompt)
 ```
 Photorealistic editorial photo, vertical 4:5, shot on 35mm lens, eye level. Location: Trastevere, Rome — cobblestones, ochre and terracotta walls, green shutters. Time: late morning, soft warm sunlight, same light in every image. Color grading: warm, slightly desaturated, cream/travertine tones (similar to #EDE8DF), film look. Characters (always identical): a father in his late 30s with a navy jacket, jeans and a mustard-yellow backpack, and his 9-year-old daughter in a red raincoat and a white helmet, both always seen from behind or in profile with faces not visible. Bikes: his is a dark green city bike, hers is a small sky-blue bike. Top third of the frame left clean and uncluttered for a text overlay. No text, no letters, no logos in the image.
 ```
+
+## Slide 1 — Copertina (genera PER PRIMA: è il riferimento per tutte le altre)
+```
+[BLOCCO STILE] Scene: father and daughter standing side by side holding their bikes in a sunny Trastevere street, seen from behind; the father holds the small pocket paperback in his hand, slightly turned toward the camera so the cover is clearly visible. Calm, confident mood. Use the attached book cover exactly.
+```
+Allegare `libro/cover-it.jpg`. Testo overlay: **"È uscito."** + pillola nera **"Disponibile su Amazon"** (stile `amazon-ad.png`).
 
 ## Slide 2 — La paura
 ```
