@@ -9,3 +9,4 @@ dist/streetsmart_roma.geojson
 streetsmart_roma.geojson
 
 __pycache__/
+data/master/municipi_roma_osm.json
