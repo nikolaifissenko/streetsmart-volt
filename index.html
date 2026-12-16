@@ -247,6 +247,10 @@
     .popup-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; font-size: 0.75rem; }
     .popup-key { color: #A09080; font-weight: 500; }
     .popup-val { color: #3A3530; font-weight: 600; }
+    .popup-badge { display: inline-block; margin: 2px 0 6px; font-size: 0.68rem; font-weight: 600; padding: 2px 8px; border-radius: 10px; }
+    .popup-badge.ok { background: #27AE6022; color: #1E8449; }
+    .popup-badge.auto { background: #A0908022; color: #7A6F65; font-weight: 500; }
+    .popup-history { margin-top: 6px; font-size: 0.68rem; color: #A09080; line-height: 1.4; }
     .popup-note { margin-top: 8px; font-size: 0.75rem; color: #7A6F65; font-style: italic; border-top: 1px solid #E8E1D8; padding-top: 7px; line-height: 1.5; }
     .popup-id { font-size: 0.62rem; color: #C8BFB5; margin-top: 6px; }
 
@@ -583,7 +587,7 @@
   </div>
   <div class="stats-bar">
     <div class="stat"><span class="stat-num" id="stat-total">—</span><span class="stat-label" data-i18n="stat.total">strade</span></div>
-    <div class="stat"><span class="stat-num" id="stat-mapped">—</span><span class="stat-label" data-i18n="stat.mapped">su mappa</span></div>
+    <div class="stat" id="stat-verified-wrap"><span class="stat-num" id="stat-verified">—</span><span class="stat-label" data-i18n="stat.verified">verificate</span></div>
     <div class="stat"><span class="stat-num" id="stat-danger">—</span><span class="stat-label" data-i18n="stat.danger">pericolose</span></div>
     <div class="stat"><span class="stat-num" id="stat-safe">—</span><span class="stat-label" data-i18n="stat.safe">sicure</span></div>
   </div>
@@ -834,7 +838,7 @@ document.documentElement.lang = LANG;
 
 const I18N = {
   it: {
-    'stat.total': 'strade', 'stat.mapped': 'su mappa', 'stat.danger': 'pericolose', 'stat.safe': 'sicure',
+    'stat.total': 'strade', 'stat.mapped': 'su mappa', 'stat.verified': 'verificate', 'stat.danger': 'pericolose', 'stat.safe': 'sicure',
     'nav.business': 'Per aziende', 'nav.aria': 'Navigazione principale',
     'nav.mappa': 'Mappa', 'nav.segnala': 'Segnala', 'nav.sentinelle': 'Sentinelle',
     'install.text': 'Installa StreetSmart sul tuo telefono', 'install.btn': 'Installa',
@@ -893,6 +897,7 @@ const I18N = {
     'map.yourLocation': 'La tua posizione',
     'popup.lanes': 'Corsie', 'popup.oneWay': 'Senso unico', 'popup.bikeLane': 'Ciclabile', 'popup.reports': 'Testimonianze',
     'popup.report': 'Segnala', 'popup.share': 'Condividi',
+    'popup.verified': 'Verificata da {n} segnalazioni reali', 'popup.verified1': 'Verificata da 1 segnalazione reale', 'popup.auto': 'Classificazione automatica (OSM), non ancora verificata', 'popup.manual': 'Aggiornata a mano da StreetSmart', 'popup.history': 'Storico', 'meta.updated': 'Dati aggiornati al {d}',
     'nearby.text': '<strong>{danger}</strong> pericolose e <strong>{safe}</strong> sicure nel raggio di 1 km',
     'search.result': 'risultato', 'search.results': 'risultati',
     'streetList.showMore': 'Mostra altre {n} strade',
@@ -905,7 +910,7 @@ const I18N = {
     'city.tutte': 'Tutte le città',
   },
   en: {
-    'stat.total': 'streets', 'stat.mapped': 'mapped', 'stat.danger': 'dangerous', 'stat.safe': 'safe',
+    'stat.total': 'streets', 'stat.mapped': 'mapped', 'stat.verified': 'verified', 'stat.danger': 'dangerous', 'stat.safe': 'safe',
     'nav.business': 'For businesses', 'nav.aria': 'Main navigation',
     'nav.mappa': 'Map', 'nav.segnala': 'Report', 'nav.sentinelle': 'Sentinels',
     'install.text': 'Install StreetSmart on your phone', 'install.btn': 'Install',
@@ -964,6 +969,7 @@ const I18N = {
     'map.yourLocation': 'Your location',
     'popup.lanes': 'Lanes', 'popup.oneWay': 'One-way', 'popup.bikeLane': 'Bike lane', 'popup.reports': 'Reports',
     'popup.report': 'Report', 'popup.share': 'Share',
+    'popup.verified': 'Verified by {n} real reports', 'popup.verified1': 'Verified by 1 real report', 'popup.auto': 'Automatic classification (OSM), not yet verified', 'popup.manual': 'Manually updated by StreetSmart', 'popup.history': 'History', 'meta.updated': 'Data updated {d}',
     'nearby.text': '<strong>{danger}</strong> dangerous and <strong>{safe}</strong> safe within 1 km',
     'search.result': 'result', 'search.results': 'results',
     'streetList.showMore': 'Show {n} more streets',
@@ -1093,6 +1099,14 @@ let activeFilters = new Set(Object.keys(COLORS));
 let mainGeoLayer = null;
 let allGeoFeatures = null;
 
+function isVerified(p) { return Number(p.n_testimonianze) > 0; }
+function verifiedBadge(p) {
+  const n = Number(p.n_testimonianze) || 0;
+  if (n > 0) return `<div class="popup-badge ok">&#10003; ${n === 1 ? t('popup.verified1') : t('popup.verified', { n })}</div>`;
+  if (/Ricolorato da/.test(p.storico || '')) return `<div class="popup-badge ok">&#10003; ${t('popup.manual')}</div>`;
+  return `<div class="popup-badge auto">${t('popup.auto')}</div>`;
+}
+
 function makePopup(p) {
   const c = COLORS[p.classificazione] || COLORS['giallo'];
   const city = CITIES[currentCity];
@@ -1110,6 +1124,7 @@ function makePopup(p) {
     </div>
     <div class="popup-name">${p.nome}</div>
     ${whereLine?`<div class="popup-where">${whereLine}</div>`:''}
+    ${verifiedBadge(p)}
     <div class="popup-grid">
       <span class="popup-key">${t('popup.lanes')}</span><span class="popup-val">${p.n_corsie??'&mdash;'}</span>
       <span class="popup-key">${t('popup.oneWay')}</span><span class="popup-val">${p.senso_unico||'&mdash;'}</span>
@@ -1117,6 +1132,7 @@ function makePopup(p) {
       <span class="popup-key">${t('popup.reports')}</span><span class="popup-val">${p.n_testimonianze??'&mdash;'}</span>
     </div>
     ${p.note?`<div class="popup-note">${p.note}</div>`:''}
+    ${p.storico?`<div class="popup-history">${t('popup.history')}: ${p.storico.split(' | ').map(h => h.replace(/^(Ricolorato da \S+ a \S+): .*/, '$1')).join(' · ')}</div>`:''}
     <div class="popup-id">${p.id}</div>
     <div style="display:flex;gap:8px;margin-top:8px;">
       ${segnalaBtn}
@@ -1588,11 +1604,22 @@ function loadCity(cityKey) {
         }, 25);
       }
       animateCount(document.getElementById('stat-total'), total);
-      animateCount(document.getElementById('stat-mapped'), lines.length + pts.length);
+      const verifiedCount = withGeom.filter(f => isVerified(f.properties)).length;
+      document.getElementById('stat-verified-wrap').style.display = verifiedCount ? '' : 'none';
+      animateCount(document.getElementById('stat-verified'), verifiedCount, 'safe');
       animateCount(document.getElementById('stat-danger'), danger, 'danger');
       animateCount(document.getElementById('stat-safe'), safe, 'safe');
-      document.getElementById('no-geom-note').textContent =
-        withoutGeom.length ? t('noGeom.note', { n: withoutGeom.length }) : '';
+      const noGeomEl = document.getElementById('no-geom-note');
+      const noGeomText = withoutGeom.length ? t('noGeom.note', { n: withoutGeom.length }) : '';
+      noGeomEl.textContent = noGeomText;
+      if (!city.cities) {
+        const loadedCity = currentCity;
+        fetch(city.tilesBase + '/meta.json').then(r => r.ok ? r.json() : null).then(m => {
+          if (!m || !m.updated || currentCity !== loadedCity) return;
+          const d = new Date(m.updated + 'T12:00:00').toLocaleDateString(LANG === 'en' ? 'en-GB' : 'it-IT');
+          noGeomEl.textContent = [t('meta.updated', { d }), noGeomText].filter(Boolean).join(' · ');
+        }).catch(() => {});
+      }
 
       const allCoords = [];
       withGeom.forEach(f => {

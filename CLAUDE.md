@@ -68,12 +68,20 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   dizionario `I18N` + attributi `data-i18n`/`data-i18n-html`/`data-i18n-placeholder`/
   `data-i18n-title`/`data-i18n-aria-label` in `index.html`, applicati da `applyStaticI18n()`
   al caricamento; le stringhe generate via JS (popup, toast, contatori) chiamano `t(key)`
+- **Verifica e storico nel popup** (dicembre 2026): `build_fast.py` divide la `note` del CSV
+  in `note` (descrizione attuale) + `storico` (righe "Ricolorato da…"/"Confermato…") nei tile;
+  per le strade da import OSM ricolorate scarta la base automatica che contraddiceva il colore.
+  Per una motivazione leggibile scrivere nel CSV `Ricolorato da X a Y: <motivo>`. Popup con badge:
+  "Verificata da N segnalazioni" (n_testimonianze > 0), "Aggiornata a mano" (ricolorata senza
+  segnalazioni, es. da notizie), altrimenti "Classificazione automatica (OSM)". Stat header
+  "verificate" (al posto di "su mappa", nascosta se 0). `tiles/meta.json` (data build + conteggi)
+  → riga "Dati aggiornati al …" nella sidebar
 - **Selettore città**: dropdown "Roma ▾" sotto il logo (`CITIES` in index.html). Cambia
   città = ricarica tile/stats/sidebar da zero; nasconde "Per municipio" e disabilita
   Segnala/Sentinelle per città senza quelle feature (vedi sezione Altre città)
 - **Brand**: palette travertino (#EDE8DF), font EB Garamond + Inter
 - **Colori mappa**: nero=#1a1a1a, rosso=#e53935, giallo=#e6940a, blu=#1976D2, verde=#27AE60
-- **PWA**: manifest.json + sw.js (cache `streetsmart-v20`, bump ad ogni cambio
+- **PWA**: manifest.json + sw.js (cache `streetsmart-v22`, bump ad ogni cambio
   significativo di struttura file, altrimenti utenti che tornano sul sito
   vedono asset/tile vecchi), dark mode automatico
 - **Caricamento tile**: ogni tile fetcha con retry (3 tentativi). Se un tile fallisce

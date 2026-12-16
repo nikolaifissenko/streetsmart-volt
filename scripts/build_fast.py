@@ -104,6 +104,42 @@ def elements_to_geom(elements, name):
     return {"type": "MultiLineString", "coordinates": lines}
 
 
+HISTORY_PREFIXES = ("Ricolorato da", "Confermato ")
+
+
+def split_note(row):
+    """Separa la nota in descrizione attuale e storico delle modifiche.
+
+    Le note accumulano "base | Ricolorato da X a Y ... | Confermato ...": nel
+    popup la base automatica OSM ("senza ciclabile") contraddiceva il colore
+    aggiornato. Per le strade da import OSM (id > 576) la base viene scartata
+    se la strada è stata ricolorata; la motivazione dopo ":" in una riga di
+    storico ("Ricolorato da rosso a verde: nuova ciclabile ...") diventa la
+    descrizione.
+    """
+    parts = [x.strip() for x in (row.get("note") or "").split(" | ") if x.strip()]
+    desc, hist = [], []
+    for i, part in enumerate(parts):
+        if part.startswith(HISTORY_PREFIXES):
+            hist.append(part)
+            m = re.match(r"^Ricolorato da \w+ a \w+: (.+)$", part)
+            if m:
+                desc.append(m.group(1))
+        else:
+            desc.append(part)
+    try:
+        num = int(row["id"].rsplit("-", 1)[-1])
+    except ValueError:
+        num = 0
+    recolored = any(h.startswith("Ricolorato da") for h in hist)
+    base = parts[0] if parts and not parts[0].startswith(HISTORY_PREFIXES) else None
+    if recolored and num > 576 and base and len(desc) > 1 and desc[0] == base:
+        desc = desc[1:]
+    elif recolored and num > 576 and base and desc == [base]:
+        desc = []
+    return " · ".join(desc), " | ".join(hist)
+
+
 def main():
     print("=" * 60)
     print("StreetSmart — Build GeoJSON (fast bulk mode)")
@@ -184,13 +220,15 @@ def main():
             without_geom += 1
             continue
 
+        note_desc, note_hist = split_note(row)
         properties = {
             "id": row["id"],
             "nome": row["nome"],
             "quartiere": row.get("quartiere", ""),
             "classificazione": row["classificazione"],
             "score": int(row.get("score", SCORE_MAP.get(row["classificazione"], 3))),
-            "note": row.get("note", ""),
+            "note": note_desc,
+            "storico": note_hist,
             "ciclabile": row.get("ciclabile_presente", ""),
             "n_corsie": row.get("n_corsie", ""),
             "senso_unico": row.get("senso_unico", ""),
@@ -216,6 +254,13 @@ def main():
     sys.path.insert(0, str(Path(__file__).parent))
     from tiles import write_tiles
     write_tiles(features)
+
+    # Metadati per la PWA: data aggiornamento + strade verificate da segnalazioni reali
+    from datetime import date
+    verified = sum(1 for ft in features if str(ft["properties"].get("n_testimonianze") or "0").strip() not in ("", "0"))
+    with open(Path(__file__).parent.parent / "tiles" / "meta.json", "w", encoding="utf-8") as f:
+        json.dump({"updated": date.today().isoformat(), "total": len(rows),
+                   "mapped": len(features), "verified": verified}, f)
 
     print(f"\n{'=' * 60}")
     print(f"GeoJSON generato: {len(features)} strade con geometria")
