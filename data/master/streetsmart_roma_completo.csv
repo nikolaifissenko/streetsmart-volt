@@ -949,7 +949,7 @@ SS-ROM-0947,Largo Giorgio Maccagno,Municipio Roma I,giallo,3,strada urbana senza
 SS-ROM-0948,Largo Giorgio Manganelli,Municipio Roma IX,giallo,3,strada urbana senza ciclabile,no,2,si,0,IX,2026-06-27
 SS-ROM-0949,Largo Giorgio Prosperi,Municipio Roma XIV,blu,2,zona pedonale / living street,no,1,no,0,XIV,2026-06-27
 SS-ROM-0950,Largo Giovanni Ansaldo,Municipio Roma IX,giallo,3,strada urbana senza ciclabile (1 corsie),no,1,si,0,IX,2026-06-27
-SS-ROM-0951,Largo Giovanni Battista Marzi,Municipio Roma IX,rosso,4,strada secondaria trafficata (4 corsie),no,4,no,0,IX,2026-06-27
+SS-ROM-0951,Largo Giovanni Battista Marzi,Municipio Roma IX,verde,1,"strada secondaria trafficata (4 corsie) | Ricolorato da rosso a verde: attraversato dalla nuova ciclabile Tevere-Mattatoio, inaugurata dic 2026",si,4,no,0,IX,2026-06-27
 SS-ROM-0952,Largo Giovanni Berchet,Municipio Roma I,giallo,3,strada urbana senza ciclabile (1 corsie),no,1,si,0,I,2026-06-27
 SS-ROM-0953,Largo Giovanni Chiarini,Municipio Roma IX,giallo,3,strada urbana senza ciclabile (2 corsie),no,2,si,0,IX,2026-06-27
 SS-ROM-0954,Largo Giovanni Montemartini,Municipio Roma II,rosso,4,strada secondaria trafficata (3 corsie),no,3,si,0,II,2026-06-27
@@ -1256,7 +1256,7 @@ SS-ROM-1254,Lungotevere Ripa,Municipio Roma II,rosso,4,strada principale traffic
 SS-ROM-1255,Lungotevere Salvo D'Acquisto,Municipio Roma III,rosso,4,strada secondaria trafficata (2 corsie),no,2,si,0,III,2026-06-27
 SS-ROM-1256,Lungotevere degli Alberteschi,Municipio Roma II,rosso,4,strada principale trafficata (2 corsie),no,2,si,0,II,2026-06-27
 SS-ROM-1257,Lungotevere degli Altoviti,Municipio Roma I,rosso,4,strada principale trafficata (3 corsie),no,3,si,0,I,2026-06-27
-SS-ROM-1258,Lungotevere degli Artigiani,Municipio Roma IX,rosso,4,arteria trafficata senza ciclabile (1 corsie),no,1,si,0,IX,2026-06-27
+SS-ROM-1258,Lungotevere degli Artigiani,Municipio Roma IX,verde,1,"arteria trafficata senza ciclabile (1 corsie) | Ricolorato da rosso a verde: nuova ciclabile Tevere-Mattatoio (550 m, Fondazione Roma), inaugurata dic 2026",si,1,si,0,IX,2026-06-27
 SS-ROM-1259,Lungotevere dei Fiorentini,Municipio Roma I,nero,5,strada principale 4 corsie senza protezione ciclabile,no,4,si,0,I,2026-06-27
 SS-ROM-1260,Lungotevere dei Tebaldi,Municipio Roma I,rosso,4,strada principale trafficata (3 corsie),no,3,si,0,I,2026-06-27
 SS-ROM-1261,Lungotevere dei Vallati,Municipio Roma II,rosso,4,strada principale trafficata (3 corsie),no,3,si,0,II,2026-06-27
@@ -15550,7 +15550,7 @@ SS-ROM-15548,Viale delle Medaglie d'Oro,Municipio Roma I,rosso,4,strada secondar
 SS-ROM-15549,Viale delle Montagne Rocciose,Municipio Roma VIII,giallo,3,strada urbana senza ciclabile (2 corsie),no,2,si,0,VIII,2026-06-27
 SS-ROM-15550,Viale delle Mura Aurelie,Municipio Roma I,giallo,3,strada urbana senza ciclabile (1 corsie),no,1,si,0,I,2026-06-27
 SS-ROM-15551,Viale delle Mura Gianicolensi,Municipio Roma I,giallo,3,strada urbana senza ciclabile (2 corsie),no,2,si,0,I,2026-06-27
-SS-ROM-15552,Viale delle Mura Latine,Municipio Roma IX,giallo,3,strada urbana senza ciclabile (2 corsie),no,2,no,0,IX,2026-06-27
+SS-ROM-15552,Viale delle Mura Latine,Municipio Roma IX,verde,1,"strada urbana senza ciclabile (2 corsie) | Ricolorato da giallo a verde: tratto della nuova ciclabile Piramide-Porta Metronia lungo le Mura Aureliane (PNRR), completata nov 2026",si,2,no,0,IX,2026-06-27
 SS-ROM-15553,Viale delle Mura Portuensi,Municipio Roma II,giallo,3,strada urbana senza ciclabile (2 corsie),no,2,no,0,II,2026-06-27
 SS-ROM-15554,Viale delle Orchidee,Municipio Roma V,giallo,3,strada urbana senza ciclabile (2 corsie),no,2,si,0,V,2026-06-27
 SS-ROM-15555,Viale delle Repubbliche Marinare,Municipio Roma XI,giallo,3,strada urbana senza ciclabile (2 corsie),no,2,si,0,XI,2026-06-27
