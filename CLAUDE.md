@@ -131,12 +131,14 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   metri); costo = metri × (1 + α·(peso−1)). Opzioni quasi uguali (±3% lunghezza) vengono nascoste;
   l'ultima scelta resta in `localStorage.ssRouteMode`. Es. Termini→Viale Europa: 59/43/37 min. Attenzione: il tocco su un suggerimento non deve propagarsi alla mappa
   (`disableClickPropagation` + `routeIgnoreUntil`), altrimenti resetta il percorso. Limiti: solo
-  strade del dataset, sensi unici e svolte ignorati. **Export Google Maps** (`gmapsLink()`): risultato ridotto all'osso
-  (tempo/km, "% su strade sicure", UN bottone blu "Vai con Google Maps", link "Condividi" = share
-  nativo del telefono, "Nuovo percorso"). URL `maps/dir/?api=1&travelmode=bicycling` con max 9
-  waypoint: prima a metà dei tratti più lunghi dove il percorso sicuro si separa dal più corto
-  (Google tende al più corto), poi riempitivo a intervalli regolari. Niente tappe multiple (scelta
-  di semplicità: un solo link). Su browser mobile senza l'app Google accetta meno waypoint
+  strade del dataset, sensi unici e svolte ignorati. **Export Google Maps** (`gmapsLink()`, v2 dic 2026): Google ricalcola tra un punto e l'altro, quindi
+  per fargli seguire il NOSTRO percorso si mette un punto a metà di ogni via del percorso lunga ≥120 m
+  (il grafo porta il nome della via su ogni arco, `dijkstra` restituisce `names`), più punti extra
+  ogni ~1 km sulle vie molto lunghe. Max 9 punti per link: il percorso si divide in parti (1 fino a
+  ~4 km, 2 fino a ~9 km, 3 oltre); lo stesso bottone apre la parte 1 e poi diventa "Prosegui: parte
+  2 di N". Destinazione = punto esatto scelto. La v1 metteva punti solo dove il percorso sicuro si
+  separava dal più corto, ma Google in bici non fa il più corto → percorsi troppo diversi.
+  Divergenze residue inevitabili: sensi unici (Google li rispetta, noi no), vie fuori dal dataset
 - **Interfaccia semplificata** (dicembre 2026, richiesta: "semplice per chiunque"): legenda sempre
   visibile sulla mappa con parole semplici (Sicura/Tranquilla/Attenzione/Pericolosa/Da evitare, chiavi
   `color.*.desc`, usate anche nei bottoni colore di Segnala); tolto il bottone "vista completa";
@@ -156,7 +158,7 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   Segnala/Sentinelle per città senza quelle feature (vedi sezione Altre città)
 - **Brand**: palette travertino (#EDE8DF), font EB Garamond + Inter
 - **Colori mappa**: nero=#1a1a1a, rosso=#e53935, giallo=#e6940a, blu=#1976D2, verde=#27AE60
-- **PWA**: manifest.json + sw.js (cache `streetsmart-v34`, bump ad ogni cambio
+- **PWA**: manifest.json + sw.js (cache `streetsmart-v35`, bump ad ogni cambio
   significativo di struttura file, altrimenti utenti che tornano sul sito
   vedono asset/tile vecchi), dark mode automatico
 - **Caricamento tile**: ogni tile fetcha con retry (3 tentativi). Se un tile fallisce
