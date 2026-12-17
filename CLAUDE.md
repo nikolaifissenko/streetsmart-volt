@@ -156,7 +156,7 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   Segnala/Sentinelle per città senza quelle feature (vedi sezione Altre città)
 - **Brand**: palette travertino (#EDE8DF), font EB Garamond + Inter
 - **Colori mappa**: nero=#1a1a1a, rosso=#e53935, giallo=#e6940a, blu=#1976D2, verde=#27AE60
-- **PWA**: manifest.json + sw.js (cache `streetsmart-v33`, bump ad ogni cambio
+- **PWA**: manifest.json + sw.js (cache `streetsmart-v34`, bump ad ogni cambio
   significativo di struttura file, altrimenti utenti che tornano sul sito
   vedono asset/tile vecchi), dark mode automatico
 - **Caricamento tile**: ogni tile fetcha con retry (3 tentativi). Se un tile fallisce
@@ -397,7 +397,10 @@ inglese ("Italian ~~Driving~~ Cycling Survival Guide").
   dal lancio (settembre 2026) perché una Sentinella di Milano ha chiesto di poter
   segnalare strade — i tab Segnala/Sentinelle sono accessibili dalla UI PWA per
   questa città. **Da dicembre 2026 anche Napoli e Bologna** hanno `communityFeatures: true`
-  (Segnala + Sentinelle attivi; resta false solo "Tutte le città"). Il form Segnala invia ora un campo
+  (Segnala + Sentinelle attivi) e poi anche **"Tutte le città"**: ora ogni città ha
+  `communityFeatures: true`. In "Tutte le città" il campo `citta` del form è la città più vicina al pin
+  (o al centro della mappa di Segnala), via `CITY_CENTERS`/`segnalaCityLabel()`; la mappa di Segnala
+  si apre dove l'utente sta guardando la mappa principale. Il form Segnala invia ora un campo
   nascosto `citta` (label della città scelta: nomi come "Via Roma" esistono ovunque) e la mappa di
   Segnala si centra sulla città selezionata (prima era fissa su Roma, anche per Milano). Non esiste ancora
   `cities/milano/segnalazioni_milano.csv` né uno script di riconciliazione — si
