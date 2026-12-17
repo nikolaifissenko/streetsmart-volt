@@ -115,7 +115,9 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   e luoghi come Google (es. "Colosseo", "Via Merulana 10"): prima le vie del dataset, poi i risultati
   del geocoder **Photon** (photon.komoot.io, OSM, gratuito, senza chiave, ammette l'autocomplete;
   fallback Nominatim se Photon non risponde; ricerca limitata al bbox della città; `sw.js` non mette
-  in cache queste risposte). Destinazione Google Maps = punto esatto scelto. L'aggancio al grafo usa
+  in cache queste risposte). Scartati i risultati `highway` (svincoli tipo "Stazione Tiburtina" sul
+  GRA, pezzi di strada: le vie le dà già il dataset); stazioni in cima con 🚉; "Stazione X" cerca anche
+  "Roma X" perché le stazioni su OSM si chiamano così (Roma Tiburtina, Roma Ostiense). Destinazione Google Maps = punto esatto scelto. L'aggancio al grafo usa
   solo la componente connessa più grande (`routeComponents`): piazze/aree pedonali isolate davano
   "nessun percorso" (oppure tocco sulla mappa); risultato grande "X min · Y km" + pillola "N% su
   strade sicure" + "evita il P% di strade pericolose rispetto alla più corta". Tutto client-side,
@@ -142,7 +144,7 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   Segnala/Sentinelle per città senza quelle feature (vedi sezione Altre città)
 - **Brand**: palette travertino (#EDE8DF), font EB Garamond + Inter
 - **Colori mappa**: nero=#1a1a1a, rosso=#e53935, giallo=#e6940a, blu=#1976D2, verde=#27AE60
-- **PWA**: manifest.json + sw.js (cache `streetsmart-v29`, bump ad ogni cambio
+- **PWA**: manifest.json + sw.js (cache `streetsmart-v30`, bump ad ogni cambio
   significativo di struttura file, altrimenti utenti che tornano sul sito
   vedono asset/tile vecchi), dark mode automatico
 - **Caricamento tile**: ogni tile fetcha con retry (3 tentativi). Se un tile fallisce
