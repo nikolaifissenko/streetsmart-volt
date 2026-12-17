@@ -4,9 +4,12 @@ import OSM (id > 576) usando i confini reali dei municipi da OSM (admin_level=10
 L'import originale assegnava il municipio con un'approssimazione: ~2/3 delle
 strade OSM risultavano nel municipio sbagliato (es. Testaccio nel IX). Il
 municipio viene scelto pesando la lunghezza della geometria in ogni municipio.
-Le strade manuali (id <= 576) non vengono toccate: se la loro geometria cade in
-un altro municipio, di solito è la geometria a essere sbagliata (omonimie di
-nome), non il municipio — vengono solo elencate in output.
+Strade manuali (id <= 576): corrette solo se la loro geometria (gia' ripulita da
+geom_fix.py: omonimi, alias, tratti) non tocca per niente il municipio
+dichiarato e il nome non e' condiviso con altre righe (i "tratti" usano il
+municipio per dividersi la strada). In quel caso anche il quartiere, inventato
+in alcune vecchie righe (es. Via Cagliari "Tufello"), diventa "Municipio Roma X".
+Le altre manuali con municipio diverso vengono solo elencate.
 
 Uso: python scripts/fix_municipi_osm.py   (poi python scripts/build_fast.py)
 Richiede shapely e dist/streetsmart_roma.geojson (generato da build_fast.py).
@@ -51,14 +54,20 @@ def main():
         polys[e["tags"]["name"].replace("Municipio Roma ", "")] = unary_union(list(polygonize(unary_union(lines))))
     assert len(polys) == 15, f"attesi 15 municipi, trovati {len(polys)}"
 
-    best = {}
+    best, share = {}, {}
     for ft in json.loads(GJ.read_text())["features"]:
         g = shape(ft["geometry"])
         lengths = {m: g.intersection(p).length for m, p in polys.items() if g.intersects(p)}
         if lengths:
             best[ft["properties"]["id"]] = max(lengths, key=lengths.get)
+            share[ft["properties"]["id"]] = lengths
 
     rows = list(csv.DictReader(open(CSV, encoding="utf-8")))
+    import sys
+    sys.path.insert(0, str(Path(__file__).parent))
+    from collections import Counter
+    from geom_fix import geom_name
+    name_count = Counter(geom_name(r).lower() for r in rows)
     fields = list(rows[0].keys())
     changed, suspects = 0, []
     for r in rows:
@@ -67,7 +76,12 @@ def main():
             continue
         if int(r["id"].rsplit("-", 1)[-1]) <= 576:
             if m != r["municipio"]:
-                suspects.append((r["id"], r["nome"], r["municipio"], m))
+                if share[r["id"]].get(r["municipio"], 0) == 0 and name_count[geom_name(r).lower()] == 1:
+                    r["municipio"] = m
+                    r["quartiere"] = f"Municipio Roma {m}"
+                    changed += 1
+                else:
+                    suspects.append((r["id"], r["nome"], r["municipio"], m))
             continue
         if m != r["municipio"]:
             r["municipio"] = m
@@ -79,7 +93,7 @@ def main():
         w.writeheader()
         w.writerows(rows)
     print(f"Municipio corretto su {changed} strade OSM")
-    print(f"Strade manuali con geometria in un altro municipio (geometria da verificare): {len(suspects)}")
+    print(f"Strade manuali con municipio diverso dalla geometria, lasciate (tratti/strade lunghe): {len(suspects)}")
     for s in suspects:
         print("  ", *s)
 

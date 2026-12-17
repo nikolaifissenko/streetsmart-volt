@@ -14,13 +14,20 @@ import urllib.parse
 from pathlib import Path
 from collections import defaultdict
 
+sys.path.insert(0, str(Path(__file__).parent))
+from geom_fix import geom_name, municipi_polygons, resolve  # noqa: E402
+
 ROOT = Path(__file__).parent.parent
 MASTER_CSV = ROOT / "data" / "master" / "streetsmart_roma_completo.csv"
 DIST_DIR   = ROOT / "dist"
 OUTPUT_GJ  = DIST_DIR / "streetsmart_roma.geojson"
 CACHE_FILE = ROOT / "data" / "master" / ".geocode_cache.json"
 
-OVERPASS_URL = "https://overpass-api.de/api/interpreter"
+OVERPASS_URLS = [
+    "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+    "https://overpass-api.de/api/interpreter",
+    "https://overpass.kumi.systems/api/interpreter",
+]
 USER_AGENT = "StreetSmart-Build/4.0 (nikolaifissenko@github)"
 
 VALID_CLASSIFICATIONS = {"nero","rosso","giallo","verde","blu","verde-giallo","verde-blu"}
@@ -67,19 +74,15 @@ def overpass_batch(names, batch_num, total_batches):
 out geom;
 """
     data = urllib.parse.urlencode({"data": query}).encode("utf-8")
-    req = urllib.request.Request(
-        OVERPASS_URL,
-        data=data,
-        headers={"User-Agent": USER_AGENT},
-    )
-
-    try:
-        with urllib.request.urlopen(req, timeout=120) as resp:
-            result = json.loads(resp.read().decode("utf-8"))
-        return result.get("elements", [])
-    except Exception as e:
-        print(f"  Batch {batch_num}/{total_batches} error: {e}")
-        return []
+    for url in OVERPASS_URLS:
+        req = urllib.request.Request(url, data=data, headers={"User-Agent": USER_AGENT})
+        try:
+            with urllib.request.urlopen(req, timeout=120) as resp:
+                result = json.loads(resp.read().decode("utf-8"))
+            return result.get("elements", [])
+        except Exception as e:
+            print(f"  Batch {batch_num}/{total_batches} error ({url}): {e}")
+    return []
 
 
 def elements_to_geom(elements, name):
@@ -155,9 +158,13 @@ def main():
     need_geom = []
     cached_count = 0
     for row in rows:
-        name = clean_name(row["nome"])
+        name = geom_name(row)
         cache_key = name.lower()
         if cache_key in cache and cache[cache_key] and cache[cache_key].get("type") in ("LineString", "MultiLineString"):
+            cached_count += 1
+        elif cache_key in cache and "--refetch-missing" not in sys.argv:
+            # gia' cercata su OSM senza risultato: non ripetere ad ogni build
+            # (sono ~700 nomi che OSM non conosce). Forzare con --refetch-missing
             cached_count += 1
         else:
             need_geom.append(name)
@@ -203,15 +210,18 @@ def main():
     save_cache(cache)
     print(f"\nCache aggiornata: {len(cache)} entries")
 
+    # Correzioni geometria (omonimi, alias, tratti sovrapposti): vedi geom_fix.py
+    from fix_municipi_osm import load_boundaries
+    resolved, gstats = resolve(rows, cache, municipi_polygons(load_boundaries()))
+    print(f"Correzioni geometria: {dict(gstats)}")
+
     # Build GeoJSON
     features = []
     with_geom = 0
     without_geom = 0
 
     for row in rows:
-        name = clean_name(row["nome"])
-        cache_key = name.lower()
-        geom = cache.get(cache_key)
+        geom = resolved.get(row["id"])
 
         # Only include LineString/MultiLineString
         if geom and geom.get("type") in ("LineString", "MultiLineString"):

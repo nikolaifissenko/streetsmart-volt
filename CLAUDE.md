@@ -28,11 +28,24 @@ da richiedere ogni volta.
 Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giallo.
 
 ## Database
-- **15.791 strade** (576 manuali + 15.215 da OSM), **15.091 con geometria**
+- **15.791 strade** (576 manuali + 15.215 da OSM), **15.025 con geometria** (dic 2026, dopo le correzioni di `geom_fix.py`)
 - **Source of truth**: `data/master/streetsmart_roma_completo.csv`
 - **Schema**: id, nome, quartiere, classificazione, score, note, ciclabile_presente, n_corsie, senso_unico, n_testimonianze, municipio, data_segnalazione
 - **ID formato**: SS-ROM-XXXX (ultimo: SS-ROM-15791)
-- **Build GeoJSON**: `python scripts/build_fast.py`
+- **Build GeoJSON**: `python scripts/build_fast.py` (richiede `shapely`). I nomi già cercati su OSM
+  senza risultato (~700) non vengono ricercati a ogni build: forzare con `--refetch-missing`.
+  Overpass con 3 mirror in sequenza (mail.ru primo)
+- **Correzioni geometria** (`scripts/geom_fix.py`, chiamato da `build_fast.py`): la geometria è
+  agganciata per nome, quindi (1) ritaglio sul confine del comune di Roma (il bbox includeva omonimi
+  a Fiumicino/Ciampino/Guidonia, ~800 geometrie toccate); (2) `GEOM_ALIAS` per ID quando il nome nel
+  CSV differisce da OSM (Via Condotti → Via dei Condotti, Via Veneto → Via Vittorio Veneto, ecc.) —
+  aggiungere lì i prossimi casi; (3) righe con lo stesso nome ("tratti" di Nomentana, Colombo,
+  Tiburtina...) non più disegnate una sopra l'altra: i pezzi della strada vanno alla riga del
+  municipio più vicino, e nello stesso municipio vince il colore di maggioranza (parità → più
+  segnalazioni, più recente, più pericoloso); le perdenti restano nel CSV ma senza geometria.
+  Limite noto: tratti diversi nello stesso municipio (Fori Imperiali verde/giallo, Laurentina
+  Tre Fontane verde / Vigna Murata rossa, San Gregorio, Colombo, Prenestina) mostrano un solo
+  colore finché non si delimitano a mano o si passa alla classificazione per tratto
 - **Import OSM**: `python scripts/import_osm_bulk.py`
 - **Municipi** (dicembre 2026): `python scripts/fix_municipi_osm.py` riassegna municipio/quartiere
   alle strade da import OSM (id > 576) coi confini reali OSM (admin_level=10), pesando la lunghezza
@@ -41,7 +54,9 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   municipio, sintomo di **geometria sbagliata per omonimia** — `build_fast.py` aggancia la geometria
   per nome, quindi nomi ripetuti in zone diverse si fondono (es. "Via del Corso" include anche un tratto
   omonimo ad Acilia, "Via Condotti" finisce su una via omonima a sud invece di Via dei Condotti).
-  63 strade manuali in questa situazione a dicembre 2026, da correggere a mano
+  Dopo `geom_fix.py` lo script corregge anche le manuali la cui geometria non tocca affatto il
+  municipio dichiarato (26 a dic 2026, es. Via Cagliari/Brescia/Mantova erano "Tufello, III", sono
+  in II): municipio e quartiere → "Municipio Roma X". Le restanti (tratti di strade lunghe) le elenca
 - **Parse segnalazioni (vie nuove)**: `python scripts/parse_segnalazioni.py` — aggiunge
   solo vie assenti dal dataset, non tocca quelle già presenti
 - **Riconcilia segnalazioni (vie esistenti)**: script una-tantum tipo
