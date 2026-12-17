@@ -14,7 +14,7 @@ non immagini generate. 4 slide: (1) bottone verde "Portami lì in sicurezza" sul
 
 ## Instagram (carousel)
 
-Ora StreetSmart ti porta a casa. Dalla strada più sicura. 🚲
+Ora puoi navigare con StreetSmart. 🚲 Sempre sulla strada più sicura.
 
 Stanotte abbiamo aggiunto la funzione che ci chiedevate di più:
 
@@ -36,7 +36,7 @@ Provalo sul tuo tragitto di tutti i giorni e dicci nei commenti: quanti minuti i
 
 ## LinkedIn
 
-StreetSmart non è più solo una mappa del rischio ciclistico: da oggi calcola percorsi.
+Ora puoi navigare con StreetSmart. Non è più solo una mappa del rischio ciclistico: da oggi calcola percorsi.
 
 Abbiamo rilasciato il routing sicuro A→B, costruito direttamente sul nostro layer di pericolosità (oltre 15.000 strade a Roma, più Milano, Napoli e Bologna):
 
