@@ -1833,24 +1833,35 @@ function routeSuggest() {
     seen.add(n); hits.push(f);
     if (hits.length >= 3) break;
   }
-  const add = (label, sub, onclick, top) => {
+  const add = (label, sub, onclick) => {
     const btn = document.createElement('button');
     btn.innerHTML = `${label}${sub ? `<small>${sub}</small>` : ''}`;
-    btn.onclick = onclick; top ? box.prepend(btn) : box.appendChild(btn);
+    btn.onclick = onclick; box.appendChild(btn);
   };
-  hits.forEach(f => add(f.properties.nome, f.properties.quartiere || '', () => routeToFeature(f)));
+  const addLocal = f => add(f.properties.nome, f.properties.quartiere || '', () => routeToFeature(f));
+  hits.forEach(addLocal);
   const seq = ++routeSuggSeq;
   const searching = document.createElement('div');
   searching.className = 'route-msg'; searching.textContent = t('route.searching'); box.appendChild(searching);
+  const wantStation = /\bstazion|\bstation\b/.test(q);
   routeSuggTimer = setTimeout(() => {
     routeGeocodeAll(raw).then(list => {
       if (seq !== routeSuggSeq) return;
-      searching.remove();
+      // Order like a search engine: what matches the typed name first (exact name on top),
+      // stations first only if the user asked for one; dataset streets in the middle.
       const names = new Set();
-      list.filter(r => r.name && !names.has(r.name) && names.add(r.name)).slice(0, 5).reverse()
-        .sort((a, b) => a.station - b.station).forEach(r => add((r.station ? '&#128649; ' : '&#128205; ') + r.name,
-          (r.station ? t('route.station') + (r.sub ? ' · ' : '') : '') + r.sub, () =>
-          routeToFeature({ properties: { nome: r.name }, geometry: { type: 'Point', coordinates: [r.lng, r.lat] } }, [r.lat, r.lng]), true));
+      const score = r => { const n = normName(r.name);
+        return (n === q ? 4 : words.every(w => n.includes(w)) ? 2 : 0) + (r.station && wantStation ? 5 : 0); };
+      const geo = list.filter(r => r.name && !names.has(normName(r.name)) && names.add(normName(r.name)))
+        .map(r => ({ r, sc: score(r) })).sort((a, b) => b.sc - a.sc).slice(0, 5);
+      const local = hits.filter(f => !names.has(normName(f.properties.nome)));
+      box.innerHTML = '';
+      const addGeo = ({ r }) => add((r.station ? '&#128649; ' : '&#128205; ') + r.name,
+        (r.station ? t('route.station') + (r.sub ? ' · ' : '') : '') + r.sub, () =>
+        routeToFeature({ properties: { nome: r.name }, geometry: { type: 'Point', coordinates: [r.lng, r.lat] } }, [r.lat, r.lng]));
+      geo.filter(g => g.sc > 0).forEach(addGeo);
+      local.forEach(addLocal);
+      geo.filter(g => g.sc === 0).slice(0, 2).forEach(addGeo);
       if (!box.querySelector('button')) box.innerHTML = `<div class="route-msg">${t('route.noMatch')}</div>`;
     }).catch(() => {
       if (seq !== routeSuggSeq) return;
