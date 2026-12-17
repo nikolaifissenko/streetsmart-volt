@@ -1,17 +1,14 @@
-# Prompt Gemini v5 — carousel "Ora puoi navigare con StreetSmart" (17 dic 2026)
+# Prompt Gemini v6 — tutorial "Ora puoi navigare con StreetSmart" (17 dic 2026)
 
-v4 fallita: Gemini non mette lo screenshot sullo schermo e riempie lo spazio della fascia con
-elementi a caso. v5: Gemini fa SOLO la foto (niente testo, niente grafica, schermo verde pieno).
-Testi, fascia brand, logo, banda 5 colori e screenshot sullo schermo li compone Claude (HTML +
-Playwright, rilevamento dello schermo verde e trasformazione prospettica dello screenshot).
+Concetto (Nikolai): il carousel spiega COME si naviga con StreetSmart, passo per passo, fino al
+percorso aperto su Google Maps. Un prompt completo per slide (scena + screenshot sullo schermo +
+titolo + brand). Stessa ragazza in tutte: generare nella stessa chat allegando la slide 1.
+Screenshot: 1-bottone.png · 3-destinazione.png · 2-opzioni.png · Google Maps (dal telefono di Nikolai).
 
-Foto 1 (schermo → 1-bottone.png): da sopra la spalla nel traffico di Piazza Venezia, telefono in mano.
-Foto 2 (schermo → 2-opzioni.png): primo piano del telefono in mano, lei sfocata dietro.
-Foto 3: stradone trafficato, lei stretta tra bus e camion.   Foto 4: via alberata sul Tevere, sorride.
-Foto 5: arrivo all'EUR, si toglie il casco.
-Slide finali: 1 hook · 2 scelta · 3 contrasto (foto 3 sopra / foto 4 sotto) · 4 arrivo + CTA.
-
-Aggiunta: passaggio su Google Maps. Foto 6 (telefono sul supporto del manubrio, schermo verde) +
-screenshot reale di Google Maps fatto da Nikolai sul telefono (Termini → Viale Europa, Equilibrato,
-"Vai con Google Maps"). Slide nuova tra scelta e contrasto: "Un tocco. Si apre Google Maps."
-Carousel finale: 1 hook · 2 scelta · 3 Google Maps · 4 contrasto · 5 arrivo + CTA.
+1 Copertina — "Ora puoi navigare con StreetSmart" (schermo: 1-bottone.png)
+2 Passo 1 — "Tocca Portami lì in sicurezza" (schermo: 1-bottone.png, dito sul bottone)
+3 Passo 2 — "Scrivi dove vuoi andare" (schermo: 3-destinazione.png)
+4 Passo 3 — "Scegli il percorso" (schermo: 2-opzioni.png)
+5 Passo 4 — "Si apre Google Maps. Pedala." (schermo: screenshot Google Maps, telefono sul manubrio)
+6 Chiusura — "Gratis. Link in bio." (arrivo sereno)
+Prompt completi: chat del 17 dic 2026.
