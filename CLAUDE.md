@@ -28,7 +28,11 @@ da richiedere ogni volta.
 Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giallo.
 
 ## Database
-- **15.791 strade** (576 manuali + 15.215 da OSM), **15.025 con geometria** (dic 2026, dopo le correzioni di `geom_fix.py`)
+- **15.145 strade**, **15.029 con geometria** (dic 2026). Erano 15.791: 646 righe dell'import OSM
+  non erano strade di Roma (Roma in Texas → "Fresno Avenue", "1st Street"; un comune rumeno →
+  "Strada Albinelor"; altri nomi inesistenti su OSM nel bbox di Roma) e sono state spostate in
+  `data/master/archivio_non_roma.csv` con `scripts/archivia_strade_non_roma.py` (ripristinabili).
+  Nei testi pubblici (api.html, grazie.html) si scrive "oltre 15.000", non il numero esatto
 - **Source of truth**: `data/master/streetsmart_roma_completo.csv`
 - **Schema**: id, nome, quartiere, classificazione, score, note, ciclabile_presente, n_corsie, senso_unico, n_testimonianze, municipio, data_segnalazione
 - **ID formato**: SS-ROM-XXXX (ultimo: SS-ROM-15791)
@@ -39,13 +43,18 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   agganciata per nome, quindi (1) ritaglio sul confine del comune di Roma (il bbox includeva omonimi
   a Fiumicino/Ciampino/Guidonia, ~800 geometrie toccate); (2) `GEOM_ALIAS` per ID quando il nome nel
   CSV differisce da OSM (Via Condotti → Via dei Condotti, Via Veneto → Via Vittorio Veneto, ecc.) —
-  aggiungere lì i prossimi casi; (3) righe con lo stesso nome ("tratti" di Nomentana, Colombo,
+  aggiungere lì i prossimi casi (~45 nomi abbreviati delle righe manuali, es. "Via Mercadante" →
+  "Via Saverio Mercadante"; un alias può essere `(nome, bbox)` per ritagliare un tratto, es. i tratti
+  della "Pista ciclabile del Tevere"). Restano senza geometria ~12 manuali senza corrispondente OSM
+  (Via Lario, Via Arlanda, percorsi interni di Villa Borghese...); (3) righe con lo stesso nome ("tratti" di Nomentana, Colombo,
   Tiburtina...) non più disegnate una sopra l'altra: i pezzi della strada vanno alla riga del
   municipio più vicino, e nello stesso municipio vince il colore di maggioranza (parità → più
   segnalazioni, più recente, più pericoloso); le perdenti restano nel CSV ma senza geometria.
-  Limite noto: tratti diversi nello stesso municipio (Fori Imperiali verde/giallo, Laurentina
-  Tre Fontane verde / Vigna Murata rossa, San Gregorio, Colombo, Prenestina) mostrano un solo
-  colore finché non si delimitano a mano o si passa alla classificazione per tratto
+  Se una perdente ha segnalazioni reali e colore diverso, finisce nella property `altri_tratti`
+  del vincitore e il popup la mostra ("Altri tratti segnalati con valutazione diversa"): così
+  tratti e LATI diversi della stessa strada (Colombo lato centro/lato EUR, San Gregorio lato Fori,
+  Laurentina, Prenestina...) non si perdono. Delimitarli geograficamente richiederebbe la
+  classificazione per tratto OSM (non fatta: niente estensioni inventate)
 - **Import OSM**: `python scripts/import_osm_bulk.py`
 - **Municipi** (dicembre 2026): `python scripts/fix_municipi_osm.py` riassegna municipio/quartiere
   alle strade da import OSM (id > 576) coi confini reali OSM (admin_level=10), pesando la lunghezza
@@ -73,9 +82,10 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   `form_type=sentinella`) — nessuna integrazione Instagram automatica, quindi ogni nuova
   Sentinella va contattata a mano su @streetsmart.nav con un DM di benvenuto che spiega
   come installare la PWA (Android: bottone "Installa"; iPhone: Condividi → Aggiungi a Home)
-  e come segnalare strade dalla tab Segnala. Il contatore "Sentinelle attive" in pagina
-  (`index.html`, sezione Sentinelle) è un numero scritto a mano, va aggiornato manualmente
-  a ogni iscrizione confermata
+  e come segnalare strade dalla tab Segnala. Il contatore "Sentinelle attive" legge
+  `sentinelle.json` (`attive`, `posti`, `aggiornato`): a ogni iscrizione confermata si cambia
+  solo `attive` lì, barra e "posti rimasti" si calcolano da soli. Non si conta in automatico da
+  Formspree perché il numero è di Sentinelle *confermate* a mano via DM, non di form inviati
 - **Mappa**: Leaflet.js, strade colorate, filtri, ricerca 15k strade, sidebar, geolocalizzazione
 - **Geolocalizzazione automatica**: alla prima apertura, dopo che le strade sono caricate,
   la mappa tenta la geolocalizzazione in silenzio (nessun toast se negata/non disponibile)
@@ -99,12 +109,18 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   segnalazioni, es. da notizie), altrimenti "Classificazione automatica (OSM)". Stat header
   "verificate" (al posto di "su mappa", nascosta se 0). `tiles/meta.json` (data build + conteggi)
   → riga "Dati aggiornati al …" nella sidebar
+- **Percorso sicuro A→B** (dicembre 2026): bottone sotto "vista completa" sulla mappa. Tutto
+  client-side, nessun servizio esterno: grafo costruito dalle geometrie caricate (le vie OSM
+  condividono le coordinate dei nodi agli incroci; ~358k nodi a Roma, <0,5 s), Dijkstra con costo
+  = metri × peso colore (verde 1, blu 1,2, giallo 1,6, rosso 3,5, nero 8; `ROUTE_WEIGHT`), più il
+  percorso più breve per confronto (% su rosse/nere). Partenza: tocco sulla mappa o posizione GPS.
+  Limiti dichiarati nel pannello: solo strade del dataset, sensi unici e svolte ignorati
 - **Selettore città**: dropdown "Roma ▾" sotto il logo (`CITIES` in index.html). Cambia
   città = ricarica tile/stats/sidebar da zero; nasconde "Per municipio" e disabilita
   Segnala/Sentinelle per città senza quelle feature (vedi sezione Altre città)
 - **Brand**: palette travertino (#EDE8DF), font EB Garamond + Inter
 - **Colori mappa**: nero=#1a1a1a, rosso=#e53935, giallo=#e6940a, blu=#1976D2, verde=#27AE60
-- **PWA**: manifest.json + sw.js (cache `streetsmart-v22`, bump ad ogni cambio
+- **PWA**: manifest.json + sw.js (cache `streetsmart-v23`, bump ad ogni cambio
   significativo di struttura file, altrimenti utenti che tornano sul sito
   vedono asset/tile vecchi), dark mode automatico
 - **Caricamento tile**: ogni tile fetcha con retry (3 tentativi). Se un tile fallisce

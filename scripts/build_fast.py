@@ -212,7 +212,7 @@ def main():
 
     # Correzioni geometria (omonimi, alias, tratti sovrapposti): vedi geom_fix.py
     from fix_municipi_osm import load_boundaries
-    resolved, gstats = resolve(rows, cache, municipi_polygons(load_boundaries()))
+    resolved, gstats, altri = resolve(rows, cache, municipi_polygons(load_boundaries()))
     print(f"Correzioni geometria: {dict(gstats)}")
 
     # Build GeoJSON
@@ -245,6 +245,12 @@ def main():
             "n_testimonianze": row.get("n_testimonianze", ""),
             "municipio": row.get("municipio", ""),
         }
+        if row["id"] in altri:
+            # tratti/lati della stessa strada con valutazione diversa (vedi geom_fix)
+            properties["altri_tratti"] = [
+                {"nome": a["nome"], "classificazione": a["classificazione"],
+                 "note": split_note(a)[0], "n_testimonianze": a["n_testimonianze"]}
+                for a in altri[row["id"]]]
 
         features.append({
             "type": "Feature",

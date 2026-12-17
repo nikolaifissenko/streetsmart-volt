@@ -1,0 +1,647 @@
+id,nome,quartiere,classificazione,score,note,ciclabile_presente,n_corsie,senso_unico,n_testimonianze,municipio,data_segnalazione
+SS-ROM-0575,-,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0576,1st Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile (2 corsie),no,2,no,0,XI,2026-06-27
+SS-ROM-0577,2nd Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0578,3rd Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0579,4th Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0580,5th Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0581,6th Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0582,7th Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0583,Acapulo Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0584,Adan Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0585,Agualeguas Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0586,Alaniz Drive,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0587,Albacore Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0588,Alcabuz Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0589,Alfredo Serna Court,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0590,Alpha Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0591,Amy Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0592,Anacua Circle,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0593,Angela Avenue,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0596,Athens Street,Municipio Roma XI,rosso,4,strada secondaria trafficata,no,2,no,0,XI,2026-06-27
+SS-ROM-0597,Azalea Avenue,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0598,Azalea Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0599,Azucena Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0600,Baldemar Avenue,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0601,Baptist Avenue,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0602,Bass Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0609,Bethel Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0611,Bluebird Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0612,Bobwhite Avenue,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0623,Borgo di Sopra,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-0624,Borgo di Sotto,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-0625,Bronco Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0626,Cactus Avenue,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0627,Campos Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0628,Canales Circle,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0629,Cantaro Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0630,Cantu Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0631,Capo Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0632,Cardinal Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0635,Catfish Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0637,Cedar Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0638,Center Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0640,Cerralvo Avenue,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0673,Convent Avenue,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0679,Cottonwood Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0680,Cox Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0681,Cruz Trevino Avenue,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0682,Daisy Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0683,David Avenue,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0684,De Los Santos Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0686,Deer Run Avenue,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0687,Doctor Mario E Ramirez Avenue,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0688,Dolphin Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0689,Eagle Avenue,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0690,East Allende Avenue,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0691,East B Circle,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0692,East Bravo Boulevard,Municipio Roma XI,rosso,4,strada secondaria trafficata (2 corsie),no,2,si,0,XI,2026-06-27
+SS-ROM-0693,East Convent Avenue,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0694,East Franklin Avenue,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0695,East Garfield Avenue,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0696,East Gonzalez Avenue,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0697,East Grant Street,Municipio Roma XI,nero,5,"strada ad alta velocità (trunk, 4 corsie)",no,4,no,0,XI,2026-06-27
+SS-ROM-0698,East Harrison Avenue,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0699,East Juarez Avenue,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0700,East La Fragua Avenue,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0701,East Lincoln Avenue,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0702,East Matamoros Avenue,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0703,East Mendez Avenue,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0704,East Morelos Avenue,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0705,East Rios Cove Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0706,East Washington Avenue,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0707,East Zaragoza Avenue,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,si,0,XI,2026-06-27
+SS-ROM-0708,Efren Ramirez Avenue,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0709,Elaine Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0710,Eli Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0711,Elias Avenue,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0712,Escandon Avenue,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0713,Escobares Loop,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0716,Estrella Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0717,Eusebio Avenue,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0718,Eva Circle,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0720,F Avenue,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0721,Federico Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0723,Flores Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0727,Francesca Avenue,Municipio Roma XI,giallo,3,strada urbana senza ciclabile (2 corsie),no,2,no,0,XI,2026-06-27
+SS-ROM-0728,Fresno Avenue,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0738,Gardenia Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0739,Garza Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0740,Geranium Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0741,Gilberto Garza Avenue,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0742,Gladiator Boulevard,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,si,0,XI,2026-06-27
+SS-ROM-0743,Godorniz Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0744,Guadalupe Pena Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0745,Guerra Avenue,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0746,Gutierrez Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0747,Hackberry Lane,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0748,Hackberry Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0749,Hawk Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0750,Hayden Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0751,Hibiscus Road,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0752,Hibiscus Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0753,Higinid Circle,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0754,Hortencia Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0755,Huisache Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0756,Humberto Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0757,Hummingbird Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0759,Ivy Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0760,J M Escobar Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0761,J Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0762,Jardin Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0763,Jasmin Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0764,Jazmine Avenue,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0765,Jazmine Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0766,Jc Rami Rez Avenue,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0767,Jefferson Avenue,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0768,Jesus Sanchez Avenue,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0769,Jose Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0770,La Bahia Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-0781,Largo Aldo Pastorini,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-0860,Largo Cesare Vico Lodovici,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-1196,Largo dell'Olgiata,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile (1 corsie),no,1,si,0,XIV,2026-06-27
+SS-ROM-1232,Laurel Avenue,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-1233,Lee Avenue,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-1234,Località Castel De' Ceveri,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-1235,Loma Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-1236,Luciano Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-1237,Lungolago di Polline,Municipio Roma XIV,rosso,4,strada secondaria trafficata (2 corsie),no,2,no,0,XIV,2026-06-27
+SS-ROM-1269,Madrigal Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-1270,Margarita Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-1271,Mark Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-1272,Matt Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-1273,Mazatlan Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-1274,Meadow Avenue,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-1276,Mesquite Avenue,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-1277,Midway Avenue,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-1278,Mockingbird Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-1279,Molly Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-1280,Moreno Avenue,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-1281,Mulberry Circle,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-1282,Mustang Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-1283,Nix Avenue,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-1284,North Ash Avenue,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-1285,North Center Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-1286,North East Avenue,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-1287,North Ebony Avenue,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-1288,North Francesca Avenue,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-1289,North Garcia Street,Municipio Roma XI,nero,5,strada ad alta velocità (trunk),no,2,si,0,XI,2026-06-27
+SS-ROM-1290,North Grant Street,Municipio Roma XI,nero,5,strada ad alta velocità (trunk),no,2,si,0,XI,2026-06-27
+SS-ROM-1291,North Pita Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-1292,North Rancho Nuevo Avenue,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-1293,North Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-1294,North Water Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-1295,North Willow Avenue,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-1296,Northgate Road,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-1297,Oak Avenue,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-1298,Oak Circle,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-1299,Oaxaca Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-1300,Obregon Avenue,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-1301,Olvera Avenue,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-1302,Olvera Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-1303,Ozaka Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-1304,Pachuca Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-1305,Paisano Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-1306,Palm Avenue,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-1307,Palo Blanco Avenue,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-1315,Pena Road,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-1316,Penn Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-1317,Penny Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-1332,Peter Avenue,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-1333,Peter Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-1359,Piazza Antonio Basso,Municipio Roma XIV,blu,2,zona pedonale / living street,no,1,no,0,XIV,2026-06-27
+SS-ROM-1491,Piazza Francesco Caraffa,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-1625,Piazza Padella,Municipio Roma XIV,blu,2,zona pedonale / living street,no,1,no,0,XIV,2026-06-27
+SS-ROM-1814,Piazza del Castello Barberini,Municipio Roma V,blu,2,zona pedonale / living street,no,1,no,0,V,2026-06-27
+SS-ROM-1970,Piazza di Santa Maria di Galeria,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-2096,Pine Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-2103,Placida Pena Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-2104,Ponciana Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-2143,Portaleza Avenue,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-2144,Portsheller Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-2146,Quail Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-2151,Rancho Nuevo Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-2152,Rau-Con Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-2153,Raul Avenue,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-2154,Rene Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-2155,Rev Richard T Peel Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-2156,Ridge Road,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-2157,Rios Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-2160,Robert Lee Avenue,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-2161,Robert Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-2162,Roma–Ciudad Miguel Alemán International Bridge,Municipio Roma XI,rosso,4,strada secondaria trafficata (4 corsie),no,4,no,0,XI,2026-06-27
+SS-ROM-2163,Ronnie Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-2174,Saenz Avenue,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-2175,Sage Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-2176,Saint Eugene de Mazedon Avenue,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-2193,San Juan Avenue,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-2196,Sebastian Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-2198,Serafin Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-2200,Solimar Avenue,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-2208,South Ash Avenue,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-2209,South Eagle Avenue,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-2210,South Ebony Avenue,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-2211,South Efren Ramirez Avenue,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-2212,South Garcia Street,Municipio Roma XI,nero,5,strada ad alta velocità (trunk),no,2,si,0,XI,2026-06-27
+SS-ROM-2213,South Grant Street,Municipio Roma XI,nero,5,strada ad alta velocità (trunk),no,2,si,0,XI,2026-06-27
+SS-ROM-2214,South Oak Avenue,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-2215,South Rancho Nuevo Avenue,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-2216,Southgate Road,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-2217,Spur Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-2219,Strada Albinelor,Municipio Roma IV,giallo,3,strada urbana senza ciclabile,no,2,no,0,IV,2026-06-27
+SS-ROM-2220,Strada B,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-2221,Strada Berzei,Municipio Roma IV,giallo,3,strada urbana senza ciclabile,no,2,no,0,IV,2026-06-27
+SS-ROM-2222,Strada Brazilor,Municipio Roma IV,giallo,3,strada urbana senza ciclabile,no,2,no,0,IV,2026-06-27
+SS-ROM-2223,Strada Bujorului,Municipio Roma IV,giallo,3,strada urbana senza ciclabile,no,2,no,0,IV,2026-06-27
+SS-ROM-2224,Strada C,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-2225,Strada Cramei,Municipio Roma IV,giallo,3,strada urbana senza ciclabile,no,2,no,0,IV,2026-06-27
+SS-ROM-2226,Strada Crinilor,Municipio Roma IV,giallo,3,strada urbana senza ciclabile,no,2,no,0,IV,2026-06-27
+SS-ROM-2227,Strada Crizantemelor,Municipio Roma IV,giallo,3,strada urbana senza ciclabile,no,2,no,0,IV,2026-06-27
+SS-ROM-2228,Strada Culturii,Municipio Roma IV,giallo,3,strada urbana senza ciclabile,no,2,no,0,IV,2026-06-27
+SS-ROM-2229,Strada Curcubeului,Municipio Roma IV,giallo,3,strada urbana senza ciclabile,no,2,no,0,IV,2026-06-27
+SS-ROM-2231,Strada E,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-2232,Strada Eroilor,Municipio Roma IV,giallo,3,strada urbana senza ciclabile,no,2,no,0,IV,2026-06-27
+SS-ROM-2233,Strada F,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-2234,Strada Florilor,Municipio Roma IV,giallo,3,strada urbana senza ciclabile,no,2,no,0,IV,2026-06-27
+SS-ROM-2235,Strada Fântâna Nouă,Municipio Roma IV,giallo,3,strada urbana senza ciclabile,no,2,no,0,IV,2026-06-27
+SS-ROM-2236,Strada G,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,si,0,XIV,2026-06-27
+SS-ROM-2237,Strada H,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-2238,Strada Hârtop,Municipio Roma IV,giallo,3,strada urbana senza ciclabile,no,2,no,0,IV,2026-06-27
+SS-ROM-2239,Strada I,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-2240,Strada Iasomiei,Municipio Roma IV,giallo,3,strada urbana senza ciclabile,no,2,no,0,IV,2026-06-27
+SS-ROM-2241,Strada Iazului,Municipio Roma IV,giallo,3,strada urbana senza ciclabile,no,2,no,0,IV,2026-06-27
+SS-ROM-2242,Strada Izvor,Municipio Roma IV,giallo,3,strada urbana senza ciclabile,no,2,no,0,IV,2026-06-27
+SS-ROM-2243,Strada L,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-2244,Strada Liliacului,Municipio Roma IV,giallo,3,strada urbana senza ciclabile,no,2,no,0,IV,2026-06-27
+SS-ROM-2245,Strada Livezii,Municipio Roma IV,giallo,3,strada urbana senza ciclabile,no,2,no,0,IV,2026-06-27
+SS-ROM-2246,Strada Luceafărul,Municipio Roma IV,giallo,3,strada urbana senza ciclabile,no,2,no,0,IV,2026-06-27
+SS-ROM-2247,Strada Luminii,Municipio Roma IV,giallo,3,strada urbana senza ciclabile,no,2,no,0,IV,2026-06-27
+SS-ROM-2248,Strada M,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-2249,Strada Mioriței,Municipio Roma IV,giallo,3,strada urbana senza ciclabile,no,2,no,0,IV,2026-06-27
+SS-ROM-2250,Strada Morii,Municipio Roma IV,giallo,3,strada urbana senza ciclabile,no,2,no,0,IV,2026-06-27
+SS-ROM-2251,Strada Mărului,Municipio Roma IV,giallo,3,strada urbana senza ciclabile,no,2,no,0,IV,2026-06-27
+SS-ROM-2252,Strada N,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-2253,Strada Nucilor,Municipio Roma IV,giallo,3,strada urbana senza ciclabile,no,2,no,0,IV,2026-06-27
+SS-ROM-2254,Strada O,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-2255,Strada Orizont,Municipio Roma IV,giallo,3,strada urbana senza ciclabile,no,2,no,0,IV,2026-06-27
+SS-ROM-2256,Strada P,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-2257,Strada Plopilor,Municipio Roma IV,giallo,3,strada urbana senza ciclabile,no,2,no,0,IV,2026-06-27
+SS-ROM-2260,Strada Q,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-2261,Strada R,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-2262,Strada Romană,Municipio Roma IV,nero,5,"strada ad alta velocità (secondary, 90 km/h)",no,2,no,0,IV,2026-06-27
+SS-ROM-2263,Strada S,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-2264,Strada Salciei,Municipio Roma IV,giallo,3,strada urbana senza ciclabile,no,2,no,0,IV,2026-06-27
+SS-ROM-2265,Strada Salcâmilor,Municipio Roma IV,giallo,3,strada urbana senza ciclabile,no,2,no,0,IV,2026-06-27
+SS-ROM-2266,Strada Speranței,Municipio Roma IV,giallo,3,strada urbana senza ciclabile,no,2,no,0,IV,2026-06-27
+SS-ROM-2267,Strada Spicului,Municipio Roma IV,giallo,3,strada urbana senza ciclabile,no,2,no,0,IV,2026-06-27
+SS-ROM-2268,Strada Stadionului,Municipio Roma IV,giallo,3,strada urbana senza ciclabile,no,2,no,0,IV,2026-06-27
+SS-ROM-2270,Strada Teilor,Municipio Roma IV,giallo,3,strada urbana senza ciclabile,no,2,no,0,IV,2026-06-27
+SS-ROM-2271,Strada Trandafirilor,Municipio Roma IV,giallo,3,strada urbana senza ciclabile,no,2,no,0,IV,2026-06-27
+SS-ROM-2272,Strada Trifoiului,Municipio Roma IV,giallo,3,strada urbana senza ciclabile,no,2,no,0,IV,2026-06-27
+SS-ROM-2273,Strada Unirii,Municipio Roma IV,giallo,3,strada urbana senza ciclabile,no,2,no,0,IV,2026-06-27
+SS-ROM-2274,Strada V,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-2275,Strada Viilor,Municipio Roma IV,giallo,3,strada urbana senza ciclabile,no,2,no,0,IV,2026-06-27
+SS-ROM-2276,Strada Viorelelor,Municipio Roma IV,giallo,3,strada urbana senza ciclabile,no,2,no,0,IV,2026-06-27
+SS-ROM-2277,Strada Vișinilor,Municipio Roma IV,giallo,3,strada urbana senza ciclabile,no,2,no,0,IV,2026-06-27
+SS-ROM-2278,Strada Vâlcelei,Municipio Roma IV,giallo,3,strada urbana senza ciclabile,no,2,no,0,IV,2026-06-27
+SS-ROM-2279,Strada Z,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-2280,Strada Zambilelor,Municipio Roma IV,giallo,3,strada urbana senza ciclabile,no,2,no,0,IV,2026-06-27
+SS-ROM-2281,Strada Zorilor,Municipio Roma IV,giallo,3,strada urbana senza ciclabile,no,2,no,0,IV,2026-06-27
+SS-ROM-2282,Strada della Valle della Merla,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-2283,Strada di Cesano Bottata,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-2286,Sylvia Avenue,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-2287,Tacubaya,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-2288,Tin Circle,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-2292,Triangle Avenue,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-2293,Truck Lane,Municipio Roma XI,rosso,4,strada secondaria trafficata,no,2,si,0,XI,2026-06-27
+SS-ROM-2294,Turtle Dove,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-2296,Utica Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-2298,VIA CAMPO ALBINO,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-2299,VIA DI MONTE S. ANDREA,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-2300,VIA SANCTE BARONIS,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-2302,Vanessa Avenue,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-2365,Via Acquacanina,Municipio Roma V,giallo,3,strada urbana senza ciclabile,no,2,no,0,V,2026-06-27
+SS-ROM-2470,Via Agostino Scali,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-2482,Via Ain Zara,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-2539,Via Alberto Goi,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-2571,Via Albignasego,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-2573,Via Albiolo,Municipio Roma III,giallo,3,strada urbana senza ciclabile,no,2,no,0,III,2026-06-27
+SS-ROM-2597,Via Aldo Bortolussi,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-2610,Via Aldo Turinetto,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-2612,Via Aldo di Loreto,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-2622,Via Alessandro Annoni,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-2752,Via Alfredo Sforzini,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-2755,Via Alfredo Vanni,Municipio Roma XIV,blu,2,accesso limitato (ZTL),no,1,no,0,XIV,2026-06-27
+SS-ROM-2792,Via Alvito,Municipio Roma III,giallo,3,strada urbana senza ciclabile,no,2,no,0,III,2026-06-27
+SS-ROM-2816,Via Amedeo Cremisi,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-2831,Via Amilcare Paolucci,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,si,0,XIV,2026-06-27
+SS-ROM-2832,Via Amilcare Rossi,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-2882,Via Andrea Gerbolini,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-2890,Via Andrea Marchini,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-2926,Via Angelo Banti,Municipio Roma IV,giallo,3,strada urbana senza ciclabile,no,2,no,0,IV,2026-06-27
+SS-ROM-2956,Via Angelo Maria Durini,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-2966,Via Angelo Orzali,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-2967,Via Angelo Parrilla,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-2977,Via Angelo Signorelli,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-2996,Via Anguillarese,Municipio Roma XIV,rosso,4,strada secondaria trafficata (2 corsie),no,2,no,0,XIV,2026-06-27
+SS-ROM-3049,Via Anton Giulio Bragaglia,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-3072,Via Antonino di Peco,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,si,0,XIV,2026-06-27
+SS-ROM-3082,Via Antonio Battilocchi,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-3096,Via Antonio Cantele,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-3099,Via Antonio Cardilli,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-3130,Via Antonio Furlan,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile (2 corsie),no,2,no,0,XIV,2026-06-27
+SS-ROM-3155,Via Antonio Maria De Lorenzo,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-3161,Via Antonio Monaco,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,si,0,XIV,2026-06-27
+SS-ROM-3219,Via Antonio Valgoi,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-3220,Via Antonio Vallardi,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-3248,Via Anzano del Parco,Municipio Roma III,giallo,3,strada urbana senza ciclabile,no,2,no,0,III,2026-06-27
+SS-ROM-3262,Via Appignano,Municipio Roma V,giallo,3,strada urbana senza ciclabile,no,2,no,0,V,2026-06-27
+SS-ROM-3294,Via Arcore,Municipio Roma III,giallo,3,strada urbana senza ciclabile,no,2,no,0,III,2026-06-27
+SS-ROM-3355,Via Armando Pica,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-3376,Via Arquà Petrarca,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-3479,Via Attilio Verdirosi,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,si,0,XIV,2026-06-27
+SS-ROM-3517,Via Augusto Ugolini,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-3582,Via Bagnatica,Municipio Roma III,giallo,3,strada urbana senza ciclabile,no,2,no,0,III,2026-06-27
+SS-ROM-3633,Via Barlassina,Municipio Roma III,giallo,3,strada urbana senza ciclabile (2 corsie),no,2,no,0,III,2026-06-27
+SS-ROM-3698,Via Bassano in Teverina,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-3783,Via Berbenno,Municipio Roma III,giallo,3,strada urbana senza ciclabile,no,2,no,0,III,2026-06-27
+SS-ROM-3839,Via Bianzone,Municipio Roma III,giallo,3,strada urbana senza ciclabile,no,2,no,0,III,2026-06-27
+SS-ROM-3872,Via Bizzarone,Municipio Roma III,giallo,3,strada urbana senza ciclabile,no,2,no,0,III,2026-06-27
+SS-ROM-3874,Via Blevio,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-3920,Via Bordolano,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-3932,Via Borgo San Siro,Municipio Roma III,giallo,3,strada urbana senza ciclabile,no,2,no,0,III,2026-06-27
+SS-ROM-3938,Via Borgoricco,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-3947,Via Borriana,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-3955,Via Bossico,Municipio Roma III,giallo,3,strada urbana senza ciclabile,no,2,no,0,III,2026-06-27
+SS-ROM-3989,Via Brenna,Municipio Roma III,giallo,3,strada urbana senza ciclabile,no,2,no,0,III,2026-06-27
+SS-ROM-4011,Via Brugine,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-4012,Via Bruino,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-4028,Via Bruno Staffa,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-4029,Via Bruno Tosarelli,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile (2 corsie),no,2,no,0,XIV,2026-06-27
+SS-ROM-4073,Via Buttigliera d'Asti,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-4075,Via Cabiate,Municipio Roma III,giallo,3,strada urbana senza ciclabile,no,2,no,0,III,2026-06-27
+SS-ROM-4080,Via Cadoneghe,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-4125,Via Caldarola,Municipio Roma V,giallo,3,strada urbana senza ciclabile,no,2,no,0,V,2026-06-27
+SS-ROM-4134,Via Callabiana,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-4215,Via Campiscari,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-4234,Via Campodarsego,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-4241,Via Campofilone,Municipio Roma V,giallo,3,strada urbana senza ciclabile,no,2,no,0,V,2026-06-27
+SS-ROM-4270,Via Canepina,Municipio Roma III,giallo,3,strada urbana senza ciclabile,no,2,no,0,III,2026-06-27
+SS-ROM-4347,Via Capralba,Municipio Roma III,giallo,3,strada urbana senza ciclabile,no,2,no,0,III,2026-06-27
+SS-ROM-4424,Via Carletto Gavoglio,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-4488,Via Carlo Falcinelli,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-4513,Via Carlo Luigi Calbo,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-4573,Via Carlo Voghera,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-4580,Via Carlo del Papa,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-4651,Via Casalvieri,Municipio Roma III,giallo,3,strada urbana senza ciclabile,no,2,no,0,III,2026-06-27
+SS-ROM-4656,Via Casanuova,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-4664,Via Casatenovo,Municipio Roma III,giallo,3,strada urbana senza ciclabile,no,2,no,0,III,2026-06-27
+SS-ROM-4704,Via Castanea Cupa,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-4734,Via Castelbelforte,Municipio Roma III,giallo,3,strada urbana senza ciclabile,no,2,no,0,III,2026-06-27
+SS-ROM-4761,Via Castelleone,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-4792,Via Castenedolo,Municipio Roma III,giallo,3,strada urbana senza ciclabile,no,2,no,0,III,2026-06-27
+SS-ROM-4845,Via Cavernago,Municipio Roma III,giallo,3,strada urbana senza ciclabile,no,2,no,0,III,2026-06-27
+SS-ROM-4911,Via Cervesina,Municipio Roma III,giallo,3,strada urbana senza ciclabile,no,2,no,0,III,2026-06-27
+SS-ROM-4919,Via Cesanese,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile (2 corsie),no,2,si,0,XIV,2026-06-27
+SS-ROM-4963,Via Cesare Razzaboni,Municipio Roma IV,giallo,3,strada urbana senza ciclabile,no,2,no,0,IV,2026-06-27
+SS-ROM-4964,Via Cesare Reverdito,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-5087,Via Civenna,Municipio Roma III,giallo,3,strada urbana senza ciclabile,no,2,no,0,III,2026-06-27
+SS-ROM-5149,Via Codevigo,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-5208,Via Comelico Superiore,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-5231,Via Conselve,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-5266,Via Cornalba,Municipio Roma III,giallo,3,strada urbana senza ciclabile,no,2,no,0,III,2026-06-27
+SS-ROM-5275,Via Cornovecchio,Municipio Roma III,giallo,3,strada urbana senza ciclabile,no,2,no,0,III,2026-06-27
+SS-ROM-5286,Via Corrado Spagnolo,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-5301,Via Cortiliano,Municipio Roma XIV,blu,2,zona pedonale / living street,no,1,no,0,XIV,2026-06-27
+SS-ROM-5319,Via Costa Volpino,Municipio Roma III,giallo,3,strada urbana senza ciclabile,no,2,no,0,III,2026-06-27
+SS-ROM-5384,Via Crucis,Municipio Roma V,giallo,3,strada urbana senza ciclabile,no,2,no,0,V,2026-06-27
+SS-ROM-5447,Via Dario Grixoni,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-5450,Via Dario Pirlone,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-5482,Via Delle Pantane,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-5531,Via Dionigi Tortora,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-5545,Via Dolzago,Municipio Roma III,giallo,3,strada urbana senza ciclabile,no,2,no,0,III,2026-06-27
+SS-ROM-5627,Via Don Pacifico Arcangeli,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-5649,Via Drezzo,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-5698,Via Edoardo Sonzogno,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-5775,Via Emilio Darra,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-5850,Via Enrico Forzati,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-5897,Via Entratico,Municipio Roma III,giallo,3,strada urbana senza ciclabile,no,2,no,0,III,2026-06-27
+SS-ROM-5917,Via Erasmo Accardi,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-5930,Via Ercole Pecoraro,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-5996,Via Erve,Municipio Roma III,giallo,3,strada urbana senza ciclabile,no,2,no,0,III,2026-06-27
+SS-ROM-6110,Via Fabrizio Vassalli,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-6133,Via Fanzolo,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-6159,Via Fedele Gualdoni,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-6165,Via Federico Bocchetti,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-6228,Via Felice Squitieri,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-6229,Via Felice Stroppiana,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-6230,Via Felice Turchetti,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-6252,Via Ferdinando Lori,Municipio Roma IV,giallo,3,strada urbana senza ciclabile,no,2,no,0,IV,2026-06-27
+SS-ROM-6271,Via Fermignano,Municipio Roma V,giallo,3,strada urbana senza ciclabile,no,2,si,0,V,2026-06-27
+SS-ROM-6292,Via Ferruccio Pizzigoni,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-6390,Via Fiordimonte,Municipio Roma V,giallo,3,strada urbana senza ciclabile,no,2,no,0,V,2026-06-27
+SS-ROM-6408,Via Flaminia 1761,Municipio Roma III,rosso,4,arteria trafficata senza ciclabile,no,2,no,0,III,2026-06-27
+SS-ROM-6463,Via Formellese,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile (2 corsie),no,2,no,0,XIV,2026-06-27
+SS-ROM-6466,Via Formigara,Municipio Roma III,giallo,3,strada urbana senza ciclabile,no,2,no,0,III,2026-06-27
+SS-ROM-6488,Via Fosso degli Arcacci,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-6489,Via Fosso dei Grossi,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-6493,Via Fosso della Castagneta,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-6497,Via Fosso di Cesano,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-6555,Via Francesco Cescato,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-6576,Via Francesco De Petris,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-6596,Via Francesco Gambino,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,si,0,XIV,2026-06-27
+SS-ROM-6670,Via Francesco Perrella,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-6730,Via Francesco la Fata,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-6740,Via Franco Briolini,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-6812,Via Frontone,Municipio Roma V,giallo,3,strada urbana senza ciclabile,no,2,no,0,V,2026-06-27
+SS-ROM-6820,Via Fulvia Ripa di Meana,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,si,0,XIV,2026-06-27
+SS-ROM-6829,Via Furcule,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-6905,Via Gagliole,Municipio Roma V,giallo,3,strada urbana senza ciclabile,no,2,no,0,V,2026-06-27
+SS-ROM-6929,Via Gallicanense,Municipio Roma VII,giallo,3,strada urbana senza ciclabile (2 corsie),no,2,no,0,VII,2026-06-27
+SS-ROM-6946,Via Gardone Riviera,Municipio Roma III,giallo,3,strada urbana senza ciclabile,no,2,no,0,III,2026-06-27
+SS-ROM-6953,Via Garzeno,Municipio Roma III,giallo,3,strada urbana senza ciclabile,no,2,no,0,III,2026-06-27
+SS-ROM-6973,Via Gaspero Barbera,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-6977,Via Gastone Maresca,Municipio Roma IV,giallo,3,strada urbana senza ciclabile,no,2,no,0,IV,2026-06-27
+SS-ROM-7054,Via Ghedi,Municipio Roma III,giallo,3,strada urbana senza ciclabile,no,2,no,0,III,2026-06-27
+SS-ROM-7062,Via Giacinta Marto,Municipio Roma V,giallo,3,strada urbana senza ciclabile,no,2,no,0,V,2026-06-27
+SS-ROM-7113,Via Giacomo Lanfredini Amadori,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-7166,Via Giampietro da Mantova,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-7239,Via Gino Arnoffi,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-7242,Via Gino Canetti,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-7269,Via Gioacchino Trioli,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-7296,Via Giorgio Ferro,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile (2 corsie),no,2,no,0,XIV,2026-06-27
+SS-ROM-7304,Via Giorgio Marincola,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-7345,Via Giovan Piero Marcucci Poltri,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-7450,Via Giovanni Bonetto,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-7482,Via Giovanni Denaro,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-7555,Via Giovanni Palatucci,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,si,0,XIV,2026-06-27
+SS-ROM-7584,Via Giovanni Secchiaroli,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-7619,Via Giovanni d'Avella,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-7655,Via Gironico,Municipio Roma III,giallo,3,strada urbana senza ciclabile,no,2,no,0,III,2026-06-27
+SS-ROM-7706,Via Giulio Massarelli,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-7754,Via Giuseppe Avenati,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-7799,Via Giuseppe Cederle,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-7863,Via Giuseppe Gracceva,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-8038,Via Goffredo Zignani,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-8158,Via Guidizzolo,Municipio Roma III,giallo,3,strada urbana senza ciclabile,no,2,no,0,III,2026-06-27
+SS-ROM-8171,Via Guido Cantini,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-8195,Via Guido Miotto,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-8254,Via Ildebrando,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-8255,Via Ildebrando Antoniutti,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-8315,Via Iseo,Municipio Roma III,giallo,3,strada urbana senza ciclabile,no,2,no,0,III,2026-06-27
+SS-ROM-8343,Via Isorella,Municipio Roma III,giallo,3,strada urbana senza ciclabile,no,2,no,0,III,2026-06-27
+SS-ROM-8419,Via Laglio,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-8437,Via Lamon,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-8443,Via Landolfo Da Carcano,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-8444,Via Landriano,Municipio Roma III,giallo,3,strada urbana senza ciclabile,no,2,no,0,III,2026-06-27
+SS-ROM-8448,Via Lanfranco di Pavia,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-8508,Via Leonardo Angelini,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-8532,Via Leonida Magnolini,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-8564,Via Levate,Municipio Roma III,giallo,3,strada urbana senza ciclabile,no,2,no,0,III,2026-06-27
+SS-ROM-8573,Via Libero Grassi,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-8639,Via Livio Concin,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-8659,Via Lograto,Municipio Roma III,giallo,3,strada urbana senza ciclabile,no,2,no,0,III,2026-06-27
+SS-ROM-8661,Via Lomazzo,Municipio Roma III,giallo,3,strada urbana senza ciclabile,no,2,no,0,III,2026-06-27
+SS-ROM-8702,Via Loro Piceno,Municipio Roma V,giallo,3,strada urbana senza ciclabile,no,2,no,0,V,2026-06-27
+SS-ROM-8891,Via Luigi Laterza,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-8949,Via Luigi Scapuzzi,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-8984,Via Lumezzane,Municipio Roma III,giallo,3,strada urbana senza ciclabile,no,2,no,0,III,2026-06-27
+SS-ROM-8985,Via Lunano,Municipio Roma V,giallo,3,strada urbana senza ciclabile,no,2,no,0,V,2026-06-27
+SS-ROM-9017,Via Madignano,Municipio Roma III,giallo,3,strada urbana senza ciclabile,no,2,no,0,III,2026-06-27
+SS-ROM-9050,Via Maiolo,Municipio Roma V,giallo,3,strada urbana senza ciclabile,no,2,no,0,V,2026-06-27
+SS-ROM-9054,Via Malegno,Municipio Roma III,giallo,3,strada urbana senza ciclabile,no,2,no,0,III,2026-06-27
+SS-ROM-9072,Via Mancini,Municipio Roma V,giallo,3,strada urbana senza ciclabile,no,2,no,0,V,2026-06-27
+SS-ROM-9092,Via Mapello,Municipio Roma III,giallo,3,strada urbana senza ciclabile,no,2,no,0,III,2026-06-27
+SS-ROM-9135,Via Marcello Piccoli,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-9139,Via Marcello Santasilia,Municipio Roma XIV,blu,2,accesso limitato (ZTL),no,1,no,0,XIV,2026-06-27
+SS-ROM-9209,Via Maria Plozner Mentil,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-9230,Via Marino Dalmonte,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-9240,Via Mario Anelli,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-9274,Via Mario Giovanni Spotti,Municipio Roma XIV,blu,2,accesso limitato (ZTL),no,1,no,0,XIV,2026-06-27
+SS-ROM-9305,Via Mario Sbrilli,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-9322,Via Marmorelle,Municipio Roma VII,giallo,3,strada urbana senza ciclabile (1 corsie),no,1,no,0,VII,2026-06-27
+SS-ROM-9323,Via Marmorelle Nuova,Municipio Roma VII,giallo,3,strada urbana senza ciclabile (2 corsie),no,2,no,0,VII,2026-06-27
+SS-ROM-9353,Via Massa Clodiana,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-9468,Via Mesopane,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-9479,Via Mezzanino,Municipio Roma III,giallo,3,strada urbana senza ciclabile,no,2,no,0,III,2026-06-27
+SS-ROM-9508,Via Michele Ferraiolo,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-9566,Via Modesto Panetti,Municipio Roma IV,giallo,3,strada urbana senza ciclabile,no,2,no,0,IV,2026-06-27
+SS-ROM-9660,Via Monte Cremasco,Municipio Roma III,giallo,3,strada urbana senza ciclabile,no,2,si,0,III,2026-06-27
+SS-ROM-9730,Via Monte del Gatto,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-9747,Via Montecosaro,Municipio Roma V,giallo,3,strada urbana senza ciclabile,no,2,no,0,V,2026-06-27
+SS-ROM-9763,Via Montegranaro,Municipio Roma V,giallo,3,strada urbana senza ciclabile,no,2,no,0,V,2026-06-27
+SS-ROM-9810,Via Monti del Nibbio,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile (2 corsie),no,2,no,0,XIV,2026-06-27
+SS-ROM-9834,Via Morazzone,Municipio Roma III,giallo,3,strada urbana senza ciclabile,no,2,no,0,III,2026-06-27
+SS-ROM-9866,Via Mulazzano,Municipio Roma III,giallo,3,strada urbana senza ciclabile,no,2,no,0,III,2026-06-27
+SS-ROM-9867,Via Muracce della Piana,Municipio Roma V,giallo,3,strada urbana senza ciclabile,no,2,no,0,V,2026-06-27
+SS-ROM-9879,Via Musso,Municipio Roma III,giallo,3,strada urbana senza ciclabile,no,2,no,0,III,2026-06-27
+SS-ROM-9986,Via Nicola Zanichelli,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-10057,Via Novafeltria,Municipio Roma V,giallo,3,strada urbana senza ciclabile,no,2,no,0,V,2026-06-27
+SS-ROM-10112,Via Olginate,Municipio Roma III,giallo,3,strada urbana senza ciclabile,no,2,no,0,III,2026-06-27
+SS-ROM-10118,Via Olivo Maronese,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-10185,Via Orrea,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,si,0,XIV,2026-06-27
+SS-ROM-10200,Via Orzinuovi,Municipio Roma III,giallo,3,strada urbana senza ciclabile,no,2,no,0,III,2026-06-27
+SS-ROM-10201,Via Orzivecchi,Municipio Roma III,giallo,3,strada urbana senza ciclabile,no,2,no,0,III,2026-06-27
+SS-ROM-10353,Via Pandino,Municipio Roma III,giallo,3,strada urbana senza ciclabile,no,2,si,0,III,2026-06-27
+SS-ROM-10402,Via Paolo Lattanzi,Municipio Roma IV,giallo,3,strada urbana senza ciclabile,no,2,no,0,IV,2026-06-27
+SS-ROM-10493,Via Pavarolo,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-10504,Via Pedrengo,Municipio Roma III,giallo,3,strada urbana senza ciclabile,no,2,no,0,III,2026-06-27
+SS-ROM-10506,Via Pegognaga,Municipio Roma III,giallo,3,strada urbana senza ciclabile,no,2,no,0,III,2026-06-27
+SS-ROM-10565,Via Petriolo,Municipio Roma V,giallo,3,strada urbana senza ciclabile,no,2,si,0,V,2026-06-27
+SS-ROM-10578,Via Pian dell'Olmo,Municipio Roma IV,giallo,3,strada urbana senza ciclabile,no,2,no,0,IV,2026-06-27
+SS-ROM-10581,Via Piana del Pero,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-10587,Via Pianello del Lario,Municipio Roma III,giallo,3,strada urbana senza ciclabile,no,2,no,0,III,2026-06-27
+SS-ROM-10588,Via Pianengo,Municipio Roma III,giallo,3,strada urbana senza ciclabile,no,2,no,0,III,2026-06-27
+SS-ROM-10597,Via Piazzolo,Municipio Roma III,giallo,3,strada urbana senza ciclabile,no,2,no,0,III,2026-06-27
+SS-ROM-10667,Via Pietro Bellino,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,si,0,XIV,2026-06-27
+SS-ROM-10818,Via Pio Bruno Lanteri,Municipio Roma V,blu,2,accesso limitato (ZTL),no,1,no,0,V,2026-06-27
+SS-ROM-10841,Via Pioraco,Municipio Roma V,giallo,3,strada urbana senza ciclabile,no,2,no,0,V,2026-06-27
+SS-ROM-10942,Via Pomponesco,Municipio Roma III,giallo,3,strada urbana senza ciclabile,no,2,no,0,III,2026-06-27
+SS-ROM-11002,Via Pradis Pedaggi,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,si,0,XIV,2026-06-27
+SS-ROM-11094,Via Quero,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile (1 corsie),no,1,si,0,XIV,2026-06-27
+SS-ROM-11095,Via Quero 130,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-11101,Via Quinto Ascione,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-11131,Via Raffaele Canevari,Municipio Roma IV,giallo,3,strada urbana senza ciclabile,no,2,no,0,IV,2026-06-27
+SS-ROM-11150,Via Raffaele Porrani,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-11260,Via Riccardo Bombing,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-11309,Via Ripatransone,Municipio Roma V,giallo,3,strada urbana senza ciclabile,no,2,si,0,V,2026-06-27
+SS-ROM-11329,Via Rivamonte,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-11341,Via Robecco sul Naviglio,Municipio Roma III,giallo,3,strada urbana senza ciclabile,no,2,no,0,III,2026-06-27
+SS-ROM-11447,Via Rogeno,Municipio Roma III,giallo,3,strada urbana senza ciclabile,no,2,no,0,III,2026-06-27
+SS-ROM-11489,Via Roncoferraro,Municipio Roma III,giallo,3,strada urbana senza ciclabile,no,2,no,0,III,2026-06-27
+SS-ROM-11509,Via Rosora,Municipio Roma V,giallo,3,strada urbana senza ciclabile,no,2,no,0,V,2026-06-27
+SS-ROM-11517,Via Rovellasca,Municipio Roma III,giallo,3,strada urbana senza ciclabile,no,2,no,0,III,2026-06-27
+SS-ROM-11563,Via Sacrofanese,Municipio Roma III,giallo,3,strada urbana senza ciclabile (2 corsie),no,2,no,0,III,2026-06-27
+SS-ROM-11564,Via Sacrofano-Cassia,Municipio Roma III,giallo,3,strada urbana senza ciclabile (2 corsie),no,2,no,0,III,2026-06-27
+SS-ROM-11585,Via Saltara,Municipio Roma V,giallo,3,strada urbana senza ciclabile,no,2,no,0,V,2026-06-27
+SS-ROM-11884,Via Saverio Tunetti,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-11943,Via Secugnago,Municipio Roma III,giallo,3,strada urbana senza ciclabile,no,2,no,0,III,2026-06-27
+SS-ROM-11945,Via Sefro,Municipio Roma V,giallo,3,strada urbana senza ciclabile,no,2,no,0,V,2026-06-27
+SS-ROM-11966,Via Senio,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-11976,Via Serafino Zanoletti,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-11981,Via Sergio Bragato,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-11988,Via Serina,Municipio Roma III,giallo,3,strada urbana senza ciclabile,no,2,no,0,III,2026-06-27
+SS-ROM-11989,Via Serle,Municipio Roma III,giallo,3,strada urbana senza ciclabile,no,2,no,0,III,2026-06-27
+SS-ROM-12026,Via Settefrati,Municipio Roma III,giallo,3,strada urbana senza ciclabile,no,2,si,0,III,2026-06-27
+SS-ROM-12034,Via Severino Lesa,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-12084,Via Silvio Sibona,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-12085,Via Silvio Solimano,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-12135,Via Solario,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-12165,Via Sospirolo,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-12172,Via Sovramonte,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-12271,Via Sulbiate,Municipio Roma III,giallo,3,strada urbana senza ciclabile,no,2,si,0,III,2026-06-27
+SS-ROM-12336,Via Tavernerio,Municipio Roma III,giallo,3,strada urbana senza ciclabile,no,2,no,0,III,2026-06-27
+SS-ROM-12343,Via Teglio,Municipio Roma III,giallo,3,strada urbana senza ciclabile,no,2,no,0,III,2026-06-27
+SS-ROM-12459,Via Tivolese,Municipio Roma V,rosso,4,strada secondaria trafficata (2 corsie),no,2,no,0,V,2026-06-27
+SS-ROM-12465,Via Toffia,Municipio Roma III,giallo,3,strada urbana senza ciclabile,no,2,si,0,III,2026-06-27
+SS-ROM-12520,Via Tor dei Venti,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-12532,Via Torraccia del Bosco,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-12593,Via Tredici Settembre,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-12610,Via Tribiano,Municipio Roma III,giallo,3,strada urbana senza ciclabile,no,2,no,0,III,2026-06-27
+SS-ROM-12769,Via Vailate,Municipio Roma III,giallo,3,strada urbana senza ciclabile,no,2,no,0,III,2026-06-27
+SS-ROM-12840,Via Valle Canestra,Municipio Roma VII,giallo,3,strada urbana senza ciclabile,no,2,no,0,VII,2026-06-27
+SS-ROM-12842,Via Valle Corazza,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-12881,Via Varenna,Municipio Roma III,giallo,3,strada urbana senza ciclabile,no,2,no,0,III,2026-06-27
+SS-ROM-12954,Via Viadanica,Municipio Roma III,giallo,3,strada urbana senza ciclabile,no,2,no,0,III,2026-06-27
+SS-ROM-12980,Via Vignanello,Municipio Roma III,giallo,3,strada urbana senza ciclabile,no,2,no,0,III,2026-06-27
+SS-ROM-13022,Via Villarbasse,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-13102,Via Vincenzo Zerboglio,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-13124,Via Visano,Municipio Roma III,giallo,3,strada urbana senza ciclabile,no,2,no,0,III,2026-06-27
+SS-ROM-13205,Via Volongo,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-13236,Via Zagarolese,Municipio Roma V,nero,5,"strada ad alta velocità (secondary, 70 km/h)",no,2,no,0,V,2026-06-27
+SS-ROM-13241,Via Zavattarello,Municipio Roma III,giallo,3,strada urbana senza ciclabile,no,2,no,0,III,2026-06-27
+SS-ROM-13254,Via Zoldo Alto,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-13496,Via dei Colli di Baccanello,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-13608,Via dei Leoni Ruggenti,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-13774,Via dei Tinelli,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-13859,Via del Casale Mancini,Municipio Roma V,giallo,3,strada urbana senza ciclabile,no,2,no,0,V,2026-06-27
+SS-ROM-13890,Via del Casale di San Paolo,Municipio Roma VII,giallo,3,strada urbana senza ciclabile,no,2,no,0,VII,2026-06-27
+SS-ROM-13910,Via del Ciclamino,Municipio Roma III,giallo,3,strada urbana senza ciclabile,no,2,no,0,III,2026-06-27
+SS-ROM-13954,Via del Fosso Piordo,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-13964,Via del Fosso dell'Olgiata,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-14041,Via del Monte di Massa,Municipio Roma IV,giallo,3,strada urbana senza ciclabile,no,2,no,0,IV,2026-06-27
+SS-ROM-14093,Via del Ponte degli Incastri,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-14107,Via del Prataccio,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-14200,Via dell'Ara delle Rose,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-14251,Via dell'Isola,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-14254,Via dell'Olgiatella,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-14290,Via della Casaccia,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-14302,Via della Chiesa,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-14344,Via della Fontana Morta,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-14345,Via della Fontana Secca,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-14347,Via della Fontana del Piscaro,Municipio Roma VII,giallo,3,strada urbana senza ciclabile,no,2,no,0,VII,2026-06-27
+SS-ROM-14388,Via della Mainella,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile (2 corsie),no,2,no,0,XIV,2026-06-27
+SS-ROM-14409,Via della Merluzza,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,si,0,XIV,2026-06-27
+SS-ROM-14416,Via della Muracciola,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-14444,Via della Riserva Sant'Antonio,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-14450,Via della Riserva di Casteldardo,Municipio Roma III,giallo,3,strada urbana senza ciclabile,no,2,no,0,III,2026-06-27
+SS-ROM-14481,Via della Stazione di Cesano,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile (2 corsie),no,2,no,0,XIV,2026-06-27
+SS-ROM-14521,Via della Torretta Flaminia,Municipio Roma III,giallo,3,strada urbana senza ciclabile,no,2,no,0,III,2026-06-27
+SS-ROM-14685,Via delle Picozze,Municipio Roma VII,giallo,3,strada urbana senza ciclabile,no,2,no,0,VII,2026-06-27
+SS-ROM-14753,Via di Baccanello,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile (2 corsie),no,2,si,0,XIV,2026-06-27
+SS-ROM-14758,Via di Campo Grazia,Municipio Roma V,giallo,3,strada urbana senza ciclabile,no,2,no,0,V,2026-06-27
+SS-ROM-14791,Via di Cocciutella,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-14792,Via di Colle Febbraro,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-14807,Via di Femmina Morta,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,si,0,XIV,2026-06-27
+SS-ROM-14814,Via di Grotta Oscura,Municipio Roma III,giallo,3,strada urbana senza ciclabile,no,2,no,0,III,2026-06-27
+SS-ROM-14825,Via di Macchia Piana,Municipio Roma V,giallo,3,strada urbana senza ciclabile,no,2,no,0,V,2026-06-27
+SS-ROM-14830,Via di Malborghetto,Municipio Roma III,giallo,3,strada urbana senza ciclabile,no,2,no,0,III,2026-06-27
+SS-ROM-14845,Via di Monte Pineta,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-14846,Via di Monte Sant'Andrea,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile (2 corsie),no,2,no,0,XIV,2026-06-27
+SS-ROM-14870,Via di Polline,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-14878,Via di Ponte Trave,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-14896,Via di Prato Corazza,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile (2 corsie),no,2,no,0,XIV,2026-06-27
+SS-ROM-14958,Via di San Vittorino,Municipio Roma V,giallo,3,strada urbana senza ciclabile,no,2,no,0,V,2026-06-27
+SS-ROM-14987,Via di Santa Colomba,Municipio Roma IV,giallo,3,strada urbana senza ciclabile,no,2,no,0,IV,2026-06-27
+SS-ROM-15082,Via di Valle Ricca,Municipio Roma IV,giallo,3,strada urbana senza ciclabile (2 corsie),no,2,no,0,IV,2026-06-27
+SS-ROM-15141,Via fra Clemente di Gesù,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-15158,Viadotto dell'Olgiata,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile (2 corsie),no,2,no,0,XIV,2026-06-27
+SS-ROM-15579,Vicolo Anguillarese,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-15583,Vicolo Cesanense,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile (2 corsie),no,2,no,0,XIV,2026-06-27
+SS-ROM-15604,Vicolo de Cabellis,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-15659,Vicolo del Santo,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-15709,Vicolo di Colle Febbraro,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-15723,Vicolo di Monte Pineta,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-15728,Vicolo di Prato Corazza,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
+SS-ROM-15755,Victoria Avenue,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-15758,Violet Avenue,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-15759,Water Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-15760,West Allende Avenue,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-15761,West Bravo Boulevard,Municipio Roma XI,rosso,4,strada secondaria trafficata (2 corsie),no,2,si,0,XI,2026-06-27
+SS-ROM-15762,West Franklin Avenue,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-15763,West Gardfield Avenue,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-15764,West Gonzalez Avenue,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-15765,West Harrison Avenue,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-15766,West Juarez Avenue,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-15767,West La Fragua Avenue,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-15768,West Lincoln Avenue,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-15769,West Matamoros Avenue,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-15770,West Mendez Avenue,Municipio Roma XI,rosso,4,strada secondaria trafficata,no,2,si,0,XI,2026-06-27
+SS-ROM-15771,West Rios Cove Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-15772,West Washington Avenue,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-15773,West Zaragoza Avenue,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-15774,Whitewing Street,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-15775,Willow Avenue,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-15776,Yvonne Circle,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
+SS-ROM-15781,via Ficozzivoli,Municipio Roma VII,giallo,3,strada urbana senza ciclabile,no,2,no,0,VII,2026-06-27
+SS-ROM-15788,via della Pennacchiera,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27

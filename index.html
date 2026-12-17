@@ -250,6 +250,9 @@
     .popup-badge { display: inline-block; margin: 2px 0 6px; font-size: 0.68rem; font-weight: 600; padding: 2px 8px; border-radius: 10px; }
     .popup-badge.ok { background: #27AE6022; color: #1E8449; }
     .popup-badge.auto { background: #A0908022; color: #7A6F65; font-weight: 500; }
+    .popup-altri { margin-top: 8px; border-top: 1px solid #E8E1D8; padding-top: 6px; }
+    .popup-altri-title { font-size: 0.62rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #A09080; margin-bottom: 3px; }
+    .popup-altro { display: flex; gap: 6px; font-size: 0.72rem; color: #5A5048; line-height: 1.4; margin-top: 2px; }
     .popup-history { margin-top: 6px; font-size: 0.68rem; color: #A09080; line-height: 1.4; }
     .popup-note { margin-top: 8px; font-size: 0.75rem; color: #7A6F65; font-style: italic; border-top: 1px solid #E8E1D8; padding-top: 7px; line-height: 1.5; }
     .popup-id { font-size: 0.62rem; color: #C8BFB5; margin-top: 6px; }
@@ -292,6 +295,37 @@
       box-shadow: 0 2px 6px rgba(0,0,0,0.15);
     }
     .btn-geolocate:active { background: #eee; }
+    .btn-geolocate.active { background: #2E2820; border-color: #2E2820; }
+    .btn-geolocate.active svg { stroke: #F7F2EA; }
+    .route-panel {
+      position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 1001;
+      width: min(360px, calc(100% - 24px)); background: #F7F2EA; color: #2E2820;
+      border-radius: 14px; box-shadow: 0 6px 24px rgba(0,0,0,0.22); padding: 12px 14px;
+      font-family: 'Inter', sans-serif;
+    }
+    .route-head { display: flex; justify-content: space-between; align-items: center; }
+    .route-title { font-family: 'EB Garamond', serif; font-size: 1.15rem; font-weight: 600; }
+    .route-close { background: none; border: none; font-size: 1.4rem; line-height: 1; cursor: pointer; color: #7A6F65; }
+    .route-msg { font-size: 0.8rem; color: #5A5048; margin-top: 4px; }
+    .route-result { font-size: 0.78rem; margin-top: 6px; }
+    .route-result:empty { display: none; }
+    .route-stats { display: flex; gap: 14px; margin: 4px 0 6px; }
+    .route-stats b { font-size: 1rem; display: block; }
+    .route-stats span { font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.08em; color: #A09080; }
+    .route-bar { display: flex; height: 8px; border-radius: 4px; overflow: hidden; margin: 4px 0; }
+    .route-cmp { font-size: 0.74rem; color: #5A5048; margin-top: 4px; line-height: 1.4; }
+    .route-note { font-size: 0.66rem; color: #A09080; margin-top: 6px; line-height: 1.35; }
+    .route-actions { display: flex; gap: 8px; margin-top: 10px; }
+    .route-btn { flex: 1; padding: 8px; border-radius: 8px; border: none; background: #2E2820; color: #F7F2EA; font-size: 0.74rem; font-weight: 600; cursor: pointer; font-family: 'Inter', sans-serif; }
+    .route-btn.ghost { background: transparent; color: #2E2820; border: 1px solid #CFC5B8; }
+    @media (prefers-color-scheme: dark) {
+      .route-panel { background: #252119; color: #EDE8DF; }
+      .route-msg, .route-cmp { color: #CFC5B8; }
+      .route-btn { background: #EDE8DF; color: #252119; }
+      .route-btn.ghost { color: #EDE8DF; border-color: #4A4238; background: transparent; }
+      .btn-geolocate.active { background: #EDE8DF; }
+      .btn-geolocate.active svg { stroke: #252119; }
+    }
     .segnala-form-wrap {
       flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch;
       padding: 24px 20px 40px;
@@ -675,6 +709,18 @@
     <button class="btn-geolocate" onclick="resetMapView()" data-i18n-title="map.resetView" title="Vista completa" style="top:56px;">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
     </button>
+    <button class="btn-geolocate" id="btn-route" onclick="toggleRouteMode()" data-i18n-title="route.button" title="Percorso sicuro" style="top:102px;">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H16a3.5 3.5 0 0 0 0-7H8a3.5 3.5 0 0 1 0-7h7.5"/></svg>
+    </button>
+    <div class="route-panel" id="route-panel" style="display:none;">
+      <div class="route-head"><span class="route-title" data-i18n="route.title">Percorso sicuro</span><button class="route-close" onclick="toggleRouteMode(false)" aria-label="Chiudi">&times;</button></div>
+      <div class="route-msg" id="route-msg"></div>
+      <div class="route-result" id="route-result"></div>
+      <div class="route-actions">
+        <button class="route-btn" id="route-from-me" onclick="routeFromMyLocation()" data-i18n="route.fromMe">Parti dalla mia posizione</button>
+        <button class="route-btn ghost" onclick="resetRoute()" data-i18n="route.reset">Ricomincia</button>
+      </div>
+    </div>
     <button class="btn-geolocate" onclick="geolocateUser()" data-i18n-title="map.myLocation" title="La mia posizione">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
     </button>
@@ -776,12 +822,12 @@
     <div class="form-sub" data-i18n="sentinelle.sub">I primi 100 ciclisti che validano più di 10 strade entrano nella storia del progetto. Il loro nome resta nel database per sempre.</div>
 
     <div class="counter">
-      <div><div class="counter-num">34</div></div>
+      <div><div class="counter-num" id="sentinelle-num">34</div></div>
       <div>
         <div class="counter-label" data-i18n="sentinelle.counterLabel">Sentinelle attive su 100</div>
-        <div class="counter-sub" data-i18n="sentinelle.counterSub">66 posti rimasti</div>
+        <div class="counter-sub" id="sentinelle-sub">66 posti rimasti</div>
       </div>
-      <div style="flex:1"><div class="counter-bar"><div class="counter-fill"></div></div></div>
+      <div style="flex:1"><div class="counter-bar"><div class="counter-fill" id="sentinelle-fill"></div></div></div>
     </div>
 
     <form id="form-sentinelle" action="https://formspree.io/f/xlgookeg" method="POST">
@@ -873,7 +919,7 @@ const I18N = {
     'segnala.another': "Segnala un'altra strada",
     'sentinelle.eyebrow': 'Comunità', 'sentinelle.title': 'Diventa una Sentinella.',
     'sentinelle.sub': 'I primi 100 ciclisti che validano più di 10 strade entrano nella storia del progetto. Il loro nome resta nel database per sempre.',
-    'sentinelle.counterLabel': 'Sentinelle attive su 100', 'sentinelle.counterSub': '66 posti rimasti',
+    'sentinelle.counterLabel': 'Sentinelle attive su 100', 'sentinelle.counterSub': '{n} posti rimasti',
     'sentinelle.fullName': 'Nome e cognome *', 'sentinelle.instagram': 'Instagram *',
     'sentinelle.city': 'Città *', 'sentinelle.rideAs': 'Pedali come...',
     'sentinelle.rideDaily': 'Ogni giorno (commuter)', 'sentinelle.rideOften': 'Spesso (3–4 volte a settimana)',
@@ -895,9 +941,15 @@ const I18N = {
     'toast.tilesFailed': '{n} zona/e non caricate — controlla la connessione e ricarica',
     'map.noZonesLoaded': 'Nessuna zona caricata (rete assente o instabile)',
     'map.yourLocation': 'La tua posizione',
+    'route.button': 'Percorso sicuro', 'route.title': 'Percorso sicuro', 'route.fromMe': 'Parti dalla mia posizione', 'route.reset': 'Ricomincia',
+    'route.pickStart': 'Tocca la mappa per scegliere la partenza', 'route.pickEnd': 'Ora tocca la destinazione', 'route.computing': 'Calcolo il percorso più sicuro…',
+    'route.noRoute': 'Nessun percorso trovato tra questi due punti sulla rete mappata. Prova punti più vicini a una strada.', 'route.tooFar': 'Punto troppo lontano da una strada mappata: tocca più vicino a una strada.',
+    'route.km': 'km', 'route.min': 'min in bici', 'route.risk': 'su strade rosse/nere', 'route.done': 'Percorso trovato. Tocca di nuovo per un nuovo percorso.',
+    'route.cmp': 'Rispetto al percorso più breve ({km} km, {risk}% su rosse/nere): {dkm} di strada, {drisk} di tratti pericolosi.', 'route.same': 'È anche il percorso più breve.',
+    'route.note': 'Calcolato solo sulle strade di StreetSmart, privilegiando verde e blu. Sensi unici e svolte non considerati: rispetta sempre la segnaletica.',
     'popup.lanes': 'Corsie', 'popup.oneWay': 'Senso unico', 'popup.bikeLane': 'Ciclabile', 'popup.reports': 'Testimonianze',
     'popup.report': 'Segnala', 'popup.share': 'Condividi',
-    'popup.verified': 'Verificata da {n} segnalazioni reali', 'popup.verified1': 'Verificata da 1 segnalazione reale', 'popup.auto': 'Classificazione automatica (OSM), non ancora verificata', 'popup.manual': 'Aggiornata a mano da StreetSmart', 'popup.history': 'Storico', 'meta.updated': 'Dati aggiornati al {d}',
+    'popup.verified': 'Verificata da {n} segnalazioni reali', 'popup.verified1': 'Verificata da 1 segnalazione reale', 'popup.auto': 'Classificazione automatica (OSM), non ancora verificata', 'popup.manual': 'Aggiornata a mano da StreetSmart', 'popup.history': 'Storico', 'popup.otherSections': 'Altri tratti segnalati con valutazione diversa', 'meta.updated': 'Dati aggiornati al {d}',
     'nearby.text': '<strong>{danger}</strong> pericolose e <strong>{safe}</strong> sicure nel raggio di 1 km',
     'search.result': 'risultato', 'search.results': 'risultati',
     'streetList.showMore': 'Mostra altre {n} strade',
@@ -945,7 +997,7 @@ const I18N = {
     'segnala.another': 'Report another street',
     'sentinelle.eyebrow': 'Community', 'sentinelle.title': 'Become a Sentinel.',
     'sentinelle.sub': "The first 100 cyclists who validate more than 10 streets become part of the project's history. Their name stays in the database forever.",
-    'sentinelle.counterLabel': 'Active Sentinels out of 100', 'sentinelle.counterSub': '66 spots left',
+    'sentinelle.counterLabel': 'Active Sentinels out of 100', 'sentinelle.counterSub': '{n} spots left',
     'sentinelle.fullName': 'Full name *', 'sentinelle.instagram': 'Instagram *',
     'sentinelle.city': 'City *', 'sentinelle.rideAs': 'You ride...',
     'sentinelle.rideDaily': 'Every day (commuter)', 'sentinelle.rideOften': 'Often (3–4 times a week)',
@@ -967,9 +1019,15 @@ const I18N = {
     'toast.tilesFailed': '{n} zone(s) failed to load — check your connection and reload',
     'map.noZonesLoaded': 'No zones loaded (no or unstable connection)',
     'map.yourLocation': 'Your location',
+    'route.button': 'Safe route', 'route.title': 'Safe route', 'route.fromMe': 'Start from my location', 'route.reset': 'Start over',
+    'route.pickStart': 'Tap the map to choose the start', 'route.pickEnd': 'Now tap the destination', 'route.computing': 'Finding the safest route…',
+    'route.noRoute': 'No route found between these points on the mapped network. Try points closer to a street.', 'route.tooFar': 'Point too far from a mapped street: tap closer to a street.',
+    'route.km': 'km', 'route.min': 'min by bike', 'route.risk': 'on red/black streets', 'route.done': 'Route found. Tap again for a new route.',
+    'route.cmp': 'Compared with the shortest route ({km} km, {risk}% on red/black): {dkm} distance, {drisk} dangerous stretches.', 'route.same': 'It is also the shortest route.',
+    'route.note': 'Computed only on StreetSmart streets, favouring green and blue. One-way streets and turns are not considered: always follow road signs.',
     'popup.lanes': 'Lanes', 'popup.oneWay': 'One-way', 'popup.bikeLane': 'Bike lane', 'popup.reports': 'Reports',
     'popup.report': 'Report', 'popup.share': 'Share',
-    'popup.verified': 'Verified by {n} real reports', 'popup.verified1': 'Verified by 1 real report', 'popup.auto': 'Automatic classification (OSM), not yet verified', 'popup.manual': 'Manually updated by StreetSmart', 'popup.history': 'History', 'meta.updated': 'Data updated {d}',
+    'popup.verified': 'Verified by {n} real reports', 'popup.verified1': 'Verified by 1 real report', 'popup.auto': 'Automatic classification (OSM), not yet verified', 'popup.manual': 'Manually updated by StreetSmart', 'popup.history': 'History', 'popup.otherSections': 'Other reported sections with a different rating', 'meta.updated': 'Data updated {d}',
     'nearby.text': '<strong>{danger}</strong> dangerous and <strong>{safe}</strong> safe within 1 km',
     'search.result': 'result', 'search.results': 'results',
     'streetList.showMore': 'Show {n} more streets',
@@ -1085,6 +1143,7 @@ const LABELS = {
 };
 
 mapInstance = L.map('map', { center: [41.9028, 12.4964], zoom: 12, tap: false });
+mapInstance.on('click', e => { if (routeMode) { mapInstance.closePopup(); routeClick(e.latlng); } });
 const isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
 const tileUrl = isDark
   ? 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}'
@@ -1105,6 +1164,17 @@ function verifiedBadge(p) {
   if (n > 0) return `<div class="popup-badge ok">&#10003; ${n === 1 ? t('popup.verified1') : t('popup.verified', { n })}</div>`;
   if (/Ricolorato da/.test(p.storico || '')) return `<div class="popup-badge ok">&#10003; ${t('popup.manual')}</div>`;
   return `<div class="popup-badge auto">${t('popup.auto')}</div>`;
+}
+
+function altriTratti(p) {
+  let a = p.altri_tratti;
+  if (typeof a === 'string') { try { a = JSON.parse(a); } catch (e) { a = null; } }
+  if (!Array.isArray(a) || !a.length) return '';
+  const items = a.map(x => {
+    const c = (COLORS[x.classificazione] || COLORS['giallo']).stroke;
+    return `<div class="popup-altro"><span style="width:7px;height:7px;border-radius:50%;background:${c};display:inline-block;flex:none;margin-top:5px"></span><span><b>${x.nome}</b> &middot; ${(x.classificazione||'').toUpperCase()}${x.note ? ' &mdash; ' + x.note : ''}</span></div>`;
+  }).join('');
+  return `<div class="popup-altri"><div class="popup-altri-title">${t('popup.otherSections')}</div>${items}</div>`;
 }
 
 function makePopup(p) {
@@ -1132,6 +1202,7 @@ function makePopup(p) {
       <span class="popup-key">${t('popup.reports')}</span><span class="popup-val">${p.n_testimonianze??'&mdash;'}</span>
     </div>
     ${p.note?`<div class="popup-note">${p.note}</div>`:''}
+    ${altriTratti(p)}
     ${p.storico?`<div class="popup-history">${t('popup.history')}: ${p.storico.split(' | ').map(h => h.replace(/^(Ricolorato da \S+ a \S+): .*/, '$1')).join(' · ')}</div>`:''}
     <div class="popup-id">${p.id}</div>
     <div style="display:flex;gap:8px;margin-top:8px;">
@@ -1512,12 +1583,174 @@ function fetchJsonWithRetry(url, attemptsLeft) {
     });
 }
 
+// ── Percorso sicuro (A→B) ─────────────────────────────────────────────
+// Grafo costruito dalle geometrie già caricate (le vie OSM condividono le
+// coordinate dei nodi agli incroci). Costo = metri × peso del colore.
+const ROUTE_WEIGHT = { verde: 1.0, blu: 1.2, giallo: 1.6, rosso: 3.5, nero: 8.0 };
+let routeGraph = null, routeMode = false, routeStart = null, routeEnd = null, routeLayer = null;
+
+function haversine(a, b) {
+  const R = 6371000, toR = Math.PI / 180;
+  const dLat = (b[1] - a[1]) * toR, dLon = (b[0] - a[0]) * toR;
+  const x = Math.sin(dLat / 2) ** 2 + Math.cos(a[1] * toR) * Math.cos(b[1] * toR) * Math.sin(dLon / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(x));
+}
+
+function buildRouteGraph() {
+  const idx = new Map(), coords = [], adj = [];
+  const node = c => {
+    const k = c[0].toFixed(6) + ',' + c[1].toFixed(6);
+    let i = idx.get(k);
+    if (i === undefined) { i = coords.length; idx.set(k, i); coords.push(c); adj.push([]); }
+    return i;
+  };
+  (allGeoFeatures ? allGeoFeatures.features : []).forEach(f => {
+    const g = f.geometry; if (!g) return;
+    const cls = f.properties.classificazione;
+    const w = ROUTE_WEIGHT[cls] || 1.6;
+    const lines = g.type === 'LineString' ? [g.coordinates] : g.type === 'MultiLineString' ? g.coordinates : [];
+    lines.forEach(line => {
+      for (let i = 1; i < line.length; i++) {
+        const a = node(line[i - 1]), b = node(line[i]);
+        if (a === b) continue;
+        const d = haversine(line[i - 1], line[i]);
+        adj[a].push([b, d, w, cls]); adj[b].push([a, d, w, cls]);
+      }
+    });
+  });
+  // griglia per trovare il nodo più vicino a un tocco
+  const grid = new Map(), cell = 0.005;
+  coords.forEach((c, i) => {
+    const k = Math.floor(c[0] / cell) + ',' + Math.floor(c[1] / cell);
+    if (!grid.has(k)) grid.set(k, []);
+    grid.get(k).push(i);
+  });
+  return { coords, adj, grid, cell };
+}
+
+function nearestNode(G, lng, lat) {
+  const cx = Math.floor(lng / G.cell), cy = Math.floor(lat / G.cell);
+  let best = -1, bd = Infinity;
+  for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) {
+    (G.grid.get((cx + dx) + ',' + (cy + dy)) || []).forEach(i => {
+      if (!G.adj[i].length) return;
+      const d = haversine([lng, lat], G.coords[i]);
+      if (d < bd) { bd = d; best = i; }
+    });
+  }
+  return bd <= 400 ? best : -1;
+}
+
+function dijkstra(G, s, t, safe) {
+  const n = G.coords.length, dist = new Float64Array(n).fill(Infinity), prev = new Int32Array(n).fill(-1);
+  const pcls = new Array(n), heap = [];
+  const push = (d, v) => { heap.push([d, v]); let i = heap.length - 1; while (i > 0) { const p = (i - 1) >> 1; if (heap[p][0] <= heap[i][0]) break; [heap[p], heap[i]] = [heap[i], heap[p]]; i = p; } };
+  const pop = () => { const top = heap[0], last = heap.pop(); if (heap.length) { heap[0] = last; let i = 0; for (;;) { const l = 2 * i + 1, r = l + 1; let m = i; if (l < heap.length && heap[l][0] < heap[m][0]) m = l; if (r < heap.length && heap[r][0] < heap[m][0]) m = r; if (m === i) break; [heap[m], heap[i]] = [heap[i], heap[m]]; i = m; } } return top; };
+  dist[s] = 0; push(0, s);
+  while (heap.length) {
+    const [d, u] = pop();
+    if (d > dist[u]) continue;
+    if (u === t) break;
+    for (const [v, len, w, cls] of G.adj[u]) {
+      const nd = d + len * (safe ? w : 1);
+      if (nd < dist[v]) { dist[v] = nd; prev[v] = u; pcls[v] = [len, cls]; push(nd, v); }
+    }
+  }
+  if (dist[t] === Infinity) return null;
+  const path = [], byCls = {};
+  let total = 0;
+  for (let v = t; v !== -1; v = prev[v]) {
+    path.push([G.coords[v][1], G.coords[v][0]]);
+    if (pcls[v]) { total += pcls[v][0]; byCls[pcls[v][1]] = (byCls[pcls[v][1]] || 0) + pcls[v][0]; }
+  }
+  return { path: path.reverse(), total, byCls };
+}
+
+function routeMsg(key) { document.getElementById('route-msg').textContent = key ? t(key) : ''; }
+
+function toggleRouteMode(force) {
+  routeMode = typeof force === 'boolean' ? force : !routeMode;
+  const panel = document.getElementById('route-panel'), btn = document.getElementById('btn-route');
+  if (!panel) return;
+  panel.style.display = routeMode ? '' : 'none';
+  btn.classList.toggle('active', routeMode);
+  if (routeMode) { resetRoute(); mapInstance.closePopup(); }
+  else clearRouteLayers();
+}
+
+function clearRouteLayers() {
+  if (routeLayer) { mapInstance.removeLayer(routeLayer); routeLayer = null; }
+  routeStart = routeEnd = null;
+}
+
+function resetRoute() {
+  clearRouteLayers();
+  document.getElementById('route-result').innerHTML = '';
+  routeMsg('route.pickStart');
+}
+
+function routeFromMyLocation() {
+  if (!navigator.geolocation) return showToast(t('toast.geoUnsupported'));
+  navigator.geolocation.getCurrentPosition(pos => {
+    resetRoute();
+    routeClick(L.latLng(pos.coords.latitude, pos.coords.longitude));
+  }, () => showToast(t('toast.geoFailed')));
+}
+
+function routeClick(latlng) {
+  if (!allGeoFeatures) return;
+  if (!routeGraph) routeGraph = buildRouteGraph();
+  const nid = nearestNode(routeGraph, latlng.lng, latlng.lat);
+  if (nid < 0) { routeMsg('route.tooFar'); return; }
+  if (routeStart !== null && routeEnd !== null) resetRoute();
+  if (!routeLayer) routeLayer = L.layerGroup().addTo(mapInstance);
+  const c = routeGraph.coords[nid];
+  const dot = (fill) => L.circleMarker([c[1], c[0]], { radius: 8, color: '#fff', weight: 3, fillColor: fill, fillOpacity: 1 }).addTo(routeLayer);
+  if (routeStart === null) { routeStart = nid; dot('#2E2820'); routeMsg('route.pickEnd'); return; }
+  routeEnd = nid; dot('#27AE60');
+  routeMsg('route.computing');
+  setTimeout(computeRoute, 20);
+}
+
+function computeRoute() {
+  const G = routeGraph;
+  const safe = dijkstra(G, routeStart, routeEnd, true);
+  if (!safe) { routeMsg('route.noRoute'); return; }
+  const short = dijkstra(G, routeStart, routeEnd, false);
+  L.polyline(safe.path, { color: '#fff', weight: 10, opacity: 0.9 }).addTo(routeLayer);
+  L.polyline(safe.path, { color: '#2E2820', weight: 5, opacity: 0.95 }).addTo(routeLayer);
+  routeLayer.eachLayer(l => { if (l instanceof L.CircleMarker) l.bringToFront(); });
+  mapInstance.fitBounds(L.latLngBounds(safe.path), { paddingTopLeft: [40, 40], paddingBottomRight: [40, 280], maxZoom: 17 });
+  const risk = r => r.total ? Math.round(100 * ((r.byCls.rosso || 0) + (r.byCls.nero || 0)) / r.total) : 0;
+  const km = r => (r.total / 1000).toFixed(1);
+  const bar = ['verde', 'blu', 'giallo', 'rosso', 'nero'].map(k => safe.byCls[k]
+    ? `<span style="width:${(100 * safe.byCls[k] / safe.total).toFixed(1)}%;background:${COLORS[k].stroke}"></span>` : '').join('');
+  let cmp = t('route.same');
+  if (short && Math.abs(short.total - safe.total) > 20) {
+    const dkm = '+' + Math.round(100 * (safe.total - short.total) / short.total) + '%';
+    const dr = risk(safe) - risk(short);
+    cmp = t('route.cmp', { km: km(short), risk: risk(short), dkm, drisk: (dr <= 0 ? '' : '+') + dr + ' pt' });
+  }
+  document.getElementById('route-result').innerHTML = `
+    <div class="route-stats">
+      <div><b>${km(safe)}</b><span>${t('route.km')}</span></div>
+      <div><b>${Math.max(1, Math.round(safe.total / 1000 / 15 * 60))}</b><span>${t('route.min')}</span></div>
+      <div><b>${risk(safe)}%</b><span>${t('route.risk')}</span></div>
+    </div>
+    <div class="route-bar">${bar}</div>
+    <div class="route-cmp">${cmp}</div>
+    <div class="route-note">${t('route.note')}</div>`;
+  routeMsg('route.done');
+}
+
 function loadCity(cityKey) {
   const city = CITIES[cityKey];
   currentCity = cityKey;
   document.getElementById('city-select').value = cityKey;
 
   if (mainGeoLayer) { mapInstance.removeLayer(mainGeoLayer); mainGeoLayer = null; }
+  if (typeof toggleRouteMode === 'function') toggleRouteMode(false);
+  routeGraph = null;
   layersByClass = {};
   activeFilters = new Set(Object.keys(COLORS));
   document.getElementById('search-count').textContent = '';
@@ -1648,6 +1881,16 @@ function loadCity(cityKey) {
 
 let hasAutoGeolocated = false;
 loadCity('roma');
+
+// Contatore Sentinelle: unica fonte sentinelle.json (attive confermate / posti)
+function renderSentinelle(d) {
+  const att = Number(d.attive) || 0, posti = Number(d.posti) || 100;
+  document.getElementById('sentinelle-num').textContent = att;
+  document.getElementById('sentinelle-fill').style.width = Math.min(100, 100 * att / posti) + '%';
+  document.getElementById('sentinelle-sub').textContent = t('sentinelle.counterSub', { n: Math.max(0, posti - att) });
+}
+renderSentinelle({ attive: 34, posti: 100 });
+fetch('sentinelle.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(d => { if (d) renderSentinelle(d); }).catch(() => {});
 
 /* ── SORT ── */
 document.querySelectorAll('.sort-btn').forEach(btn => {
