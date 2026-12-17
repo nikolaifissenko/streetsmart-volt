@@ -146,6 +146,13 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   2 di N". Destinazione = punto esatto scelto. La v1 metteva punti solo dove il percorso sicuro si
   separava dal più corto, ma Google in bici non fa il più corto → percorsi troppo diversi.
   Divergenze residue inevitabili: vie fuori dal dataset, sensi unici non mappati su OSM
+- **Risultato percorso più chiaro** (dic 2026, 3° giro): il percorso è disegnato coi colori delle strade
+  che attraversa (bordo scuro, `className: 'ss-route'`) e, finché è mostrato, le altre strade sono attenuate
+  (`body.route-shown`) e la legenda nascosta. Pannello risultato: riga "📍 partenza → 🏁 arrivo"
+  (`routeEndLabel`), opzioni con min + km e una frase che spiega l'opzione scelta (`route.modeDesc.*`),
+  pillola % sicure, box "Attenzione su: <vie rosse/nere> con metri" (`routeDangerList`, da `cls`/`lens`
+  restituiti da `dijkstra`) oppure "Nessuna strada pericolosa". `fitBounds` usa l'altezza reale del pannello
+  (prima il percorso finiva sotto il pannello su telefono). Dopo la partenza: "Puoi anche toccare il punto sulla mappa"
 - **Interfaccia semplificata** (dicembre 2026, richiesta: "semplice per chiunque"): legenda sempre
   visibile sulla mappa con parole semplici (Sicura/Tranquilla/Attenzione/Pericolosa/Da evitare, chiavi
   `color.*.desc`, usate anche nei bottoni colore di Segnala); tolto il bottone "vista completa";
@@ -165,7 +172,7 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   Segnala/Sentinelle per città senza quelle feature (vedi sezione Altre città)
 - **Brand**: palette travertino (#EDE8DF), font EB Garamond + Inter
 - **Colori mappa**: nero=#1a1a1a, rosso=#e53935, giallo=#e6940a, blu=#1976D2, verde=#27AE60
-- **PWA**: manifest.json + sw.js (cache `streetsmart-v36`, bump ad ogni cambio
+- **PWA**: manifest.json + sw.js (cache `streetsmart-v37`, bump ad ogni cambio
   significativo di struttura file, altrimenti utenti che tornano sul sito
   vedono asset/tile vecchi), dark mode automatico
 - **Caricamento tile**: ogni tile fetcha con retry (3 tentativi). Se un tile fallisce

@@ -329,7 +329,14 @@
     }
     .route-head { display: flex; justify-content: space-between; align-items: center; }
     .route-title { font-family: 'EB Garamond', serif; font-size: 1.15rem; font-weight: 600; }
-    .route-close { background: none; border: none; font-size: 1.4rem; line-height: 1; cursor: pointer; color: #7A6F65; }
+    .route-close { background: none; border: none; font-size: 1.6rem; line-height: 1; cursor: pointer; color: #7A6F65; padding: 4px 8px; margin: -4px -8px -4px 0; }
+    body.route-shown #map .leaflet-overlay-pane path:not(.ss-route) { opacity: 0.3; }
+    body.route-shown .map-legend { display: none; }
+    .route-fromto { font-size: 0.8rem; color: #5A5048; margin: 2px 0 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .route-fromto span { color: #A09080; margin: 0 2px; }
+    .route-mode-desc { font-size: 0.74rem; color: #5A5048; margin: -4px 0 6px; text-align: center; }
+    .route-danger { margin: 2px 0; padding: 7px 10px; border-radius: 10px; background: #e5393514; font-size: 0.8rem; line-height: 1.4; }
+    .route-danger.ok { background: #27AE6014; }
     .route-from { font-size: 0.82rem; margin: 2px 0 8px; color: #5A5048; }
     .route-from button { background: none; border: none; color: #1A73E8; font-weight: 600; text-decoration: underline; cursor: pointer; font-size: 0.82rem; padding: 0 2px; }
     .route-msg { font-size: 0.8rem; color: #5A5048; margin-top: 4px; }
@@ -348,9 +355,9 @@
     .route-opt small { font-size: 0.66rem; color: #7A6E60; }
     .route-opt.on { border-color: #1A73E8; background: #1A73E812; }
     @media (prefers-color-scheme: dark) { .route-opt { color: #E8E0D4; border-color: #4A4038; } .route-opt small { color: #B0A595; } }
-    .route-links { display: flex; justify-content: center; gap: 10px; margin-top: 10px; color: #A09080; }
+    .route-links { display: flex; justify-content: center; gap: 10px; margin-top: 6px; color: #A09080; }
     .route-links button { background: none; border: none; color: #5A5048; font-size: 0.85rem; font-weight: 600; text-decoration: underline; cursor: pointer; padding: 4px; }
-    .route-gmaps { display: block; text-align: center; margin-top: 14px; padding: 15px; border-radius: 14px; background: #1A73E8; color: #fff !important; font-weight: 700; font-size: 1.05rem; text-decoration: none; }
+    .route-gmaps { display: block; text-align: center; margin-top: 10px; padding: 13px; border-radius: 14px; background: #1A73E8; color: #fff !important; font-weight: 700; font-size: 1.05rem; text-decoration: none; }
     .route-gmaps-head { margin-top: 10px; font-weight: 700; font-size: 0.8rem; }
     .route-legs { display: flex; gap: 6px; }
     .route-legs .route-gmaps { flex: 1; margin-top: 6px; padding: 9px 4px; }
@@ -360,7 +367,7 @@
     .route-btn.ghost { background: transparent; color: #2E2820; border: 1px solid #CFC5B8; }
     @media (prefers-color-scheme: dark) {
       .route-panel { background: #252119; color: #EDE8DF; }
-      .route-msg, .route-cmp { color: #CFC5B8; }
+      .route-msg, .route-cmp, .route-fromto, .route-mode-desc { color: #CFC5B8; }
       .route-btn { background: #EDE8DF; color: #252119; }
       .route-btn.ghost { color: #EDE8DF; border-color: #4A4238; background: transparent; }
       .route-input { background: #1A1712; color: #EDE8DF; border-color: #4A4238; }
@@ -980,6 +987,8 @@ const I18N = {
     'route.computing': 'Cerco la strada più sicura…', 'route.noRoute': 'Non trovo una strada fino a lì. Prova un punto vicino.', 'route.tooFar': 'Tocca più vicino a una strada.',
     'route.resultTitle': 'Scegli il percorso', 'route.mode.safe': 'Più sicuro', 'route.mode.bal': 'Equilibrato', 'route.mode.fast': 'Più veloce', 'route.safeShort': 'sicure', 'route.safePct': '{p}% su strade sicure', 'route.avoided': 'Evita il {p}% di strade pericolose rispetto alla più corta ({m} m in più).',
     'route.gmaps': 'Vai con Google Maps', 'route.gmapsPart': 'Vai con Google Maps (parte {k} di {n})', 'route.gmapsNext': 'Prosegui: parte {k} di {n}', 'route.share': 'Condividi', 'route.gmapsLegs': 'Naviga con Google Maps in {n} tappe', 'route.leg': 'Tappa {n}', 'route.copy': 'Copia link', 'route.copied': 'Copiato ✓',
+    'route.orTap': 'Puoi anche toccare il punto sulla mappa.', 'route.noDanger': 'Nessuna strada pericolosa sul percorso', 'route.dangerHead': 'Attenzione su:', 'route.dangerTip': 'Se non ti senti sicuro, scendi e porta la bici a mano.', 'route.dangerMore': 'e altre {n}',
+    'route.modeDesc.safe': 'Evita le strade pericolose, anche se è più lungo', 'route.modeDesc.bal': 'Un buon compromesso tra sicurezza e tempo', 'route.modeDesc.fast': 'La strada più corta, anche su strade trafficate',
     'route.new': 'Nuovo percorso', 'route.close': 'Chiudi', 'route.note': 'Segui sempre i cartelli: la mappa non conosce sensi unici e divieti di svolta.',
     'popup.lanes': 'Corsie', 'popup.oneWay': 'Senso unico', 'popup.bikeLane': 'Ciclabile', 'popup.reports': 'Testimonianze',
     'popup.report': 'Segnala', 'popup.share': 'Condividi', 'popup.goHere': 'Portami qui',
@@ -1059,6 +1068,8 @@ const I18N = {
     'route.computing': 'Finding the safest way…', 'route.noRoute': "Can't find a way there. Try a nearby point.", 'route.tooFar': 'Tap closer to a street.',
     'route.resultTitle': 'Choose your route', 'route.mode.safe': 'Safest', 'route.mode.bal': 'Balanced', 'route.mode.fast': 'Fastest', 'route.safeShort': 'safe', 'route.safePct': '{p}% on safe streets', 'route.avoided': 'Avoids {p}% of dangerous streets compared with the shortest ({m} m longer).',
     'route.gmaps': 'Go with Google Maps', 'route.gmapsPart': 'Go with Google Maps (part {k} of {n})', 'route.gmapsNext': 'Continue: part {k} of {n}', 'route.share': 'Share', 'route.gmapsLegs': 'Navigate with Google Maps in {n} legs', 'route.leg': 'Leg {n}', 'route.copy': 'Copy link', 'route.copied': 'Copied ✓',
+    'route.orTap': 'You can also tap the spot on the map.', 'route.noDanger': 'No dangerous streets on this route', 'route.dangerHead': 'Take care on:', 'route.dangerTip': "If you don't feel safe, get off and walk the bike.", 'route.dangerMore': 'and {n} more',
+    'route.modeDesc.safe': 'Avoids dangerous streets, even if longer', 'route.modeDesc.bal': 'A good balance between safety and time', 'route.modeDesc.fast': 'The shortest way, even on busy streets',
     'route.new': 'New route', 'route.close': 'Close', 'route.note': 'Always follow road signs: the map does not know one-way streets or turn bans.',
     'popup.lanes': 'Lanes', 'popup.oneWay': 'One-way', 'popup.bikeLane': 'Bike lane', 'popup.reports': 'Reports',
     'popup.report': 'Report', 'popup.share': 'Share', 'popup.goHere': 'Take me here',
@@ -1731,13 +1742,13 @@ function dijkstra(G, s, t, safe, ignoreOneway) {
     }
   }
   if (dist[t] === Infinity) return null;
-  const path = [], byCls = {}, names = [];
+  const path = [], byCls = {}, names = [], cls = [], lens = [];
   let total = 0;
   for (let v = t; v !== -1; v = prev[v]) {
     path.push([G.coords[v][1], G.coords[v][0]]);
-    if (pcls[v]) { total += pcls[v][0]; byCls[pcls[v][1]] = (byCls[pcls[v][1]] || 0) + pcls[v][0]; names.push(pcls[v][2]); }
+    if (pcls[v]) { total += pcls[v][0]; byCls[pcls[v][1]] = (byCls[pcls[v][1]] || 0) + pcls[v][0]; names.push(pcls[v][2]); cls.push(pcls[v][1]); lens.push(pcls[v][0]); }
   }
-  return { path: path.reverse(), names: names.reverse(), total, byCls };
+  return { path: path.reverse(), names: names.reverse(), cls: cls.reverse(), lens: lens.reverse(), total, byCls };
 }
 
 function routeMsg(key, vars) { document.getElementById('route-msg').textContent = key ? t(key, vars) : ''; }
@@ -1757,7 +1768,7 @@ function toggleRouteMode(force) {
 }
 
 function clearRouteLayers() {
-  routeDestPoint = null;
+  routeDestPoint = null; document.body.classList.remove('route-shown');
   if (routeLayer) { mapInstance.removeLayer(routeLayer); routeLayer = null; }
   routeStart = routeEnd = null;
 }
@@ -1780,7 +1791,7 @@ function routeAskState() {
   from.style.display = hasStart ? '' : 'none';
   if (hasStart) from.innerHTML = `&#128205; ${t('route.from')}: <b>${routeStartLabel}</b> <button onclick="routeChangeStart()">${t('route.change')}</button>`;
 }
-let routeStartLabel = '', routePendingDest = null;
+let routeStartLabel = '', routeEndLabel = '', routePendingDest = null;
 function routeToId(id) {
   const f = allGeoFeatures && allGeoFeatures.features.find(x => x.properties.id === id);
   if (!f) return;
@@ -1791,7 +1802,7 @@ function routeToId(id) {
 function routeSetStart(nid, label) {
   routeStart = nid; routeStartLabel = label;
   routeDot(nid, '#2E2820', t('route.you'));
-  routeMsg(''); routeAskState();
+  routeAskState(); routeMsg('route.orTap');
   if (routePendingDest) { const f = routePendingDest; routePendingDest = null; routeToFeature(f); }
 }
 function routeChangeStart() {
@@ -1820,6 +1831,7 @@ function routeClick(latlng) {
   if (nid < 0) { routeMsg('route.tooFar'); return; }
   if (routeStart !== null && routeEnd !== null) { resetRoute(); }
   if (routeStart === null) { routeSetStart(nid, t('route.mapPoint')); return; }
+  routeEndLabel = t('route.mapPoint');
   routeGo(nid);
 }
 
@@ -1938,6 +1950,7 @@ function routeToFeature(f, exact) {
   const nid = nearestNode(routeGraph, c[0], c[1]);
   if (nid < 0) { routeMsg('route.noRoute'); return; }
   if (routeStart === null) { routeSetStart(nid, f.properties.nome); return; }
+  routeEndLabel = f.properties.nome;
   routeGo(nid);
 }
 
@@ -2033,31 +2046,54 @@ function routeStats(r) {
   return { pctSafe: 100 - danger, min: Math.max(1, Math.round(r.total / 1000 / 15 * 60)),
     km: (r.total / 1000).toFixed(1).replace('.', LANG === 'en' ? '.' : ',') };
 }
+const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+// Dangerous streets (red/black) on the route, longest first: tells the user exactly where to be careful
+function routeDangerList(r) {
+  const by = {};
+  r.cls.forEach((c, k) => { if (c === 'rosso' || c === 'nero') { const n = r.names[k] || '?'; by[n] = (by[n] || 0) + r.lens[k]; } });
+  const list = Object.entries(by).filter(([, m]) => m >= 30).sort((a, b) => b[1] - a[1]);
+  if (!list.length) return `<div class="route-danger ok">&#9989; ${t('route.noDanger')}</div>`;
+  const items = list.slice(0, 3).map(([n, m]) => `<b>${esc(n)}</b> ${Math.round(m / 10) * 10} m`).join(', ');
+  const more = list.length > 3 ? ' ' + t('route.dangerMore', { n: list.length - 3 }) : '';
+  return `<div class="route-danger">&#9888;&#65039; ${t('route.dangerHead')} ${items}${more}. ${t('route.dangerTip')}</div>`;
+}
 function showRouteOption(mode, fit) {
   const r = routeOpts[mode];
   localStorage.setItem('ssRouteMode', mode);
   routeLayer.eachLayer(l => { if (l instanceof L.Polyline && !(l instanceof L.CircleMarker)) routeLayer.removeLayer(l); });
-  L.polyline(r.path, { color: '#fff', weight: 11, opacity: 0.9 }).addTo(routeLayer);
-  L.polyline(r.path, { color: '#2E2820', weight: 6, opacity: 0.95 }).addTo(routeLayer);
+  // casing + route colored like the streets it uses, so dangerous stretches are visible at a glance
+  L.polyline(r.path, { color: '#fff', weight: 14, opacity: 0.95, className: 'ss-route' }).addTo(routeLayer);
+  L.polyline(r.path, { color: '#2E2820', weight: 10, opacity: 0.95, className: 'ss-route' }).addTo(routeLayer);
+  for (let i = 0; i < r.cls.length;) {
+    let j = i; while (j < r.cls.length && r.cls[j] === r.cls[i]) j++;
+    L.polyline(r.path.slice(i, j + 1), { color: (COLORS[r.cls[i]] || COLORS.giallo).stroke, weight: 6, opacity: 1, className: 'ss-route' }).addTo(routeLayer);
+    i = j;
+  }
   routeLayer.eachLayer(l => { if (l instanceof L.CircleMarker) l.bringToFront(); });
-  if (fit) mapInstance.fitBounds(L.latLngBounds(r.path), { paddingTopLeft: [40, 60], paddingBottomRight: [40, 300], maxZoom: 17 });
   const st = routeStats(r);
   const col = st.pctSafe >= 80 ? ['#27AE60', '#27AE6022'] : st.pctSafe >= 60 ? ['#B87A08', '#e6940a22'] : ['#e53935', '#e5393522'];
   const icon = st.pctSafe >= 80 ? '&#9989;' : st.pctSafe >= 60 ? '&#9888;&#65039;' : '&#9940;';
   routeGmapsLegs = gmapsLink(r); routeGmapsLeg = 0; routeGmapsLink = routeGmapsLegs[0];
   const opts = Object.keys(routeOpts).length > 1 ? '<div class="route-opts">' + ROUTE_MODES.filter(([k]) => routeOpts[k]).map(([k, , ic]) => {
     const o = routeStats(routeOpts[k]);
-    return `<button class="route-opt${k === mode ? ' on' : ''}" onclick="showRouteOption('${k}')"><b>${ic} ${t('route.mode.' + k)}</b><span>${o.min} min</span><small>${o.pctSafe}% ${t('route.safeShort')}</small></button>`;
+    return `<button class="route-opt${k === mode ? ' on' : ''}" onclick="showRouteOption('${k}')"><b>${ic} ${t('route.mode.' + k)}</b><span>${o.min} min</span><small>${o.km} km</small></button>`;
   }).join('') + '</div>' : '';
   document.getElementById('route-ask').style.display = 'none';
   document.querySelector('#route-panel .route-title').textContent = t('route.resultTitle');
   document.getElementById('route-result').innerHTML = `
-    ${opts}
-    <div class="route-big">${st.min} min &middot; ${st.km} km</div>
+    <div class="route-fromto">&#128205; ${esc(routeStartLabel)} <span>&rarr;</span> &#127937; ${esc(routeEndLabel || t('route.arrive'))}</div>
+    ${opts}${opts ? `<div class="route-mode-desc">${t('route.modeDesc.' + mode)}</div>` : ''}
+    ${opts ? '' : `<div class="route-big">${st.min} min &middot; ${st.km} km</div>`}
     <div class="route-verdict" style="color:${col[0]};background:${col[1]}">${icon} ${t('route.safePct', { p: st.pctSafe })}</div>
+    ${routeDangerList(r)}
     <a class="route-gmaps" href="${routeGmapsLink}" target="_blank" rel="noopener" onclick="routeOpenGmaps(this)">&#129517; ${routeGmapsBtn()}</a>
     ${routeWalkBit ? `<div class="route-msg">&#128694; ${t('route.walkBit')}</div>` : ''}
     <div class="route-links"><button onclick="routeShare(this)">${t('route.share')}</button><span>&middot;</span><button onclick="resetRoute()">${t('route.new')}</button></div>`;
+  document.body.classList.add('route-shown');
+  if (fit) {
+    const ph = document.getElementById('route-panel').offsetHeight;
+    mapInstance.fitBounds(L.latLngBounds(r.path), { paddingTopLeft: [30, 50], paddingBottomRight: [30, Math.min(ph + 40, mapInstance.getSize().y - 120)], maxZoom: 17 });
+  }
 }
 
 function loadCity(cityKey) {
