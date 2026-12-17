@@ -109,18 +109,22 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   segnalazioni, es. da notizie), altrimenti "Classificazione automatica (OSM)". Stat header
   "verificate" (al posto di "su mappa", nascosta se 0). `tiles/meta.json` (data build + conteggi)
   → riga "Dati aggiornati al …" nella sidebar
-- **Percorso sicuro A→B** (dicembre 2026): bottone sotto "vista completa" sulla mappa. Tutto
-  client-side, nessun servizio esterno: grafo costruito dalle geometrie caricate (le vie OSM
-  condividono le coordinate dei nodi agli incroci; ~358k nodi a Roma, <0,5 s), Dijkstra con costo
-  = metri × peso colore (verde 1, blu 1,2, giallo 1,6, rosso 3,5, nero 8; `ROUTE_WEIGHT`), più il
-  percorso più breve per confronto (% su rosse/nere). Partenza: tocco sulla mappa o posizione GPS.
-  Limiti dichiarati nel pannello: solo strade del dataset, sensi unici e svolte ignorati
+- **Percorso sicuro A→B** (dicembre 2026): grande bottone verde "🚲 Portami lì in sicurezza" in
+  basso al centro della mappa (interfaccia volutamente semplicissima). Flusso: partenza = GPS in
+  automatico (se negato: "tocca la mappa dove sei"); campo "Dove vuoi andare?" con suggerimenti di
+  vie dal dataset (oppure tocco sulla mappa); risultato grande "X min · Y km" + pillola "N% su
+  strade sicure" + "evita il P% di strade pericolose rispetto alla più corta". Tutto client-side,
+  nessun servizio esterno: grafo dalle geometrie caricate (~358k nodi a Roma, <0,5 s), Dijkstra
+  con costo = metri × peso colore (verde 1, blu 1,2, giallo 1,6, rosso 3,5, nero 8;
+  `ROUTE_WEIGHT`). Attenzione: il tocco su un suggerimento non deve propagarsi alla mappa
+  (`disableClickPropagation` + `routeIgnoreUntil`), altrimenti resetta il percorso. Limiti: solo
+  strade del dataset, sensi unici e svolte ignorati
 - **Selettore città**: dropdown "Roma ▾" sotto il logo (`CITIES` in index.html). Cambia
   città = ricarica tile/stats/sidebar da zero; nasconde "Per municipio" e disabilita
   Segnala/Sentinelle per città senza quelle feature (vedi sezione Altre città)
 - **Brand**: palette travertino (#EDE8DF), font EB Garamond + Inter
 - **Colori mappa**: nero=#1a1a1a, rosso=#e53935, giallo=#e6940a, blu=#1976D2, verde=#27AE60
-- **PWA**: manifest.json + sw.js (cache `streetsmart-v23`, bump ad ogni cambio
+- **PWA**: manifest.json + sw.js (cache `streetsmart-v24`, bump ad ogni cambio
   significativo di struttura file, altrimenti utenti che tornano sul sito
   vedono asset/tile vecchi), dark mode automatico
 - **Caricamento tile**: ogni tile fetcha con retry (3 tentativi). Se un tile fallisce
