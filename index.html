@@ -788,6 +788,7 @@
 
       <form id="form-segnala" action="https://formspree.io/f/mrernnwd" method="POST">
         <input type="hidden" name="form_type" value="segnalazione">
+        <input type="hidden" name="citta" id="segnala-citta">
         <input type="hidden" name="latitudine" id="segnala-lat">
         <input type="hidden" name="longitudine" id="segnala-lng">
 
@@ -1098,11 +1099,11 @@ const CITIES = {
   },
   napoli: {
     label: 'Napoli', tilesBase: './cities/napoli/tiles', tilePrefix: 'zona-',
-    zoneLabel: t('zone.zona'), hasZoneStats: false, communityFeatures: false,
+    zoneLabel: t('zone.zona'), hasZoneStats: false, communityFeatures: true,
   },
   bologna: {
     label: 'Bologna', tilesBase: './cities/bologna/tiles', tilePrefix: 'zona-',
-    zoneLabel: t('zone.zona'), hasZoneStats: false, communityFeatures: false,
+    zoneLabel: t('zone.zona'), hasZoneStats: false, communityFeatures: true,
   },
   milano: {
     label: 'Milano', tilesBase: './cities/milano/tiles', tilePrefix: 'zona-',
@@ -1144,7 +1145,11 @@ function switchView(name) {
         setTimeout(() => segnalaMap && segnalaMap.invalidateSize(), 200);
       }, 100);
     } else if (segnalaMap) {
-      setTimeout(() => segnalaMap.invalidateSize(), 50);
+      setTimeout(() => {
+        segnalaMap.invalidateSize();
+        // città cambiata dall'ultima volta: porta la mappa di Segnala sulla città scelta
+        if (segnalaCity !== currentCity && mainGeoLayer) { segnalaCity = currentCity; segnalaMap.setView(mainGeoLayer.getBounds().getCenter(), 13); }
+      }, 50);
     }
   }
 
@@ -1539,11 +1544,14 @@ function geolocateOnLoad() {
   }, () => {});
 }
 
+let segnalaCity = null;
 function initSegnalaMap() {
   if (segnalaMapInited) return;
   segnalaMapInited = true;
 
-  segnalaMap = L.map('segnala-map', { center: [41.9028, 12.4964], zoom: 13, tap: false });
+  const c0 = mainGeoLayer ? mainGeoLayer.getBounds().getCenter() : { lat: 41.9028, lng: 12.4964 };
+  segnalaMap = L.map('segnala-map', { center: [c0.lat, c0.lng], zoom: 13, tap: false });
+  segnalaCity = currentCity;
   const segnalaDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
   L.tileLayer(segnalaDark
     ? 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}'
@@ -2279,6 +2287,7 @@ document.getElementById('form-segnala').addEventListener('submit', async functio
     document.getElementById('color-error').style.display = 'block';
     return;
   }
+  document.getElementById('segnala-citta').value = CITIES[currentCity].label;
   const btn = document.getElementById('submit-segnala');
   btn.disabled = true;
   btn.textContent = t('segnala.sending');

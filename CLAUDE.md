@@ -156,7 +156,7 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   Segnala/Sentinelle per città senza quelle feature (vedi sezione Altre città)
 - **Brand**: palette travertino (#EDE8DF), font EB Garamond + Inter
 - **Colori mappa**: nero=#1a1a1a, rosso=#e53935, giallo=#e6940a, blu=#1976D2, verde=#27AE60
-- **PWA**: manifest.json + sw.js (cache `streetsmart-v32`, bump ad ogni cambio
+- **PWA**: manifest.json + sw.js (cache `streetsmart-v33`, bump ad ogni cambio
   significativo di struttura file, altrimenti utenti che tornano sul sito
   vedono asset/tile vecchi), dark mode automatico
 - **Caricamento tile**: ogni tile fetcha con retry (3 tentativi). Se un tile fallisce
@@ -396,12 +396,15 @@ inglese ("Italian ~~Driving~~ Cycling Survival Guide").
   Napoli, luglio 2026. **Milano è l'eccezione**: `communityFeatures: true` fin
   dal lancio (settembre 2026) perché una Sentinella di Milano ha chiesto di poter
   segnalare strade — i tab Segnala/Sentinelle sono accessibili dalla UI PWA per
-  questa città, mentre restano disabilitati per Napoli/Bologna. Non esiste ancora
+  questa città. **Da dicembre 2026 anche Napoli e Bologna** hanno `communityFeatures: true`
+  (Segnala + Sentinelle attivi; resta false solo "Tutte le città"). Il form Segnala invia ora un campo
+  nascosto `citta` (label della città scelta: nomi come "Via Roma" esistono ovunque) e la mappa di
+  Segnala si centra sulla città selezionata (prima era fissa su Roma, anche per Milano). Non esiste ancora
   `cities/milano/segnalazioni_milano.csv` né uno script di riconciliazione — si
   creano, come per Napoli, al primo lotto di segnalazioni reali da processare.
 - **Aggiungere una città al selettore PWA**: dopo aver girato `build_city.py`,
   aggiungere una entry a `CITIES` in `index.html` (tilesBase, tilePrefix,
-  zoneLabel, hasZoneStats: false, communityFeatures: false) e un `<option>`
+  zoneLabel, hasZoneStats: false, communityFeatures: true se si vogliono Segnala/Sentinelle) e un `<option>`
   nel `#city-select`.
 - **Anteprima standalone**: `cities/<slug>/preview.html`, pagina Leaflet
   indipendente, utile per guardare i dati prima di collegarli alla PWA.
