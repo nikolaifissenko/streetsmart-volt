@@ -24,7 +24,7 @@ Stanotte abbiamo aggiunto la funzione che ci chiedevate di più:
 🏷️ Ogni strada ti dice se è verificata da segnalazioni reali o classificata in automatico
 📍 Segnala ora funziona in tutte le città: Roma, Milano, Napoli, Bologna
 
-Esempio vero: da Termini a Viale Europa. Il più veloce: 37 minuti. L'equilibrato: 43. Il più sicuro: 59. Bastano sei minuti in più per stare su strade più tranquille.
+Esempio vero: da Termini a Viale Europa. Il più veloce: 38 minuti, ma solo il 26% su strade sicure. L'equilibrato: 43 minuti, 70% su strade sicure. Il più sicuro: 59 minuti, 88%. Cinque minuti in più per pedalare quasi sempre tranquillo.
 
 Gratis, nessuna registrazione. Link in bio.
 
@@ -45,7 +45,7 @@ Abbiamo rilasciato il routing sicuro A→B, costruito direttamente sul nostro la
 - Export del percorso su Google Maps con punti di passaggio, per usarlo con la navigazione esistente
 - Per ogni strada, la provenienza del dato: verificata da segnalazioni sul campo, aggiornata a mano o classificata in automatico da OSM
 
-Un esempio su Roma, Termini → Viale Europa: 37 minuti sul percorso più rapido, 43 sul profilo equilibrato, 59 sul più sicuro. È esattamente il compromesso che un operatore di micromobilità o un'app di navigazione può offrire ai propri utenti.
+Un esempio su Roma, Termini → Viale Europa: 38 minuti sul percorso più rapido (26% della distanza su strade sicure), 43 sul profilo equilibrato (70%), 59 sul più sicuro (88%). È esattamente il compromesso che un operatore di micromobilità o un'app di navigazione può offrire ai propri utenti.
 
 Abbiamo anche fatto pulizia nel dataset: municipi riassegnati sui confini ufficiali, geometrie ripulite dagli omonimi fuori comune, nuove ciclabili aggiunte.
 
@@ -98,4 +98,11 @@ leggibile: se serve la UI vera, sovrapporre dopo uno screenshot reale della PWA.
 
 Variante consigliata: sostituire lo schermo della slide 2 con lo screenshot reale del bottone
 "🚲 Portami lì in sicurezza" e la slide 3 con lo screenshot delle tre opzioni (dato vero: Termini →
-Viale Europa 59/43/37 min).
+Viale Europa 59/43/38 min, 88/70/26% su strade sicure).
+
+## Screenshot reali (17 dic 2026)
+
+`1-bottone.png` (mappa Termini, bottone "Portami lì in sicurezza") e `2-opzioni.png` (Termini →
+Viale Europa, tre opzioni). Playwright, iPhone 13 emulato, locale it-IT, GPS simulato a Termini,
+service worker bloccato. Nota tecnica: `page.evaluate(() => mapInstance.setView(...))` va scritto
+con corpo `{ ...; }` — restituire l'oggetto mappa fa crashare il contesto ("context destroyed").
