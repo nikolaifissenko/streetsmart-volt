@@ -1,0 +1,16 @@
+data,ora,zona,strada,classificazione,note
+2026-09-15,00:33,Brera,Via Filippo Turati,rosso,
+2026-11-10,17:56,Navigli,Alzaia Naviglio Pavese,blu,
+2026-11-10,17:57,Municipio 6,Alzaia Naviglio Pavese,blu,
+2026-11-10,17:58,Municipio 6,Alzaia Naviglio Pavese,verde,
+2026-11-10,17:58,Municipio 5,Alzaia Naviglio Pavese,verde,
+2026-11-10,17:59,Municipio 5,Alzaia Naviglio Pavese,verde,
+2026-11-10,18:01,Municipio 8,Piazza Gino Valle,blu,
+2026-11-10,18:03,Municipio 8,Corso Sempione,nero,Divieto di transito per bici nella carreggiata centrale di corso sempione.
+2026-11-10,18:06,Municipio 9,Viale Luigi Bodio,verde,"Nuova ciclabile. Tratto dall'incrocio con via lancetti/jenner fino a sopra la ferrovia, in entrambi i sensi."
+2026-11-10,18:09,Municipio 2,Via Palmanova,verde,Solo un controviale di via palmanova c'è la ciclabile. Il centro della strada è vietato per le bici (rimane nero)
+2026-11-10,18:10,Municipio 3,Via Palmanova,giallo,L'altro controviale non ha la ciclabile ma si può cmq percorrere.
+2026-11-10,18:12,Municipio 8,Via Paolo Sarpi,blu,"È zona pedonale, senza ciclabile. Sconsigliato il passaggio, c'è troppa gente che passeggia."
+2026-11-10,18:13,Municipio 8,Piazzale Cimitero Monumentale,blu,La parte interna del piazzale è pedonale
+2026-11-10,18:15,Municipio 8,Piazzale Cimitero Monumentale,verde,Ciclabile posizionata fra la parte interna pedonale e la strada. Ciclabile solo da questo lato del piazzale
+2026-11-10,18:17,Municipio 9,Via Fratelli Castiglioni,verde,La ciclabile c'è solo in questo tratto della via. Ma è molto utile per non fare il tunnel trafficato

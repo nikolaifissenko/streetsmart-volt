@@ -140,7 +140,7 @@ SS-ROM-0138,Via Nomentana (tratto con ciclabile),Montesacro,verde,1,ciclabile pr
 SS-ROM-0139,Via Nomentana (tratto senza ciclabile),Tufello/Val Melaina,rosso,4,arteria trafficata tratto senza ciclabile,no,4,no,1,III,
 SS-ROM-0140,Via Salaria (tratto Mun III),Fidene,rosso,4,arteria radiale trafficata nessuna ciclabile,no,4,no,3,III,2026-06-16
 SS-ROM-0141,Via dei Prati Fiscali,Tufello,verde,1,pista ciclabile presente | Confermato verde da 2 segnalazioni reali (ultima: 2026-06-16).,si,2,no,6,III,2026-06-16
-SS-ROM-0142,Via Ugo Ojetti,Montesacro,rosso,4,2 corsie trafficata nessuna ciclabile,no,2,no,2,III,
+SS-ROM-0142,Via Ugo Ojetti,Montesacro,verde,1,"Ricolorato da rosso a verde: Ciclabile presente in ambo le direzioni (3 segnalazioni reali, set-dic 2026)",si,2,no,5,III,2026-12-07
 SS-ROM-0143,Via Val Melaina,Val Melaina,rosso,4,arteria trafficata nessuna ciclabile,no,4,no,1,III,
 SS-ROM-0144,Via Capraia,Tufello,giallo,3,strada residenziale traffico contenuto,no,2,no,1,III,
 SS-ROM-0145,Via Grotte di Gregna,Val Melaina,giallo,3,strada residenziale senso unico,no,1,si,1,III,
@@ -373,7 +373,7 @@ SS-ROM-0371,Via di Porta Maggiore,Esquilino,rosso,4,arteria trafficata nessuna c
 SS-ROM-0372,Piazza Vittorio Emanuele II,Esquilino,rosso,4,piazza trafficata caotica,no,0,no,1,I,
 SS-ROM-0373,Piazza Sidney Sonnino,Trastevere,rosso,4,piazza trafficata nessuna ciclabile,no,0,no,1,I,
 SS-ROM-0374,Via del Foro Italico,Parioli,nero,5,multicarreggiata ad alta velocita pericolosissima,no,6,no,1,II,
-SS-ROM-0375,Viale della Moschea,Parioli,rosso,4,arteria trafficata nessuna ciclabile | Confermato rosso da 1 segnalazione reale (ultima: 2026-06-16).,no,4,no,3,II,2026-06-16
+SS-ROM-0375,Viale della Moschea,Parioli,rosso,4,Arteria trafficata; lungo la via c'è la ciclabile protetta della Dorsale Aniene (segnalata il 25 nov 2026). Colore invariato: 3 segnalazioni precedenti la indicano trafficata | Confermato rosso da 1 segnalazione reale (ultima: 2026-06-16).,si,4,no,4,II,2026-11-25
 SS-ROM-0376,Via Guidubaldo del Monte,Pinciano,verde,1,traffico locale scarso,no,1,no,1,II,
 SS-ROM-0377,Via Luigi Settembrini,Municipio Roma I,rosso,4,arteria trafficata nessuna ciclabile,no,4,no,1,I,
 SS-ROM-0378,Viale Angelico,Prati,verde,1,pista ciclabile presente | Confermato verde da 1 segnalazione reale (ultima: 2026-06-16).,si,0,no,4,I,2026-06-16
@@ -551,9 +551,9 @@ SS-ROM-0549,Via dei Sabelli,Municipio Roma II,giallo,3,strada urbana tranquilla 
 SS-ROM-0550,Via dei Sardi,Municipio Roma II,giallo,3,strada urbana tranquilla senza ciclabile | Confermato giallo da 1 segnalazione reale (ultima: 2026-06-18).,no,2,no,2,II,2026-06-18
 SS-ROM-0551,Via degli Ausoni,Municipio Roma II,giallo,3,strada urbana tranquilla senza ciclabile | Confermato giallo da 1 segnalazione reale (ultima: 2026-06-18).,no,2,no,2,II,2026-06-18
 SS-ROM-0552,Via dei Corsi,Municipio Roma II,giallo,3,strada urbana tranquilla senza ciclabile | Confermato giallo da 1 segnalazione reale (ultima: 2026-06-18).,no,2,no,2,II,2026-06-18
-SS-ROM-0553,Via dei Ramni,Municipio Roma II,giallo,3,strada urbana tranquilla senza ciclabile | Confermato giallo da 1 segnalazione reale (ultima: 2026-06-18).,no,2,no,2,II,2026-06-18
+SS-ROM-0553,Via dei Ramni,Municipio Roma II,giallo,3,Strada urbana tranquilla senza ciclabile. Una segnalazione (27 ott 2026) la indica rossa; colore invariato: 2 segnalazioni precedenti giallo | Confermato giallo da 1 segnalazione reale (ultima: 2026-06-18).,no,2,no,3,II,2026-10-27
 SS-ROM-0554,Via dei Taurini,Municipio Roma II,giallo,3,strada urbana tranquilla senza ciclabile | Confermato giallo da 1 segnalazione reale (ultima: 2026-06-18).,no,2,no,2,II,2026-06-18
-SS-ROM-0555,Via dei Marrucini,Municipio Roma II,rosso,4,strada trafficata senza ciclabile | Confermato rosso da 1 segnalazione reale (ultima: 2026-06-18).,no,2,no,2,II,2026-06-18
+SS-ROM-0555,Via dei Marrucini,Municipio Roma II,rosso,4,Strada trafficata senza ciclabile. Una segnalazione (4 nov 2026) la indica gialla; colore invariato: 2 segnalazioni precedenti rosso | Confermato rosso da 1 segnalazione reale (ultima: 2026-06-18).,no,2,no,3,II,2026-11-04
 SS-ROM-0556,Viale Piero Gobetti,Municipio Roma II,rosso,4,strada trafficata senza ciclabile | Confermato rosso da 1 segnalazione reale (ultima: 2026-06-18).,no,2,no,2,II,2026-06-18
 SS-ROM-0557,Via Pavia,Nomentano,giallo,3,strada urbana tranquilla senza ciclabile | Confermato giallo da 1 segnalazione reale (ultima: 2026-06-18).,no,2,no,2,II,2026-06-18
 SS-ROM-0558,Via Treviso,Nomentano,giallo,3,strada urbana tranquilla senza ciclabile | Confermato giallo da 1 segnalazione reale (ultima: 2026-06-18).,no,2,no,2,II,2026-06-18
@@ -10192,7 +10192,7 @@ SS-ROM-10705,Via Pietro Ferrigni,Municipio Roma IV,giallo,3,strada urbana senza 
 SS-ROM-10706,Via Pietro Foglio,Municipio Roma X,giallo,3,strada urbana senza ciclabile,no,2,no,0,X,2026-06-27
 SS-ROM-10707,Via Pietro Fragiacomo,Municipio Roma X,giallo,3,strada urbana senza ciclabile,no,2,no,0,X,2026-06-27
 SS-ROM-10708,Via Pietro Fraticelli,Municipio Roma X,giallo,3,strada urbana senza ciclabile,no,2,no,0,X,2026-06-27
-SS-ROM-10709,Via Pietro Frattini,Municipio Roma XI,giallo,3,strada urbana senza ciclabile (1 corsie),no,1,si,0,XI,2026-06-27
+SS-ROM-10709,Via Pietro Frattini,Municipio Roma XI,verde,1,"Ricolorato da giallo a verde: Pista ciclabile lungo quasi tutta la via (segnalazione reale, 23 set 2026)",si,1,si,1,XI,2026-09-23
 SS-ROM-10710,Via Pietro Fumaroli,Municipio Roma V,giallo,3,strada urbana senza ciclabile (2 corsie),no,2,si,0,V,2026-06-27
 SS-ROM-10711,Via Pietro Gasparri,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile (2 corsie),no,2,no,0,XIV,2026-06-27
 SS-ROM-10712,Via Pietro Gentili,Municipio Roma XV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XV,2026-06-27
@@ -13399,7 +13399,7 @@ SS-ROM-13977,Via del Fosso di Dragoncello,Municipio Roma X,giallo,3,strada urban
 SS-ROM-13978,Via del Fosso di Fioranello,Municipio Roma VIII,giallo,3,strada urbana senza ciclabile,no,2,no,0,VIII,2026-06-27
 SS-ROM-13979,Via del Fosso di Fiorano,Municipio Roma IX,giallo,3,strada urbana senza ciclabile (2 corsie),no,2,no,0,IX,2026-06-27
 SS-ROM-13980,Via del Fosso di Fontana Candida,Municipio Roma VI,giallo,3,strada urbana senza ciclabile,no,2,no,0,VI,2026-06-27
-SS-ROM-13981,Via del Fosso di Gregna,Municipio Roma VII,blu,2,accesso limitato (ZTL),no,2,no,0,VII,2026-06-27
+SS-ROM-13981,Via del Fosso di Gregna,Municipio Roma VII,giallo,3,"Ricolorato da blu a giallo: Strada urbana senza ciclabile: non ci sono ZTL né aree pedonali (segnalazione reale, 18 ott 2026)",no,2,no,1,VII,2026-10-18
 SS-ROM-13982,Via del Fosso di Macchia Grande,Municipio Roma XII,giallo,3,strada urbana senza ciclabile,no,2,no,0,XII,2026-06-27
 SS-ROM-13983,Via del Fosso di Monte Oliviero,Municipio Roma XV,giallo,3,strada urbana senza ciclabile (2 corsie),no,2,no,0,XV,2026-06-27
 SS-ROM-13984,Via del Fosso di Papa Leone,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
@@ -14729,7 +14729,7 @@ SS-ROM-15344,Viale Marta della Vedova,Municipio Roma XII,blu,2,zona pedonale / l
 SS-ROM-15345,Viale Marx,Municipio Roma IV,giallo,3,strada urbana senza ciclabile,no,2,si,0,IV,2026-06-27
 SS-ROM-15346,Viale Maurizio Barendson,Municipio Roma XV,giallo,3,strada urbana senza ciclabile (2 corsie),no,2,no,0,XV,2026-06-27
 SS-ROM-15347,Viale Mediterraneo,Municipio Roma X,verde,1,strada urbana senza ciclabile | Ricolorato da giallo a verde: ciclabile mappata su OpenStreetMap (dic 2026),si,2,no,0,X,2026-06-27
-SS-ROM-15348,Viale Metronio,Municipio Roma VII,verde,1,ciclabile presente (da OpenStreetMap),si,1,si,0,VII,2026-06-27
+SS-ROM-15348,Viale Metronio,Municipio Roma VII,verde,1,ciclabile presente (da OpenStreetMap) | Confermato verde da 1 segnalazione reale (ultima: 2026-09-02),si,1,si,1,VII,2026-09-02
 SS-ROM-15349,Viale Miriam Mafai,Municipio Roma XII,blu,2,zona pedonale / living street,no,1,no,0,XII,2026-06-27
 SS-ROM-15350,Viale Molière,Municipio Roma VIII,giallo,3,strada urbana senza ciclabile (1 corsie),no,1,si,0,VIII,2026-06-27
 SS-ROM-15351,Viale Monte Oliviero,Municipio Roma XV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XV,2026-06-27
@@ -15144,3 +15144,4 @@ SS-ROM-15787,via casale ghella,Municipio Roma XV,giallo,3,strada urbana senza ci
 SS-ROM-15789,via di Monteverde,Municipio Roma XII,giallo,3,strada urbana senza ciclabile (1 corsie),no,1,si,0,XII,2026-06-27
 SS-ROM-15790,Via Grottaperfetta,Ardeatino,verde,1,"Su parte c'è la ciclabile. Nota utente: quartiere segnalato come ""Ardeatino"", non Ostia/Ostiense.",si,,,1,VIII,2026-07-21
 SS-ROM-15791,Via Aurelia,Aurelio,nero,5,"Strada molto dissestata che costringe a stare distante dal marciapiede, con auto e camion che corrono per sopravanzare le altre prima della strettoia e del semaforo. | Nota utente (tratto diverso, corsia laterale): ""Corsia laterale con traffico limitato e lento""",no,,,2,XIII,2026-07-20
+SS-ROM-15792,Via Casilina,Centocelle,rosso,4,"Tratto Centocelle: 3 corsie, pochi semafori, le macchine corrono (segnalazione reale, 23 set 2026)",no,3,no,1,V,2026-09-23
