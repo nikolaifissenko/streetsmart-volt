@@ -121,7 +121,10 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   strade sicure" + "evita il P% di strade pericolose rispetto alla più corta". Tutto client-side,
   nessun servizio esterno: grafo dalle geometrie caricate (~358k nodi a Roma, <0,5 s), Dijkstra
   con costo = metri × peso colore (verde 1, blu 1,2, giallo 1,6, rosso 3,5, nero 8;
-  `ROUTE_WEIGHT`). Attenzione: il tocco su un suggerimento non deve propagarsi alla mappa
+  `ROUTE_WEIGHT`). **Tre opzioni** (`ROUTE_MODES`, richiesta: il più sicuro era "troppo lungo"):
+  Più sicuro (penalità colore piena), Equilibrato (30% della penalità, default), Più veloce (solo
+  metri); costo = metri × (1 + α·(peso−1)). Opzioni quasi uguali (±3% lunghezza) vengono nascoste;
+  l'ultima scelta resta in `localStorage.ssRouteMode`. Es. Termini→Viale Europa: 59/43/37 min. Attenzione: il tocco su un suggerimento non deve propagarsi alla mappa
   (`disableClickPropagation` + `routeIgnoreUntil`), altrimenti resetta il percorso. Limiti: solo
   strade del dataset, sensi unici e svolte ignorati. **Export Google Maps** (`gmapsLink()`): risultato ridotto all'osso
   (tempo/km, "% su strade sicure", UN bottone blu "Vai con Google Maps", link "Condividi" = share
@@ -139,7 +142,7 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   Segnala/Sentinelle per città senza quelle feature (vedi sezione Altre città)
 - **Brand**: palette travertino (#EDE8DF), font EB Garamond + Inter
 - **Colori mappa**: nero=#1a1a1a, rosso=#e53935, giallo=#e6940a, blu=#1976D2, verde=#27AE60
-- **PWA**: manifest.json + sw.js (cache `streetsmart-v28`, bump ad ogni cambio
+- **PWA**: manifest.json + sw.js (cache `streetsmart-v29`, bump ad ogni cambio
   significativo di struttura file, altrimenti utenti che tornano sul sito
   vedono asset/tile vecchi), dark mode automatico
 - **Caricamento tile**: ogni tile fetcha con retry (3 tentativi). Se un tile fallisce
