@@ -106,3 +106,12 @@ Viale Europa 59/43/38 min, 88/70/26% su strade sicure).
 Viale Europa, tre opzioni). Playwright, iPhone 13 emulato, locale it-IT, GPS simulato a Termini,
 service worker bloccato. Nota tecnica: `page.evaluate(() => mapInstance.setView(...))` va scritto
 con corpo `{ ...; }` — restituire l'oggetto mappa fa crashare il contesto ("context destroyed").
+
+## Prompt Gemini pronti da incollare (v2, con screenshot reali)
+
+Ordine carousel: 1 Gemini · 2 Gemini + `1-bottone.png` sullo schermo · 3 Gemini + `2-opzioni.png`
+sullo schermo · 4 Gemini · 5 Gemini. Le slide 2 e 3 hanno lo schermo verde pieno (#00FF00), da
+sostituire con lo screenshot (Canva: rimuovi sfondo o metti lo screenshot sopra lo schermo).
+Prompt completi in chat del 17 dic 2026, stessi testi qui sotto in forma breve:
+1 "Dove vai in bici oggi?" · 2 "Scrivi dove vuoi andare." · 3 "Scegli quanto rischiare." ·
+4 "Poi pedali con Google Maps." · 5 "Arrivi tranquilla." + "GRATIS · LINK IN BIO".
