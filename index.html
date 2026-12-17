@@ -134,6 +134,7 @@
     @keyframes spin { to { transform: rotate(360deg); } }
     .map-loader span { font-size: 12px; color: #7A6F65; font-weight: 500; letter-spacing: 0.06em; }
 
+    .btn-go-popup { display: block; width: 100%; margin-top: 10px; padding: 10px 0; background: #27AE60; color: #fff; border: none; border-radius: 10px; font-family: 'Inter', sans-serif; font-size: 0.86rem; font-weight: 700; cursor: pointer; }
     .btn-share-popup {
       display: inline-flex; align-items: center; gap: 5px;
       margin-top: 8px; padding: 6px 12px; background: #EDE8DF; border: 1.5px solid #DDD6CA;
@@ -282,11 +283,11 @@
     }
     .btn-segnala-popup {
       display: block; width: 100%; margin-top: 10px; padding: 8px 0;
-      background: #C0392B; color: #fff; border: none; border-radius: 8px;
+      background: #EDE8DF; color: #3A3530; border: 1.5px solid #DDD6CA; border-radius: 8px;
       font-family: 'Inter', sans-serif; font-size: 0.78rem; font-weight: 600;
       cursor: pointer; letter-spacing: 0.02em;
     }
-    .btn-segnala-popup:active { background: #A93226; }
+    .btn-segnala-popup:active { background: #DDD6CA; }
     .btn-geolocate {
       position: absolute; top: 10px; right: 10px; z-index: 1000;
       width: 36px; height: 36px; border-radius: 50%;
@@ -310,7 +311,7 @@
     }
     .map-legend i { display: inline-block; width: 14px; height: 4px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
     @media (prefers-color-scheme: dark) { .map-legend { background: rgba(30,27,24,0.92); border-color: #3A332C; color: #E8E0D4; } }
-    body:has(.nearby-alert) .btn-route-big { bottom: 80px; }
+    body:has(.leaflet-popup) .btn-route-big { display: none; }
     body:has(#route-panel:not([style*="none"])) .nearby-alert { display: none; }
     .btn-route-big:active { transform: translateX(-50%) scale(0.97); }
     .route-input { width: 100%; margin-top: 8px; padding: 13px 14px; font-size: 1rem; border-radius: 10px; border: 2px solid #CFC5B8; background: #fff; color: #2E2820; font-family: 'Inter', sans-serif; }
@@ -329,6 +330,8 @@
     .route-head { display: flex; justify-content: space-between; align-items: center; }
     .route-title { font-family: 'EB Garamond', serif; font-size: 1.15rem; font-weight: 600; }
     .route-close { background: none; border: none; font-size: 1.4rem; line-height: 1; cursor: pointer; color: #7A6F65; }
+    .route-from { font-size: 0.82rem; margin: 2px 0 8px; color: #5A5048; }
+    .route-from button { background: none; border: none; color: #1A73E8; font-weight: 600; text-decoration: underline; cursor: pointer; font-size: 0.82rem; padding: 0 2px; }
     .route-msg { font-size: 0.8rem; color: #5A5048; margin-top: 4px; }
     .route-result { font-size: 0.78rem; margin-top: 6px; }
     .route-result:empty { display: none; }
@@ -630,7 +633,7 @@
       .muni-name { color: #D5CBBF; }
       .muni-bar-wrap { background: #3A3530; }
       .btn-share-popup { background: #1a1714; border-color: #3A3530; color: #D5CBBF; }
-      .btn-segnala-popup { background: #C0392B; }
+      .btn-segnala-popup { background: #2E2820; color: #E8E0D4; border-color: #4A4038; }
       #view-sentinelle { background: #1a1714; }
       .btn-geolocate { background: #252119; border-color: #3A3530; }
       .btn-geolocate svg { stroke: #D5CBBF; }
@@ -750,6 +753,7 @@
     <div class="route-panel" id="route-panel" style="display:none;">
       <div class="route-head"><span class="route-title" data-i18n="route.title">Dove vuoi andare?</span><button class="route-close" onclick="toggleRouteMode(false)" aria-label="Chiudi">&times;</button></div>
       <div id="route-ask">
+        <div class="route-from" id="route-from" style="display:none"></div>
         <input type="text" class="route-input" id="route-input" autocomplete="off" data-i18n-placeholder="route.inputPh" placeholder="Scrivi una via, es. Via Nazionale">
         <div class="route-sugg" id="route-sugg"></div>
         <div class="route-msg" id="route-msg"></div>
@@ -970,14 +974,14 @@ const I18N = {
     'map.noZonesLoaded': 'Nessuna zona caricata (rete assente o instabile)',
     'map.yourLocation': 'La tua posizione',
     'route.bigButton': 'Portami lì in sicurezza', 'route.title': 'Dove vuoi andare?', 'route.inputPh': 'Indirizzo o luogo, es. Colosseo',
-    'route.locating': 'Cerco dove sei…', 'route.startOk': 'Partenza: la tua posizione. Ora scrivi dove vuoi andare, o tocca la mappa.', 'route.tapStart': 'Non trovo la tua posizione: tocca sulla mappa il punto da cui parti.',
+    'route.locating': 'Cerco dove sei…', 'route.tapStart': 'Non trovo la tua posizione: scrivi da dove parti o tocca la mappa.', 'route.askStart': 'Scrivi da dove parti o tocca la mappa.', 'route.titleStart': 'Da dove parti?', 'route.inputPhStart': 'Indirizzo o luogo di partenza', 'route.from': 'Da', 'route.change': 'cambia', 'route.myPos': 'la tua posizione', 'route.mapPoint': 'punto sulla mappa',
     'route.needStart': 'Prima tocca sulla mappa il punto da cui parti.', 'route.you': 'Tu', 'route.arrive': 'Arrivo', 'route.searching': 'Cerco…', 'route.station': 'Stazione', 'route.noMatch': 'Non trovato. Prova a scriverlo diversamente o tocca la mappa.',
     'route.computing': 'Cerco la strada più sicura…', 'route.noRoute': 'Non trovo una strada fino a lì. Prova un punto vicino.', 'route.tooFar': 'Tocca più vicino a una strada.',
     'route.resultTitle': 'Scegli il percorso', 'route.mode.safe': 'Più sicuro', 'route.mode.bal': 'Equilibrato', 'route.mode.fast': 'Più veloce', 'route.safeShort': 'sicure', 'route.safePct': '{p}% su strade sicure', 'route.avoided': 'Evita il {p}% di strade pericolose rispetto alla più corta ({m} m in più).',
     'route.gmaps': 'Vai con Google Maps', 'route.share': 'Condividi', 'route.gmapsLegs': 'Naviga con Google Maps in {n} tappe', 'route.leg': 'Tappa {n}', 'route.copy': 'Copia link', 'route.copied': 'Copiato ✓',
     'route.new': 'Nuovo percorso', 'route.close': 'Chiudi', 'route.note': 'Segui sempre i cartelli: la mappa non conosce sensi unici e divieti di svolta.',
     'popup.lanes': 'Corsie', 'popup.oneWay': 'Senso unico', 'popup.bikeLane': 'Ciclabile', 'popup.reports': 'Testimonianze',
-    'popup.report': 'Segnala', 'popup.share': 'Condividi',
+    'popup.report': 'Segnala', 'popup.share': 'Condividi', 'popup.goHere': 'Portami qui',
     'popup.verified': 'Verificata da {n} segnalazioni reali', 'popup.verified1': 'Verificata da 1 segnalazione reale', 'popup.auto': 'Classificazione automatica (OSM), non ancora verificata', 'popup.manual': 'Aggiornata a mano da StreetSmart', 'popup.history': 'Storico', 'popup.otherSections': 'Altri tratti segnalati con valutazione diversa', 'meta.updated': 'Dati aggiornati al {d}',
     'nearby.text': '<strong>{danger}</strong> pericolose e <strong>{safe}</strong> sicure nel raggio di 1 km',
     'search.result': 'risultato', 'search.results': 'risultati',
@@ -1049,14 +1053,14 @@ const I18N = {
     'map.noZonesLoaded': 'No zones loaded (no or unstable connection)',
     'map.yourLocation': 'Your location',
     'route.bigButton': 'Take me there safely', 'route.title': 'Where do you want to go?', 'route.inputPh': 'Address or place, e.g. Colosseum',
-    'route.locating': 'Finding where you are…', 'route.startOk': 'Start: your location. Now type where you want to go, or tap the map.', 'route.tapStart': "Can't find your location: tap on the map where you start.",
+    'route.locating': 'Finding where you are…', 'route.tapStart': "Can't find your location: type where you start or tap the map.", 'route.askStart': 'Type where you start or tap the map.', 'route.titleStart': 'Where do you start?', 'route.inputPhStart': 'Starting address or place', 'route.from': 'From', 'route.change': 'change', 'route.myPos': 'your location', 'route.mapPoint': 'point on the map',
     'route.needStart': 'First tap on the map where you start.', 'route.you': 'You', 'route.arrive': 'Arrival', 'route.searching': 'Searching…', 'route.station': 'Station', 'route.noMatch': 'Not found. Try writing it differently or tap the map.',
     'route.computing': 'Finding the safest way…', 'route.noRoute': "Can't find a way there. Try a nearby point.", 'route.tooFar': 'Tap closer to a street.',
     'route.resultTitle': 'Choose your route', 'route.mode.safe': 'Safest', 'route.mode.bal': 'Balanced', 'route.mode.fast': 'Fastest', 'route.safeShort': 'safe', 'route.safePct': '{p}% on safe streets', 'route.avoided': 'Avoids {p}% of dangerous streets compared with the shortest ({m} m longer).',
     'route.gmaps': 'Go with Google Maps', 'route.share': 'Share', 'route.gmapsLegs': 'Navigate with Google Maps in {n} legs', 'route.leg': 'Leg {n}', 'route.copy': 'Copy link', 'route.copied': 'Copied ✓',
     'route.new': 'New route', 'route.close': 'Close', 'route.note': 'Always follow road signs: the map does not know one-way streets or turn bans.',
     'popup.lanes': 'Lanes', 'popup.oneWay': 'One-way', 'popup.bikeLane': 'Bike lane', 'popup.reports': 'Reports',
-    'popup.report': 'Report', 'popup.share': 'Share',
+    'popup.report': 'Report', 'popup.share': 'Share', 'popup.goHere': 'Take me here',
     'popup.verified': 'Verified by {n} real reports', 'popup.verified1': 'Verified by 1 real report', 'popup.auto': 'Automatic classification (OSM), not yet verified', 'popup.manual': 'Manually updated by StreetSmart', 'popup.history': 'History', 'popup.otherSections': 'Other reported sections with a different rating', 'meta.updated': 'Data updated {d}',
     'nearby.text': '<strong>{danger}</strong> dangerous and <strong>{safe}</strong> safe within 1 km',
     'search.result': 'result', 'search.results': 'results',
@@ -1231,21 +1235,14 @@ function makePopup(p) {
   return `
     <div class="popup-tag" style="background:${c.stroke}22;color:${c.stroke};border:1.5px solid ${c.stroke}55">
       <span style="width:8px;height:8px;border-radius:50%;background:${c.stroke};display:inline-block"></span>
-      ${(p.classificazione||'').toUpperCase()} &middot; score ${p.score}/5
+      ${t('color.' + p.classificazione + '.desc')}
     </div>
     <div class="popup-name">${p.nome}</div>
     ${whereLine?`<div class="popup-where">${whereLine}</div>`:''}
     ${verifiedBadge(p)}
-    <div class="popup-grid">
-      <span class="popup-key">${t('popup.lanes')}</span><span class="popup-val">${p.n_corsie??'&mdash;'}</span>
-      <span class="popup-key">${t('popup.oneWay')}</span><span class="popup-val">${p.senso_unico||'&mdash;'}</span>
-      <span class="popup-key">${t('popup.bikeLane')}</span><span class="popup-val">${p.ciclabile||'&mdash;'}</span>
-      <span class="popup-key">${t('popup.reports')}</span><span class="popup-val">${p.n_testimonianze??'&mdash;'}</span>
-    </div>
     ${p.note?`<div class="popup-note">${p.note}</div>`:''}
     ${altriTratti(p)}
-    ${p.storico?`<div class="popup-history">${t('popup.history')}: ${p.storico.split(' | ').map(h => h.replace(/^(Ricolorato da \S+ a \S+): .*/, '$1')).join(' · ')}</div>`:''}
-    <div class="popup-id">${p.id}</div>
+    <button class="btn-go-popup" onclick="routeToId('${p.id}')">&#128690; ${t('popup.goHere')}</button>
     <div style="display:flex;gap:8px;margin-top:8px;">
       ${segnalaBtn}
       <button class="btn-share-popup" onclick="shareStreet('${(p.nome||'').replace(/'/g,"\\'")}')">
@@ -1520,7 +1517,6 @@ function geolocateUser() {
     userLocationMarker = L.circleMarker(latlng, {
       radius: 8, color: '#4285F4', weight: 2, fillColor: '#4285F4', fillOpacity: 0.5,
     }).addTo(mapInstance).bindPopup(t('map.yourLocation')).openPopup();
-    showNearbyAlert(pos.coords.latitude, pos.coords.longitude);
   }, () => showToast(t('toast.geoFailed')));
 }
 
@@ -1535,7 +1531,6 @@ function geolocateOnLoad() {
       userLocationMarker = L.circleMarker(latlng, {
         radius: 8, color: '#4285F4', weight: 2, fillColor: '#4285F4', fillOpacity: 0.5,
       }).addTo(mapInstance).bindPopup(t('map.yourLocation'));
-      showNearbyAlert(pos.coords.latitude, pos.coords.longitude);
     };
     // fitBounds() from the just-finished city load may still have an animated
     // pan/zoom in flight; let it settle before snapping to the user's location,
@@ -1734,10 +1729,11 @@ function toggleRouteMode(force) {
   document.getElementById('route-panel').style.display = routeMode ? '' : 'none';
   document.getElementById('btn-route').style.display = routeMode ? 'none' : '';
   if (routeMode) { mapInstance.closePopup(); resetRoute(); }
-  else clearRouteLayers();
+  else { clearRouteLayers(); routePendingDest = null; }
 }
 
 function clearRouteLayers() {
+  routeDestPoint = null;
   if (routeLayer) { mapInstance.removeLayer(routeLayer); routeLayer = null; }
   routeStart = routeEnd = null;
 }
@@ -1749,22 +1745,47 @@ function routeDot(nid, color, label) {
     .bindTooltip(label, { permanent: true, direction: 'top', offset: [0, -10] }).addTo(routeLayer);
 }
 
-// Partenza = posizione GPS in automatico; se non c'è, si tocca la mappa
+// Partenza = posizione GPS in automatico; se non c'è (o la si vuole cambiare) si scrive o si tocca la mappa
+function routeAskState() {
+  const hasStart = routeStart !== null;
+  document.querySelector('#route-panel .route-title').textContent = t(hasStart ? 'route.title' : 'route.titleStart');
+  const inp = document.getElementById('route-input');
+  inp.placeholder = t(hasStart ? 'route.inputPh' : 'route.inputPhStart');
+  inp.value = ''; document.getElementById('route-sugg').innerHTML = '';
+  const from = document.getElementById('route-from');
+  from.style.display = hasStart ? '' : 'none';
+  if (hasStart) from.innerHTML = `&#128205; ${t('route.from')}: <b>${routeStartLabel}</b> <button onclick="routeChangeStart()">${t('route.change')}</button>`;
+}
+let routeStartLabel = '', routePendingDest = null;
+function routeToId(id) {
+  const f = allGeoFeatures && allGeoFeatures.features.find(x => x.properties.id === id);
+  if (!f) return;
+  mapInstance.closePopup();
+  toggleRouteMode(true);
+  routePendingDest = f;
+}
+function routeSetStart(nid, label) {
+  routeStart = nid; routeStartLabel = label;
+  routeDot(nid, '#2E2820', t('route.you'));
+  routeMsg(''); routeAskState();
+  if (routePendingDest) { const f = routePendingDest; routePendingDest = null; routeToFeature(f); }
+}
+function routeChangeStart() {
+  clearRouteLayers(); routeAskState(); routeMsg('route.askStart');
+  document.getElementById('route-input').focus();
+}
 function resetRoute() {
   clearRouteLayers();
   document.getElementById('route-result').innerHTML = '';
   document.getElementById('route-ask').style.display = '';
-  document.querySelector('#route-panel .route-title').textContent = t('route.title');
-  const inp = document.getElementById('route-input');
-  inp.value = ''; document.getElementById('route-sugg').innerHTML = '';
+  routeAskState();
   routeMsg('route.locating');
   if (!navigator.geolocation || !routeEnsureGraph()) { routeMsg('route.tapStart'); return; }
   navigator.geolocation.getCurrentPosition(pos => {
     if (!routeMode || routeStart !== null) return;
     const nid = nearestNode(routeGraph, pos.coords.longitude, pos.coords.latitude);
     if (nid < 0) { routeMsg('route.tapStart'); return; }
-    routeStart = nid; routeDot(nid, '#2E2820', t('route.you'));
-    routeMsg('route.startOk');
+    routeSetStart(nid, t('route.myPos'));
   }, () => { if (routeMode && routeStart === null) routeMsg('route.tapStart'); }, { timeout: 8000 });
 }
 
@@ -1774,7 +1795,7 @@ function routeClick(latlng) {
   const nid = nearestNode(routeGraph, latlng.lng, latlng.lat);
   if (nid < 0) { routeMsg('route.tooFar'); return; }
   if (routeStart !== null && routeEnd !== null) { resetRoute(); }
-  if (routeStart === null) { routeStart = nid; routeDot(nid, '#2E2820', t('route.you')); routeMsg('route.startOk'); return; }
+  if (routeStart === null) { routeSetStart(nid, t('route.mapPoint')); return; }
   routeGo(nid);
 }
 
@@ -1795,7 +1816,9 @@ function routeCityBox() {
   return [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()].map(v => v.toFixed(4));
 }
 function routeGeocode(q) {
-  const [w, s_, e, n] = routeCityBox(), c = mapInstance.getCenter();
+  // bias results toward the start point (or the map centre): matters in "Tutte le città"
+  const [w, s_, e, n] = routeCityBox(), sc = routeStart !== null && routeGraph ? routeGraph.coords[routeStart] : null,
+    c = sc ? { lat: sc[1], lng: sc[0] } : mapInstance.getCenter();
   const photon = `https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&limit=10&lat=${c.lat.toFixed(4)}&lon=${c.lng.toFixed(4)}&bbox=${w},${s_},${e},${n}`;
   // highway hits (motorway junctions, street pieces) are dropped: streets come from our dataset, and
   // a junction named "Stazione Tiburtina" would send people to the ring road instead of the station
@@ -1814,7 +1837,8 @@ function routeGeocode(q) {
 function routeGeocodeAll(q) {
   const m = q.match(/^\s*stazione\s+(di\s+)?(.+)$/i);
   if (!m) return routeGeocode(q);
-  const city = (CITIES[currentCity] && CITIES[currentCity].label) || document.getElementById('city-select').selectedOptions[0].text;
+  if (CITIES[currentCity] && CITIES[currentCity].cities) return routeGeocode(q);
+  const city = (CITIES[currentCity] && CITIES[currentCity].label) || '';
   return Promise.allSettled([routeGeocode(city.replace(/[^\p{L} ]/gu, '').trim() + ' ' + m[2]), routeGeocode(q)])
     .then(rs => rs.filter(r => r.status === 'fulfilled').flatMap(r => r.value));
 }
@@ -1826,13 +1850,13 @@ function routeSuggest() {
   clearTimeout(routeSuggTimer);
   if (q.length < 3 || !allGeoFeatures) return;
   const words = q.split(/\s+/);
-  const seen = new Set(), hits = [];
+  const seen = new Set(), cand = [];
   for (const f of allGeoFeatures.features) {
     const n = normName(f.properties.nome);
     if (!f.geometry || seen.has(n) || !words.every(w => n.includes(w))) continue;
-    seen.add(n); hits.push(f);
-    if (hits.length >= 3) break;
+    seen.add(n); cand.push([f, (n === q ? 0 : n.startsWith(q) ? 1 : 2) * 1000 + n.length]);
   }
+  const hits = cand.sort((a, b) => a[1] - b[1]).slice(0, 3).map(c => c[0]);
   const add = (label, sub, onclick) => {
     const btn = document.createElement('button');
     btn.innerHTML = `${label}${sub ? `<small>${sub}</small>` : ''}`;
@@ -1854,7 +1878,9 @@ function routeSuggest() {
         return (n === q ? 4 : words.every(w => n.includes(w)) ? 2 : 0) + (r.station && wantStation ? 5 : 0); };
       const geo = list.filter(r => r.name && !names.has(normName(r.name)) && names.add(normName(r.name)))
         .map(r => ({ r, sc: score(r) })).sort((a, b) => b.sc - a.sc).slice(0, 5);
-      const local = hits.filter(f => !names.has(normName(f.properties.nome)));
+      const fpt = f => { const g = f.geometry, c0 = g.type === 'Point' ? g.coordinates : g.type === 'LineString' ? g.coordinates[0] : g.coordinates[0][0]; return c0; };
+      const local = hits.filter(f => !list.some(r => normName(r.name) === normName(f.properties.nome) &&
+        haversine([r.lng, r.lat], fpt(f)) < 1500));
       box.innerHTML = '';
       const addGeo = ({ r }) => add((r.station ? '&#128649; ' : '&#128205; ') + r.name,
         (r.station ? t('route.station') + (r.sub ? ' · ' : '') : '') + r.sub, () =>
@@ -1873,7 +1899,7 @@ function routeSuggest() {
 
 function routeToFeature(f, exact) {
   routeIgnoreUntil = Date.now() + 600;
-  routeDestPoint = exact || null;
+  if (routeStart !== null) routeDestPoint = exact || null;
   document.getElementById('route-sugg').innerHTML = '';
   if (!routeEnsureGraph()) return;
   const g = f.geometry;
@@ -1887,7 +1913,7 @@ function routeToFeature(f, exact) {
   document.getElementById('route-input').value = f.properties.nome;
   const nid = nearestNode(routeGraph, c[0], c[1]);
   if (nid < 0) { routeMsg('route.noRoute'); return; }
-  if (routeStart === null) { routeMsg('route.needStart'); routeEnd = null; return; }
+  if (routeStart === null) { routeSetStart(nid, f.properties.nome); return; }
   routeGo(nid);
 }
 

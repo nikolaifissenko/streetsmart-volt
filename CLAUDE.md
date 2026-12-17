@@ -142,12 +142,21 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   `color.*.desc`, usate anche nei bottoni colore di Segnala); tolto il bottone "vista completa";
   Segnala chiede solo via + colore (+ note/Instagram facoltativi) — quartiere e municipio sono campi
   nascosti compilati in automatico dal popup/mappa, mai obbligatori; Sentinelle senza "Pedali come..."
+- **Semplificazione dicembre 2026 (2° giro)**: popup strada ridotto a colore a parole ("Pericolosa"),
+  nome, zona, badge verifica, nota, altri tratti + bottone verde **"Portami qui"** (`routeToId`: apre il
+  percorso con quella strada come arrivo appena c'è la partenza) + Segnala/Condividi in grigio; tolti
+  griglia corsie/senso unico/ciclabile, storico, ID. Tolto l'avviso "X pericolose nel raggio di 1 km".
+  Partenza modificabile: riga "📍 Da: la tua posizione · cambia" → si scrive un indirizzo/luogo di
+  partenza (stessa ricerca) o si tocca la mappa; senza GPS il pannello chiede "Da dove parti?".
+  Ricerca: risultati orientati attorno alla partenza (serve in "Tutte le città"); vie del dataset
+  ordinate per nome esatto → inizia con → più corto. Tutto vale per ogni città (Roma, Napoli, Bologna,
+  Milano, Tutte), testato
 - **Selettore città**: dropdown "Roma ▾" sotto il logo (`CITIES` in index.html). Cambia
   città = ricarica tile/stats/sidebar da zero; nasconde "Per municipio" e disabilita
   Segnala/Sentinelle per città senza quelle feature (vedi sezione Altre città)
 - **Brand**: palette travertino (#EDE8DF), font EB Garamond + Inter
 - **Colori mappa**: nero=#1a1a1a, rosso=#e53935, giallo=#e6940a, blu=#1976D2, verde=#27AE60
-- **PWA**: manifest.json + sw.js (cache `streetsmart-v31`, bump ad ogni cambio
+- **PWA**: manifest.json + sw.js (cache `streetsmart-v32`, bump ad ogni cambio
   significativo di struttura file, altrimenti utenti che tornano sul sito
   vedono asset/tile vecchi), dark mode automatico
 - **Caricamento tile**: ogni tile fetcha con retry (3 tentativi). Se un tile fallisce
