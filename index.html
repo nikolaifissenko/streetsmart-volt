@@ -337,6 +337,11 @@
     .route-bar { display: flex; height: 8px; border-radius: 4px; overflow: hidden; margin: 4px 0; }
     .route-cmp { font-size: 0.74rem; color: #5A5048; margin-top: 4px; line-height: 1.4; }
     .route-note { font-size: 0.66rem; color: #A09080; margin-top: 6px; line-height: 1.35; }
+    .route-gmaps { display: block; text-align: center; margin-top: 10px; padding: 11px; border-radius: 10px; background: #1A73E8; color: #fff !important; font-weight: 700; font-size: 0.85rem; text-decoration: none; }
+    .route-gmaps-head { margin-top: 10px; font-weight: 700; font-size: 0.8rem; }
+    .route-legs { display: flex; gap: 6px; }
+    .route-legs .route-gmaps { flex: 1; margin-top: 6px; padding: 9px 4px; }
+    .route-copy { display: block; width: 100%; margin-top: 6px; padding: 8px; border-radius: 10px; border: 1.5px solid #1A73E8; background: transparent; color: #1A73E8; font-weight: 600; font-size: 0.78rem; cursor: pointer; }
     .route-actions { display: flex; gap: 8px; margin-top: 10px; }
     .route-btn { flex: 1; padding: 8px; border-radius: 8px; border: none; background: #2E2820; color: #F7F2EA; font-size: 0.74rem; font-weight: 600; cursor: pointer; font-family: 'Inter', sans-serif; }
     .route-btn.ghost { background: transparent; color: #2E2820; border: 1px solid #CFC5B8; }
@@ -959,6 +964,7 @@ const I18N = {
     'route.needStart': 'Prima tocca sulla mappa il punto da cui parti.', 'route.you': 'Tu', 'route.arrive': 'Arrivo', 'route.noMatch': 'Nessuna via trovata con questo nome.',
     'route.computing': 'Cerco la strada più sicura…', 'route.noRoute': 'Non trovo una strada fino a lì. Prova un punto vicino.', 'route.tooFar': 'Tocca più vicino a una strada.',
     'route.resultTitle': 'Ecco la strada più sicura', 'route.safePct': '{p}% su strade sicure', 'route.avoided': 'Evita il {p}% di strade pericolose rispetto alla più corta ({m} m in più).',
+    'route.gmaps': 'Naviga con Google Maps', 'route.gmapsLegs': 'Naviga con Google Maps in {n} tappe', 'route.leg': 'Tappa {n}', 'route.copy': 'Copia link', 'route.copied': 'Copiato ✓',
     'route.new': 'Nuovo percorso', 'route.close': 'Chiudi', 'route.note': 'Segui sempre i cartelli: la mappa non conosce sensi unici e divieti di svolta.',
     'popup.lanes': 'Corsie', 'popup.oneWay': 'Senso unico', 'popup.bikeLane': 'Ciclabile', 'popup.reports': 'Testimonianze',
     'popup.report': 'Segnala', 'popup.share': 'Condividi',
@@ -1037,6 +1043,7 @@ const I18N = {
     'route.needStart': 'First tap on the map where you start.', 'route.you': 'You', 'route.arrive': 'Arrival', 'route.noMatch': 'No street found with this name.',
     'route.computing': 'Finding the safest way…', 'route.noRoute': "Can't find a way there. Try a nearby point.", 'route.tooFar': 'Tap closer to a street.',
     'route.resultTitle': 'Here is the safest way', 'route.safePct': '{p}% on safe streets', 'route.avoided': 'Avoids {p}% of dangerous streets compared with the shortest ({m} m longer).',
+    'route.gmaps': 'Navigate with Google Maps', 'route.gmapsLegs': 'Navigate with Google Maps in {n} legs', 'route.leg': 'Leg {n}', 'route.copy': 'Copy link', 'route.copied': 'Copied ✓',
     'route.new': 'New route', 'route.close': 'Close', 'route.note': 'Always follow road signs: the map does not know one-way streets or turn bans.',
     'popup.lanes': 'Lanes', 'popup.oneWay': 'One-way', 'popup.bikeLane': 'Bike lane', 'popup.reports': 'Reports',
     'popup.report': 'Report', 'popup.share': 'Share',
@@ -1796,6 +1803,53 @@ function routeToFeature(f) {
   routeGo(nid);
 }
 
+// Export to Google Maps: waypoints placed mid-edge where the safe route leaves the shortest one
+// (Google tends to the shortest), plus fill every ~800 m; >9 waypoints → split into legs.
+let routeGmapsLinks = [];
+function gmapsLegs(safe, short) {
+  const P = safe.path, D = [0];
+  for (let i = 1; i < P.length; i++) D.push(D[i - 1] + haversine([P[i-1][1], P[i-1][0]], [P[i][1], P[i][0]]));
+  const total = D[D.length - 1];
+  const at = d => { let i = 1; while (i < D.length - 1 && D[i] < d) i++;
+    const f = D[i] > D[i-1] ? (d - D[i-1]) / (D[i] - D[i-1]) : 0;
+    return [P[i-1][0] + f * (P[i][0] - P[i-1][0]), P[i-1][1] + f * (P[i][1] - P[i-1][1])]; };
+  const key = q => q[0].toFixed(6) + ',' + q[1].toFixed(6);
+  const onShort = new Set((short ? short.path : []).map(key));
+  const marks = [];
+  for (let i = 0; i < P.length; ) {
+    if (onShort.has(key(P[i]))) { i++; continue; }
+    let j = i; while (j + 1 < P.length && !onShort.has(key(P[j + 1]))) j++;
+    const a = D[Math.max(0, i - 1)], b = D[Math.min(P.length - 1, j + 1)];
+    if (b - a > 60) marks.push((a + b) / 2);
+    i = j + 1;
+  }
+  let gap = 800, pts;
+  do {
+    pts = marks.slice();
+    for (let d = gap; d < total - gap / 2; d += gap) if (!pts.some(m => Math.abs(m - d) < gap / 2)) pts.push(d);
+    pts = pts.filter(d => d > 40 && d < total - 40).sort((x, y) => x - y);
+    gap *= 1.5;
+  } while (pts.length > 29 && gap < total);
+  pts = pts.slice(0, 29);
+  const stops = [P[0], ...pts.map(at), P[P.length - 1]], legs = [];
+  for (let k = 0; k < stops.length - 1; k += 10) {
+    const leg = stops.slice(k, Math.min(k + 11, stops.length));
+    const ll = q => q[0].toFixed(6) + ',' + q[1].toFixed(6);
+    let u = 'https://www.google.com/maps/dir/?api=1&travelmode=bicycling&origin=' + ll(leg[0]) +
+      '&destination=' + ll(leg[leg.length - 1]);
+    if (leg.length > 2) u += '&waypoints=' + encodeURIComponent(leg.slice(1, -1).map(ll).join('|'));
+    legs.push(u);
+  }
+  return legs;
+}
+function routeCopyLinks(btn) {
+  const txt = routeGmapsLinks.length === 1 ? routeGmapsLinks[0]
+    : routeGmapsLinks.map((u, i) => t('route.leg', { n: i + 1 }) + ': ' + u).join('\n');
+  const done = () => { btn.textContent = t('route.copied'); setTimeout(() => btn.textContent = t('route.copy'), 2000); };
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(txt).then(done, () => prompt('', txt));
+  else { prompt('', txt); }
+}
+
 function computeRoute() {
   const G = routeGraph;
   const safe = dijkstra(G, routeStart, routeEnd, true);
@@ -1817,6 +1871,11 @@ function computeRoute() {
   if (short && danger(short) - danger(safe) >= 5) {
     extra = t('route.avoided', { m: Math.max(0, Math.round((safe.total - short.total) / 10) * 10), p: danger(short) - danger(safe) });
   }
+  routeGmapsLinks = gmapsLegs(safe, short);
+  const gm = routeGmapsLinks.length === 1
+    ? `<a class="route-gmaps" href="${routeGmapsLinks[0]}" target="_blank" rel="noopener">&#128506;&#65039; ${t('route.gmaps')}</a>`
+    : `<div class="route-gmaps-head">&#128506;&#65039; ${t('route.gmapsLegs', { n: routeGmapsLinks.length })}</div><div class="route-legs">` +
+      routeGmapsLinks.map((u, i) => `<a class="route-gmaps" href="${u}" target="_blank" rel="noopener">${t('route.leg', { n: i + 1 })}</a>`).join('') + '</div>';
   document.getElementById('route-ask').style.display = 'none';
   document.querySelector('#route-panel .route-title').textContent = t('route.resultTitle');
   document.getElementById('route-result').innerHTML = `
@@ -1824,6 +1883,8 @@ function computeRoute() {
     <div class="route-verdict" style="color:${col[0]};background:${col[1]}">${icon} ${t('route.safePct', { p: pctSafe })}</div>
     <div class="route-bar">${bar}</div>
     ${extra ? `<div class="route-cmp">${extra}</div>` : ''}
+    ${gm}
+    <button class="route-copy" onclick="routeCopyLinks(this)">${t('route.copy')}</button>
     <div class="route-actions">
       <button class="route-btn" onclick="resetRoute()">${t('route.new')}</button>
       <button class="route-btn ghost" onclick="toggleRouteMode(false)">${t('route.close')}</button>

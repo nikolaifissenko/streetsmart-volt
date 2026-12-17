@@ -118,7 +118,12 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   con costo = metri × peso colore (verde 1, blu 1,2, giallo 1,6, rosso 3,5, nero 8;
   `ROUTE_WEIGHT`). Attenzione: il tocco su un suggerimento non deve propagarsi alla mappa
   (`disableClickPropagation` + `routeIgnoreUntil`), altrimenti resetta il percorso. Limiti: solo
-  strade del dataset, sensi unici e svolte ignorati
+  strade del dataset, sensi unici e svolte ignorati. **Export Google Maps** (`gmapsLegs()`): bottoni
+  "Naviga con Google Maps" + "Copia link" (URL `maps/dir/?api=1&travelmode=bicycling` con waypoints).
+  Google ricalcola tra un punto e l'altro, quindi i punti vanno a metà dei tratti dove il percorso
+  sicuro si separa dal più corto (Google tende al più corto) + riempitivo ogni ~800 m; max 9 waypoint
+  per link, oltre si divide in tappe (max 3). Su browser mobile senza l'app Google accetta meno
+  waypoint (limite documentato: 3)
 - **Interfaccia semplificata** (dicembre 2026, richiesta: "semplice per chiunque"): legenda sempre
   visibile sulla mappa con parole semplici (Sicura/Tranquilla/Attenzione/Pericolosa/Da evitare, chiavi
   `color.*.desc`, usate anche nei bottoni colore di Segnala); tolto il bottone "vista completa";
@@ -129,7 +134,7 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   Segnala/Sentinelle per città senza quelle feature (vedi sezione Altre città)
 - **Brand**: palette travertino (#EDE8DF), font EB Garamond + Inter
 - **Colori mappa**: nero=#1a1a1a, rosso=#e53935, giallo=#e6940a, blu=#1976D2, verde=#27AE60
-- **PWA**: manifest.json + sw.js (cache `streetsmart-v25`, bump ad ogni cambio
+- **PWA**: manifest.json + sw.js (cache `streetsmart-v26`, bump ad ogni cambio
   significativo di struttura file, altrimenti utenti che tornano sul sito
   vedono asset/tile vecchi), dark mode automatico
 - **Caricamento tile**: ogni tile fetcha con retry (3 tentativi). Se un tile fallisce
