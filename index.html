@@ -962,9 +962,9 @@ const I18N = {
     'toast.tilesFailed': '{n} zona/e non caricate — controlla la connessione e ricarica',
     'map.noZonesLoaded': 'Nessuna zona caricata (rete assente o instabile)',
     'map.yourLocation': 'La tua posizione',
-    'route.bigButton': 'Portami lì in sicurezza', 'route.title': 'Dove vuoi andare?', 'route.inputPh': 'Scrivi una via, es. Via Nazionale',
+    'route.bigButton': 'Portami lì in sicurezza', 'route.title': 'Dove vuoi andare?', 'route.inputPh': 'Indirizzo o luogo, es. Colosseo',
     'route.locating': 'Cerco dove sei…', 'route.startOk': 'Partenza: la tua posizione. Ora scrivi dove vuoi andare, o tocca la mappa.', 'route.tapStart': 'Non trovo la tua posizione: tocca sulla mappa il punto da cui parti.',
-    'route.needStart': 'Prima tocca sulla mappa il punto da cui parti.', 'route.you': 'Tu', 'route.arrive': 'Arrivo', 'route.noMatch': 'Nessuna via trovata con questo nome.',
+    'route.needStart': 'Prima tocca sulla mappa il punto da cui parti.', 'route.you': 'Tu', 'route.arrive': 'Arrivo', 'route.searching': 'Cerco…', 'route.noMatch': 'Non trovato. Prova a scriverlo diversamente o tocca la mappa.',
     'route.computing': 'Cerco la strada più sicura…', 'route.noRoute': 'Non trovo una strada fino a lì. Prova un punto vicino.', 'route.tooFar': 'Tocca più vicino a una strada.',
     'route.resultTitle': 'Strada sicura trovata', 'route.safePct': '{p}% su strade sicure', 'route.avoided': 'Evita il {p}% di strade pericolose rispetto alla più corta ({m} m in più).',
     'route.gmaps': 'Vai con Google Maps', 'route.share': 'Condividi', 'route.gmapsLegs': 'Naviga con Google Maps in {n} tappe', 'route.leg': 'Tappa {n}', 'route.copy': 'Copia link', 'route.copied': 'Copiato ✓',
@@ -1041,9 +1041,9 @@ const I18N = {
     'toast.tilesFailed': '{n} zone(s) failed to load — check your connection and reload',
     'map.noZonesLoaded': 'No zones loaded (no or unstable connection)',
     'map.yourLocation': 'Your location',
-    'route.bigButton': 'Take me there safely', 'route.title': 'Where do you want to go?', 'route.inputPh': 'Type a street, e.g. Via Nazionale',
+    'route.bigButton': 'Take me there safely', 'route.title': 'Where do you want to go?', 'route.inputPh': 'Address or place, e.g. Colosseum',
     'route.locating': 'Finding where you are…', 'route.startOk': 'Start: your location. Now type where you want to go, or tap the map.', 'route.tapStart': "Can't find your location: tap on the map where you start.",
-    'route.needStart': 'First tap on the map where you start.', 'route.you': 'You', 'route.arrive': 'Arrival', 'route.noMatch': 'No street found with this name.',
+    'route.needStart': 'First tap on the map where you start.', 'route.you': 'You', 'route.arrive': 'Arrival', 'route.searching': 'Searching…', 'route.noMatch': 'Not found. Try writing it differently or tap the map.',
     'route.computing': 'Finding the safest way…', 'route.noRoute': "Can't find a way there. Try a nearby point.", 'route.tooFar': 'Tap closer to a street.',
     'route.resultTitle': 'Safe route found', 'route.safePct': '{p}% on safe streets', 'route.avoided': 'Avoids {p}% of dangerous streets compared with the shortest ({m} m longer).',
     'route.gmaps': 'Go with Google Maps', 'route.share': 'Share', 'route.gmapsLegs': 'Navigate with Google Maps in {n} legs', 'route.leg': 'Leg {n}', 'route.copy': 'Copy link', 'route.copied': 'Copied ✓',
@@ -1662,12 +1662,26 @@ function buildRouteGraph() {
   return { coords, adj, grid, cell };
 }
 
+// Snap only to the largest connected piece of the network: small islands (squares, park paths,
+// pedestrian areas like the Colosseum) would otherwise give "no route".
+function routeComponents(G) {
+  const n = G.coords.length, comp = new Int32Array(n).fill(-1), size = [];
+  for (let s = 0; s < n; s++) {
+    if (comp[s] >= 0 || !G.adj[s].length) continue;
+    const id = size.length, stack = [s]; comp[s] = id; let k = 0;
+    while (stack.length) { const u = stack.pop(); k++;
+      for (const e of G.adj[u]) { const v = e[0]; if (comp[v] < 0) { comp[v] = id; stack.push(v); } } }
+    size.push(k);
+  }
+  G.comp = comp; G.main = size.indexOf(Math.max(...size));
+}
 function nearestNode(G, lng, lat) {
+  if (!G.comp) routeComponents(G);
   const cx = Math.floor(lng / G.cell), cy = Math.floor(lat / G.cell);
   let best = -1, bd = Infinity;
   for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) {
     (G.grid.get((cx + dx) + ',' + (cy + dy)) || []).forEach(i => {
-      if (!G.adj[i].length) return;
+      if (G.comp[i] !== G.main) return;
       const d = haversine([lng, lat], G.coords[i]);
       if (d < bd) { bd = d; best = i; }
     });
@@ -1749,6 +1763,7 @@ function resetRoute() {
 
 function routeClick(latlng) {
   if (!routeEnsureGraph()) return;
+  routeDestPoint = [latlng.lat, latlng.lng];
   const nid = nearestNode(routeGraph, latlng.lng, latlng.lat);
   if (nid < 0) { routeMsg('route.tooFar'); return; }
   if (routeStart !== null && routeEnd !== null) { resetRoute(); }
@@ -1765,10 +1780,31 @@ function routeGo(nid) {
 
 function normName(x) { return (x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
 
+// Destination search: streets from the dataset (instant) + addresses/places like Google
+// via Photon (OSM geocoder, free, no key, typeahead allowed); Nominatim as fallback if Photon is down.
+let routeSuggTimer = null, routeSuggSeq = 0, routeDestPoint = null;
+function routeCityBox() {
+  const b = mainGeoLayer ? mainGeoLayer.getBounds().pad(0.05) : mapInstance.getBounds();
+  return [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()].map(v => v.toFixed(4));
+}
+function routeGeocode(q) {
+  const [w, s_, e, n] = routeCityBox(), c = mapInstance.getCenter();
+  const photon = `https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&limit=6&lat=${c.lat.toFixed(4)}&lon=${c.lng.toFixed(4)}&bbox=${w},${s_},${e},${n}`;
+  const fromPhoton = j => j.features.map(f => { const p = f.properties, addr = [p.street, p.housenumber].filter(Boolean).join(' ');
+    return { name: p.name || addr || p.city, sub: [p.name ? addr : '', p.district || p.locality || p.city].filter(Boolean).join(' · '),
+      lat: f.geometry.coordinates[1], lng: f.geometry.coordinates[0] }; });
+  const nomi = `https://nominatim.openstreetmap.org/search?format=jsonv2&limit=6&bounded=1&viewbox=${w},${n},${e},${s_}&q=${encodeURIComponent(q)}`;
+  const fromNomi = j => j.map(r => { const parts = r.display_name.split(', ');
+    return { name: parts[0], sub: parts.slice(1, 3).join(' · '), lat: +r.lat, lng: +r.lon }; });
+  const get = (u, f) => fetch(u).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(f);
+  return get(photon, fromPhoton).catch(() => get(nomi, fromNomi));
+}
 function routeSuggest() {
-  const q = normName(document.getElementById('route-input').value.trim());
+  const raw = document.getElementById('route-input').value.trim();
+  const q = normName(raw);
   const box = document.getElementById('route-sugg');
   box.innerHTML = '';
+  clearTimeout(routeSuggTimer);
   if (q.length < 3 || !allGeoFeatures) return;
   const words = q.split(/\s+/);
   const seen = new Set(), hits = [];
@@ -1776,20 +1812,37 @@ function routeSuggest() {
     const n = normName(f.properties.nome);
     if (!f.geometry || seen.has(n) || !words.every(w => n.includes(w))) continue;
     seen.add(n); hits.push(f);
-    if (hits.length >= 6) break;
+    if (hits.length >= 3) break;
   }
-  if (!hits.length) { box.innerHTML = `<div class="route-msg">${t('route.noMatch')}</div>`; return; }
-  hits.forEach(f => {
+  const add = (label, sub, onclick) => {
     const btn = document.createElement('button');
-    const where = f.properties.quartiere || '';
-    btn.innerHTML = `${f.properties.nome}${where ? `<small>${where}</small>` : ''}`;
-    btn.onclick = () => routeToFeature(f);
-    box.appendChild(btn);
-  });
+    btn.innerHTML = `${label}${sub ? `<small>${sub}</small>` : ''}`;
+    btn.onclick = onclick; box.appendChild(btn);
+  };
+  hits.forEach(f => add(f.properties.nome, f.properties.quartiere || '', () => routeToFeature(f)));
+  const seq = ++routeSuggSeq;
+  const searching = document.createElement('div');
+  searching.className = 'route-msg'; searching.textContent = t('route.searching'); box.appendChild(searching);
+  routeSuggTimer = setTimeout(() => {
+    routeGeocode(raw).then(list => {
+      if (seq !== routeSuggSeq) return;
+      searching.remove();
+      const names = new Set();
+      list.filter(r => r.name && !names.has(r.name) && names.add(r.name)).slice(0, 5).forEach(r => add('&#128205; ' + r.name, r.sub, () =>
+        routeToFeature({ properties: { nome: r.name }, geometry: { type: 'Point', coordinates: [r.lng, r.lat] } }, [r.lat, r.lng])));
+      if (!box.querySelector('button')) box.innerHTML = `<div class="route-msg">${t('route.noMatch')}</div>`;
+    }).catch(() => {
+      if (seq !== routeSuggSeq) return;
+      searching.remove();
+      if (!box.querySelector('button')) box.innerHTML = `<div class="route-msg">${t('route.noMatch')}</div>`;
+    });
+  }, 350);
 }
 
-function routeToFeature(f) {
+function routeToFeature(f, exact) {
   routeIgnoreUntil = Date.now() + 600;
+  routeDestPoint = exact || null;
+  document.getElementById('route-sugg').innerHTML = '';
   if (!routeEnsureGraph()) return;
   const g = f.geometry;
   let c;
@@ -1831,7 +1884,7 @@ function gmapsLink(safe, short) {
   for (let d = gap; pts.length < 9 && d < total - gap / 2; d += gap) if (!pts.some(m => Math.abs(m - d) < gap / 3)) pts.push(d);
   pts = pts.filter(d => d > 40 && d < total - 40).sort((x, y) => x - y);
   const ll = q => q[0].toFixed(6) + ',' + q[1].toFixed(6);
-  let u = 'https://www.google.com/maps/dir/?api=1&travelmode=bicycling&origin=' + ll(P[0]) + '&destination=' + ll(P[P.length - 1]);
+  let u = 'https://www.google.com/maps/dir/?api=1&travelmode=bicycling&origin=' + ll(P[0]) + '&destination=' + ll(routeDestPoint || P[P.length - 1]);
   if (pts.length) u += '&waypoints=' + encodeURIComponent(pts.map(at).map(ll).join('|'));
   return u;
 }
