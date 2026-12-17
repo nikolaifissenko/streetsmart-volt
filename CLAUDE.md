@@ -153,6 +153,11 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   pillola % sicure, box "Attenzione su: <vie rosse/nere> con metri" (`routeDangerList`, da `cls`/`lens`
   restituiti da `dijkstra`) oppure "Nessuna strada pericolosa". `fitBounds` usa l'altezza reale del pannello
   (prima il percorso finiva sotto il pannello su telefono). Dopo la partenza: "Puoi anche toccare il punto sulla mappa"
+  Poi (4° giro): bottone ▼/▲ per ridurre il pannello a "X min · Y km" + Google Maps (`routeCollapse`); i nomi
+  nel box "Attenzione su" sono toccabili e zoomano su quel tratto riducendo il pannello (`routeZoomDanger`);
+  link "Ritorno" inverte partenza/arrivo (`routeSwap`); ultime 3 destinazioni per città sotto il campo vuoto
+  ("Recenti", `localStorage.ssRouteRecent`); il pallino di partenza dice "Tu" solo se è la posizione GPS,
+  altrimenti "Partenza"
 - **Interfaccia semplificata** (dicembre 2026, richiesta: "semplice per chiunque"): legenda sempre
   visibile sulla mappa con parole semplici (Sicura/Tranquilla/Attenzione/Pericolosa/Da evitare, chiavi
   `color.*.desc`, usate anche nei bottoni colore di Segnala); tolto il bottone "vista completa";
@@ -172,7 +177,7 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   Segnala/Sentinelle per città senza quelle feature (vedi sezione Altre città)
 - **Brand**: palette travertino (#EDE8DF), font EB Garamond + Inter
 - **Colori mappa**: nero=#1a1a1a, rosso=#e53935, giallo=#e6940a, blu=#1976D2, verde=#27AE60
-- **PWA**: manifest.json + sw.js (cache `streetsmart-v37`, bump ad ogni cambio
+- **PWA**: manifest.json + sw.js (cache `streetsmart-v38`, bump ad ogni cambio
   significativo di struttura file, altrimenti utenti che tornano sul sito
   vedono asset/tile vecchi), dark mode automatico
 - **Caricamento tile**: ogni tile fetcha con retry (3 tentativi). Se un tile fallisce

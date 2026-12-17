@@ -332,6 +332,12 @@
     .route-close { background: none; border: none; font-size: 1.6rem; line-height: 1; cursor: pointer; color: #7A6F65; padding: 4px 8px; margin: -4px -8px -4px 0; }
     body.route-shown #map .leaflet-overlay-pane path:not(.ss-route) { opacity: 0.3; }
     body.route-shown .map-legend { display: none; }
+    .route-mini-btn { margin-left: auto; margin-right: 6px; background: #EDE8DF; border: none; border-radius: 50%; width: 32px; height: 32px; font-size: 0.8rem; color: #5A5048; cursor: pointer; }
+    .route-panel.min #route-result > :not(.route-gmaps) { display: none; }
+    .route-panel.min .route-gmaps { margin-top: 6px; }
+    .route-panel.min .route-title { cursor: pointer; font-family: 'Inter', sans-serif; font-weight: 700; }
+    .route-dlink { background: none; border: none; padding: 0; font: inherit; font-weight: 700; color: inherit; text-decoration: underline dotted; cursor: pointer; }
+    .route-sugg-head { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: #A09080; margin: 4px 0 0; }
     .route-fromto { font-size: 0.8rem; color: #5A5048; margin: 2px 0 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .route-fromto span { color: #A09080; margin: 0 2px; }
     .route-mode-desc { font-size: 0.74rem; color: #5A5048; margin: -4px 0 6px; text-align: center; }
@@ -372,6 +378,8 @@
       .route-btn.ghost { color: #EDE8DF; border-color: #4A4238; background: transparent; }
       .route-input { background: #1A1712; color: #EDE8DF; border-color: #4A4238; }
       .route-sugg button { background: #3A3530; color: #EDE8DF; }
+      .route-mini-btn { background: #3A3530; color: #EDE8DF; }
+      .route-links button { color: #CFC5B8; }
       .btn-geolocate.active { background: #EDE8DF; }
       .btn-geolocate.active svg { stroke: #252119; }
     }
@@ -758,7 +766,7 @@
     <div class="map-legend"><div><i style="background:#27AE60"></i><span data-i18n="color.verde.desc"></span></div><div><i style="background:#1976D2"></i><span data-i18n="color.blu.desc"></span></div><div><i style="background:#e6940a"></i><span data-i18n="color.giallo.desc"></span></div><div><i style="background:#e53935"></i><span data-i18n="color.rosso.desc"></span></div><div><i style="background:#1a1a1a"></i><span data-i18n="color.nero.desc"></span></div></div>
     <button class="btn-route-big" id="btn-route" onclick="toggleRouteMode(true)">&#128690; <span data-i18n="route.bigButton">Portami lì in sicurezza</span></button>
     <div class="route-panel" id="route-panel" style="display:none;">
-      <div class="route-head"><span class="route-title" data-i18n="route.title">Dove vuoi andare?</span><button class="route-close" onclick="toggleRouteMode(false)" aria-label="Chiudi">&times;</button></div>
+      <div class="route-head"><span class="route-title" data-i18n="route.title" onclick="if(routeCur)routeCollapse()">Dove vuoi andare?</span><button class="route-mini-btn" id="route-min" style="display:none" onclick="routeCollapse()" aria-label="Riduci">&#9660;</button><button class="route-close" onclick="toggleRouteMode(false)" aria-label="Chiudi">&times;</button></div>
       <div id="route-ask">
         <div class="route-from" id="route-from" style="display:none"></div>
         <input type="text" class="route-input" id="route-input" autocomplete="off" data-i18n-placeholder="route.inputPh" placeholder="Scrivi una via, es. Via Nazionale">
@@ -987,7 +995,7 @@ const I18N = {
     'route.computing': 'Cerco la strada più sicura…', 'route.noRoute': 'Non trovo una strada fino a lì. Prova un punto vicino.', 'route.tooFar': 'Tocca più vicino a una strada.',
     'route.resultTitle': 'Scegli il percorso', 'route.mode.safe': 'Più sicuro', 'route.mode.bal': 'Equilibrato', 'route.mode.fast': 'Più veloce', 'route.safeShort': 'sicure', 'route.safePct': '{p}% su strade sicure', 'route.avoided': 'Evita il {p}% di strade pericolose rispetto alla più corta ({m} m in più).',
     'route.gmaps': 'Vai con Google Maps', 'route.gmapsPart': 'Vai con Google Maps (parte {k} di {n})', 'route.gmapsNext': 'Prosegui: parte {k} di {n}', 'route.share': 'Condividi', 'route.gmapsLegs': 'Naviga con Google Maps in {n} tappe', 'route.leg': 'Tappa {n}', 'route.copy': 'Copia link', 'route.copied': 'Copiato ✓',
-    'route.orTap': 'Puoi anche toccare il punto sulla mappa.', 'route.noDanger': 'Nessuna strada pericolosa sul percorso', 'route.dangerHead': 'Attenzione su:', 'route.dangerTip': 'Se non ti senti sicuro, scendi e porta la bici a mano.', 'route.dangerMore': 'e altre {n}',
+    'route.orTap': 'Puoi anche toccare il punto sulla mappa.', 'route.recent': 'Recenti', 'route.start': 'Partenza', 'route.swap': 'Ritorno', 'route.collapse': 'Riduci', 'route.expand': 'Mostra dettagli', 'route.noDanger': 'Nessuna strada pericolosa sul percorso', 'route.dangerHead': 'Attenzione su:', 'route.dangerTip': 'Se non ti senti sicuro, scendi e porta la bici a mano.', 'route.dangerMore': 'e altre {n}',
     'route.modeDesc.safe': 'Evita le strade pericolose, anche se è più lungo', 'route.modeDesc.bal': 'Un buon compromesso tra sicurezza e tempo', 'route.modeDesc.fast': 'La strada più corta, anche su strade trafficate',
     'route.new': 'Nuovo percorso', 'route.close': 'Chiudi', 'route.note': 'Segui sempre i cartelli: la mappa non conosce sensi unici e divieti di svolta.',
     'popup.lanes': 'Corsie', 'popup.oneWay': 'Senso unico', 'popup.bikeLane': 'Ciclabile', 'popup.reports': 'Testimonianze',
@@ -1068,7 +1076,7 @@ const I18N = {
     'route.computing': 'Finding the safest way…', 'route.noRoute': "Can't find a way there. Try a nearby point.", 'route.tooFar': 'Tap closer to a street.',
     'route.resultTitle': 'Choose your route', 'route.mode.safe': 'Safest', 'route.mode.bal': 'Balanced', 'route.mode.fast': 'Fastest', 'route.safeShort': 'safe', 'route.safePct': '{p}% on safe streets', 'route.avoided': 'Avoids {p}% of dangerous streets compared with the shortest ({m} m longer).',
     'route.gmaps': 'Go with Google Maps', 'route.gmapsPart': 'Go with Google Maps (part {k} of {n})', 'route.gmapsNext': 'Continue: part {k} of {n}', 'route.share': 'Share', 'route.gmapsLegs': 'Navigate with Google Maps in {n} legs', 'route.leg': 'Leg {n}', 'route.copy': 'Copy link', 'route.copied': 'Copied ✓',
-    'route.orTap': 'You can also tap the spot on the map.', 'route.noDanger': 'No dangerous streets on this route', 'route.dangerHead': 'Take care on:', 'route.dangerTip': "If you don't feel safe, get off and walk the bike.", 'route.dangerMore': 'and {n} more',
+    'route.orTap': 'You can also tap the spot on the map.', 'route.recent': 'Recent', 'route.start': 'Start', 'route.swap': 'Return trip', 'route.collapse': 'Collapse', 'route.expand': 'Show details', 'route.noDanger': 'No dangerous streets on this route', 'route.dangerHead': 'Take care on:', 'route.dangerTip': "If you don't feel safe, get off and walk the bike.", 'route.dangerMore': 'and {n} more',
     'route.modeDesc.safe': 'Avoids dangerous streets, even if longer', 'route.modeDesc.bal': 'A good balance between safety and time', 'route.modeDesc.fast': 'The shortest way, even on busy streets',
     'route.new': 'New route', 'route.close': 'Close', 'route.note': 'Always follow road signs: the map does not know one-way streets or turn bans.',
     'popup.lanes': 'Lanes', 'popup.oneWay': 'One-way', 'popup.bikeLane': 'Bike lane', 'popup.reports': 'Reports',
@@ -1768,7 +1776,9 @@ function toggleRouteMode(force) {
 }
 
 function clearRouteLayers() {
-  routeDestPoint = null; document.body.classList.remove('route-shown');
+  routeDestPoint = null; document.body.classList.remove('route-shown'); routeCur = null;
+  const rp = document.getElementById('route-panel'); rp.classList.remove('min');
+  document.getElementById('route-min').style.display = 'none';
   if (routeLayer) { mapInstance.removeLayer(routeLayer); routeLayer = null; }
   routeStart = routeEnd = null;
 }
@@ -1789,7 +1799,25 @@ function routeAskState() {
   inp.value = ''; document.getElementById('route-sugg').innerHTML = '';
   const from = document.getElementById('route-from');
   from.style.display = hasStart ? '' : 'none';
-  if (hasStart) from.innerHTML = `&#128205; ${t('route.from')}: <b>${routeStartLabel}</b> <button onclick="routeChangeStart()">${t('route.change')}</button>`;
+  if (hasStart) from.innerHTML = `&#128205; ${t('route.from')}: <b>${esc(routeStartLabel)}</b> <button onclick="routeChangeStart()">${t('route.change')}</button>`;
+  routeShowRecent();
+}
+// Last destinations (per city), shown when the search box is empty: one tap for daily trips
+function routeRecentGet() { try { return JSON.parse(localStorage.getItem('ssRouteRecent') || '[]'); } catch (e) { return []; } }
+function routeRecentSave(nome, c, exact) {
+  const l = routeRecentGet().filter(r => !(r.n === nome && r.city === currentCity));
+  l.unshift({ n: nome, c, e: exact || null, city: currentCity });
+  localStorage.setItem('ssRouteRecent', JSON.stringify(l.slice(0, 12)));
+}
+function routeShowRecent() {
+  const box = document.getElementById('route-sugg');
+  if (routeStart === null || document.getElementById('route-input').value.trim()) return;
+  const l = routeRecentGet().filter(r => r.city === currentCity).slice(0, 3);
+  if (!l.length) return;
+  box.innerHTML = `<div class="route-sugg-head">${t('route.recent')}</div>`;
+  l.forEach(r => { const b = document.createElement('button'); b.innerHTML = '&#128338; ' + esc(r.n);
+    b.onclick = () => routeToFeature({ properties: { nome: r.n }, geometry: { type: 'Point', coordinates: r.c } }, r.e);
+    box.appendChild(b); });
 }
 let routeStartLabel = '', routeEndLabel = '', routePendingDest = null;
 function routeToId(id) {
@@ -1801,9 +1829,16 @@ function routeToId(id) {
 }
 function routeSetStart(nid, label) {
   routeStart = nid; routeStartLabel = label;
-  routeDot(nid, '#2E2820', t('route.you'));
+  routeDot(nid, '#2E2820', label === t('route.myPos') ? t('route.you') : t('route.start'));
   routeAskState(); routeMsg('route.orTap');
   if (routePendingDest) { const f = routePendingDest; routePendingDest = null; routeToFeature(f); }
+}
+function routeSwap() {
+  const s0 = routeStart, e0 = routeEnd, sl = routeStartLabel, el = routeEndLabel;
+  if (s0 === null || e0 === null) return;
+  clearRouteLayers();
+  routeStart = e0; routeStartLabel = el; routeDot(e0, '#2E2820', t('route.start'));
+  routeEndLabel = sl; routeDestPoint = null; routeGo(s0);
 }
 function routeChangeStart() {
   clearRouteLayers(); routeAskState(); routeMsg('route.askStart');
@@ -1884,6 +1919,7 @@ function routeSuggest() {
   const box = document.getElementById('route-sugg');
   box.innerHTML = '';
   clearTimeout(routeSuggTimer);
+  if (!q) { routeShowRecent(); return; }
   if (q.length < 3 || !allGeoFeatures) return;
   const words = q.split(/\s+/);
   const seen = new Set(), cand = [];
@@ -1950,7 +1986,7 @@ function routeToFeature(f, exact) {
   const nid = nearestNode(routeGraph, c[0], c[1]);
   if (nid < 0) { routeMsg('route.noRoute'); return; }
   if (routeStart === null) { routeSetStart(nid, f.properties.nome); return; }
-  routeEndLabel = f.properties.nome;
+  routeEndLabel = f.properties.nome; routeRecentSave(f.properties.nome, c, exact);
   routeGo(nid);
 }
 
@@ -2048,12 +2084,28 @@ function routeStats(r) {
 }
 const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 // Dangerous streets (red/black) on the route, longest first: tells the user exactly where to be careful
+let routeDangerPts = [], routeCur = null;
+function routeZoomDanger(i) {
+  routeCollapse(true);
+  const ph = document.getElementById('route-panel').offsetHeight;
+  mapInstance.fitBounds(L.latLngBounds(routeDangerPts[i]), { paddingTopLeft: [40, 60], paddingBottomRight: [40, ph + 60], maxZoom: 17 });
+}
+// Collapsed result panel: only time/km + Google Maps button, so the whole map is visible
+function routeCollapse(force) {
+  const p = document.getElementById('route-panel');
+  const on = typeof force === 'boolean' ? force : !p.classList.contains('min');
+  p.classList.toggle('min', on);
+  document.querySelector('#route-panel .route-title').textContent = on && routeCur ? `${routeCur.min} min · ${routeCur.km} km` : t('route.resultTitle');
+  document.getElementById('route-min').innerHTML = on ? '&#9650;' : '&#9660;';
+  document.getElementById('route-min').setAttribute('aria-label', t(on ? 'route.expand' : 'route.collapse'));
+}
 function routeDangerList(r) {
-  const by = {};
-  r.cls.forEach((c, k) => { if (c === 'rosso' || c === 'nero') { const n = r.names[k] || '?'; by[n] = (by[n] || 0) + r.lens[k]; } });
+  const by = {}, pts = {};
+  r.cls.forEach((c, k) => { if (c === 'rosso' || c === 'nero') { const n = r.names[k] || '?'; by[n] = (by[n] || 0) + r.lens[k]; (pts[n] = pts[n] || []).push(r.path[k], r.path[k + 1]); } });
   const list = Object.entries(by).filter(([, m]) => m >= 30).sort((a, b) => b[1] - a[1]);
+  routeDangerPts = list.map(([n]) => pts[n]);
   if (!list.length) return `<div class="route-danger ok">&#9989; ${t('route.noDanger')}</div>`;
-  const items = list.slice(0, 3).map(([n, m]) => `<b>${esc(n)}</b> ${Math.round(m / 10) * 10} m`).join(', ');
+  const items = list.slice(0, 3).map(([n, m], i) => `<button class="route-dlink" onclick="routeZoomDanger(${i})">${esc(n)}</button> ${Math.round(m / 10) * 10} m`).join(', ');
   const more = list.length > 3 ? ' ' + t('route.dangerMore', { n: list.length - 3 }) : '';
   return `<div class="route-danger">&#9888;&#65039; ${t('route.dangerHead')} ${items}${more}. ${t('route.dangerTip')}</div>`;
 }
@@ -2070,7 +2122,7 @@ function showRouteOption(mode, fit) {
     i = j;
   }
   routeLayer.eachLayer(l => { if (l instanceof L.CircleMarker) l.bringToFront(); });
-  const st = routeStats(r);
+  const st = routeStats(r); routeCur = st;
   const col = st.pctSafe >= 80 ? ['#27AE60', '#27AE6022'] : st.pctSafe >= 60 ? ['#B87A08', '#e6940a22'] : ['#e53935', '#e5393522'];
   const icon = st.pctSafe >= 80 ? '&#9989;' : st.pctSafe >= 60 ? '&#9888;&#65039;' : '&#9940;';
   routeGmapsLegs = gmapsLink(r); routeGmapsLeg = 0; routeGmapsLink = routeGmapsLegs[0];
@@ -2088,8 +2140,10 @@ function showRouteOption(mode, fit) {
     ${routeDangerList(r)}
     <a class="route-gmaps" href="${routeGmapsLink}" target="_blank" rel="noopener" onclick="routeOpenGmaps(this)">&#129517; ${routeGmapsBtn()}</a>
     ${routeWalkBit ? `<div class="route-msg">&#128694; ${t('route.walkBit')}</div>` : ''}
-    <div class="route-links"><button onclick="routeShare(this)">${t('route.share')}</button><span>&middot;</span><button onclick="resetRoute()">${t('route.new')}</button></div>`;
+    <div class="route-links"><button onclick="routeShare(this)">${t('route.share')}</button><span>&middot;</span><button onclick="routeSwap()">${t('route.swap')}</button><span>&middot;</span><button onclick="resetRoute()">${t('route.new')}</button></div>`;
   document.body.classList.add('route-shown');
+  document.getElementById('route-min').style.display = '';
+  routeCollapse(document.getElementById('route-panel').classList.contains('min'));
   if (fit) {
     const ph = document.getElementById('route-panel').offsetHeight;
     mapInstance.fitBounds(L.latLngBounds(r.path), { paddingTopLeft: [30, 50], paddingBottomRight: [30, Math.min(ph + 40, mapInstance.getSize().y - 120)], maxZoom: 17 });
