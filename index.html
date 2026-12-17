@@ -303,6 +303,13 @@
       font-family: 'Inter', sans-serif; font-size: 1rem; font-weight: 700; cursor: pointer;
       box-shadow: 0 4px 16px rgba(0,0,0,0.25); white-space: nowrap;
     }
+    .map-legend {
+      position: absolute; left: 10px; top: 92px; z-index: 900; background: rgba(247,242,234,0.94);
+      border: 1px solid #D5CBBF; border-radius: 10px; padding: 4px 8px; font: 600 10px 'Inter', sans-serif;
+      color: #3A3530; box-shadow: 0 2px 8px rgba(0,0,0,0.12); pointer-events: none; line-height: 1.6; opacity: .92;
+    }
+    .map-legend i { display: inline-block; width: 14px; height: 4px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
+    @media (prefers-color-scheme: dark) { .map-legend { background: rgba(30,27,24,0.92); border-color: #3A332C; color: #E8E0D4; } }
     body:has(.nearby-alert) .btn-route-big { bottom: 80px; }
     .btn-route-big:active { transform: translateX(-50%) scale(0.97); }
     .route-input { width: 100%; margin-top: 8px; padding: 13px 14px; font-size: 1rem; border-radius: 10px; border: 2px solid #CFC5B8; background: #fff; color: #2E2820; font-family: 'Inter', sans-serif; }
@@ -437,7 +444,7 @@
       margin: 0 auto 18px; font-size: 24px; color: #fff;
     }
     .success h2 { font-family: 'EB Garamond', serif; font-size: 26px; font-weight: 700; color: #2E2820; margin-bottom: 10px; }
-    .success p { font-size: 13px; color: #7A6F65; line-height: 1.7; }
+    .success p { font-size: 13px; color: #7A6F65; line-height: 1.6; opacity: .92; }
     .success-handle { display: inline-block; margin-top: 18px; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; }
 
     .counter {
@@ -723,9 +730,7 @@
   </aside>
   <div id="map">
     <div class="map-loader" id="map-loader"><div class="spinner"></div><span data-i18n="map.loading">Caricamento strade...</span></div>
-    <button class="btn-geolocate" onclick="resetMapView()" data-i18n-title="map.resetView" title="Vista completa" style="top:56px;">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
-    </button>
+    <div class="map-legend"><div><i style="background:#27AE60"></i><span data-i18n="color.verde.desc"></span></div><div><i style="background:#1976D2"></i><span data-i18n="color.blu.desc"></span></div><div><i style="background:#e6940a"></i><span data-i18n="color.giallo.desc"></span></div><div><i style="background:#e53935"></i><span data-i18n="color.rosso.desc"></span></div><div><i style="background:#1a1a1a"></i><span data-i18n="color.nero.desc"></span></div></div>
     <button class="btn-route-big" id="btn-route" onclick="toggleRouteMode(true)">&#128690; <span data-i18n="route.bigButton">Portami lì in sicurezza</span></button>
     <div class="route-panel" id="route-panel" style="display:none;">
       <div class="route-head"><span class="route-title" data-i18n="route.title">Dove vuoi andare?</span><button class="route-close" onclick="toggleRouteMode(false)" aria-label="Chiudi">&times;</button></div>
@@ -770,8 +775,9 @@
         <label data-i18n="segnala.streetName">Nome della strada *</label>
         <input type="text" name="strada" id="segnala-strada" data-i18n-placeholder="segnala.streetNamePh" placeholder="Es. Via Merulana" required>
 
+        <div style="display:none">
         <label data-i18n="segnala.neighborhood">Quartiere *</label>
-        <input type="text" name="quartiere" id="segnala-quartiere" data-i18n-placeholder="segnala.neighborhoodPh" placeholder="Es. Esquilino" required>
+        <input type="text" name="quartiere" id="segnala-quartiere" data-i18n-placeholder="segnala.neighborhoodPh" placeholder="Es. Esquilino">
 
         <label data-i18n="segnala.district">Municipio</label>
         <select name="municipio" id="segnala-municipio">
@@ -792,14 +798,15 @@
           <option>XIV — Monte Mario</option>
           <option>XV — Cassia / Flaminia</option>
         </select>
+        </div>
 
         <label data-i18n="segnala.howIsIt">Com'è questa strada? *</label>
         <div class="colori" id="colori">
-          <button type="button" class="colore-btn" data-value="nero"><div class="colore-dot" style="background:#1C1C1A;"></div><span data-i18n="color.nero">Nero</span><small style="font-size:8px;font-weight:400;letter-spacing:0;text-transform:none;color:#A09080;margin-top:2px;" data-i18n="color.nero.desc">Pericolosissimo</small></button>
-          <button type="button" class="colore-btn" data-value="rosso"><div class="colore-dot" style="background:#C0392B;"></div><span data-i18n="color.rosso">Rosso</span><small style="font-size:8px;font-weight:400;letter-spacing:0;text-transform:none;color:#A09080;margin-top:2px;" data-i18n="color.rosso.desc">Trafficata</small></button>
-          <button type="button" class="colore-btn" data-value="giallo"><div class="colore-dot" style="background:#E8A020;"></div><span data-i18n="color.giallo">Giallo</span><small style="font-size:8px;font-weight:400;letter-spacing:0;text-transform:none;color:#A09080;margin-top:2px;" data-i18n="color.giallo.desc">Senza ciclabile</small></button>
-          <button type="button" class="colore-btn" data-value="verde"><div class="colore-dot" style="background:#27AE60;"></div><span data-i18n="color.verde">Verde</span><small style="font-size:8px;font-weight:400;letter-spacing:0;text-transform:none;color:#A09080;margin-top:2px;" data-i18n="color.verde.desc">Ciclabile</small></button>
-          <button type="button" class="colore-btn" data-value="blu"><div class="colore-dot" style="background:#2980B9;"></div><span data-i18n="color.blu">Blu</span><small style="font-size:8px;font-weight:400;letter-spacing:0;text-transform:none;color:#A09080;margin-top:2px;" data-i18n="color.blu.desc">ZTL/Pedonale</small></button>
+          <button type="button" class="colore-btn" data-value="nero"><div class="colore-dot" style="background:#1C1C1A;"></div><span data-i18n="color.nero">Nero</span><small style="font-size:11px;font-weight:600;letter-spacing:0;text-transform:none;color:#7A6E60;margin-top:3px;" data-i18n="color.nero.desc">Pericolosissimo</small></button>
+          <button type="button" class="colore-btn" data-value="rosso"><div class="colore-dot" style="background:#C0392B;"></div><span data-i18n="color.rosso">Rosso</span><small style="font-size:11px;font-weight:600;letter-spacing:0;text-transform:none;color:#7A6E60;margin-top:3px;" data-i18n="color.rosso.desc">Trafficata</small></button>
+          <button type="button" class="colore-btn" data-value="giallo"><div class="colore-dot" style="background:#E8A020;"></div><span data-i18n="color.giallo">Giallo</span><small style="font-size:11px;font-weight:600;letter-spacing:0;text-transform:none;color:#7A6E60;margin-top:3px;" data-i18n="color.giallo.desc">Senza ciclabile</small></button>
+          <button type="button" class="colore-btn" data-value="verde"><div class="colore-dot" style="background:#27AE60;"></div><span data-i18n="color.verde">Verde</span><small style="font-size:11px;font-weight:600;letter-spacing:0;text-transform:none;color:#7A6E60;margin-top:3px;" data-i18n="color.verde.desc">Ciclabile</small></button>
+          <button type="button" class="colore-btn" data-value="blu"><div class="colore-dot" style="background:#2980B9;"></div><span data-i18n="color.blu">Blu</span><small style="font-size:11px;font-weight:600;letter-spacing:0;text-transform:none;color:#7A6E60;margin-top:3px;" data-i18n="color.blu.desc">ZTL/Pedonale</small></button>
         </div>
         <input type="hidden" name="classificazione" id="classificazione_input">
         <div class="error-msg" id="color-error" data-i18n="segnala.colorError">Seleziona una classificazione per continuare</div>
@@ -857,15 +864,6 @@
       <label data-i18n="sentinelle.city">Città *</label>
       <input type="text" name="citta" placeholder="Roma" required>
 
-      <label data-i18n="sentinelle.rideAs">Pedali come...</label>
-      <select name="tipo">
-        <option value="" data-i18n="common.select">Seleziona</option>
-        <option data-i18n="sentinelle.rideDaily">Ogni giorno (commuter)</option>
-        <option data-i18n="sentinelle.rideOften">Spesso (3–4 volte a settimana)</option>
-        <option data-i18n="sentinelle.rideWeekend">Nel weekend</option>
-        <option data-i18n="sentinelle.rideRarely">Saltuariamente</option>
-      </select>
-
       <label data-i18n="sentinelle.why">Perché vuoi diventare una Sentinella?</label>
       <textarea name="motivazione" data-i18n-placeholder="sentinelle.whyPh" placeholder="Facoltativo — ma ci fa piacere saperlo"></textarea>
 
@@ -914,15 +912,15 @@ const I18N = {
     'segnala.tapHint': 'Tocca per piazzare un pin',
     'segnala.barDefault': 'Tocca sulla mappa per piazzare un pin, poi compila il form sotto',
     'segnala.eyebrow': 'Segnalazione', 'segnala.title': 'Segnala una strada',
-    'segnala.sub': 'Piazza un pin sulla mappa sopra per indicare la posizione, poi compila i campi.',
+    'segnala.sub': 'Tocca la strada sulla mappa, scegli com’è e invia. Fatto.',
     'segnala.streetName': 'Nome della strada *', 'segnala.streetNamePh': 'Es. Via Merulana',
     'segnala.neighborhood': 'Quartiere *', 'segnala.neighborhoodPh': 'Es. Esquilino',
     'segnala.district': 'Municipio', 'segnala.howIsIt': "Com'è questa strada? *",
-    'color.nero': 'Nero', 'color.nero.desc': 'Pericolosissimo',
-    'color.rosso': 'Rosso', 'color.rosso.desc': 'Trafficata',
-    'color.giallo': 'Giallo', 'color.giallo.desc': 'Senza ciclabile',
-    'color.verde': 'Verde', 'color.verde.desc': 'Ciclabile',
-    'color.blu': 'Blu', 'color.blu.desc': 'ZTL/Pedonale',
+    'color.nero': 'Nero', 'color.nero.desc': 'Da evitare',
+    'color.rosso': 'Rosso', 'color.rosso.desc': 'Pericolosa',
+    'color.giallo': 'Giallo', 'color.giallo.desc': 'Attenzione',
+    'color.verde': 'Verde', 'color.verde.desc': 'Sicura',
+    'color.blu': 'Blu', 'color.blu.desc': 'Tranquilla',
     'segnala.colorError': 'Seleziona una classificazione per continuare',
     'segnala.why': 'Perché questa classificazione?',
     'segnala.whyPh': 'Es. 4 corsie, traffico veloce, nessuna ciclabile, incrocio pericoloso...',
@@ -992,15 +990,15 @@ const I18N = {
     'segnala.tapHint': 'Tap to place a pin',
     'segnala.barDefault': 'Tap on the map to place a pin, then fill in the form below',
     'segnala.eyebrow': 'Report', 'segnala.title': 'Report a street',
-    'segnala.sub': 'Place a pin on the map above to indicate the location, then fill in the fields.',
+    'segnala.sub': 'Tap the street on the map, choose what it’s like and send. Done.',
     'segnala.streetName': 'Street name *', 'segnala.streetNamePh': 'E.g. Via Merulana',
     'segnala.neighborhood': 'Neighborhood *', 'segnala.neighborhoodPh': 'E.g. Esquilino',
     'segnala.district': 'District', 'segnala.howIsIt': "What's this street like? *",
-    'color.nero': 'Black', 'color.nero.desc': 'Extremely dangerous',
-    'color.rosso': 'Red', 'color.rosso.desc': 'Heavy traffic',
-    'color.giallo': 'Yellow', 'color.giallo.desc': 'No bike lane',
-    'color.verde': 'Green', 'color.verde.desc': 'Bike lane',
-    'color.blu': 'Blue', 'color.blu.desc': 'Restricted/Pedestrian',
+    'color.nero': 'Black', 'color.nero.desc': 'Avoid',
+    'color.rosso': 'Red', 'color.rosso.desc': 'Dangerous',
+    'color.giallo': 'Yellow', 'color.giallo.desc': 'Careful',
+    'color.verde': 'Green', 'color.verde.desc': 'Safe',
+    'color.blu': 'Blue', 'color.blu.desc': 'Calm',
     'segnala.colorError': 'Select a classification to continue',
     'segnala.why': 'Why this classification?',
     'segnala.whyPh': 'E.g. 4 lanes, fast traffic, no bike lane, dangerous intersection...',

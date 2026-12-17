@@ -119,12 +119,17 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   `ROUTE_WEIGHT`). Attenzione: il tocco su un suggerimento non deve propagarsi alla mappa
   (`disableClickPropagation` + `routeIgnoreUntil`), altrimenti resetta il percorso. Limiti: solo
   strade del dataset, sensi unici e svolte ignorati
+- **Interfaccia semplificata** (dicembre 2026, richiesta: "semplice per chiunque"): legenda sempre
+  visibile sulla mappa con parole semplici (Sicura/Tranquilla/Attenzione/Pericolosa/Da evitare, chiavi
+  `color.*.desc`, usate anche nei bottoni colore di Segnala); tolto il bottone "vista completa";
+  Segnala chiede solo via + colore (+ note/Instagram facoltativi) — quartiere e municipio sono campi
+  nascosti compilati in automatico dal popup/mappa, mai obbligatori; Sentinelle senza "Pedali come..."
 - **Selettore città**: dropdown "Roma ▾" sotto il logo (`CITIES` in index.html). Cambia
   città = ricarica tile/stats/sidebar da zero; nasconde "Per municipio" e disabilita
   Segnala/Sentinelle per città senza quelle feature (vedi sezione Altre città)
 - **Brand**: palette travertino (#EDE8DF), font EB Garamond + Inter
 - **Colori mappa**: nero=#1a1a1a, rosso=#e53935, giallo=#e6940a, blu=#1976D2, verde=#27AE60
-- **PWA**: manifest.json + sw.js (cache `streetsmart-v24`, bump ad ogni cambio
+- **PWA**: manifest.json + sw.js (cache `streetsmart-v25`, bump ad ogni cambio
   significativo di struttura file, altrimenti utenti che tornano sul sito
   vedono asset/tile vecchi), dark mode automatico
 - **Caricamento tile**: ogni tile fetcha con retry (3 tentativi). Se un tile fallisce
