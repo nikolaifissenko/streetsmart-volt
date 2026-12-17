@@ -158,6 +158,14 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   link "Ritorno" inverte partenza/arrivo (`routeSwap`); ultime 3 destinazioni per città sotto il campo vuoto
   ("Recenti", `localStorage.ssRouteRecent`); il pallino di partenza dice "Tu" solo se è la posizione GPS,
   altrimenti "Partenza"
+  Poi (5° giro, dopo un bug: su iPhone 13 il pannello copriva il percorso): in modalità percorso la mappa è a
+  tutto schermo (`body.route-mode` nasconde header, tab, barra ricerca, sidebar); titolo del risultato =
+  "X min · Y km" (tolti "Scegli il percorso" e il numero grande); pillola + box pericoli fusi in una riga
+  "82% sicuro · ⚠️ N tratti pericolosi ▼" che apre la lista (`routeToggleDanger`); frase dell'opzione solo quando
+  la si cambia; ogni opzione ha una barretta coi colori del suo percorso (`routeColorBar`); segnaposti senza
+  etichette fisse (pallino blu = GPS, scuro = partenza scelta, 🏁 arrivo). `routeFit` centra usando l'altezza
+  reale del pannello. **Testare sempre su iPhone SE, iPhone 13 e Pixel 7** e verificare che nessun punto del
+  percorso finisca sotto il pannello (`latLngToContainerPoint` vs `getBoundingClientRect` del pannello)
 - **Interfaccia semplificata** (dicembre 2026, richiesta: "semplice per chiunque"): legenda sempre
   visibile sulla mappa con parole semplici (Sicura/Tranquilla/Attenzione/Pericolosa/Da evitare, chiavi
   `color.*.desc`, usate anche nei bottoni colore di Segnala); tolto il bottone "vista completa";
@@ -177,7 +185,7 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   Segnala/Sentinelle per città senza quelle feature (vedi sezione Altre città)
 - **Brand**: palette travertino (#EDE8DF), font EB Garamond + Inter
 - **Colori mappa**: nero=#1a1a1a, rosso=#e53935, giallo=#e6940a, blu=#1976D2, verde=#27AE60
-- **PWA**: manifest.json + sw.js (cache `streetsmart-v38`, bump ad ogni cambio
+- **PWA**: manifest.json + sw.js (cache `streetsmart-v39`, bump ad ogni cambio
   significativo di struttura file, altrimenti utenti che tornano sul sito
   vedono asset/tile vecchi), dark mode automatico
 - **Caricamento tile**: ogni tile fetcha con retry (3 tentativi). Se un tile fallisce
