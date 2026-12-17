@@ -10,3 +10,4 @@ streetsmart_roma.geojson
 
 __pycache__/
 data/master/municipi_roma_osm.json
+data/oneway/*.partial.json

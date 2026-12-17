@@ -1,0 +1,207 @@
+#!/usr/bin/env python3
+"""Sensi unici per il percorso sicuro della PWA.
+
+Le geometrie dei tile sono i tratti (way) OSM nel loro ordine originale di nodi:
+per sapere in che direzione si può pedalare basta sapere quali tratti OSM sono a
+senso unico. Questo script scarica da Overpass i tratti con `oneway` nel bbox
+della città, ne ricava l'insieme dei segmenti orientati e scrive in ogni feature
+dei tile la property `ow`: per ogni linea della geometria 1 = si percorre solo
+nel verso dei punti, -1 = solo al contrario, 0 = doppio senso (LineString:
+numero; MultiLineString: lista). Feature senza sensi unici: nessuna property.
+
+Esclusi (le bici possono andare in entrambi i sensi): `oneway:bicycle=no`,
+`cycleway*=opposite*` / contraflow, `oneway=no|reversible|alternating`.
+
+Uso: python scripts/oneway.py [roma|napoli|bologna|milano|all] [--refetch]
+Cache dei segmenti (gitignored): data/oneway/<città>.json. build_fast.py lo
+richiama da solo per Roma; per le altre città va rilanciato dopo build_city.py
+/ build_milano.py (i reconcile_* preservano la property).
+"""
+import gzip
+import json
+import sys
+import time
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).parent.parent
+CACHE_DIR = ROOT / "data" / "oneway"
+CITIES = {
+    "roma": ROOT / "tiles",
+    "napoli": ROOT / "cities" / "napoli" / "tiles",
+    "bologna": ROOT / "cities" / "bologna" / "tiles",
+    "milano": ROOT / "cities" / "milano" / "tiles",
+}
+OVERPASS_URLS = [
+    "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+    "https://overpass-api.de/api/interpreter",
+]
+# kumi.systems e private.coffee (dic 2026) rispondono 200 con zero risultati per un errore del loro
+# database: esclusi, una cella vuota "valida" farebbe sparire i sensi unici di una zona.
+USER_AGENT = "StreetSmart-Build/4.0"
+ND = 5  # decimali per confrontare i punti (~1 m)
+
+
+def key(c):
+    return f"{c[0]:.{ND}f},{c[1]:.{ND}f}"
+
+
+def tile_files(tdir):
+    return sorted(p for p in tdir.glob("*.geojson"))
+
+
+def lines_of(geom):
+    if not geom:
+        return []
+    if geom["type"] == "LineString":
+        return [geom["coordinates"]]
+    if geom["type"] == "MultiLineString":
+        return geom["coordinates"]
+    return []
+
+
+def city_bbox(tdir):
+    w = s = 999
+    e = n = -999
+    for tf in tile_files(tdir):
+        for f in json.loads(tf.read_text(encoding="utf-8"))["features"]:
+            for line in lines_of(f.get("geometry")):
+                for x, y in line:
+                    w, e, s, n = min(w, x), max(e, x), min(s, y), max(n, y)
+    return s, w, n, e
+
+
+def bike_exempt(tags):
+    if tags.get("oneway:bicycle") == "no" or tags.get("bicycle:oneway") == "no":
+        return True
+    for k, v in tags.items():
+        if k.startswith("cycleway") and ("opposite" in v or "contraflow" in v):
+            return True
+        if k.startswith("cycleway") and k.endswith(":oneway") and v == "no":
+            return True
+    return False
+
+
+def _query(bb):
+    q = (f'[out:json][timeout:120];way["highway"]["oneway"~"^(yes|true|1|-1)$"]'
+         f'({bb[0]:.5f},{bb[1]:.5f},{bb[2]:.5f},{bb[3]:.5f});out tags geom;')
+    data = urllib.parse.urlencode({"data": q}).encode()
+    for url in OVERPASS_URLS:
+        try:
+            req = urllib.request.Request(url, data=data, headers={"User-Agent": USER_AGENT})
+            with urllib.request.urlopen(req, timeout=150) as r:
+                res = json.loads(r.read().decode())
+            if "error" in res.get("remark", "").lower():  # timeout lato server: 200 ma vuoto, NON è "zero sensi unici"
+                raise RuntimeError(res["remark"][:80])
+            return res["elements"]
+        except Exception as ex:  # noqa: BLE001
+            print(f"    errore {url.split('/')[2]}: {str(ex)[:60]}", flush=True)
+    return None
+
+
+def city_points(tdir):
+    """Punti delle strade (campionati): servono a saltare le celle del bbox senza strade nostre."""
+    pts = []
+    for tf in tile_files(tdir):
+        for f in json.loads(tf.read_text(encoding="utf-8"))["features"]:
+            for line in lines_of(f.get("geometry")):
+                pts.extend(line[::5] + [line[-1]])
+    return pts
+
+
+def fetch(s, w, n, e, grid=3, partial=None, pts=None):
+    """Griglia grid×grid; una cella che va in timeout si divide in 4 (fino a 3 livelli).
+    Con `partial` (file) salva l'avanzamento dopo ogni cella e riprende da lì se interrotto."""
+    segs = set()
+    dy, dx = (n - s) / grid, (e - w) / grid
+    todo = [((s + i * dy, w + j * dx, s + (i + 1) * dy, w + (j + 1) * dx), 0)
+            for i in range(grid) for j in range(grid)]
+    if partial and partial.exists():
+        st = json.loads(partial.read_text())
+        segs, todo = set(st["segs"]), [(tuple(b), d) for b, d in st["todo"]]
+        print(f"  riprendo: {len(todo)} celle da fare, {len(segs)} segmenti già scaricati")
+    while todo:
+        bb, depth = todo.pop()
+        if pts is not None and not any(bb[0] <= y <= bb[2] and bb[1] <= x <= bb[3] for x, y in pts):
+            continue  # nessuna nostra strada in questa cella: inutile interrogare Overpass
+        els = _query(bb)
+        if els is None:
+            if depth >= 3:
+                for wait in (30, 60, 120, 240):
+                    time.sleep(wait)
+                    els = _query(bb)
+                    if els is not None:
+                        break
+                if els is None:
+                    raise SystemExit("Overpass non risponde: riprova più tardi")
+            else:
+                ms, mw = (bb[0] + bb[2]) / 2, (bb[1] + bb[3]) / 2
+                todo += [((bb[0], bb[1], ms, mw), depth + 1), ((bb[0], mw, ms, bb[3]), depth + 1),
+                         ((ms, bb[1], bb[2], mw), depth + 1), ((ms, mw, bb[2], bb[3]), depth + 1)]
+                print(f"  cella divisa (livello {depth + 1})", flush=True)
+                continue
+        for el in els:
+            tags = el.get("tags", {})
+            if bike_exempt(tags) or not el.get("geometry"):
+                continue
+            wp = [(p["lon"], p["lat"]) for p in el["geometry"]]
+            if tags.get("oneway") == "-1":
+                wp.reverse()
+            for a, b in zip(wp, wp[1:]):
+                segs.add(key(a) + ">" + key(b))
+        print(f"  cella ok: {len(els)} tratti, segmenti totali {len(segs)}, restano {len(todo)}", flush=True)
+        if partial:
+            partial.parent.mkdir(parents=True, exist_ok=True)
+            partial.write_text(json.dumps({"segs": sorted(segs), "todo": todo}))
+    if partial and partial.exists():
+        partial.unlink()
+    return segs
+
+
+def annotate(city, refetch=False):
+    tdir = CITIES[city]
+    # cache gzip versionata (~1,5 MB per Roma): così build_fast.py non dipende da Overpass, spesso giù
+    cache = CACHE_DIR / f"{city}.json.gz"
+    old = CACHE_DIR / f"{city}.json"
+    if old.exists() and not cache.exists():
+        cache.write_bytes(gzip.compress(old.read_bytes()))
+        old.unlink()
+    if cache.exists() and not refetch:
+        segs = set(json.loads(gzip.decompress(cache.read_bytes())))
+    else:
+        print(f"{city}: scarico i sensi unici da Overpass…")
+        segs = fetch(*city_bbox(tdir), grid=6 if city == "roma" else 3, partial=CACHE_DIR / f"{city}.partial.json",
+                     pts=city_points(tdir))
+        CACHE_DIR.mkdir(parents=True, exist_ok=True)
+        cache.write_bytes(gzip.compress(json.dumps(sorted(segs)).encode()))
+    n_feat = n_lines = 0
+    for tf in tile_files(tdir):
+        gj = json.loads(tf.read_text(encoding="utf-8"))
+        for f in gj["features"]:
+            f["properties"].pop("ow", None)
+            dirs = []
+            for line in lines_of(f.get("geometry")):
+                fw = bw = 0
+                for a, b in zip(line, line[1:]):
+                    ka, kb = key(a), key(b)
+                    if ka + ">" + kb in segs:
+                        fw += 1
+                    elif kb + ">" + ka in segs:
+                        bw += 1
+                tot = max(1, len(line) - 1)
+                d = 1 if fw > bw and fw >= tot / 2 else -1 if bw > fw and bw >= tot / 2 else 0
+                dirs.append(d)
+            if any(dirs):
+                f["properties"]["ow"] = dirs[0] if f["geometry"]["type"] == "LineString" else dirs
+                n_feat += 1
+                n_lines += sum(1 for d in dirs if d)
+        tf.write_text(json.dumps(gj, ensure_ascii=False), encoding="utf-8")
+    print(f"{city}: {n_feat} strade con tratti a senso unico ({n_lines} tratti)")
+
+
+if __name__ == "__main__":
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    which = args[0] if args else "all"
+    for c in (CITIES if which == "all" else [which]):
+        annotate(c, "--refetch" in sys.argv)

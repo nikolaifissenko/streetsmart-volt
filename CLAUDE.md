@@ -131,14 +131,21 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   metri); costo = metri × (1 + α·(peso−1)). Opzioni quasi uguali (±3% lunghezza) vengono nascoste;
   l'ultima scelta resta in `localStorage.ssRouteMode`. Es. Termini→Viale Europa: 59/43/37 min. Attenzione: il tocco su un suggerimento non deve propagarsi alla mappa
   (`disableClickPropagation` + `routeIgnoreUntil`), altrimenti resetta il percorso. Limiti: solo
-  strade del dataset, sensi unici e svolte ignorati. **Export Google Maps** (`gmapsLink()`, v2 dic 2026): Google ricalcola tra un punto e l'altro, quindi
+  strade del dataset, svolte ignorate. **Sensi unici** (dic 2026): `scripts/oneway.py [roma|napoli|bologna|milano|all] [--refetch]`
+  scarica da Overpass le way `oneway=yes/-1` (escluse quelle con `oneway:bicycle=no` o ciclabile contromano), cache in
+  `data/oneway/<città>.json.gz` (segmenti orientati, versionata così le build non dipendono da Overpass), e scrive nei tile la property `ow` (1 = solo nel verso dei punti,
+  -1 = solo al contrario, 0 = doppio senso; lista per MultiLineString). `build_fast.py` la riapplica a ogni build di Roma;
+  per le altre città rilanciare `oneway.py <città>` dopo ogni `build_city.py`/riconciliazione che riscrive i tile.
+  Nel grafo l'arco contromano resta ma marcato vietato: se senza contromano non c'è percorso, ripiego con avviso
+  "porta la bici a mano" (`route.walkBit`). Overpass a dic 2026 instabile: lo script divide le celle in timeout e
+  scarta kumi/private.coffee (rispondono 200 ma vuoti). **Export Google Maps** (`gmapsLink()`, v2 dic 2026): Google ricalcola tra un punto e l'altro, quindi
   per fargli seguire il NOSTRO percorso si mette un punto a metà di ogni via del percorso lunga ≥120 m
   (il grafo porta il nome della via su ogni arco, `dijkstra` restituisce `names`), più punti extra
   ogni ~1 km sulle vie molto lunghe. Max 9 punti per link: il percorso si divide in parti (1 fino a
   ~4 km, 2 fino a ~9 km, 3 oltre); lo stesso bottone apre la parte 1 e poi diventa "Prosegui: parte
   2 di N". Destinazione = punto esatto scelto. La v1 metteva punti solo dove il percorso sicuro si
   separava dal più corto, ma Google in bici non fa il più corto → percorsi troppo diversi.
-  Divergenze residue inevitabili: sensi unici (Google li rispetta, noi no), vie fuori dal dataset
+  Divergenze residue inevitabili: vie fuori dal dataset, sensi unici non mappati su OSM
 - **Interfaccia semplificata** (dicembre 2026, richiesta: "semplice per chiunque"): legenda sempre
   visibile sulla mappa con parole semplici (Sicura/Tranquilla/Attenzione/Pericolosa/Da evitare, chiavi
   `color.*.desc`, usate anche nei bottoni colore di Segnala); tolto il bottone "vista completa";
@@ -158,7 +165,7 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   Segnala/Sentinelle per città senza quelle feature (vedi sezione Altre città)
 - **Brand**: palette travertino (#EDE8DF), font EB Garamond + Inter
 - **Colori mappa**: nero=#1a1a1a, rosso=#e53935, giallo=#e6940a, blu=#1976D2, verde=#27AE60
-- **PWA**: manifest.json + sw.js (cache `streetsmart-v35`, bump ad ogni cambio
+- **PWA**: manifest.json + sw.js (cache `streetsmart-v36`, bump ad ogni cambio
   significativo di struttura file, altrimenti utenti che tornano sul sito
   vedono asset/tile vecchi), dark mode automatico
 - **Caricamento tile**: ogni tile fetcha con retry (3 tentativi). Se un tile fallisce

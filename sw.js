@@ -1,4 +1,4 @@
-const CACHE_NAME = 'streetsmart-v35';
+const CACHE_NAME = 'streetsmart-v36';
 const ASSETS = [
   './',
   './index.html',

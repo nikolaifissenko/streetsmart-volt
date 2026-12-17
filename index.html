@@ -976,7 +976,7 @@ const I18N = {
     'map.yourLocation': 'La tua posizione',
     'route.bigButton': 'Portami lì in sicurezza', 'route.title': 'Dove vuoi andare?', 'route.inputPh': 'Indirizzo o luogo, es. Colosseo',
     'route.locating': 'Cerco dove sei…', 'route.tapStart': 'Non trovo la tua posizione: scrivi da dove parti o tocca la mappa.', 'route.askStart': 'Scrivi da dove parti o tocca la mappa.', 'route.titleStart': 'Da dove parti?', 'route.inputPhStart': 'Indirizzo o luogo di partenza', 'route.from': 'Da', 'route.change': 'cambia', 'route.myPos': 'la tua posizione', 'route.mapPoint': 'punto sulla mappa',
-    'route.needStart': 'Prima tocca sulla mappa il punto da cui parti.', 'route.you': 'Tu', 'route.arrive': 'Arrivo', 'route.searching': 'Cerco…', 'route.station': 'Stazione', 'route.noMatch': 'Non trovato. Prova a scriverlo diversamente o tocca la mappa.',
+    'route.needStart': 'Prima tocca sulla mappa il punto da cui parti.', 'route.you': 'Tu', 'route.arrive': 'Arrivo', 'route.searching': 'Cerco…', 'route.walkBit': 'Per arrivare serve un breve tratto contromano: scendi e porta la bici a mano.', 'route.station': 'Stazione', 'route.noMatch': 'Non trovato. Prova a scriverlo diversamente o tocca la mappa.',
     'route.computing': 'Cerco la strada più sicura…', 'route.noRoute': 'Non trovo una strada fino a lì. Prova un punto vicino.', 'route.tooFar': 'Tocca più vicino a una strada.',
     'route.resultTitle': 'Scegli il percorso', 'route.mode.safe': 'Più sicuro', 'route.mode.bal': 'Equilibrato', 'route.mode.fast': 'Più veloce', 'route.safeShort': 'sicure', 'route.safePct': '{p}% su strade sicure', 'route.avoided': 'Evita il {p}% di strade pericolose rispetto alla più corta ({m} m in più).',
     'route.gmaps': 'Vai con Google Maps', 'route.gmapsPart': 'Vai con Google Maps (parte {k} di {n})', 'route.gmapsNext': 'Prosegui: parte {k} di {n}', 'route.share': 'Condividi', 'route.gmapsLegs': 'Naviga con Google Maps in {n} tappe', 'route.leg': 'Tappa {n}', 'route.copy': 'Copia link', 'route.copied': 'Copiato ✓',
@@ -1055,7 +1055,7 @@ const I18N = {
     'map.yourLocation': 'Your location',
     'route.bigButton': 'Take me there safely', 'route.title': 'Where do you want to go?', 'route.inputPh': 'Address or place, e.g. Colosseum',
     'route.locating': 'Finding where you are…', 'route.tapStart': "Can't find your location: type where you start or tap the map.", 'route.askStart': 'Type where you start or tap the map.', 'route.titleStart': 'Where do you start?', 'route.inputPhStart': 'Starting address or place', 'route.from': 'From', 'route.change': 'change', 'route.myPos': 'your location', 'route.mapPoint': 'point on the map',
-    'route.needStart': 'First tap on the map where you start.', 'route.you': 'You', 'route.arrive': 'Arrival', 'route.searching': 'Searching…', 'route.station': 'Station', 'route.noMatch': 'Not found. Try writing it differently or tap the map.',
+    'route.needStart': 'First tap on the map where you start.', 'route.you': 'You', 'route.arrive': 'Arrival', 'route.searching': 'Searching…', 'route.walkBit': 'A short stretch goes against a one-way street: get off and walk the bike.', 'route.station': 'Station', 'route.noMatch': 'Not found. Try writing it differently or tap the map.',
     'route.computing': 'Finding the safest way…', 'route.noRoute': "Can't find a way there. Try a nearby point.", 'route.tooFar': 'Tap closer to a street.',
     'route.resultTitle': 'Choose your route', 'route.mode.safe': 'Safest', 'route.mode.bal': 'Balanced', 'route.mode.fast': 'Fastest', 'route.safeShort': 'safe', 'route.safePct': '{p}% on safe streets', 'route.avoided': 'Avoids {p}% of dangerous streets compared with the shortest ({m} m longer).',
     'route.gmaps': 'Go with Google Maps', 'route.gmapsPart': 'Go with Google Maps (part {k} of {n})', 'route.gmapsNext': 'Continue: part {k} of {n}', 'route.share': 'Share', 'route.gmapsLegs': 'Navigate with Google Maps in {n} legs', 'route.leg': 'Leg {n}', 'route.copy': 'Copy link', 'route.copied': 'Copied ✓',
@@ -1663,12 +1663,17 @@ function buildRouteGraph() {
     const cls = f.properties.classificazione, nm = f.properties.nome;
     const w = ROUTE_WEIGHT[cls] || 1.6;
     const lines = g.type === 'LineString' ? [g.coordinates] : g.type === 'MultiLineString' ? g.coordinates : [];
-    lines.forEach(line => {
+    // ow (da scripts/oneway.py): 1 = solo nel verso dei punti, -1 = solo al contrario, 0/assente = doppio senso.
+    // L'arco contromano resta nel grafo marcato "vietato" (6° campo): serve alle componenti connesse e
+    // al ripiego "a piedi" quando non esiste un percorso rispettando i sensi unici.
+    const ow = f.properties.ow;
+    lines.forEach((line, li) => {
+      const dir = Array.isArray(ow) ? (ow[li] || 0) : (ow || 0);
       for (let i = 1; i < line.length; i++) {
         const a = node(line[i - 1]), b = node(line[i]);
         if (a === b) continue;
         const d = haversine(line[i - 1], line[i]);
-        adj[a].push([b, d, w, cls, nm]); adj[b].push([a, d, w, cls, nm]);
+        adj[a].push([b, d, w, cls, nm, dir === -1]); adj[b].push([a, d, w, cls, nm, dir === 1]);
       }
     });
   });
@@ -1709,7 +1714,7 @@ function nearestNode(G, lng, lat) {
   return bd <= 400 ? best : -1;
 }
 
-function dijkstra(G, s, t, safe) {
+function dijkstra(G, s, t, safe, ignoreOneway) {
   const n = G.coords.length, dist = new Float64Array(n).fill(Infinity), prev = new Int32Array(n).fill(-1);
   const pcls = new Array(n), heap = [];
   const push = (d, v) => { heap.push([d, v]); let i = heap.length - 1; while (i > 0) { const p = (i - 1) >> 1; if (heap[p][0] <= heap[i][0]) break; [heap[p], heap[i]] = [heap[i], heap[p]]; i = p; } };
@@ -1719,7 +1724,8 @@ function dijkstra(G, s, t, safe) {
     const [d, u] = pop();
     if (d > dist[u]) continue;
     if (u === t) break;
-    for (const [v, len, w, cls, nm] of G.adj[u]) {
+    for (const [v, len, w, cls, nm, wrongWay] of G.adj[u]) {
+      if (wrongWay && !ignoreOneway) continue;
       const nd = d + len * (1 + safe * (w - 1));
       if (nd < dist[v]) { dist[v] = nd; prev[v] = u; pcls[v] = [len, cls, nm]; push(nd, v); }
     }
@@ -1999,11 +2005,17 @@ function routeShare(btn) {
 
 // Three options like a nav app: safest (full colour weights), balanced (30% of the penalty), fastest.
 const ROUTE_MODES = [['safe', 1, '&#128737;&#65039;'], ['bal', 0.3, '&#9878;&#65039;'], ['fast', 0, '&#9889;']];
-let routeOpts = null, routeShort = null;
+let routeOpts = null, routeShort = null, routeWalkBit = false;
 function computeRoute() {
   const G = routeGraph;
   const all = {};
   for (const [k, a] of ROUTE_MODES) all[k] = dijkstra(G, routeStart, routeEnd, a);
+  routeWalkBit = false;
+  if (!all.safe) {
+    // nessun percorso rispettando i sensi unici (dati incompleti, vicoli): ripiego con un tratto a piedi
+    for (const [k, a] of ROUTE_MODES) all[k] = dijkstra(G, routeStart, routeEnd, a, true);
+    routeWalkBit = !!all.safe;
+  }
   if (!all.safe) { routeMsg('route.noRoute'); return; }
   routeShort = all.fast;
   // drop options that are practically the same route (within 3% length)
@@ -2044,6 +2056,7 @@ function showRouteOption(mode, fit) {
     <div class="route-big">${st.min} min &middot; ${st.km} km</div>
     <div class="route-verdict" style="color:${col[0]};background:${col[1]}">${icon} ${t('route.safePct', { p: st.pctSafe })}</div>
     <a class="route-gmaps" href="${routeGmapsLink}" target="_blank" rel="noopener" onclick="routeOpenGmaps(this)">&#129517; ${routeGmapsBtn()}</a>
+    ${routeWalkBit ? `<div class="route-msg">&#128694; ${t('route.walkBit')}</div>` : ''}
     <div class="route-links"><button onclick="routeShare(this)">${t('route.share')}</button><span>&middot;</span><button onclick="resetRoute()">${t('route.new')}</button></div>`;
 }
 
