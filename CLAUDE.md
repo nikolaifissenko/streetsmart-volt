@@ -224,7 +224,8 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
 - **API commerciale**: `worker/` (Cloudflare Worker), doc in `API.md`. Fa da
   gateway con API key sopra gli stessi tile pubblici — nessun database
   proprio, quindi i dati restano sempre sincronizzati con la mappa. Chiavi
-  gestite a mano via `wrangler secret put API_KEYS`.
+  gestite a mano via `wrangler secret put API_KEYS`. Legge i tile da `https://streetsmartnav.com/tiles`
+  (aggiornato e ripubblicato da Nikolai dalla dashboard Cloudflare, "Edit code", 18 dic 2026).
 
 ## Outreach B2B
 - **Primo giro cold outreach** (15 settembre 2026): mandate 5 email da
