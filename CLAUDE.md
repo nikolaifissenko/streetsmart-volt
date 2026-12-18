@@ -166,6 +166,9 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   etichette fisse (pallino blu = GPS, scuro = partenza scelta, 🏁 arrivo). `routeFit` centra usando l'altezza
   reale del pannello. **Testare sempre su iPhone SE, iPhone 13 e Pixel 7** e verificare che nessun punto del
   percorso finisca sotto il pannello (`latLngToContainerPoint` vs `getBoundingClientRect` del pannello)
+  **Prossimo giro previsto: 18 gennaio 2027** (attività programmata). Idee rimaste aperte: con la lista dei tratti
+  pericolosi aperta il pannello copre ancora la parte bassa del percorso su iPhone SE; ricerca luoghi via Photon mai
+  testata da sessioni cloud (host non raggiungibile da lì); navigazione passo-passo in-app scartata (la fa Google Maps)
 - **Interfaccia semplificata** (dicembre 2026, richiesta: "semplice per chiunque"): legenda sempre
   visibile sulla mappa con parole semplici (Sicura/Tranquilla/Attenzione/Pericolosa/Da evitare, chiavi
   `color.*.desc`, usate anche nei bottoni colore di Segnala); tolto il bottone "vista completa";
