@@ -357,7 +357,7 @@
     .route-danger li { margin: 3px 0; }
     /* short screens (iPhone SE): with the danger list open, hide what isn't needed so the route stays visible */
     @media (max-height: 740px) {
-      .route-panel.danger-open .route-fromto, .route-panel.danger-open .route-opts, .route-panel.danger-open .route-links,
+      .route-panel.danger-open .route-fromto, .route-panel.danger-open .route-veh, .route-panel.danger-open .route-opts, .route-panel.danger-open .route-links,
       .route-panel.danger-open .route-mode-desc, .route-panel.danger-open .route-gmaps { display: none !important; }
       .route-panel.danger-open .route-danger > div:last-child { display: none; }
     }
@@ -380,13 +380,16 @@
     .route-bar { display: flex; height: 8px; border-radius: 4px; overflow: hidden; margin: 4px 0; }
     .route-cmp { font-size: 0.74rem; color: #5A5048; margin-top: 4px; line-height: 1.4; }
     .route-note { font-size: 0.66rem; color: #A09080; margin-top: 6px; line-height: 1.35; }
+    .route-veh { display: flex; gap: 6px; margin: 2px 0 6px; }
+    .route-veh button { flex: 1; padding: 5px 4px; border-radius: 999px; border: 1.5px solid #D5CBBF; background: transparent; color: #3A3530; font: 600 0.72rem 'Inter', sans-serif; cursor: pointer; white-space: nowrap; }
+    .route-veh button.on { background: #3A3530; border-color: #3A3530; color: #fff; }
     .route-opts { display: flex; gap: 6px; margin: 2px 0 8px; }
     .route-opt { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 8px 4px; border-radius: 12px; border: 2px solid #D5CBBF; background: transparent; color: #3A3530; font-family: 'Inter', sans-serif; cursor: pointer; }
     .route-opt b { font-size: 0.72rem; white-space: nowrap; }
     .route-opt span { font-size: 1rem; font-weight: 800; }
     .route-opt small { font-size: 0.66rem; color: #7A6E60; }
     .route-opt.on { border-color: #1A73E8; background: #1A73E812; }
-    @media (prefers-color-scheme: dark) { .route-opt { color: #E8E0D4; border-color: #4A4038; } .route-opt small { color: #B0A595; } }
+    @media (prefers-color-scheme: dark) { .route-opt, .route-veh button { color: #E8E0D4; border-color: #4A4038; } .route-veh button.on { background: #E8E0D4; color: #252119; border-color: #E8E0D4; } .route-opt small { color: #B0A595; } }
     .route-links { display: flex; justify-content: center; gap: 6px; margin-top: 6px; white-space: nowrap; color: #A09080; }
     .route-links button { background: none; border: none; color: #5A5048; font-size: 0.85rem; font-weight: 600; text-decoration: underline; cursor: pointer; padding: 4px; }
     .route-gmaps { display: block; text-align: center; margin-top: 10px; padding: 13px; border-radius: 14px; background: #1A73E8; color: #fff !important; font-weight: 700; font-size: 1.05rem; text-decoration: none; }
@@ -1043,7 +1046,7 @@ const I18N = {
     'route.modeDesc.safe': 'Evita le strade pericolose, anche se è più lungo', 'route.modeDesc.bal': 'Un buon compromesso tra sicurezza e tempo', 'route.modeDesc.fast': 'La strada più corta, anche su strade trafficate',
     'route.new': 'Nuovo percorso', 'route.close': 'Chiudi', 'route.note': 'Segui sempre i cartelli: la mappa non conosce sensi unici e divieti di svolta.',
     'popup.lanes': 'Corsie', 'popup.oneWay': 'Senso unico', 'popup.bikeLane': 'Ciclabile', 'popup.reports': 'Testimonianze',
-    'popup.report': 'Segnala', 'route.report': 'segnala', 'popup.share': 'Condividi', 'popup.goHere': 'Portami qui',
+    'popup.report': 'Segnala', 'route.report': 'segnala', 'route.veh.bici': 'Bici', 'route.veh.ebike': 'E-bike', 'route.veh.mono': 'Monopattino', 'route.monoNero': 'Il percorso passa su una strada a scorrimento veloce: col monopattino è vietato, scendi e cammina in quel tratto.', 'popup.share': 'Condividi', 'popup.goHere': 'Portami qui',
     'popup.verified': 'Verificata da {n} segnalazioni reali', 'popup.verified1': 'Verificata da 1 segnalazione reale', 'popup.auto': 'Classificazione automatica (OSM), non ancora verificata', 'popup.manual': 'Aggiornata a mano da StreetSmart', 'popup.history': 'Storico', 'popup.otherSections': 'Altri tratti segnalati con valutazione diversa', 'meta.updated': 'Dati aggiornati al {d}',
     'nearby.text': '<strong>{danger}</strong> pericolose e <strong>{safe}</strong> sicure nel raggio di 1 km',
     'search.result': 'risultato', 'search.results': 'risultati',
@@ -1126,7 +1129,7 @@ const I18N = {
     'route.modeDesc.safe': 'Avoids dangerous streets, even if longer', 'route.modeDesc.bal': 'A good balance between safety and time', 'route.modeDesc.fast': 'The shortest way, even on busy streets',
     'route.new': 'New route', 'route.close': 'Close', 'route.note': 'Always follow road signs: the map does not know one-way streets or turn bans.',
     'popup.lanes': 'Lanes', 'popup.oneWay': 'One-way', 'popup.bikeLane': 'Bike lane', 'popup.reports': 'Reports',
-    'popup.report': 'Report', 'route.report': 'report', 'popup.share': 'Share', 'popup.goHere': 'Take me here',
+    'popup.report': 'Report', 'route.report': 'report', 'route.veh.bici': 'Bike', 'route.veh.ebike': 'E-bike', 'route.veh.mono': 'E-scooter', 'route.monoNero': 'The route uses a fast multi-lane road: e-scooters are not allowed there, get off and walk that stretch.', 'popup.share': 'Share', 'popup.goHere': 'Take me here',
     'popup.verified': 'Verified by {n} real reports', 'popup.verified1': 'Verified by 1 real report', 'popup.auto': 'Automatic classification (OSM), not yet verified', 'popup.manual': 'Manually updated by StreetSmart', 'popup.history': 'History', 'popup.otherSections': 'Other reported sections with a different rating', 'meta.updated': 'Data updated {d}',
     'nearby.text': '<strong>{danger}</strong> dangerous and <strong>{safe}</strong> safe within 1 km',
     'search.result': 'result', 'search.results': 'results',
@@ -1794,7 +1797,7 @@ function dijkstra(G, s, t, safe, ignoreOneway) {
     if (u === t) break;
     for (const [v, len, w, cls, nm, wrongWay] of G.adj[u]) {
       if (wrongWay && !ignoreOneway) continue;
-      const nd = d + len * (1 + safe * (w - 1));
+      const nd = d + len * (1 + safe * (w - 1)) * (cls === 'nero' && routeVehicle === 'mono' ? 20 : 1);
       if (nd < dist[v]) { dist[v] = nd; prev[v] = u; pcls[v] = [len, cls, nm]; push(nd, v); }
     }
   }
@@ -2111,9 +2114,19 @@ function routeShare(btn) {
 }
 
 // Three options like a nav app: safest (full colour weights), balanced (30% of the penalty), fastest.
+// Vehicle: changes the time estimate; e-scooters (Italian law) may not use fast multi-lane roads (nero),
+// so those are avoided almost at any cost (×20), not forbidden, to always return a route.
+const ROUTE_VEHICLES = [['bici', 15, '&#128690;'], ['ebike', 20, '&#128267;'], ['mono', 18, '&#128756;']];
+let routeVehicle = ROUTE_VEHICLES.some(([k]) => k === localStorage.getItem('ssVehicle')) ? localStorage.getItem('ssVehicle') : 'bici';
+function routeSetVehicle(k) {
+  if (k === routeVehicle) return;
+  const reroute = k === 'mono' || routeVehicle === 'mono';
+  routeVehicle = k; localStorage.setItem('ssVehicle', k);
+  if (reroute) computeRoute(false); else showRouteOption(routeCurMode);
+}
 const ROUTE_MODES = [['safe', 1, '&#128737;&#65039;'], ['bal', 0.3, '&#9878;&#65039;'], ['fast', 0, '&#9889;']];
 let routeOpts = null, routeShort = null, routeWalkBit = false;
-function computeRoute() {
+function computeRoute(track = true) {
   const G = routeGraph;
   const all = {};
   for (const [k, a] of ROUTE_MODES) all[k] = dijkstra(G, routeStart, routeEnd, a);
@@ -2134,11 +2147,11 @@ function computeRoute() {
   }
   const pref = localStorage.getItem('ssRouteMode') || 'bal';
   showRouteOption(routeOpts[pref] ? pref : (routeOpts.bal ? 'bal' : 'safe'), true);
-  trackRoute();
+  if (track) trackRoute();
 }
 function routeStats(r) {
   const danger = r.total ? Math.round(100 * ((r.byCls.rosso || 0) + (r.byCls.nero || 0)) / r.total) : 0;
-  return { pctSafe: 100 - danger, min: Math.max(1, Math.round(r.total / 1000 / 15 * 60)),
+  return { pctSafe: 100 - danger, min: Math.max(1, Math.round(r.total / 1000 / (ROUTE_VEHICLES.find(([k]) => k === routeVehicle) || ROUTE_VEHICLES[0])[1] * 60)),
     km: (r.total / 1000).toFixed(1).replace('.', LANG === 'en' ? '.' : ',') };
 }
 const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -2224,10 +2237,12 @@ function showRouteOption(mode, fit) {
   document.querySelector('#route-panel .route-title').textContent = `${st.min} min · ${st.km} km`;
   document.getElementById('route-result').innerHTML = `
     <div class="route-fromto">&#128205; ${esc(routeStartLabel)} <span>&rarr;</span> &#127937; ${esc(routeEndLabel || t('route.arrive'))}</div>
+    <div class="route-veh">${ROUTE_VEHICLES.map(([k, , ic]) => `<button class="${k === routeVehicle ? 'on' : ''}" onclick="routeSetVehicle('${k}')">${ic} ${t('route.veh.' + k)}</button>`).join('')}</div>
     ${opts}${opts && !fit ? `<div class="route-mode-desc">${t('route.modeDesc.' + mode)}</div>` : ''}
     ${sum}
     <a class="route-gmaps" href="${routeGmapsLink}" target="_blank" rel="noopener" onclick="routeOpenGmaps(this)">&#129517; ${routeGmapsBtn()}</a>
     ${routeWalkBit ? `<div class="route-msg">&#128694; ${t('route.walkBit')}</div>` : ''}
+    ${routeVehicle === 'mono' && r.byCls.nero ? `<div class="route-msg">&#128694; ${t('route.monoNero')}</div>` : ''}
     <div class="route-links"><button onclick="routeShare(this)">${t('route.share')}</button><span>&middot;</span><button onclick="routeSwap()">${t('route.swap')}</button><span>&middot;</span><button onclick="resetRoute()">${t('route.new')}</button></div>`;
   document.body.classList.add('route-shown');
   document.getElementById('route-min').style.display = '';
