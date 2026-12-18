@@ -192,7 +192,8 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   (scorrimento veloce, vietate ai monopattini dal Codice della strada) costano ×20 nel Dijkstra e, se restano nel percorso,
   avviso "scendi e cammina" (`route.monoNero`). Google Maps resta in modalità bici
 - **Tetti di tempo** (18 dic 2026, richiesta), dove possibile: ogni opzione al massimo +20 min sul più veloce; sotto 20 min
-  se il più veloce ci sta; sotto 60 min se il più veloce ci sta, altrimenti al massimo +15% su di esso. Un'opzione troppo lunga viene ricalcolata abbassando la penalità
+  se il più veloce ci sta; sotto 60 min se il più veloce ci sta, altrimenti al massimo +15% su di esso. Però almeno +5 min sul più veloce sono
+  sempre concessi (la sicurezza vale qualche minuto: senza, a ridosso dei 20/60 min restava solo il più veloce). Un'opzione troppo lunga viene ricalcolata abbassando la penalità
   colore (ricerca binaria, 5 Dijkstra): sui tragitti lunghi "Più sicuro" diventa meno sicuro, ed è voluto. Tragitti
   lunghi (Termini→Ostia) ~2 s di calcolo
 - **Interfaccia semplificata** (dicembre 2026, richiesta: "semplice per chiunque"): legenda sempre

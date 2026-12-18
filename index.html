@@ -2141,7 +2141,8 @@ function computeRoute(track = true) {
   // safety penalty until it fits (binary search, few Dijkstra runs)
   const kmh = (ROUTE_VEHICLES.find(([k]) => k === routeVehicle) || ROUTE_VEHICLES[0])[1];
   const perMin = kmh * 1000 / 60, f = all.fast.total;
-  const maxLen = Math.min(f + 20 * perMin, f <= 20 * perMin ? 20 * perMin : f <= 60 * perMin ? 60 * perMin : f * 1.15);
+  // ...but safety is always worth a few minutes: at least +5 min over the fastest, even past the 20/60 min marks
+  const maxLen = Math.max(f + 5 * perMin, Math.min(f + 20 * perMin, f <= 20 * perMin ? 20 * perMin : f <= 60 * perMin ? 60 * perMin : f * 1.15));
   for (const [k, a] of ROUTE_MODES) {
     if (!all[k] || all[k].total <= maxLen) continue;
     let lo = 0, hi = a, best = all.fast;
