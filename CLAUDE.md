@@ -188,9 +188,13 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   (Roma, raggio 500 m/1/2 km, % per colore, tabella strade rosse/nere con metri e verifiche, stampa → PDF; link
   condivisibile `?lat&lng&r&label`), linkato da api.html (card "Aziende e mobility manager"). Prodotto per mobility manager
 - **Mezzo** (18 dic 2026): nel pannello del percorso tre pulsanti Bici / E-bike / Monopattino (`ROUTE_VEHICLES`,
-  `localStorage.ssVehicle`): cambiano la velocità per i minuti (15/20/18 km/h); col monopattino le strade nere
+  `localStorage.ssVehicle`): cambiano la velocità per i minuti (20/30/18 km/h, scelta di Nikolai); col monopattino le strade nere
   (scorrimento veloce, vietate ai monopattini dal Codice della strada) costano ×20 nel Dijkstra e, se restano nel percorso,
   avviso "scendi e cammina" (`route.monoNero`). Google Maps resta in modalità bici
+- **Tetto di 1 ora** (18 dic 2026, richiesta): ogni opzione deve stare sotto 60 min (al mezzo scelto); se il più veloce
+  supera già l'ora, le altre al massimo +15% su di esso. Un'opzione troppo lunga viene ricalcolata abbassando la penalità
+  colore (ricerca binaria, 5 Dijkstra): sui tragitti lunghi "Più sicuro" diventa meno sicuro, ed è voluto. Tragitti
+  lunghi (Termini→Ostia) ~2 s di calcolo
 - **Interfaccia semplificata** (dicembre 2026, richiesta: "semplice per chiunque"): legenda sempre
   visibile sulla mappa con parole semplici (Sicura/Tranquilla/Attenzione/Pericolosa/Da evitare, chiavi
   `color.*.desc`, usate anche nei bottoni colore di Segnala); tolto il bottone "vista completa";
