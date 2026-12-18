@@ -159,6 +159,50 @@ def fetch(s, w, n, e, grid=3, partial=None, pts=None):
     return segs
 
 
+def near_matcher(segs, max_m=6.0, min_cos=0.85, cell=0.0005):
+    """Returns near(a, b): +1 / -1 if a one-way segment lies within max_m metres of the midpoint of a->b and
+    runs parallel to it (same / opposite direction), else 0. For tile geometry a bit older than OSM."""
+    import math
+    kx = 111320 * math.cos(math.radians(42)); ky = 110540
+    grid = {}
+    lst = []
+    for sg in segs:
+        pa, pb = sg.split(">")
+        ax, ay = map(float, pa.split(",")); bx, by = map(float, pb.split(","))
+        i = len(lst); lst.append((ax, ay, bx, by))
+        n = max(1, int(math.hypot((bx - ax) * kx, (by - ay) * ky) / 30))
+        for t in range(n + 1):
+            x, y = ax + (bx - ax) * t / n, ay + (by - ay) * t / n
+            grid.setdefault((int(x // cell), int(y // cell)), set()).add(i)
+
+    def near(a, b):
+        mx, my = (a[0] + b[0]) / 2, (a[1] + b[1]) / 2
+        dx, dy = (b[0] - a[0]) * kx, (b[1] - a[1]) * ky
+        L = math.hypot(dx, dy)
+        if L < 0.5:
+            return 0
+        cx, cy = int(mx // cell), int(my // cell)
+        best, bd = 0, max_m
+        for gx in (cx - 1, cx, cx + 1):
+            for gy in (cy - 1, cy, cy + 1):
+                for i in grid.get((gx, gy), ()):
+                    ax, ay, bx, by = lst[i]
+                    ux, uy = (bx - ax) * kx, (by - ay) * ky
+                    ul = math.hypot(ux, uy)
+                    if ul < 0.5:
+                        continue
+                    c = (dx * ux + dy * uy) / (L * ul)
+                    if abs(c) < min_cos:
+                        continue
+                    px, py = (mx - ax) * kx, (my - ay) * ky
+                    t = max(0.0, min(1.0, (px * ux + py * uy) / (ul * ul)))
+                    d = math.hypot(px - t * ux, py - t * uy)
+                    if d < bd:
+                        bd, best = d, (1 if c > 0 else -1)
+        return best
+    return near
+
+
 def annotate(city, refetch=False):
     tdir = CITIES[city]
     # cache gzip versionata (~1,5 MB per Roma): così build_fast.py non dipende da Overpass, spesso giù
@@ -175,7 +219,8 @@ def annotate(city, refetch=False):
                      pts=city_points(tdir))
         CACHE_DIR.mkdir(parents=True, exist_ok=True)
         cache.write_bytes(gzip.compress(json.dumps(sorted(segs)).encode()))
-    n_feat = n_lines = 0
+    near = near_matcher(segs)
+    n_feat = n_lines = n_near = 0
     for tf in tile_files(tdir):
         gj = json.loads(tf.read_text(encoding="utf-8"))
         for f in gj["features"]:
@@ -189,6 +234,16 @@ def annotate(city, refetch=False):
                         fw += 1
                     elif kb + ">" + ka in segs:
                         bw += 1
+                    else:
+                        # geometry of the tile slightly different from current OSM (e.g. Piazza Venezia redrawn
+                        # after the Metro C works): match a parallel one-way segment within a few metres
+                        m = near(a, b)
+                        if m:
+                            n_near += 1
+                            if m > 0:
+                                fw += 1
+                            else:
+                                bw += 1
                 tot = max(1, len(line) - 1)
                 d = 1 if fw > bw and fw >= tot / 2 else -1 if bw > fw and bw >= tot / 2 else 0
                 dirs.append(d)
@@ -197,7 +252,7 @@ def annotate(city, refetch=False):
                 n_feat += 1
                 n_lines += sum(1 for d in dirs if d)
         tf.write_text(json.dumps(gj, ensure_ascii=False), encoding="utf-8")
-    print(f"{city}: {n_feat} strade con tratti a senso unico ({n_lines} tratti)")
+    print(f"{city}: {n_feat} strade con tratti a senso unico ({n_lines} tratti; {n_near} segmenti agganciati per vicinanza)")
 
 
 if __name__ == "__main__":
