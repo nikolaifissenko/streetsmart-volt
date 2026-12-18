@@ -2136,10 +2136,12 @@ function computeRoute(track = true) {
     routeWalkBit = !!all.safe;
   }
   if (!all.safe) { routeMsg('route.noRoute'); return; }
-  // Long trips: keep every option under 1 hour (or at most +15% over the fastest when even that takes longer):
-  // lower the safety penalty of an option that is too long until it fits (binary search, few Dijkstra runs)
+  // Time caps (requests dic 2026), where possible: at most +20 min over the fastest; under 20 min if the fastest
+  // is; under 1 hour if the fastest is (else at most +15%). An option that is too long is recomputed with a lower
+  // safety penalty until it fits (binary search, few Dijkstra runs)
   const kmh = (ROUTE_VEHICLES.find(([k]) => k === routeVehicle) || ROUTE_VEHICLES[0])[1];
-  const hour = kmh * 1000, maxLen = all.fast.total <= hour ? hour : all.fast.total * 1.15;
+  const perMin = kmh * 1000 / 60, f = all.fast.total;
+  const maxLen = Math.min(f + 20 * perMin, f <= 20 * perMin ? 20 * perMin : f <= 60 * perMin ? 60 * perMin : f * 1.15);
   for (const [k, a] of ROUTE_MODES) {
     if (!all[k] || all[k].total <= maxLen) continue;
     let lo = 0, hi = a, best = all.fast;
