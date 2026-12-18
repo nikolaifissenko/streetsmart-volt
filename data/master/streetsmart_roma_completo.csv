@@ -16,7 +16,7 @@ SS-ROM-0014,Via XX Settembre,Castro Pretorio,rosso,4,trafficata 4 corsie nessuna
 SS-ROM-0015,Via Cavour,Esquilino,blu,2,trafficata 4 corsie nessuna ciclabile | Ricolorato da rosso a blu in base a 1 segnalazione reale (ultima: 2026-06-17).,no,4,no,5,I,2026-06-17
 SS-ROM-0016,Via Nomentana (tratto urbano),Nomentano,verde,1,arteria radiale trafficata,si,4,no,2,I,
 SS-ROM-0017,Via Tiburtina (tratto urbano),Tiburtino,rosso,4,arteria radiale trafficata,no,4,no,1,I,
-SS-ROM-0018,Via Prenestina (tratto urbano),Prenestino,verde,1,arteria radiale trafficata,si,4,no,1,I,
+SS-ROM-0018,Via Prenestina (tratto urbano),Prenestino,rosso,4,"Ricolorato da verde a rosso: arteria radiale trafficata a 4 corsie, il verde era incoerente con la nota",si,4,no,1,I,
 SS-ROM-0019,Via Appia Nuova (tratto urbano),Municipio Roma VII,rosso,4,arteria trafficata nessuna ciclabile,no,4,no,1,VII,
 SS-ROM-0020,Via Cola di Rienzo,Prati,rosso,4,commerciale trafficata 4 corsie,no,4,no,1,I,
 SS-ROM-0021,Via del Corso,Centro Storico,blu,2,ZTL pedonale confermata - segnalazione Nikolai,no,2,no,3,I,2026-06-01
