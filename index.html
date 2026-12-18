@@ -1790,30 +1790,55 @@ function nearestNode(G, lng, lat) {
   return bd <= 400 ? best : -1;
 }
 
+// Nodes of the main component within r metres of node i: start/arrival can be on either carriageway of a dual road
+// (Tiburtina, Nomentana…), otherwise a one-way carriageway forces an overshoot and a U-turn at the end
+function nearNodes(G, i, r) {
+  const [lng, lat] = G.coords[i], cx = Math.floor(lng / G.cell), cy = Math.floor(lat / G.cell), out = [];
+  for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++)
+    (G.grid.get((cx + dx) + ',' + (cy + dy)) || []).forEach(j => {
+      if (G.comp[j] !== G.main) return;
+      const d = haversine(G.coords[i], G.coords[j]); if (d <= r) out.push([j, d]);
+    });
+  return out;
+}
 function dijkstra(G, s, t, safe, ignoreOneway) {
   const n = G.coords.length, dist = new Float64Array(n).fill(Infinity), prev = new Int32Array(n).fill(-1);
   const pcls = new Array(n), heap = [];
   const push = (d, v) => { heap.push([d, v]); let i = heap.length - 1; while (i > 0) { const p = (i - 1) >> 1; if (heap[p][0] <= heap[i][0]) break; [heap[p], heap[i]] = [heap[i], heap[p]]; i = p; } };
   const pop = () => { const top = heap[0], last = heap.pop(); if (heap.length) { heap[0] = last; let i = 0; for (;;) { const l = 2 * i + 1, r = l + 1; let m = i; if (l < heap.length && heap[l][0] < heap[m][0]) m = l; if (r < heap.length && heap[r][0] < heap[m][0]) m = r; if (m === i) break; [heap[m], heap[i]] = [heap[i], heap[m]]; i = m; } } return top; };
-  dist[s] = 0; push(0, s);
+  // short walk-on/walk-off links (≤80 m, cost ×1.5) from the chosen point to nearby nodes
+  const NEAR = 80, src = new Map(nearNodes(G, s, NEAR)), dst = new Map(nearNodes(G, t, NEAR));
+  src.set(s, 0); dst.set(t, 0);
+  for (const [j, d] of src) { dist[j] = d * 1.5; push(dist[j], j); }
+  let best = Infinity, bestU = -1;
   while (heap.length) {
     const [d, u] = pop();
     if (d > dist[u]) continue;
-    if (u === t) break;
+    if (d >= best) break;
+    if (dst.has(u) && d + dst.get(u) * 1.5 < best) { best = d + dst.get(u) * 1.5; bestU = u; }
     for (const [v, len, w, cls, nm, wrongWay] of G.adj[u]) {
       if (wrongWay && !ignoreOneway) continue;
       const nd = d + len * (1 + safe * (w - 1)) * (cls === 'nero' && routeVehicle === 'mono' ? 20 : 1);
       if (nd < dist[v]) { dist[v] = nd; prev[v] = u; pcls[v] = [len, cls, nm]; push(nd, v); }
     }
   }
-  if (dist[t] === Infinity) return null;
+  if (bestU < 0) return null;
   const path = [], byCls = {}, names = [], cls = [], lens = [];
   let total = 0;
-  for (let v = t; v !== -1; v = prev[v]) {
+  const seg = (len, c, nm) => { total += len; byCls[c] = (byCls[c] || 0) + len; names.push(nm); cls.push(c); lens.push(len); };
+  if (bestU !== t) { path.push([G.coords[t][1], G.coords[t][0]]); }
+  let v = bestU;
+  for (; v !== -1; v = prev[v]) {
     path.push([G.coords[v][1], G.coords[v][0]]);
-    if (pcls[v]) { total += pcls[v][0]; byCls[pcls[v][1]] = (byCls[pcls[v][1]] || 0) + pcls[v][0]; names.push(pcls[v][2]); cls.push(pcls[v][1]); lens.push(pcls[v][0]); }
+    if (pcls[v]) seg(pcls[v][0], pcls[v][1], pcls[v][2]);
   }
-  return { path: path.reverse(), names: names.reverse(), cls: cls.reverse(), lens: lens.reverse(), total, byCls };
+  const srcNode = (() => { let x = bestU; while (prev[x] !== -1) x = prev[x]; return x; })();
+  if (srcNode !== s) path.push([G.coords[s][1], G.coords[s][0]]);
+  path.reverse(); names.reverse(); cls.reverse(); lens.reverse();
+  // the walk-on/off links take the class of the street they join
+  if (srcNode !== s) { const c = cls[0] || 'giallo', nm = names[0] || ''; cls.unshift(c); names.unshift(nm); lens.unshift(src.get(srcNode)); total += src.get(srcNode); byCls[c] = (byCls[c] || 0) + src.get(srcNode); }
+  if (bestU !== t) { const c = cls[cls.length - 1] || 'giallo', nm = names[names.length - 1] || ''; cls.push(c); names.push(nm); lens.push(dst.get(bestU)); total += dst.get(bestU); byCls[c] = (byCls[c] || 0) + dst.get(bestU); }
+  return { path, names, cls, lens, total, byCls };
 }
 
 function routeMsg(key, vars) { document.getElementById('route-msg').textContent = key ? t(key, vars) : ''; }
