@@ -45,7 +45,8 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   CSV differisce da OSM (Via Condotti → Via dei Condotti, Via Veneto → Via Vittorio Veneto, ecc.) —
   aggiungere lì i prossimi casi (~45 nomi abbreviati delle righe manuali, es. "Via Mercadante" →
   "Via Saverio Mercadante"; un alias può essere `(nome, bbox)` per ritagliare un tratto, es. i tratti
-  della "Pista ciclabile del Tevere"). Restano senza geometria ~12 manuali senza corrispondente OSM
+  della "Pista ciclabile del Tevere"). Via Prenestina divisa così (dic 2026): SS-ROM-0018 verde
+  Porta Maggiore→Viale Togliatti (ciclabile continua su OSM), SS-ROM-0208 rosso oltre Togliatti; SS-ROM-0315 in `NO_GEOM`. Restano senza geometria ~12 manuali senza corrispondente OSM
   (Via Lario, Via Arlanda, percorsi interni di Villa Borghese...); (3) righe con lo stesso nome ("tratti" di Nomentana, Colombo,
   Tiburtina...) non più disegnate una sopra l'altra: i pezzi della strada vanno alla riga del
   municipio più vicino, e nello stesso municipio vince il colore di maggioranza (parità → più
