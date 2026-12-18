@@ -76,7 +76,7 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   lotto di segnalazioni da riconciliare (nome file = periodo coperto)
 
 ## PWA
-- **URL**: https://nikolaifissenko.github.io/streetsmart-volt/
+- **URL**: https://streetsmartnav.com/ (dominio Cloudflare Registrar, dic 2026; DNS su Cloudflare con nuvole GRIGIE: 4 record A GitHub Pages + CNAME www; file `CNAME` nel repo). Il vecchio https://nikolaifissenko.github.io/streetsmart-volt/ reindirizza qui (QR stampati inclusi): il dominio va rinnovato ogni anno o i QR si rompono
 - **File**: `index.html` — 3 tab (Mappa, Segnala, Sentinelle) + bottone "Per aziende" nell'header
 - **Onboarding Sentinelle**: le iscrizioni arrivano via form Formspree (endpoint `xlgookeg`,
   `form_type=sentinella`) — nessuna integrazione Instagram automatica, quindi ogni nuova

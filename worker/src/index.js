@@ -8,7 +8,7 @@
  * tiles, so the data behind the paid tier is always in sync with the map.
  */
 
-const TILES_BASE = 'https://nikolaifissenko.github.io/streetsmart-volt/tiles';
+const TILES_BASE = 'https://streetsmartnav.com/tiles';
 const CACHE_TTL_SECONDS = 300;
 
 function corsHeaders() {
