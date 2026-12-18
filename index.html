@@ -1669,6 +1669,7 @@ function fetchJsonWithRetry(url, attemptsLeft) {
 // Grafo costruito dalle geometrie già caricate (le vie OSM condividono le
 // coordinate dei nodi agli incroci). Costo = metri × peso del colore.
 const ROUTE_WEIGHT = { verde: 1.0, blu: 1.2, giallo: 1.6, rosso: 3.5, nero: 8.0 };
+const ROUTE_LINE = '#6D3FD9'; // route color: violet, distinct from the 5 legend colors
 let routeGraph = null, routeMode = false, routeStart = null, routeEnd = null, routeLayer = null;
 
 function haversine(a, b) {
@@ -2142,12 +2143,15 @@ function showRouteOption(mode, fit) {
   const r = routeOpts[mode]; routeCurMode = mode;
   localStorage.setItem('ssRouteMode', mode);
   routeLayer.eachLayer(l => { if (l instanceof L.Polyline && !(l instanceof L.CircleMarker)) routeLayer.removeLayer(l); });
-  // casing + route colored like the streets it uses, so dangerous stretches are visible at a glance
-  L.polyline(r.path, { color: '#fff', weight: 14, opacity: 0.95, className: 'ss-route' }).addTo(routeLayer);
-  L.polyline(r.path, { color: '#2E2820', weight: 10, opacity: 0.95, className: 'ss-route' }).addTo(routeLayer);
+  // thin, elegant line (feedback dic 2026: the multicolor "sausage" was too heavy): soft glow + white casing +
+  // one route color (violet, not used by the legend); only dangerous stretches (red/black) keep their color
+  L.polyline(r.path, { color: ROUTE_LINE, weight: 13, opacity: 0.16, lineCap: 'round', lineJoin: 'round', className: 'ss-route' }).addTo(routeLayer);
+  L.polyline(r.path, { color: '#fff', weight: 7, opacity: 1, lineCap: 'round', lineJoin: 'round', className: 'ss-route' }).addTo(routeLayer);
+  L.polyline(r.path, { color: ROUTE_LINE, weight: 4, opacity: 1, lineCap: 'round', lineJoin: 'round', className: 'ss-route' }).addTo(routeLayer);
   for (let i = 0; i < r.cls.length;) {
     let j = i; while (j < r.cls.length && r.cls[j] === r.cls[i]) j++;
-    L.polyline(r.path.slice(i, j + 1), { color: (COLORS[r.cls[i]] || COLORS.giallo).stroke, weight: 6, opacity: 1, className: 'ss-route' }).addTo(routeLayer);
+    if (r.cls[i] === 'rosso' || r.cls[i] === 'nero')
+      L.polyline(r.path.slice(i, j + 1), { color: COLORS[r.cls[i]].stroke, weight: 4, opacity: 1, lineCap: 'round', lineJoin: 'round', className: 'ss-route' }).addTo(routeLayer);
     i = j;
   }
   routeLayer.eachLayer(l => { if (l instanceof L.CircleMarker) l.bringToFront(); });
