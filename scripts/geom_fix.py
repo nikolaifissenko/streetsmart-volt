@@ -73,13 +73,16 @@ GEOM_ALIAS = {
     "SS-ROM-12970": "Largo Victor Hugo Girolami",
     "SS-ROM-15790": "Via di Grotta Perfetta",
     # tratti della ciclabile del Tevere: (nome OSM, bbox lon_min, lat_min, lon_max, lat_max)
+    # Via Prenestina: ciclabile solo da Porta Maggiore a Viale Togliatti (lon 12.5756) -> verde; oltre -> rosso
+    "SS-ROM-0018": ("Via Prenestina", (12.50, 41.86, 12.5756, 41.92)),
+    "SS-ROM-0208": ("Via Prenestina", (12.5756, 41.86, 12.80, 41.95)),
     "SS-ROM-0081": ("Pista ciclabile del Tevere", (12.462, 41.862, 12.482, 41.888)),  # Aventino-Ostiense
     "SS-ROM-0061": ("Pista ciclabile del Tevere", (12.462, 41.905, 12.480, 41.925)),  # Flaminio/Villa Borghese
     "SS-ROM-0126": ("Pista ciclabile del Tevere", (12.462, 41.905, 12.480, 41.925)),  # idem, riga del Mun II
     "SS-ROM-0080": "Piazza di Santa Maria in Trastevere",
 }
 # Righe senza un nome di strada valido: niente geometria.
-NO_GEOM = {"SS-ROM-0575"}  # nome "-"  (archiviata, tenuta per sicurezza)
+NO_GEOM = {"SS-ROM-0575", "SS-ROM-0315"}  # 0315: tratto verde Centocelle, ora dentro SS-ROM-0018  # nome "-"  (archiviata, tenuta per sicurezza)
 
 MANUAL_MAX = 576
 

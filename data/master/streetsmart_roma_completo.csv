@@ -16,7 +16,7 @@ SS-ROM-0014,Via XX Settembre,Castro Pretorio,rosso,4,trafficata 4 corsie nessuna
 SS-ROM-0015,Via Cavour,Esquilino,blu,2,trafficata 4 corsie nessuna ciclabile | Ricolorato da rosso a blu in base a 1 segnalazione reale (ultima: 2026-06-17).,no,4,no,5,I,2026-06-17
 SS-ROM-0016,Via Nomentana (tratto urbano),Nomentano,verde,1,arteria radiale trafficata,si,4,no,2,I,
 SS-ROM-0017,Via Tiburtina (tratto urbano),Tiburtino,rosso,4,arteria radiale trafficata,no,4,no,1,I,
-SS-ROM-0018,Via Prenestina (tratto urbano),Prenestino,rosso,4,"Ricolorato da verde a rosso: arteria radiale trafficata a 4 corsie, il verde era incoerente con la nota",si,4,no,1,I,
+SS-ROM-0018,Via Prenestina (tratto urbano),Prenestino,verde,1,"Ricolorato da rosso a verde: ciclabile continua da Porta Maggiore a Viale Togliatti (OSM, confermata da Nikolai dic 2026). Segnalazioni: @smiorodno ciclabile percorsa regolarmente; @hyperpigno corsia a volte invasa da auto parcheggiate",si,4,no,1,V,
 SS-ROM-0019,Via Appia Nuova (tratto urbano),Municipio Roma VII,rosso,4,arteria trafficata nessuna ciclabile,no,4,no,1,VII,
 SS-ROM-0020,Via Cola di Rienzo,Prati,rosso,4,commerciale trafficata 4 corsie,no,4,no,1,I,
 SS-ROM-0021,Via del Corso,Centro Storico,blu,2,ZTL pedonale confermata - segnalazione Nikolai,no,2,no,3,I,2026-06-01
@@ -206,7 +206,7 @@ SS-ROM-0204,Via Tiburtina (tratto San Lorenzo),San Lorenzo,rosso,4,strada strett
 SS-ROM-0205,Circonvallazione Tiburtina,San Lorenzo/Verano,nero,5,accesso vietato alle bici multicarreggiata - segnalazione @metaiyo,no,4,no,1,II,
 SS-ROM-0206,Via di Santa Bibiana,Castro Pretorio,rosso,4,breve ma con traffico veloce - segnalazione @metaiyo,no,2,no,1,I,
 SS-ROM-0207,Via di Porta Maggiore,Esquilino,rosso,4,strada trafficata con molte auto in doppia fila - segnalazione @hyperpigno,no,2,no,2,I,2026-06-08
-SS-ROM-0208,Via Prenestina (tratto Mun V),Prenestino,rosso,4,corsia ciclabile spesso invasa da auto parcheggiate - segnalazione @hyperpigno,si,4,no,1,V,
+SS-ROM-0208,Via Prenestina (tratto Mun V),Municipio Roma V,rosso,4,"Ricolorato: oltre Viale Togliatti fino al GRA nessuna ciclabile, arteria trafficata (dic 2026). La segnalazione @hyperpigno (corsia invasa da auto) riguarda il tratto urbano con ciclabile",no,4,no,1,V,
 SS-ROM-0209,Via Erasmo Gattamelata,Prenestino,giallo,3,senso unico senza ciclabile poco traffico fuori ore di punta - segnalazione @hyperpigno,no,1,si,1,V,
 SS-ROM-0210,Ciclabile della Piramide Cestia,Ostiense/Testaccio,verde,1,ciclabile confermata - segnalazione @Sim1_71,si,0,no,1,I,
 SS-ROM-0211,Via Sampiero di Bastelica,Prenestino,giallo,3,senso unico abbastanza trafficata nelle ore di punta ma gestibile - segnalazione @hyperpigno,no,1,si,1,V,
