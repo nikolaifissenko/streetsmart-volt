@@ -191,6 +191,10 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   `localStorage.ssVehicle`): cambiano la velocità per i minuti (20/30/18 km/h, scelta di Nikolai); col monopattino le strade nere
   (scorrimento veloce, vietate ai monopattini dal Codice della strada) costano ×20 nel Dijkstra e, se restano nel percorso,
   avviso "scendi e cammina" (`route.monoNero`). Google Maps resta in modalità bici
+- **Partenza/arrivo su strade a carreggiate separate** (18 dic 2026, bug Tiburtina): il punto scelto si aggancia a UN nodo;
+  se era sulla carreggiata a senso unico sbagliata, il percorso andava oltre l'arrivo e tornava indietro (U-turn a Ponte
+  Mammolo). Ora `dijkstra` parte/arriva da tutti i nodi entro 80 m (`nearNodes`, tratto a piedi con costo ×1,5) e il
+  tratto finale prende il colore della strada a cui si aggancia. Il GRA non è nel dataset, quindi non è mai usato
 - **Tetti di tempo** (18 dic 2026, richiesta), dove possibile: ogni opzione al massimo +20 min sul più veloce; sotto 20 min
   se il più veloce ci sta; sotto 60 min se il più veloce ci sta, altrimenti al massimo +15% su di esso. Però almeno +5 min sul più veloce sono
   sempre concessi (la sicurezza vale qualche minuto: senza, a ridosso dei 20/60 min restava solo il più veloce). Un'opzione troppo lunga viene ricalcolata abbassando la penalità
