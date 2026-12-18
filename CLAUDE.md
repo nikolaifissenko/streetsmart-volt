@@ -77,6 +77,11 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
 
 ## PWA
 - **URL**: https://nikolaifissenko.github.io/streetsmart-volt/
+- **Dominio streetsmartnav.com** (comprato dic 2026 su Cloudflare Registrar, DNS: 4 A GitHub Pages + CNAME www, nuvole
+  GRIGIE): primo tentativo (18 dic) annullato — col file `CNAME` il sito passava a http e GitHub non ha emesso il
+  certificato in 40 min (probabile causa: all'inizio le nuvole erano arancioni e il controllo DNS di GitHub è fallito),
+  quindi GPS e PWA bloccati. Per riprovare: impostare il dominio da Settings → Pages (fa ripartire il controllo),
+  aspettare la spunta "Enforce HTTPS" e solo dopo aggiornare i link (commit già pronto sul branch claude/laughing-cerf-au0srv)
 - **File**: `index.html` — 3 tab (Mappa, Segnala, Sentinelle) + bottone "Per aziende" nell'header
 - **Onboarding Sentinelle**: le iscrizioni arrivano via form Formspree (endpoint `xlgookeg`,
   `form_type=sentinella`) — nessuna integrazione Instagram automatica, quindi ogni nuova
