@@ -2116,13 +2116,12 @@ function routeShare(btn) {
 // Three options like a nav app: safest (full colour weights), balanced (30% of the penalty), fastest.
 // Vehicle: changes the time estimate; e-scooters (Italian law) may not use fast multi-lane roads (nero),
 // so those are avoided almost at any cost (×20), not forbidden, to always return a route.
-const ROUTE_VEHICLES = [['bici', 15, '&#128690;'], ['ebike', 20, '&#128267;'], ['mono', 18, '&#128756;']];
+const ROUTE_VEHICLES = [['bici', 20, '&#128690;'], ['ebike', 30, '&#128267;'], ['mono', 18, '&#128756;']];
 let routeVehicle = ROUTE_VEHICLES.some(([k]) => k === localStorage.getItem('ssVehicle')) ? localStorage.getItem('ssVehicle') : 'bici';
 function routeSetVehicle(k) {
   if (k === routeVehicle) return;
-  const reroute = k === 'mono' || routeVehicle === 'mono';
   routeVehicle = k; localStorage.setItem('ssVehicle', k);
-  if (reroute) computeRoute(false); else showRouteOption(routeCurMode);
+  computeRoute(false); // speed changes the 1-hour cap too
 }
 const ROUTE_MODES = [['safe', 1, '&#128737;&#65039;'], ['bal', 0.3, '&#9878;&#65039;'], ['fast', 0, '&#9889;']];
 let routeOpts = null, routeShort = null, routeWalkBit = false;
@@ -2137,6 +2136,19 @@ function computeRoute(track = true) {
     routeWalkBit = !!all.safe;
   }
   if (!all.safe) { routeMsg('route.noRoute'); return; }
+  // Long trips: keep every option under 1 hour (or at most +15% over the fastest when even that takes longer):
+  // lower the safety penalty of an option that is too long until it fits (binary search, few Dijkstra runs)
+  const kmh = (ROUTE_VEHICLES.find(([k]) => k === routeVehicle) || ROUTE_VEHICLES[0])[1];
+  const hour = kmh * 1000, maxLen = all.fast.total <= hour ? hour : all.fast.total * 1.15;
+  for (const [k, a] of ROUTE_MODES) {
+    if (!all[k] || all[k].total <= maxLen) continue;
+    let lo = 0, hi = a, best = all.fast;
+    for (let it = 0; it < 5; it++) {
+      const mid = (lo + hi) / 2, r = dijkstra(G, routeStart, routeEnd, mid, routeWalkBit);
+      if (r && r.total <= maxLen) { best = r; lo = mid; } else hi = mid;
+    }
+    all[k] = best;
+  }
   routeShort = all.fast;
   // drop options that are practically the same route (within 3% length)
   routeOpts = {};
