@@ -290,6 +290,8 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   FIAB Milano Ciclobby (segreteria@ciclobby.it, indirizzo da volantini 2016-17, può rimbalzare). Scelta: niente
   invii di massa né a partiti (rischio spam sul Gmail, Garante privacy, immagine di parte); per giornali
   (RomaToday, Bikeitalia…) e Commissione Mobilità (presidente Giovanni Zannola) nessun indirizzo verificato.
+  Zannola contattato da Nikolai: ha suggerito di scrivere a Roma Mobilità → email inviata (18 dic) a
+  tm@romamobilita.it "su suggerimento del Presidente Zannola" (indirizzo dei bollettini, nessuno generale sul sito).
 
 ## Contenuti social
 - **Carousel "Logica Italiota"** (settembre 2026): 10 slide satiriche — comportamenti
