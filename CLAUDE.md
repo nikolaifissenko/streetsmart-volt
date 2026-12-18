@@ -144,7 +144,8 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   -1 = solo al contrario, 0 = doppio senso; lista per MultiLineString). `build_fast.py` la riapplica a ogni build di Roma;
   per le altre città rilanciare `oneway.py <città>` dopo ogni `build_city.py`/riconciliazione che riscrive i tile.
   Nel grafo l'arco contromano resta ma marcato vietato: se senza contromano non c'è percorso, ripiego con avviso
-  "porta la bici a mano" (`route.walkBit`). Overpass a dic 2026 instabile: lo script divide le celle in timeout e
+  "porta la bici a mano" (`route.walkBit`). Nel ripiego il contromano costa ×10 (×50 su rosse/nere/verdi), così si usa solo il tratto
+  inevitabile: prima il ripiego ignorava TUTTI i sensi unici del percorso. Copertura `ow` sui tile: 99,9% dei segmenti oneway OSM. Overpass a dic 2026 instabile: lo script divide le celle in timeout e
   scarta kumi/private.coffee (rispondono 200 ma vuoti). **Export Google Maps** (`gmapsLink()`, v2 dic 2026): Google ricalcola tra un punto e l'altro, quindi
   per fargli seguire il NOSTRO percorso si mette un punto a metà di ogni via del percorso lunga ≥120 m
   (il grafo porta il nome della via su ogni arco, `dijkstra` restituisce `names`), più punti extra

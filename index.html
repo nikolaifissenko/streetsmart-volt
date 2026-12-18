@@ -1818,7 +1818,10 @@ function dijkstra(G, s, t, safe, ignoreOneway) {
     if (dst.has(u) && d + dst.get(u) * 1.5 < best) { best = d + dst.get(u) * 1.5; bestU = u; }
     for (const [v, len, w, cls, nm, wrongWay] of G.adj[u]) {
       if (wrongWay && !ignoreOneway) continue;
-      const nd = d + len * (1 + safe * (w - 1)) * (cls === 'nero' && routeVehicle === 'mono' ? 20 : 1);
+      // fallback with no legal route: a wrong-way stretch (bike walked) only where unavoidable, never cheap on
+      // main roads (red/black/green); before, the fallback ignored every one-way street on the whole route
+      const ww = wrongWay ? (cls === 'rosso' || cls === 'nero' || cls === 'verde' ? 50 : 10) : 1;
+      const nd = d + len * (1 + safe * (w - 1)) * (cls === 'nero' && routeVehicle === 'mono' ? 20 : 1) * ww;
       if (nd < dist[v]) { dist[v] = nd; prev[v] = u; pcls[v] = [len, cls, nm]; push(nd, v); }
     }
   }
