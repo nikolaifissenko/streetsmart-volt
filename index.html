@@ -2159,7 +2159,9 @@ function routeSetVehicle(k) {
   routeVehicle = k; localStorage.setItem('ssVehicle', k);
   computeRoute(false); // speed changes the 1-hour cap too
 }
-const ROUTE_MODES = [['safe', 1, '&#128737;&#65039;'], ['bal', 0.3, '&#9878;&#65039;'], ['fast', 0, '&#9889;']];
+// Order = display order; the most direct route comes first and is the default (request dic 2026: "as direct as
+// possible, even on red streets: the options are there for safety")
+const ROUTE_MODES = [['fast', 0, '&#9889;'], ['bal', 0.3, '&#9878;&#65039;'], ['safe', 1, '&#128737;&#65039;']];
 let routeOpts = null, routeShort = null, routeWalkBit = false;
 function computeRoute(track = true) {
   const G = routeGraph;
@@ -2196,8 +2198,8 @@ function computeRoute(track = true) {
     if (Object.values(routeOpts).some(o => Math.abs(o.total - r.total) / o.total < 0.03)) continue;
     routeOpts[k] = r;
   }
-  const pref = localStorage.getItem('ssRouteMode') || 'bal';
-  showRouteOption(routeOpts[pref] ? pref : (routeOpts.bal ? 'bal' : 'safe'), true);
+  const pref = localStorage.getItem('ssRouteMode2') || 'fast';
+  showRouteOption(routeOpts[pref] ? pref : 'fast', true);
   if (track) trackRoute();
 }
 function routeStats(r) {
@@ -2259,7 +2261,7 @@ function routeColorBar(r) {
 let routeCurMode = 'bal';
 function showRouteOption(mode, fit) {
   const r = routeOpts[mode]; routeCurMode = mode;
-  localStorage.setItem('ssRouteMode', mode);
+  localStorage.setItem('ssRouteMode2', mode);
   routeLayer.eachLayer(l => { if (l instanceof L.Polyline && !(l instanceof L.CircleMarker)) routeLayer.removeLayer(l); });
   // thin line (feedback dic 2026: no "sausage") but in the real street colors (feedback: violet was confusing):
   // soft dark glow + white casing + each stretch in its legend color

@@ -133,9 +133,10 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   nessun servizio esterno: grafo dalle geometrie caricate (~358k nodi a Roma, <0,5 s), Dijkstra
   con costo = metri × peso colore (verde 1, blu 1,2, giallo 1,6, rosso 3,5, nero 8;
   `ROUTE_WEIGHT`). **Tre opzioni** (`ROUTE_MODES`, richiesta: il più sicuro era "troppo lungo"):
-  Più sicuro (penalità colore piena), Equilibrato (30% della penalità, default), Più veloce (solo
-  metri); costo = metri × (1 + α·(peso−1)). Opzioni quasi uguali (±3% lunghezza) vengono nascoste;
-  l'ultima scelta resta in `localStorage.ssRouteMode`. Es. Termini→Viale Europa: 59/43/37 min. Attenzione: il tocco su un suggerimento non deve propagarsi alla mappa
+  Più veloce (solo metri, **default e primo** dal 18 dic 2026: "percorsi più diretti possibile anche su strade
+  rosse, per questo esistono le opzioni"), Equilibrato (30% della penalità), Più sicuro (penalità piena);
+  costo = metri × (1 + α·(peso−1)). Opzioni quasi uguali (±3% lunghezza) vengono nascoste;
+  l'ultima scelta resta in `localStorage.ssRouteMode2` (chiave nuova: chi aveva Equilibrato salvato riparte dal più veloce). Es. Termini→Viale Europa: 59/43/37 min. Attenzione: il tocco su un suggerimento non deve propagarsi alla mappa
   (`disableClickPropagation` + `routeIgnoreUntil`), altrimenti resetta il percorso. Limiti: solo
   strade del dataset, svolte ignorate. **Sensi unici** (dic 2026): `scripts/oneway.py [roma|napoli|bologna|milano|all] [--refetch]`
   scarica da Overpass le way `oneway=yes/-1` (escluse quelle con `oneway:bicycle=no` o ciclabile contromano), cache in
