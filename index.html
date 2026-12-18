@@ -8,12 +8,12 @@
   <meta property="og:title" content="StreetSmart Roma" />
   <meta property="og:description" content="Database pericolosità ciclistica delle strade di Roma — 15.789 strade classificate per sicurezza ciclistica." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://nikolaifissenko.github.io/streetsmart-volt/" />
-  <meta property="og:image" content="https://nikolaifissenko.github.io/streetsmart-volt/icon-512.png" />
+  <meta property="og:url" content="https://streetsmartnav.com/" />
+  <meta property="og:image" content="https://streetsmartnav.com/icon-512.png" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="StreetSmart Roma" />
   <meta name="twitter:description" content="Database pericolosità ciclistica delle strade di Roma — 15.789 strade classificate." />
-  <meta name="twitter:image" content="https://nikolaifissenko.github.io/streetsmart-volt/icon-512.png" />
+  <meta name="twitter:image" content="https://streetsmartnav.com/icon-512.png" />
   <meta name="theme-color" content="#F7F2EA" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -211,6 +211,17 @@
       background: none; color: #7A6F65; font-size: 18px; padding: 0; margin-left: auto;
     }
 
+    /* ── WELCOME (first open) ── */
+    .welcome { position: fixed; inset: 0; z-index: 3000; background: rgba(30,26,22,.55); display: none; align-items: center; justify-content: center; padding: 20px; }
+    .welcome.show { display: flex; }
+    .welcome-card { background: #F7F2EA; color: #2E2820; border-radius: 18px; padding: 22px 22px 18px; max-width: 340px; width: 100%; box-shadow: 0 10px 40px rgba(0,0,0,.3); font-family: 'Inter', sans-serif; }
+    .welcome-card h2 { font-family: 'EB Garamond', serif; font-size: 1.5rem; margin: 0 0 6px; }
+    .welcome-card p { font-size: 0.9rem; line-height: 1.45; margin: 8px 0; color: #5A5048; }
+    .welcome-colors { display: flex; flex-direction: column; gap: 5px; margin: 12px 0; font-size: 0.88rem; font-weight: 600; }
+    .welcome-colors i { display: inline-block; width: 26px; height: 5px; border-radius: 3px; vertical-align: middle; margin-right: 10px; }
+    .welcome-card button { width: 100%; margin-top: 10px; padding: 13px; border: none; border-radius: 12px; background: #27AE60; color: #fff; font: 700 1rem 'Inter', sans-serif; cursor: pointer; }
+    @media (prefers-color-scheme: dark) { .welcome-card { background: #252119; color: #EDE8DF; } .welcome-card p { color: #A09080; } }
+
     /* ── HIGHLIGHT STREET ── */
     .street-item.highlighted { background: #E0D9CF; }
     @media (prefers-color-scheme: dark) {
@@ -329,7 +340,35 @@
     }
     .route-head { display: flex; justify-content: space-between; align-items: center; }
     .route-title { font-family: 'EB Garamond', serif; font-size: 1.15rem; font-weight: 600; }
-    .route-close { background: none; border: none; font-size: 1.4rem; line-height: 1; cursor: pointer; color: #7A6F65; }
+    .route-close { background: none; border: none; font-size: 1.6rem; line-height: 1; cursor: pointer; color: #7A6F65; padding: 4px 8px; margin: -4px -8px -4px 0; }
+    body.route-shown #map .leaflet-overlay-pane path:not(.ss-route) { opacity: 0.3; }
+    body.route-shown .map-legend { display: none; }
+    .route-mini-btn { margin-left: auto; margin-right: 6px; background: #EDE8DF; border: none; border-radius: 50%; width: 32px; height: 32px; font-size: 0.8rem; color: #5A5048; cursor: pointer; }
+    .route-panel.min #route-result > :not(.route-gmaps) { display: none; }
+    .route-panel.min .route-gmaps { margin-top: 6px; }
+    .route-dlink { background: none; border: none; padding: 0; font: inherit; font-weight: 700; color: inherit; text-decoration: underline dotted; cursor: pointer; }
+    .route-sugg-head { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: #A09080; margin: 4px 0 0; }
+    body.route-mode header, body.route-mode .tab-nav, body.route-mode #mobile-toolbar, body.route-mode .sidebar { display: none !important; }
+    .route-panel { max-height: calc(100% - 60px); overflow-y: auto; }
+    body.route-shown .route-title { font-family: 'Inter', sans-serif; font-weight: 700; font-size: 1.15rem; cursor: pointer; }
+    .route-sum { display: flex; align-items: center; gap: 4px; width: 100%; margin: 2px 0; padding: 9px 12px; border: none; border-radius: 12px; font: 700 0.88rem 'Inter', sans-serif; text-align: left; cursor: pointer; }
+    .route-sum span { margin-left: auto; font-size: 0.7rem; }
+    .route-danger ul { margin: 4px 0; padding-left: 18px; max-height: 18vh; overflow-y: auto; }
+    .route-danger li { margin: 3px 0; }
+    /* short screens (iPhone SE): with the danger list open, hide what isn't needed so the route stays visible */
+    @media (max-height: 740px) {
+      .route-panel.danger-open .route-fromto, .route-panel.danger-open .route-veh, .route-panel.danger-open .route-opts, .route-panel.danger-open .route-links,
+      .route-panel.danger-open .route-mode-desc, .route-panel.danger-open .route-gmaps { display: none !important; }
+      .route-panel.danger-open .route-danger > div:last-child { display: none; }
+    }
+    .route-rep { background: none; border: none; padding: 0; font: inherit; font-size: 0.75rem; color: #7A6F65; text-decoration: underline; cursor: pointer; }
+    .route-cbar { display: flex; width: 100%; height: 5px; border-radius: 3px; overflow: hidden; margin-top: 4px; }
+    .ss-pin svg { display: block; filter: drop-shadow(0 1px 2px rgba(0,0,0,.45)); }
+    .route-fromto { font-size: 0.8rem; color: #5A5048; margin: 2px 0 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .route-fromto span { color: #A09080; margin: 0 2px; }
+    .route-mode-desc { font-size: 0.74rem; color: #5A5048; margin: -4px 0 6px; text-align: center; }
+    .route-danger { margin: 4px 0 2px; padding: 8px 12px; border-radius: 10px; background: #e5393514; font-size: 0.8rem; line-height: 1.4; }
+    .route-danger.ok { background: #27AE6014; }
     .route-from { font-size: 0.82rem; margin: 2px 0 8px; color: #5A5048; }
     .route-from button { background: none; border: none; color: #1A73E8; font-weight: 600; text-decoration: underline; cursor: pointer; font-size: 0.82rem; padding: 0 2px; }
     .route-msg { font-size: 0.8rem; color: #5A5048; margin-top: 4px; }
@@ -341,16 +380,19 @@
     .route-bar { display: flex; height: 8px; border-radius: 4px; overflow: hidden; margin: 4px 0; }
     .route-cmp { font-size: 0.74rem; color: #5A5048; margin-top: 4px; line-height: 1.4; }
     .route-note { font-size: 0.66rem; color: #A09080; margin-top: 6px; line-height: 1.35; }
+    .route-veh { display: flex; gap: 6px; margin: 2px 0 6px; }
+    .route-veh button { flex: 1; padding: 5px 4px; border-radius: 999px; border: 1.5px solid #D5CBBF; background: transparent; color: #3A3530; font: 600 0.72rem 'Inter', sans-serif; cursor: pointer; white-space: nowrap; }
+    .route-veh button.on { background: #3A3530; border-color: #3A3530; color: #fff; }
     .route-opts { display: flex; gap: 6px; margin: 2px 0 8px; }
     .route-opt { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 8px 4px; border-radius: 12px; border: 2px solid #D5CBBF; background: transparent; color: #3A3530; font-family: 'Inter', sans-serif; cursor: pointer; }
     .route-opt b { font-size: 0.72rem; white-space: nowrap; }
     .route-opt span { font-size: 1rem; font-weight: 800; }
     .route-opt small { font-size: 0.66rem; color: #7A6E60; }
     .route-opt.on { border-color: #1A73E8; background: #1A73E812; }
-    @media (prefers-color-scheme: dark) { .route-opt { color: #E8E0D4; border-color: #4A4038; } .route-opt small { color: #B0A595; } }
-    .route-links { display: flex; justify-content: center; gap: 10px; margin-top: 10px; color: #A09080; }
+    @media (prefers-color-scheme: dark) { .route-opt, .route-veh button { color: #E8E0D4; border-color: #4A4038; } .route-veh button.on { background: #E8E0D4; color: #252119; border-color: #E8E0D4; } .route-opt small { color: #B0A595; } }
+    .route-links { display: flex; justify-content: center; gap: 6px; margin-top: 6px; white-space: nowrap; color: #A09080; }
     .route-links button { background: none; border: none; color: #5A5048; font-size: 0.85rem; font-weight: 600; text-decoration: underline; cursor: pointer; padding: 4px; }
-    .route-gmaps { display: block; text-align: center; margin-top: 14px; padding: 15px; border-radius: 14px; background: #1A73E8; color: #fff !important; font-weight: 700; font-size: 1.05rem; text-decoration: none; }
+    .route-gmaps { display: block; text-align: center; margin-top: 10px; padding: 13px; border-radius: 14px; background: #1A73E8; color: #fff !important; font-weight: 700; font-size: 1.05rem; text-decoration: none; }
     .route-gmaps-head { margin-top: 10px; font-weight: 700; font-size: 0.8rem; }
     .route-legs { display: flex; gap: 6px; }
     .route-legs .route-gmaps { flex: 1; margin-top: 6px; padding: 9px 4px; }
@@ -360,11 +402,13 @@
     .route-btn.ghost { background: transparent; color: #2E2820; border: 1px solid #CFC5B8; }
     @media (prefers-color-scheme: dark) {
       .route-panel { background: #252119; color: #EDE8DF; }
-      .route-msg, .route-cmp { color: #CFC5B8; }
+      .route-msg, .route-cmp, .route-fromto, .route-mode-desc { color: #CFC5B8; }
       .route-btn { background: #EDE8DF; color: #252119; }
       .route-btn.ghost { color: #EDE8DF; border-color: #4A4238; background: transparent; }
       .route-input { background: #1A1712; color: #EDE8DF; border-color: #4A4238; }
       .route-sugg button { background: #3A3530; color: #EDE8DF; }
+      .route-mini-btn { background: #3A3530; color: #EDE8DF; }
+      .route-links button { color: #CFC5B8; }
       .btn-geolocate.active { background: #EDE8DF; }
       .btn-geolocate.active svg { stroke: #252119; }
     }
@@ -644,6 +688,7 @@
       .error-msg { color: #e53935; }
     }
   </style>
+  <script src="analytics.js" defer></script>
 </head>
 <body>
 
@@ -699,6 +744,21 @@
   <button class="dismiss" onclick="dismissInstall()">✕</button>
 </div>
 <div class="toast" id="toast"></div>
+<div class="welcome" id="welcome" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+  <div class="welcome-card">
+    <h2 id="welcome-title" data-i18n="welcome.title">Pedala più sicuro</h2>
+    <p data-i18n="welcome.colors">Ogni strada ha un colore in base a quanto è pericolosa in bici:</p>
+    <div class="welcome-colors">
+      <div><i style="background:#27AE60"></i><span data-i18n="color.verde.desc">Sicura</span></div>
+      <div><i style="background:#1976D2"></i><span data-i18n="color.blu.desc">Tranquilla</span></div>
+      <div><i style="background:#e6940a"></i><span data-i18n="color.giallo.desc">Attenzione</span></div>
+      <div><i style="background:#e53935"></i><span data-i18n="color.rosso.desc">Pericolosa</span></div>
+      <div><i style="background:#1a1a1a"></i><span data-i18n="color.nero.desc">Da evitare</span></div>
+    </div>
+    <p data-i18n-html="welcome.route">Premi il bottone verde <b>🚲 Portami lì in sicurezza</b>: ti diamo il percorso che evita le strade pericolose.</p>
+    <button onclick="closeWelcome()" data-i18n="welcome.go">Inizia</button>
+  </div>
+</div>
 
 <!-- ════════ MAPPA VIEW ════════ -->
 <div class="view active" id="view-mappa">
@@ -751,7 +811,7 @@
     <div class="map-legend"><div><i style="background:#27AE60"></i><span data-i18n="color.verde.desc"></span></div><div><i style="background:#1976D2"></i><span data-i18n="color.blu.desc"></span></div><div><i style="background:#e6940a"></i><span data-i18n="color.giallo.desc"></span></div><div><i style="background:#e53935"></i><span data-i18n="color.rosso.desc"></span></div><div><i style="background:#1a1a1a"></i><span data-i18n="color.nero.desc"></span></div></div>
     <button class="btn-route-big" id="btn-route" onclick="toggleRouteMode(true)">&#128690; <span data-i18n="route.bigButton">Portami lì in sicurezza</span></button>
     <div class="route-panel" id="route-panel" style="display:none;">
-      <div class="route-head"><span class="route-title" data-i18n="route.title">Dove vuoi andare?</span><button class="route-close" onclick="toggleRouteMode(false)" aria-label="Chiudi">&times;</button></div>
+      <div class="route-head"><span class="route-title" data-i18n="route.title" onclick="if(routeCur)routeCollapse()">Dove vuoi andare?</span><button class="route-mini-btn" id="route-min" style="display:none" onclick="routeCollapse()" aria-label="Riduci">&#9660;</button><button class="route-close" onclick="toggleRouteMode(false)" aria-label="Chiudi">&times;</button></div>
       <div id="route-ask">
         <div class="route-from" id="route-from" style="display:none"></div>
         <input type="text" class="route-input" id="route-input" autocomplete="off" data-i18n-placeholder="route.inputPh" placeholder="Scrivi una via, es. Via Nazionale">
@@ -921,6 +981,8 @@ const I18N = {
     'nav.business': 'Per aziende', 'nav.aria': 'Navigazione principale',
     'nav.mappa': 'Mappa', 'nav.segnala': 'Segnala', 'nav.sentinelle': 'Sentinelle',
     'install.text': 'Installa StreetSmart sul tuo telefono', 'install.btn': 'Installa',
+    'install.ios': 'Per averla come app: tocca Condividi ⬆︎ e poi "Aggiungi alla schermata Home"',
+    'welcome.title': 'Pedala più sicuro', 'welcome.colors': 'Ogni strada ha un colore in base a quanto è pericolosa in bici:', 'welcome.route': 'Premi il bottone verde <b>🚲 Portami lì in sicurezza</b>: ti diamo il percorso che evita le strade pericolose.', 'welcome.go': 'Inizia',
     'search.placeholder': 'Cerca strada...', 'sidebar.filters': 'Filtri',
     'sidebar.filterByClass': 'Filtra per classe', 'sidebar.legend': 'Legenda',
     'legend.nero': 'Nero — pericolosissimo', 'legend.rosso': 'Rosso — trafficato',
@@ -976,13 +1038,15 @@ const I18N = {
     'map.yourLocation': 'La tua posizione',
     'route.bigButton': 'Portami lì in sicurezza', 'route.title': 'Dove vuoi andare?', 'route.inputPh': 'Indirizzo o luogo, es. Colosseo',
     'route.locating': 'Cerco dove sei…', 'route.tapStart': 'Non trovo la tua posizione: scrivi da dove parti o tocca la mappa.', 'route.askStart': 'Scrivi da dove parti o tocca la mappa.', 'route.titleStart': 'Da dove parti?', 'route.inputPhStart': 'Indirizzo o luogo di partenza', 'route.from': 'Da', 'route.change': 'cambia', 'route.myPos': 'la tua posizione', 'route.mapPoint': 'punto sulla mappa',
-    'route.needStart': 'Prima tocca sulla mappa il punto da cui parti.', 'route.you': 'Tu', 'route.arrive': 'Arrivo', 'route.searching': 'Cerco…', 'route.station': 'Stazione', 'route.noMatch': 'Non trovato. Prova a scriverlo diversamente o tocca la mappa.',
+    'route.needStart': 'Prima tocca sulla mappa il punto da cui parti.', 'route.you': 'Tu', 'route.arrive': 'Arrivo', 'route.searching': 'Cerco…', 'route.walkBit': 'Per arrivare serve un breve tratto contromano: scendi e porta la bici a mano.', 'route.station': 'Stazione', 'route.noMatch': 'Non trovato. Prova a scriverlo diversamente o tocca la mappa.',
     'route.computing': 'Cerco la strada più sicura…', 'route.noRoute': 'Non trovo una strada fino a lì. Prova un punto vicino.', 'route.tooFar': 'Tocca più vicino a una strada.',
     'route.resultTitle': 'Scegli il percorso', 'route.mode.safe': 'Più sicuro', 'route.mode.bal': 'Equilibrato', 'route.mode.fast': 'Più veloce', 'route.safeShort': 'sicure', 'route.safePct': '{p}% su strade sicure', 'route.avoided': 'Evita il {p}% di strade pericolose rispetto alla più corta ({m} m in più).',
     'route.gmaps': 'Vai con Google Maps', 'route.gmapsPart': 'Vai con Google Maps (parte {k} di {n})', 'route.gmapsNext': 'Prosegui: parte {k} di {n}', 'route.share': 'Condividi', 'route.gmapsLegs': 'Naviga con Google Maps in {n} tappe', 'route.leg': 'Tappa {n}', 'route.copy': 'Copia link', 'route.copied': 'Copiato ✓',
+    'route.orTap': 'Puoi anche toccare il punto sulla mappa.', 'route.recent': 'Recenti', 'route.sumSafe': '{p}% sicuro', 'route.sumDanger': '{n} tratti pericolosi', 'route.sumDanger1': '1 tratto pericoloso', 'route.sumNone': 'nessun tratto pericoloso', 'route.dangerTap': 'Tocca una via per vederla sulla mappa:', 'route.start': 'Partenza', 'route.swap': 'Ritorno', 'route.collapse': 'Riduci', 'route.expand': 'Mostra dettagli', 'route.noDanger': 'Nessuna strada pericolosa sul percorso', 'route.dangerHead': 'Attenzione su:', 'route.dangerTip': 'Se non ti senti sicuro, scendi e porta la bici a mano.', 'route.dangerMore': 'e altre {n}',
+    'route.modeDesc.safe': 'Evita le strade pericolose, anche se è più lungo', 'route.modeDesc.bal': 'Un buon compromesso tra sicurezza e tempo', 'route.modeDesc.fast': 'La strada più corta, anche su strade trafficate',
     'route.new': 'Nuovo percorso', 'route.close': 'Chiudi', 'route.note': 'Segui sempre i cartelli: la mappa non conosce sensi unici e divieti di svolta.',
     'popup.lanes': 'Corsie', 'popup.oneWay': 'Senso unico', 'popup.bikeLane': 'Ciclabile', 'popup.reports': 'Testimonianze',
-    'popup.report': 'Segnala', 'popup.share': 'Condividi', 'popup.goHere': 'Portami qui',
+    'popup.report': 'Segnala', 'route.report': 'segnala', 'route.veh.bici': 'Bici', 'route.veh.ebike': 'E-bike', 'route.veh.mono': 'Monopattino', 'route.monoNero': 'Il percorso passa su una strada a scorrimento veloce: col monopattino è vietato, scendi e cammina in quel tratto.', 'popup.share': 'Condividi', 'popup.goHere': 'Portami qui',
     'popup.verified': 'Verificata da {n} segnalazioni reali', 'popup.verified1': 'Verificata da 1 segnalazione reale', 'popup.auto': 'Classificazione automatica (OSM), non ancora verificata', 'popup.manual': 'Aggiornata a mano da StreetSmart', 'popup.history': 'Storico', 'popup.otherSections': 'Altri tratti segnalati con valutazione diversa', 'meta.updated': 'Dati aggiornati al {d}',
     'nearby.text': '<strong>{danger}</strong> pericolose e <strong>{safe}</strong> sicure nel raggio di 1 km',
     'search.result': 'risultato', 'search.results': 'risultati',
@@ -1000,6 +1064,8 @@ const I18N = {
     'nav.business': 'For businesses', 'nav.aria': 'Main navigation',
     'nav.mappa': 'Map', 'nav.segnala': 'Report', 'nav.sentinelle': 'Sentinels',
     'install.text': 'Install StreetSmart on your phone', 'install.btn': 'Install',
+    'install.ios': 'To get it as an app: tap Share ⬆︎ then "Add to Home Screen"',
+    'welcome.title': 'Ride safer', 'welcome.colors': 'Every street has a color based on how dangerous it is by bike:', 'welcome.route': 'Tap the green button <b>🚲 Take me there safely</b>: we give you the route that avoids dangerous streets.', 'welcome.go': 'Start',
     'search.placeholder': 'Search street...', 'sidebar.filters': 'Filters',
     'sidebar.filterByClass': 'Filter by class', 'sidebar.legend': 'Legend',
     'legend.nero': 'Black — extremely dangerous', 'legend.rosso': 'Red — heavy traffic',
@@ -1055,13 +1121,15 @@ const I18N = {
     'map.yourLocation': 'Your location',
     'route.bigButton': 'Take me there safely', 'route.title': 'Where do you want to go?', 'route.inputPh': 'Address or place, e.g. Colosseum',
     'route.locating': 'Finding where you are…', 'route.tapStart': "Can't find your location: type where you start or tap the map.", 'route.askStart': 'Type where you start or tap the map.', 'route.titleStart': 'Where do you start?', 'route.inputPhStart': 'Starting address or place', 'route.from': 'From', 'route.change': 'change', 'route.myPos': 'your location', 'route.mapPoint': 'point on the map',
-    'route.needStart': 'First tap on the map where you start.', 'route.you': 'You', 'route.arrive': 'Arrival', 'route.searching': 'Searching…', 'route.station': 'Station', 'route.noMatch': 'Not found. Try writing it differently or tap the map.',
+    'route.needStart': 'First tap on the map where you start.', 'route.you': 'You', 'route.arrive': 'Arrival', 'route.searching': 'Searching…', 'route.walkBit': 'A short stretch goes against a one-way street: get off and walk the bike.', 'route.station': 'Station', 'route.noMatch': 'Not found. Try writing it differently or tap the map.',
     'route.computing': 'Finding the safest way…', 'route.noRoute': "Can't find a way there. Try a nearby point.", 'route.tooFar': 'Tap closer to a street.',
     'route.resultTitle': 'Choose your route', 'route.mode.safe': 'Safest', 'route.mode.bal': 'Balanced', 'route.mode.fast': 'Fastest', 'route.safeShort': 'safe', 'route.safePct': '{p}% on safe streets', 'route.avoided': 'Avoids {p}% of dangerous streets compared with the shortest ({m} m longer).',
     'route.gmaps': 'Go with Google Maps', 'route.gmapsPart': 'Go with Google Maps (part {k} of {n})', 'route.gmapsNext': 'Continue: part {k} of {n}', 'route.share': 'Share', 'route.gmapsLegs': 'Navigate with Google Maps in {n} legs', 'route.leg': 'Leg {n}', 'route.copy': 'Copy link', 'route.copied': 'Copied ✓',
+    'route.orTap': 'You can also tap the spot on the map.', 'route.recent': 'Recent', 'route.sumSafe': '{p}% safe', 'route.sumDanger': '{n} dangerous stretches', 'route.sumDanger1': '1 dangerous stretch', 'route.sumNone': 'no dangerous stretches', 'route.dangerTap': 'Tap a street to see it on the map:', 'route.start': 'Start', 'route.swap': 'Return trip', 'route.collapse': 'Collapse', 'route.expand': 'Show details', 'route.noDanger': 'No dangerous streets on this route', 'route.dangerHead': 'Take care on:', 'route.dangerTip': "If you don't feel safe, get off and walk the bike.", 'route.dangerMore': 'and {n} more',
+    'route.modeDesc.safe': 'Avoids dangerous streets, even if longer', 'route.modeDesc.bal': 'A good balance between safety and time', 'route.modeDesc.fast': 'The shortest way, even on busy streets',
     'route.new': 'New route', 'route.close': 'Close', 'route.note': 'Always follow road signs: the map does not know one-way streets or turn bans.',
     'popup.lanes': 'Lanes', 'popup.oneWay': 'One-way', 'popup.bikeLane': 'Bike lane', 'popup.reports': 'Reports',
-    'popup.report': 'Report', 'popup.share': 'Share', 'popup.goHere': 'Take me here',
+    'popup.report': 'Report', 'route.report': 'report', 'route.veh.bici': 'Bike', 'route.veh.ebike': 'E-bike', 'route.veh.mono': 'E-scooter', 'route.monoNero': 'The route uses a fast multi-lane road: e-scooters are not allowed there, get off and walk that stretch.', 'popup.share': 'Share', 'popup.goHere': 'Take me here',
     'popup.verified': 'Verified by {n} real reports', 'popup.verified1': 'Verified by 1 real report', 'popup.auto': 'Automatic classification (OSM), not yet verified', 'popup.manual': 'Manually updated by StreetSmart', 'popup.history': 'History', 'popup.otherSections': 'Other reported sections with a different rating', 'meta.updated': 'Data updated {d}',
     'nearby.text': '<strong>{danger}</strong> dangerous and <strong>{safe}</strong> safe within 1 km',
     'search.result': 'result', 'search.results': 'results',
@@ -1190,6 +1258,11 @@ mapInstance.on('click', e => {
   mapInstance.closePopup(); routeClick(e.latlng);
 });
 document.getElementById('route-input').addEventListener('input', () => routeSuggest());
+// Enter = first suggestion (like a search box)
+document.getElementById('route-input').addEventListener('keydown', e => {
+  if (e.key !== 'Enter') return; e.preventDefault();
+  const b = document.querySelector('#route-sugg button'); if (b) b.click();
+});
 ['route-panel', 'btn-route'].forEach(id => {
   const el = document.getElementById(id);
   L.DomEvent.disableClickPropagation(el); L.DomEvent.disableScrollPropagation(el);
@@ -1641,6 +1714,9 @@ function fetchJsonWithRetry(url, attemptsLeft) {
 // Grafo costruito dalle geometrie già caricate (le vie OSM condividono le
 // coordinate dei nodi agli incroci). Costo = metri × peso del colore.
 const ROUTE_WEIGHT = { verde: 1.0, blu: 1.2, giallo: 1.6, rosso: 3.5, nero: 8.0 };
+// Anonymous route counter: URL of the commercial API Worker + '/hit' (see worker/src/index.js). Empty = off.
+const STATS_URL = 'https://streetsmart-api.nikolai-fissenko1.workers.dev/hit';
+function trackRoute() { try { if (STATS_URL && navigator.sendBeacon) navigator.sendBeacon(STATS_URL, JSON.stringify({ ev: 'route', city: currentCity })); } catch (e) { /* never block the route */ } }
 let routeGraph = null, routeMode = false, routeStart = null, routeEnd = null, routeLayer = null;
 
 function haversine(a, b) {
@@ -1663,12 +1739,17 @@ function buildRouteGraph() {
     const cls = f.properties.classificazione, nm = f.properties.nome;
     const w = ROUTE_WEIGHT[cls] || 1.6;
     const lines = g.type === 'LineString' ? [g.coordinates] : g.type === 'MultiLineString' ? g.coordinates : [];
-    lines.forEach(line => {
+    // ow (da scripts/oneway.py): 1 = solo nel verso dei punti, -1 = solo al contrario, 0/assente = doppio senso.
+    // L'arco contromano resta nel grafo marcato "vietato" (6° campo): serve alle componenti connesse e
+    // al ripiego "a piedi" quando non esiste un percorso rispettando i sensi unici.
+    const ow = f.properties.ow;
+    lines.forEach((line, li) => {
+      const dir = Array.isArray(ow) ? (ow[li] || 0) : (ow || 0);
       for (let i = 1; i < line.length; i++) {
         const a = node(line[i - 1]), b = node(line[i]);
         if (a === b) continue;
         const d = haversine(line[i - 1], line[i]);
-        adj[a].push([b, d, w, cls, nm]); adj[b].push([a, d, w, cls, nm]);
+        adj[a].push([b, d, w, cls, nm, dir === -1]); adj[b].push([a, d, w, cls, nm, dir === 1]);
       }
     });
   });
@@ -1709,29 +1790,58 @@ function nearestNode(G, lng, lat) {
   return bd <= 400 ? best : -1;
 }
 
-function dijkstra(G, s, t, safe) {
+// Nodes of the main component within r metres of node i: start/arrival can be on either carriageway of a dual road
+// (Tiburtina, Nomentana…), otherwise a one-way carriageway forces an overshoot and a U-turn at the end
+function nearNodes(G, i, r) {
+  const [lng, lat] = G.coords[i], cx = Math.floor(lng / G.cell), cy = Math.floor(lat / G.cell), out = [];
+  for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++)
+    (G.grid.get((cx + dx) + ',' + (cy + dy)) || []).forEach(j => {
+      if (G.comp[j] !== G.main) return;
+      const d = haversine(G.coords[i], G.coords[j]); if (d <= r) out.push([j, d]);
+    });
+  return out;
+}
+function dijkstra(G, s, t, safe, ignoreOneway) {
   const n = G.coords.length, dist = new Float64Array(n).fill(Infinity), prev = new Int32Array(n).fill(-1);
   const pcls = new Array(n), heap = [];
   const push = (d, v) => { heap.push([d, v]); let i = heap.length - 1; while (i > 0) { const p = (i - 1) >> 1; if (heap[p][0] <= heap[i][0]) break; [heap[p], heap[i]] = [heap[i], heap[p]]; i = p; } };
   const pop = () => { const top = heap[0], last = heap.pop(); if (heap.length) { heap[0] = last; let i = 0; for (;;) { const l = 2 * i + 1, r = l + 1; let m = i; if (l < heap.length && heap[l][0] < heap[m][0]) m = l; if (r < heap.length && heap[r][0] < heap[m][0]) m = r; if (m === i) break; [heap[m], heap[i]] = [heap[i], heap[m]]; i = m; } } return top; };
-  dist[s] = 0; push(0, s);
+  // short walk-on/walk-off links (≤80 m, cost ×1.5) from the chosen point to nearby nodes
+  const NEAR = 80, src = new Map(nearNodes(G, s, NEAR)), dst = new Map(nearNodes(G, t, NEAR));
+  src.set(s, 0); dst.set(t, 0);
+  for (const [j, d] of src) { dist[j] = d * 1.5; push(dist[j], j); }
+  let best = Infinity, bestU = -1;
   while (heap.length) {
     const [d, u] = pop();
     if (d > dist[u]) continue;
-    if (u === t) break;
-    for (const [v, len, w, cls, nm] of G.adj[u]) {
-      const nd = d + len * (1 + safe * (w - 1));
+    if (d >= best) break;
+    if (dst.has(u) && d + dst.get(u) * 1.5 < best) { best = d + dst.get(u) * 1.5; bestU = u; }
+    for (const [v, len, w, cls, nm, wrongWay] of G.adj[u]) {
+      if (wrongWay && !ignoreOneway) continue;
+      // fallback with no legal route: a wrong-way stretch (bike walked) only where unavoidable, never cheap on
+      // main roads (red/black/green); before, the fallback ignored every one-way street on the whole route
+      const ww = wrongWay ? (cls === 'rosso' || cls === 'nero' || cls === 'verde' ? 50 : 10) : 1;
+      const nd = d + len * (1 + safe * (w - 1)) * (cls === 'nero' && routeVehicle === 'mono' ? 20 : 1) * ww;
       if (nd < dist[v]) { dist[v] = nd; prev[v] = u; pcls[v] = [len, cls, nm]; push(nd, v); }
     }
   }
-  if (dist[t] === Infinity) return null;
-  const path = [], byCls = {}, names = [];
+  if (bestU < 0) return null;
+  const path = [], byCls = {}, names = [], cls = [], lens = [];
   let total = 0;
-  for (let v = t; v !== -1; v = prev[v]) {
+  const seg = (len, c, nm) => { total += len; byCls[c] = (byCls[c] || 0) + len; names.push(nm); cls.push(c); lens.push(len); };
+  if (bestU !== t) { path.push([G.coords[t][1], G.coords[t][0]]); }
+  let v = bestU;
+  for (; v !== -1; v = prev[v]) {
     path.push([G.coords[v][1], G.coords[v][0]]);
-    if (pcls[v]) { total += pcls[v][0]; byCls[pcls[v][1]] = (byCls[pcls[v][1]] || 0) + pcls[v][0]; names.push(pcls[v][2]); }
+    if (pcls[v]) seg(pcls[v][0], pcls[v][1], pcls[v][2]);
   }
-  return { path: path.reverse(), names: names.reverse(), total, byCls };
+  const srcNode = (() => { let x = bestU; while (prev[x] !== -1) x = prev[x]; return x; })();
+  if (srcNode !== s) path.push([G.coords[s][1], G.coords[s][0]]);
+  path.reverse(); names.reverse(); cls.reverse(); lens.reverse();
+  // the walk-on/off links take the class of the street they join
+  if (srcNode !== s) { const c = cls[0] || 'giallo', nm = names[0] || ''; cls.unshift(c); names.unshift(nm); lens.unshift(src.get(srcNode)); total += src.get(srcNode); byCls[c] = (byCls[c] || 0) + src.get(srcNode); }
+  if (bestU !== t) { const c = cls[cls.length - 1] || 'giallo', nm = names[names.length - 1] || ''; cls.push(c); names.push(nm); lens.push(dst.get(bestU)); total += dst.get(bestU); byCls[c] = (byCls[c] || 0) + dst.get(bestU); }
+  return { path, names, cls, lens, total, byCls };
 }
 
 function routeMsg(key, vars) { document.getElementById('route-msg').textContent = key ? t(key, vars) : ''; }
@@ -1746,21 +1856,32 @@ function toggleRouteMode(force) {
   routeMode = typeof force === 'boolean' ? force : !routeMode;
   document.getElementById('route-panel').style.display = routeMode ? '' : 'none';
   document.getElementById('btn-route').style.display = routeMode ? 'none' : '';
+  document.body.classList.toggle('route-mode', routeMode);
+  mapInstance.invalidateSize();
   if (routeMode) { mapInstance.closePopup(); resetRoute(); }
   else { clearRouteLayers(); routePendingDest = null; }
 }
 
 function clearRouteLayers() {
-  routeDestPoint = null;
+  routeDestPoint = null; document.body.classList.remove('route-shown'); routeCur = null; routeDangerOpen = false;
+  const rp = document.getElementById('route-panel'); rp.classList.remove('min', 'danger-open');
+  document.getElementById('route-min').style.display = 'none';
   if (routeLayer) { mapInstance.removeLayer(routeLayer); routeLayer = null; }
   routeStart = routeEnd = null;
 }
 
-function routeDot(nid, color, label) {
+// start: blue dot = your GPS position, dark dot = a chosen start; arrival: flag pin (no permanent labels, they overlapped)
+function routeDot(nid, kind) {
   if (!routeLayer) routeLayer = L.layerGroup().addTo(mapInstance);
-  const c = routeGraph.coords[nid];
-  L.circleMarker([c[1], c[0]], { radius: 10, color: '#fff', weight: 3, fillColor: color, fillOpacity: 1 })
-    .bindTooltip(label, { permanent: true, direction: 'top', offset: [0, -10] }).addTo(routeLayer);
+  const c = routeGraph.coords[nid], ll = [c[1], c[0]];
+  if (kind === 'end') {
+    // SVG pin whose tip is exactly on the arrival point (the 🏁 emoji drew its pole ~10-30px off the line end)
+    L.marker(ll, { icon: L.divIcon({ className: 'ss-pin', html: '<svg width="30" height="40" viewBox="0 0 30 40"><path d="M15 39C15 39 2 24 2 15a13 13 0 1 1 26 0c0 9-13 24-13 24z" fill="#2E2820" stroke="#fff" stroke-width="2"/><path d="M10 9v13M10 9h9l-2 3 2 3h-9" fill="#fff" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>', iconSize: [30, 40], iconAnchor: [15, 39] }), zIndexOffset: 1000 })
+      .bindTooltip(t('route.arrive'), { direction: 'top', offset: [0, -30] }).addTo(routeLayer);
+  } else {
+    L.circleMarker(ll, { radius: 9, color: '#fff', weight: 3, fillColor: kind === 'gps' ? '#1A73E8' : '#2E2820', fillOpacity: 1, className: 'ss-route' })
+      .bindTooltip(t(kind === 'gps' ? 'route.you' : 'route.start'), { direction: 'top', offset: [0, -10] }).addTo(routeLayer);
+  }
 }
 
 // Partenza = posizione GPS in automatico; se non c'è (o la si vuole cambiare) si scrive o si tocca la mappa
@@ -1772,9 +1893,27 @@ function routeAskState() {
   inp.value = ''; document.getElementById('route-sugg').innerHTML = '';
   const from = document.getElementById('route-from');
   from.style.display = hasStart ? '' : 'none';
-  if (hasStart) from.innerHTML = `&#128205; ${t('route.from')}: <b>${routeStartLabel}</b> <button onclick="routeChangeStart()">${t('route.change')}</button>`;
+  if (hasStart) from.innerHTML = `&#128205; ${t('route.from')}: <b>${esc(routeStartLabel)}</b> <button onclick="routeChangeStart()">${t('route.change')}</button>`;
+  routeShowRecent();
 }
-let routeStartLabel = '', routePendingDest = null;
+// Last destinations (per city), shown when the search box is empty: one tap for daily trips
+function routeRecentGet() { try { return JSON.parse(localStorage.getItem('ssRouteRecent') || '[]'); } catch (e) { return []; } }
+function routeRecentSave(nome, c, exact) {
+  const l = routeRecentGet().filter(r => !(r.n === nome && r.city === currentCity));
+  l.unshift({ n: nome, c, e: exact || null, city: currentCity });
+  localStorage.setItem('ssRouteRecent', JSON.stringify(l.slice(0, 12)));
+}
+function routeShowRecent() {
+  const box = document.getElementById('route-sugg');
+  if (routeStart === null || document.getElementById('route-input').value.trim()) return;
+  const l = routeRecentGet().filter(r => r.city === currentCity).slice(0, 3);
+  if (!l.length) return;
+  box.innerHTML = `<div class="route-sugg-head">${t('route.recent')}</div>`;
+  l.forEach(r => { const b = document.createElement('button'); b.innerHTML = '&#128338; ' + esc(r.n);
+    b.onclick = () => routeToFeature({ properties: { nome: r.n }, geometry: { type: 'Point', coordinates: r.c } }, r.e);
+    box.appendChild(b); });
+}
+let routeStartLabel = '', routeEndLabel = '', routePendingDest = null;
 function routeToId(id) {
   const f = allGeoFeatures && allGeoFeatures.features.find(x => x.properties.id === id);
   if (!f) return;
@@ -1784,9 +1923,16 @@ function routeToId(id) {
 }
 function routeSetStart(nid, label) {
   routeStart = nid; routeStartLabel = label;
-  routeDot(nid, '#2E2820', t('route.you'));
-  routeMsg(''); routeAskState();
+  routeDot(nid, label === t('route.myPos') ? 'gps' : 'start');
+  routeAskState(); routeMsg('route.orTap');
   if (routePendingDest) { const f = routePendingDest; routePendingDest = null; routeToFeature(f); }
+}
+function routeSwap() {
+  const s0 = routeStart, e0 = routeEnd, sl = routeStartLabel, el = routeEndLabel;
+  if (s0 === null || e0 === null) return;
+  clearRouteLayers();
+  routeStart = e0; routeStartLabel = el; routeDot(e0, 'start');
+  routeEndLabel = sl; routeDestPoint = null; routeGo(s0);
 }
 function routeChangeStart() {
   clearRouteLayers(); routeAskState(); routeMsg('route.askStart');
@@ -1814,17 +1960,18 @@ function routeClick(latlng) {
   if (nid < 0) { routeMsg('route.tooFar'); return; }
   if (routeStart !== null && routeEnd !== null) { resetRoute(); }
   if (routeStart === null) { routeSetStart(nid, t('route.mapPoint')); return; }
+  routeEndLabel = t('route.mapPoint');
   routeGo(nid);
 }
 
 function routeGo(nid) {
-  routeEnd = nid; routeDot(nid, '#27AE60', t('route.arrive'));
+  routeEnd = nid; routeDot(nid, 'end');
   document.getElementById('route-sugg').innerHTML = '';
   routeMsg('route.computing');
   setTimeout(computeRoute, 20);
 }
 
-function normName(x) { return (x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
+function normName(x) { return (x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[,;]/g, ' ').replace(/\s+/g, ' ').trim(); }
 
 // Destination search: streets from the dataset (instant) + addresses/places like Google
 // via Photon (OSM geocoder, free, no key, typeahead allowed); Nominatim as fallback if Photon is down.
@@ -1843,12 +1990,16 @@ function routeGeocode(q) {
   const isStation = (k, v) => (k === 'railway' && /^(station|halt|stop)$/.test(v)) || (k === 'public_transport' && v === 'station');
   const fromPhoton = j => j.features.filter(f => f.properties.osm_key !== 'highway').map(f => { const p = f.properties, addr = [p.street, p.housenumber].filter(Boolean).join(' ');
     return { name: p.name || addr || p.city, sub: [p.name ? addr : '', p.district || p.locality || p.city].filter(Boolean).join(' · '),
-      station: isStation(p.osm_key, p.osm_value), lat: f.geometry.coordinates[1], lng: f.geometry.coordinates[0] }; });
+      station: isStation(p.osm_key, p.osm_value), house: !!p.housenumber, lat: f.geometry.coordinates[1], lng: f.geometry.coordinates[0] }; });
   const nomi = `https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=10&bounded=1&viewbox=${w},${n},${e},${s_}&q=${encodeURIComponent(q)}`;
   const fromNomi = j => j.filter(r => r.category !== 'highway').map(r => { const a = r.address || {}, addr = [a.road, a.house_number].filter(Boolean).join(' ');
     return { name: r.name || addr, sub: [r.name ? addr : '', a.suburb || a.quarter || a.city_district].filter(Boolean).join(' · '),
-      station: isStation(r.category, r.type), lat: +r.lat, lng: +r.lon }; });
+      station: isStation(r.category, r.type), house: !!a.house_number, lat: +r.lat, lng: +r.lon }; });
   const get = (u, f) => fetch(u).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(f);
+  // Specific address (a house number in the query): if Photon has no matching civic number, ask Nominatim once
+  // (only after the debounce, never per keystroke: Nominatim does not allow typeahead)
+  if (/\d/.test(q)) return get(photon, fromPhoton).catch(() => []).then(l => l.some(r => r.house) ? l
+    : get(nomi, fromNomi).then(n => n.concat(l)).catch(() => l));
   return get(photon, fromPhoton).catch(() => get(nomi, fromNomi));
 }
 // Italian stations are named "Roma Tiburtina", "Roma Ostiense"…: people type "Stazione Tiburtina"
@@ -1866,12 +2017,15 @@ function routeSuggest() {
   const box = document.getElementById('route-sugg');
   box.innerHTML = '';
   clearTimeout(routeSuggTimer);
+  if (!q) { routeShowRecent(); return; }
   if (q.length < 3 || !allGeoFeatures) return;
   const words = q.split(/\s+/);
+  // dataset streets: ignore the house number ("via del corso 300" → Via del Corso) if OSM has no such civic number
+  const wordsL = words.filter(w => !/^\d+[a-z]?$/.test(w));
   const seen = new Set(), cand = [];
   for (const f of allGeoFeatures.features) {
     const n = normName(f.properties.nome);
-    if (!f.geometry || seen.has(n) || !words.every(w => n.includes(w))) continue;
+    if (!f.geometry || seen.has(n) || !wordsL.every(w => n.includes(w))) continue;
     seen.add(n); cand.push([f, (n === q ? 0 : n.startsWith(q) ? 1 : 2) * 1000 + n.length]);
   }
   const hits = cand.sort((a, b) => a[1] - b[1]).slice(0, 3).map(c => c[0]);
@@ -1885,7 +2039,7 @@ function routeSuggest() {
   const seq = ++routeSuggSeq;
   const searching = document.createElement('div');
   searching.className = 'route-msg'; searching.textContent = t('route.searching'); box.appendChild(searching);
-  const wantStation = /\bstazion|\bstation\b/.test(q);
+  const wantStation = /\bstazion|\bstation\b/.test(q), hasNum = /\d/.test(q);
   routeSuggTimer = setTimeout(() => {
     routeGeocodeAll(raw).then(list => {
       if (seq !== routeSuggSeq) return;
@@ -1893,15 +2047,15 @@ function routeSuggest() {
       // stations first only if the user asked for one; dataset streets in the middle.
       const names = new Set();
       const score = r => { const n = normName(r.name);
-        return (n === q ? 4 : words.every(w => n.includes(w)) ? 2 : 0) + (r.station && wantStation ? 5 : 0); };
+        return (n === q ? 4 : words.every(w => n.includes(w)) ? 2 : 0) + (r.station && wantStation ? 5 : 0) + (r.house && hasNum ? 3 : 0); };
       const geo = list.filter(r => r.name && !names.has(normName(r.name)) && names.add(normName(r.name)))
         .map(r => ({ r, sc: score(r) })).sort((a, b) => b.sc - a.sc).slice(0, 5);
       const fpt = f => { const g = f.geometry, c0 = g.type === 'Point' ? g.coordinates : g.type === 'LineString' ? g.coordinates[0] : g.coordinates[0][0]; return c0; };
       const local = hits.filter(f => !list.some(r => normName(r.name) === normName(f.properties.nome) &&
         haversine([r.lng, r.lat], fpt(f)) < 1500));
       box.innerHTML = '';
-      const addGeo = ({ r }) => add((r.station ? '&#128649; ' : '&#128205; ') + r.name,
-        (r.station ? t('route.station') + (r.sub ? ' · ' : '') : '') + r.sub, () =>
+      const addGeo = ({ r }) => add((r.station ? '&#128649; ' : r.house ? '&#127968; ' : '&#128205; ') + esc(r.name),
+        (r.station ? t('route.station') + (r.sub ? ' · ' : '') : '') + esc(r.sub), () =>
         routeToFeature({ properties: { nome: r.name }, geometry: { type: 'Point', coordinates: [r.lng, r.lat] } }, [r.lat, r.lng]));
       geo.filter(g => g.sc > 0).forEach(addGeo);
       local.forEach(addLocal);
@@ -1912,7 +2066,7 @@ function routeSuggest() {
       searching.remove();
       if (!box.querySelector('button')) box.innerHTML = `<div class="route-msg">${t('route.noMatch')}</div>`;
     });
-  }, 350);
+  }, hasNum ? 600 : 350);
 }
 
 function routeToFeature(f, exact) {
@@ -1932,6 +2086,7 @@ function routeToFeature(f, exact) {
   const nid = nearestNode(routeGraph, c[0], c[1]);
   if (nid < 0) { routeMsg('route.noRoute'); return; }
   if (routeStart === null) { routeSetStart(nid, f.properties.nome); return; }
+  routeEndLabel = f.properties.nome; routeRecentSave(f.properties.nome, c, exact);
   routeGo(nid);
 }
 
@@ -1998,13 +2153,46 @@ function routeShare(btn) {
 }
 
 // Three options like a nav app: safest (full colour weights), balanced (30% of the penalty), fastest.
-const ROUTE_MODES = [['safe', 1, '&#128737;&#65039;'], ['bal', 0.3, '&#9878;&#65039;'], ['fast', 0, '&#9889;']];
-let routeOpts = null, routeShort = null;
-function computeRoute() {
+// Vehicle: changes the time estimate; e-scooters (Italian law) may not use fast multi-lane roads (nero),
+// so those are avoided almost at any cost (×20), not forbidden, to always return a route.
+const ROUTE_VEHICLES = [['bici', 20, '&#128690;'], ['ebike', 30, '&#128267;'], ['mono', 18, '&#128756;']];
+let routeVehicle = ROUTE_VEHICLES.some(([k]) => k === localStorage.getItem('ssVehicle')) ? localStorage.getItem('ssVehicle') : 'bici';
+function routeSetVehicle(k) {
+  if (k === routeVehicle) return;
+  routeVehicle = k; localStorage.setItem('ssVehicle', k);
+  computeRoute(false); // speed changes the 1-hour cap too
+}
+// Order = display order; the most direct route comes first and is the default (request dic 2026: "as direct as
+// possible, even on red streets: the options are there for safety")
+const ROUTE_MODES = [['fast', 0, '&#9889;'], ['bal', 0.3, '&#9878;&#65039;'], ['safe', 1, '&#128737;&#65039;']];
+let routeOpts = null, routeShort = null, routeWalkBit = false;
+function computeRoute(track = true) {
   const G = routeGraph;
   const all = {};
   for (const [k, a] of ROUTE_MODES) all[k] = dijkstra(G, routeStart, routeEnd, a);
+  routeWalkBit = false;
+  if (!all.safe) {
+    // nessun percorso rispettando i sensi unici (dati incompleti, vicoli): ripiego con un tratto a piedi
+    for (const [k, a] of ROUTE_MODES) all[k] = dijkstra(G, routeStart, routeEnd, a, true);
+    routeWalkBit = !!all.safe;
+  }
   if (!all.safe) { routeMsg('route.noRoute'); return; }
+  // Time caps (requests dic 2026), where possible: at most +20 min over the fastest; under 20 min if the fastest
+  // is; under 1 hour if the fastest is (else at most +15%). An option that is too long is recomputed with a lower
+  // safety penalty until it fits (binary search, few Dijkstra runs)
+  const kmh = (ROUTE_VEHICLES.find(([k]) => k === routeVehicle) || ROUTE_VEHICLES[0])[1];
+  const perMin = kmh * 1000 / 60, f = all.fast.total;
+  // ...but safety is always worth a few minutes: at least +5 min over the fastest, even past the 20/60 min marks
+  const maxLen = Math.max(f + 5 * perMin, Math.min(f + 20 * perMin, f <= 20 * perMin ? 20 * perMin : f <= 60 * perMin ? 60 * perMin : f * 1.15));
+  for (const [k, a] of ROUTE_MODES) {
+    if (!all[k] || all[k].total <= maxLen) continue;
+    let lo = 0, hi = a, best = all.fast;
+    for (let it = 0; it < 5; it++) {
+      const mid = (lo + hi) / 2, r = dijkstra(G, routeStart, routeEnd, mid, routeWalkBit);
+      if (r && r.total <= maxLen) { best = r; lo = mid; } else hi = mid;
+    }
+    all[k] = best;
+  }
   routeShort = all.fast;
   // drop options that are practically the same route (within 3% length)
   routeOpts = {};
@@ -2013,38 +2201,109 @@ function computeRoute() {
     if (Object.values(routeOpts).some(o => Math.abs(o.total - r.total) / o.total < 0.03)) continue;
     routeOpts[k] = r;
   }
-  const pref = localStorage.getItem('ssRouteMode') || 'bal';
-  showRouteOption(routeOpts[pref] ? pref : (routeOpts.bal ? 'bal' : 'safe'), true);
+  const pref = localStorage.getItem('ssRouteMode2') || 'fast';
+  showRouteOption(routeOpts[pref] ? pref : 'fast', true);
+  if (track) trackRoute();
 }
 function routeStats(r) {
   const danger = r.total ? Math.round(100 * ((r.byCls.rosso || 0) + (r.byCls.nero || 0)) / r.total) : 0;
-  return { pctSafe: 100 - danger, min: Math.max(1, Math.round(r.total / 1000 / 15 * 60)),
+  return { pctSafe: 100 - danger, min: Math.max(1, Math.round(r.total / 1000 / (ROUTE_VEHICLES.find(([k]) => k === routeVehicle) || ROUTE_VEHICLES[0])[1] * 60)),
     km: (r.total / 1000).toFixed(1).replace('.', LANG === 'en' ? '.' : ',') };
 }
+const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+// Dangerous streets (red/black) on the route, longest first: tells the user exactly where to be careful
+let routeDangerPts = [], routeCur = null, routeDangerOpen = false;
+function routeFit(pts, maxZoom) {
+  const ph = document.getElementById('route-panel').offsetHeight;
+  mapInstance.fitBounds(L.latLngBounds(pts), { paddingTopLeft: [30, 30], paddingBottomRight: [30, Math.min(ph + 30, mapInstance.getSize().y - 100)], maxZoom });
+}
+function routeZoomDanger(i) { routeCollapse(true); routeFit(routeDangerPts[i], 17); }
+// "segnala" next to a dangerous stretch: open Segnala prefilled with that street (the rider knows it first-hand)
+let routeDangerInfo = [];
+function routeReport(i) {
+  const [nome, cls] = routeDangerInfo[i] || [];
+  if (!nome) return;
+  toggleRouteMode(false);
+  segnalaDaPopup({ getAttribute: k => ({ 'data-nome': nome, 'data-classificazione': cls })[k] || '' });
+}
+function routeToggleDanger() {
+  routeDangerOpen = !routeDangerOpen;
+  document.getElementById('route-danger').style.display = routeDangerOpen ? '' : 'none';
+  document.getElementById('route-panel').classList.toggle('danger-open', routeDangerOpen);
+  document.querySelector('.route-sum span').innerHTML = routeDangerOpen ? '&#9650;' : '&#9660;';
+  // the panel just changed height: re-center so no part of the route ends up under it (iPhone SE)
+  if (routeCur) routeFit(routeOpts[routeCurMode].path, 17);
+}
+// Collapsed result panel: only time/km + Google Maps button, so the whole map is visible
+function routeCollapse(force) {
+  const p = document.getElementById('route-panel');
+  const on = typeof force === 'boolean' ? force : !p.classList.contains('min');
+  p.classList.toggle('min', on);
+  if (on && routeDangerOpen) routeToggleDanger();
+  document.getElementById('route-min').innerHTML = on ? '&#9650;' : '&#9660;';
+  document.getElementById('route-min').setAttribute('aria-label', t(on ? 'route.expand' : 'route.collapse'));
+  if (typeof force !== 'boolean' && routeCur) routeFit(routeOpts[routeCurMode].path, 17);
+}
+// Dangerous streets (red/black), longest first; returns { n, html } — html = tappable names that zoom on the stretch
+function routeDangerList(r) {
+  const by = {}, pts = {}, worst = {};
+  r.cls.forEach((c, k) => { if (c === 'rosso' || c === 'nero') { const n = r.names[k] || '?'; by[n] = (by[n] || 0) + r.lens[k]; (pts[n] = pts[n] || []).push(r.path[k], r.path[k + 1]); if (worst[n] !== 'nero') worst[n] = c; } });
+  const list = Object.entries(by).filter(([, m]) => m >= 30).sort((a, b) => b[1] - a[1]);
+  routeDangerPts = list.map(([n]) => pts[n]);
+  routeDangerInfo = list.map(([n]) => [n, worst[n]]);
+  const canReport = CITIES[currentCity].communityFeatures;
+  const items = list.slice(0, 5).map(([n, m], i) => `<li><button class="route-dlink" onclick="routeZoomDanger(${i})">${esc(n)}</button> &middot; ${Math.round(m / 10) * 10} m${canReport && n !== '?' ? ` &middot; <button class="route-rep" onclick="routeReport(${i})">${t('route.report')}</button>` : ''}</li>`).join('');
+  const more = list.length > 5 ? `<li>${t('route.dangerMore', { n: list.length - 5 })}</li>` : '';
+  return { n: list.length, html: `<div>${t('route.dangerTap')}</div><ul>${items}${more}</ul><div>${t('route.dangerTip')}</div>` };
+}
+// Proportion of each color along a route, as a thin bar (lets you compare options without reading numbers)
+function routeColorBar(r) {
+  return '<div class="route-cbar">' + ['verde', 'blu', 'giallo', 'rosso', 'nero'].filter(c => r.byCls[c])
+    .map(c => `<i style="flex:${r.byCls[c]};background:${COLORS[c].stroke}"></i>`).join('') + '</div>';
+}
+let routeCurMode = 'bal';
 function showRouteOption(mode, fit) {
-  const r = routeOpts[mode];
-  localStorage.setItem('ssRouteMode', mode);
+  const r = routeOpts[mode]; routeCurMode = mode;
+  localStorage.setItem('ssRouteMode2', mode);
   routeLayer.eachLayer(l => { if (l instanceof L.Polyline && !(l instanceof L.CircleMarker)) routeLayer.removeLayer(l); });
-  L.polyline(r.path, { color: '#fff', weight: 11, opacity: 0.9 }).addTo(routeLayer);
-  L.polyline(r.path, { color: '#2E2820', weight: 6, opacity: 0.95 }).addTo(routeLayer);
+  // thin line (feedback dic 2026: no "sausage") but in the real street colors (feedback: violet was confusing):
+  // soft dark glow + white casing + each stretch in its legend color
+  L.polyline(r.path, { color: '#000', weight: 12, opacity: 0.12, lineCap: 'round', lineJoin: 'round', className: 'ss-route' }).addTo(routeLayer);
+  L.polyline(r.path, { color: '#fff', weight: 7, opacity: 1, lineCap: 'round', lineJoin: 'round', className: 'ss-route' }).addTo(routeLayer);
+  for (let i = 0; i < r.cls.length;) {
+    let j = i; while (j < r.cls.length && r.cls[j] === r.cls[i]) j++;
+    const c = COLORS[r.cls[i]] ? COLORS[r.cls[i]].stroke : COLORS.giallo.stroke;
+    L.polyline(r.path.slice(i, j + 1), { color: c, weight: 4, opacity: 1, lineCap: 'round', lineJoin: 'round', className: 'ss-route' }).addTo(routeLayer);
+    i = j;
+  }
   routeLayer.eachLayer(l => { if (l instanceof L.CircleMarker) l.bringToFront(); });
-  if (fit) mapInstance.fitBounds(L.latLngBounds(r.path), { paddingTopLeft: [40, 60], paddingBottomRight: [40, 300], maxZoom: 17 });
-  const st = routeStats(r);
-  const col = st.pctSafe >= 80 ? ['#27AE60', '#27AE6022'] : st.pctSafe >= 60 ? ['#B87A08', '#e6940a22'] : ['#e53935', '#e5393522'];
-  const icon = st.pctSafe >= 80 ? '&#9989;' : st.pctSafe >= 60 ? '&#9888;&#65039;' : '&#9940;';
+  const st = routeStats(r); routeCur = st;
+  const col = st.pctSafe >= 80 ? ['#1E8E4E', '#27AE601F'] : st.pctSafe >= 60 ? ['#9A6606', '#e6940a24'] : ['#C62828', '#e539351F'];
   routeGmapsLegs = gmapsLink(r); routeGmapsLeg = 0; routeGmapsLink = routeGmapsLegs[0];
   const opts = Object.keys(routeOpts).length > 1 ? '<div class="route-opts">' + ROUTE_MODES.filter(([k]) => routeOpts[k]).map(([k, , ic]) => {
     const o = routeStats(routeOpts[k]);
-    return `<button class="route-opt${k === mode ? ' on' : ''}" onclick="showRouteOption('${k}')"><b>${ic} ${t('route.mode.' + k)}</b><span>${o.min} min</span><small>${o.pctSafe}% ${t('route.safeShort')}</small></button>`;
+    return `<button class="route-opt${k === mode ? ' on' : ''}" onclick="showRouteOption('${k}')"><b>${ic} ${t('route.mode.' + k)}</b><span>${o.min} min</span>${routeColorBar(routeOpts[k])}</button>`;
   }).join('') + '</div>' : '';
+  const dg = routeDangerList(r);
+  const sum = dg.n
+    ? `<button class="route-sum" style="color:${col[0]};background:${col[1]}" onclick="routeToggleDanger()">${t('route.sumSafe', { p: st.pctSafe })} &middot; &#9888;&#65039; ${t(dg.n === 1 ? 'route.sumDanger1' : 'route.sumDanger', { n: dg.n })} <span>${routeDangerOpen ? '&#9650;' : '&#9660;'}</span></button>
+       <div class="route-danger" id="route-danger"${routeDangerOpen ? '' : ' style="display:none"'}>${dg.html}</div>`
+    : `<div class="route-sum" style="color:${col[0]};background:${col[1]}">&#9989; ${t('route.sumSafe', { p: st.pctSafe })} &middot; ${t('route.sumNone')}</div>`;
   document.getElementById('route-ask').style.display = 'none';
-  document.querySelector('#route-panel .route-title').textContent = t('route.resultTitle');
+  document.querySelector('#route-panel .route-title').textContent = `${st.min} min · ${st.km} km`;
   document.getElementById('route-result').innerHTML = `
-    ${opts}
-    <div class="route-big">${st.min} min &middot; ${st.km} km</div>
-    <div class="route-verdict" style="color:${col[0]};background:${col[1]}">${icon} ${t('route.safePct', { p: st.pctSafe })}</div>
+    <div class="route-fromto">&#128205; ${esc(routeStartLabel)} <span>&rarr;</span> &#127937; ${esc(routeEndLabel || t('route.arrive'))}</div>
+    <div class="route-veh">${ROUTE_VEHICLES.map(([k, , ic]) => `<button class="${k === routeVehicle ? 'on' : ''}" onclick="routeSetVehicle('${k}')">${ic} ${t('route.veh.' + k)}</button>`).join('')}</div>
+    ${opts}${opts && !fit ? `<div class="route-mode-desc">${t('route.modeDesc.' + mode)}</div>` : ''}
+    ${sum}
     <a class="route-gmaps" href="${routeGmapsLink}" target="_blank" rel="noopener" onclick="routeOpenGmaps(this)">&#129517; ${routeGmapsBtn()}</a>
-    <div class="route-links"><button onclick="routeShare(this)">${t('route.share')}</button><span>&middot;</span><button onclick="resetRoute()">${t('route.new')}</button></div>`;
+    ${routeWalkBit ? `<div class="route-msg">&#128694; ${t('route.walkBit')}</div>` : ''}
+    ${routeVehicle === 'mono' && r.byCls.nero ? `<div class="route-msg">&#128694; ${t('route.monoNero')}</div>` : ''}
+    <div class="route-links"><button onclick="routeShare(this)">${t('route.share')}</button><span>&middot;</span><button onclick="routeSwap()">${t('route.swap')}</button><span>&middot;</span><button onclick="resetRoute()">${t('route.new')}</button></div>`;
+  document.body.classList.add('route-shown');
+  document.getElementById('route-min').style.display = '';
+  routeCollapse(document.getElementById('route-panel').classList.contains('min'));
+  if (fit) routeFit(r.path, 17);
 }
 
 function loadCity(cityKey) {
@@ -2386,6 +2645,20 @@ function dismissInstall() {
   document.getElementById('install-banner').classList.remove('show');
   localStorage.setItem('ss-install-dismissed', '1');
 }
+
+/* ── WELCOME (first open) + iPhone install hint (Safari has no install prompt) ── */
+function closeWelcome() { document.getElementById('welcome').classList.remove('show'); localStorage.setItem('ssWelcome', '1'); }
+(function () {
+  if (!localStorage.getItem('ssWelcome')) document.getElementById('welcome').classList.add('show');
+  const visits = +(localStorage.getItem('ssVisits') || 0) + 1; localStorage.setItem('ssVisits', visits);
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent), standalone = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
+  if (ios && !standalone && visits >= 2 && !localStorage.getItem('ss-install-dismissed')) {
+    const b = document.getElementById('install-banner');
+    b.querySelector('span').textContent = t('install.ios');
+    document.getElementById('install-btn').style.display = 'none';
+    b.classList.add('show');
+  }
+})();
 
 /* ── KEYBOARD SHORTCUTS ── */
 document.addEventListener('keydown', e => {

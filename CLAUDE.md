@@ -45,7 +45,8 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   CSV differisce da OSM (Via Condotti → Via dei Condotti, Via Veneto → Via Vittorio Veneto, ecc.) —
   aggiungere lì i prossimi casi (~45 nomi abbreviati delle righe manuali, es. "Via Mercadante" →
   "Via Saverio Mercadante"; un alias può essere `(nome, bbox)` per ritagliare un tratto, es. i tratti
-  della "Pista ciclabile del Tevere"). Restano senza geometria ~12 manuali senza corrispondente OSM
+  della "Pista ciclabile del Tevere"). Via Prenestina divisa così (dic 2026): SS-ROM-0018 verde
+  Porta Maggiore→Viale Togliatti (ciclabile continua su OSM), SS-ROM-0208 rosso oltre Togliatti; SS-ROM-0315 in `NO_GEOM`. Restano senza geometria ~12 manuali senza corrispondente OSM
   (Via Lario, Via Arlanda, percorsi interni di Villa Borghese...); (3) righe con lo stesso nome ("tratti" di Nomentana, Colombo,
   Tiburtina...) non più disegnate una sopra l'altra: i pezzi della strada vanno alla riga del
   municipio più vicino, e nello stesso municipio vince il colore di maggioranza (parità → più
@@ -75,8 +76,21 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   dato corrente; poi rigenerare con `build_fast.py`. Se ne scrive uno nuovo ad ogni
   lotto di segnalazioni da riconciliare (nome file = periodo coperto)
 
+- **Cantieri** (regola di Nikolai, 18 dic 2026): a OGNI aggiornamento mensile (task programmato "aggiornamento mensile
+  segnalazioni e cantieri", il 1° del mese) si considerano i cantieri, anche senza segnalazioni nuove: (1) sensi unici
+  freschi `oneway.py <città> --refetch`; (2) cantieri attivi da fonti (romamobilita.it, comune.roma.it, stampa, Overpass
+  `highway=construction`); (3) log in `data/master/cantieri.csv` (id, nome, descrizione, inizio, fine_prevista, fonte,
+  colore_prima, colore_durante, stato) e ricolorazione con nota "Ricolorato da X a Y: cantiere … fino a …" solo se il
+  cantiere toglie la ciclabile o aumenta il pericolo; a fine cantiere si ripristina colore_prima; (4) riscaricare la
+  geometria delle strade ridisegnate (togliere il nome da `.geocode_cache.json`) perché geometria vecchia + sensi unici
+  nuovi = contromano (caso Piazza Venezia/Metro C). Mai cantieri senza fonte
 ## PWA
-- **URL**: https://nikolaifissenko.github.io/streetsmart-volt/
+- **URL**: https://streetsmartnav.com/ (dominio comprato dic 2026 su Cloudflare Registrar, rinnovo automatico; DNS su
+  Cloudflare con nuvole GRIGIE: 4 record A GitHub Pages + CNAME www; dominio impostato in Settings → Pages, file `CNAME`,
+  Enforce HTTPS attivo, certificato Let's Encrypt). Il vecchio https://nikolaifissenko.github.io/streetsmart-volt/
+  reindirizza qui (QR stampati inclusi): se il dominio scade si rompono anche i QR. Lezione: il primo tentativo (solo file
+  CNAME, nuvole inizialmente arancioni) non ha mai avuto il certificato e il sito è rimasto in http, quindi GPS e PWA
+  bloccati; ha funzionato salvando il dominio da Settings → Pages con le nuvole già grigie (certificato in pochi minuti)
 - **File**: `index.html` — 3 tab (Mappa, Segnala, Sentinelle) + bottone "Per aziende" nell'header
 - **Onboarding Sentinelle**: le iscrizioni arrivano via form Formspree (endpoint `xlgookeg`,
   `form_type=sentinella`) — nessuna integrazione Instagram automatica, quindi ogni nuova
@@ -127,18 +141,80 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   nessun servizio esterno: grafo dalle geometrie caricate (~358k nodi a Roma, <0,5 s), Dijkstra
   con costo = metri × peso colore (verde 1, blu 1,2, giallo 1,6, rosso 3,5, nero 8;
   `ROUTE_WEIGHT`). **Tre opzioni** (`ROUTE_MODES`, richiesta: il più sicuro era "troppo lungo"):
-  Più sicuro (penalità colore piena), Equilibrato (30% della penalità, default), Più veloce (solo
-  metri); costo = metri × (1 + α·(peso−1)). Opzioni quasi uguali (±3% lunghezza) vengono nascoste;
-  l'ultima scelta resta in `localStorage.ssRouteMode`. Es. Termini→Viale Europa: 59/43/37 min. Attenzione: il tocco su un suggerimento non deve propagarsi alla mappa
+  Più veloce (solo metri, **default e primo** dal 18 dic 2026: "percorsi più diretti possibile anche su strade
+  rosse, per questo esistono le opzioni"), Equilibrato (30% della penalità), Più sicuro (penalità piena);
+  costo = metri × (1 + α·(peso−1)). Opzioni quasi uguali (±3% lunghezza) vengono nascoste;
+  l'ultima scelta resta in `localStorage.ssRouteMode2` (chiave nuova: chi aveva Equilibrato salvato riparte dal più veloce). Es. Termini→Viale Europa: 59/43/37 min. Attenzione: il tocco su un suggerimento non deve propagarsi alla mappa
   (`disableClickPropagation` + `routeIgnoreUntil`), altrimenti resetta il percorso. Limiti: solo
-  strade del dataset, sensi unici e svolte ignorati. **Export Google Maps** (`gmapsLink()`, v2 dic 2026): Google ricalcola tra un punto e l'altro, quindi
+  strade del dataset, svolte ignorate. **Sensi unici** (dic 2026): `scripts/oneway.py [roma|napoli|bologna|milano|all] [--refetch]`
+  scarica da Overpass le way `oneway=yes/-1` (escluse quelle con `oneway:bicycle=no` o ciclabile contromano), cache in
+  `data/oneway/<città>.json.gz` (segmenti orientati, versionata così le build non dipendono da Overpass), e scrive nei tile la property `ow` (1 = solo nel verso dei punti,
+  -1 = solo al contrario, 0 = doppio senso; lista per MultiLineString). `build_fast.py` la riapplica a ogni build di Roma;
+  per le altre città rilanciare `oneway.py <città>` dopo ogni `build_city.py`/riconciliazione che riscrive i tile.
+  Nel grafo l'arco contromano resta ma marcato vietato: se senza contromano non c'è percorso, ripiego con avviso
+  "porta la bici a mano" (`route.walkBit`). Nel ripiego il contromano costa ×10 (×50 su rosse/nere/verdi), così si usa solo il tratto
+  inevitabile: prima il ripiego ignorava TUTTI i sensi unici del percorso. Copertura `ow` sui tile: 99,9% dei segmenti oneway OSM.
+  **Aggancio per vicinanza** (dic 2026, bug Piazza Venezia contromano): le geometrie dei tile vengono dalla cache
+  geocode e possono essere più vecchie di OSM (Piazza Venezia ridisegnata coi lavori Metro C), quindi le coordinate non
+  coincidono coi sensi unici attuali e la strada risultava a doppio senso. `oneway.py` ora, se il segmento non coincide,
+  cerca un segmento oneway parallelo (cos ≥ 0,85) entro 6 m (`near_matcher`): +826 strade corrette, 0 inversioni di verso Overpass a dic 2026 instabile: lo script divide le celle in timeout e
+  scarta kumi/private.coffee (rispondono 200 ma vuoti). **Export Google Maps** (`gmapsLink()`, v2 dic 2026): Google ricalcola tra un punto e l'altro, quindi
   per fargli seguire il NOSTRO percorso si mette un punto a metà di ogni via del percorso lunga ≥120 m
   (il grafo porta il nome della via su ogni arco, `dijkstra` restituisce `names`), più punti extra
   ogni ~1 km sulle vie molto lunghe. Max 9 punti per link: il percorso si divide in parti (1 fino a
   ~4 km, 2 fino a ~9 km, 3 oltre); lo stesso bottone apre la parte 1 e poi diventa "Prosegui: parte
   2 di N". Destinazione = punto esatto scelto. La v1 metteva punti solo dove il percorso sicuro si
   separava dal più corto, ma Google in bici non fa il più corto → percorsi troppo diversi.
-  Divergenze residue inevitabili: sensi unici (Google li rispetta, noi no), vie fuori dal dataset
+  Divergenze residue inevitabili: vie fuori dal dataset, sensi unici non mappati su OSM
+- **Risultato percorso più chiaro** (dic 2026, 3° giro): il percorso è disegnato coi colori delle strade
+  che attraversa (bordo scuro, `className: 'ss-route'`) e, finché è mostrato, le altre strade sono attenuate
+  (`body.route-shown`) e la legenda nascosta. Pannello risultato: riga "📍 partenza → 🏁 arrivo"
+  (`routeEndLabel`), opzioni con min + km e una frase che spiega l'opzione scelta (`route.modeDesc.*`),
+  pillola % sicure, box "Attenzione su: <vie rosse/nere> con metri" (`routeDangerList`, da `cls`/`lens`
+  restituiti da `dijkstra`) oppure "Nessuna strada pericolosa". `fitBounds` usa l'altezza reale del pannello
+  (prima il percorso finiva sotto il pannello su telefono). Dopo la partenza: "Puoi anche toccare il punto sulla mappa"
+  Poi (4° giro): bottone ▼/▲ per ridurre il pannello a "X min · Y km" + Google Maps (`routeCollapse`); i nomi
+  nel box "Attenzione su" sono toccabili e zoomano su quel tratto riducendo il pannello (`routeZoomDanger`);
+  link "Ritorno" inverte partenza/arrivo (`routeSwap`); ultime 3 destinazioni per città sotto il campo vuoto
+  ("Recenti", `localStorage.ssRouteRecent`); il pallino di partenza dice "Tu" solo se è la posizione GPS,
+  altrimenti "Partenza"
+  Poi (5° giro, dopo un bug: su iPhone 13 il pannello copriva il percorso): in modalità percorso la mappa è a
+  tutto schermo (`body.route-mode` nasconde header, tab, barra ricerca, sidebar); titolo del risultato =
+  "X min · Y km" (tolti "Scegli il percorso" e il numero grande); pillola + box pericoli fusi in una riga
+  "82% sicuro · ⚠️ N tratti pericolosi ▼" che apre la lista (`routeToggleDanger`); frase dell'opzione solo quando
+  la si cambia; ogni opzione ha una barretta coi colori del suo percorso (`routeColorBar`); segnaposti senza
+  etichette fisse (pallino blu = GPS, scuro = partenza scelta, 🏁 arrivo). `routeFit` centra usando l'altezza
+  reale del pannello. **Testare sempre su iPhone SE, iPhone 13 e Pixel 7** e verificare che nessun punto del
+  percorso finisca sotto il pannello (`latLngToContainerPoint` vs `getBoundingClientRect` del pannello)
+  **Prossimo giro previsto: 18 gennaio 2027** (attività programmata). Idee rimaste aperte: con la lista dei tratti
+  pericolosi aperta il pannello copre ancora la parte bassa del percorso su iPhone SE; ricerca luoghi via Photon mai
+  testata da sessioni cloud (host non raggiungibile da lì); navigazione passo-passo in-app scartata (la fa Google Maps)
+- **Giro migliorie 18 dic 2026**: linea percorso sottile (4px, bordo bianco, alone scuro) nei colori reali delle strade
+  (prima viola `ROUTE_LINE`: tolto su richiesta, confondeva; la vecchia linea spessa multicolore era una "salsiccia"); arrivo = pin SVG con la punta
+  esattamente sul nodo d'arrivo (l'emoji 🏁 era spostata); pallino di partenza non più attenuato (`className: 'ss-route'`);
+  con la lista pericoli aperta il percorso si ricentra e, su schermi bassi (≤740px, iPhone SE), il pannello nasconde
+  opzioni/Google Maps/link (`.danger-open`) — testato: nessun punto sotto il pannello su SE/13/Pixel 7; link "segnala"
+  accanto a ogni tratto pericoloso (`routeReport`: chiude il percorso e apre Segnala precompilato); schermata di
+  benvenuto alla prima apertura (`#welcome`, `localStorage.ssWelcome`); su iPhone Safari dalla 2ª visita banner con
+  istruzioni Condividi → Aggiungi a Home (`ssVisits`). **Contatore percorsi anonimo**: `trackRoute()` manda un beacon a
+  `STATS_URL` (vuoto = spento) → Worker `POST /hit` incrementa KV `STATS` (`route:<città>:<YYYY-MM>`), `GET /stats` con
+  API key. **Attivo dal 18 dic 2026**: KV `STATS` legato al Worker `https://streetsmart-api.nikolai-fissenko1.workers.dev`
+  (stesso URL in `STATS_URL`). Per leggere i conteggi: `GET /stats` con una API key di `API_KEYS`. **`report.html`**: report "strade pericolose attorno a un indirizzo"
+  (Roma, raggio 500 m/1/2 km, % per colore, tabella strade rosse/nere con metri e verifiche, stampa → PDF; link
+  condivisibile `?lat&lng&r&label`), linkato da api.html (card "Aziende e mobility manager"). Prodotto per mobility manager
+- **Mezzo** (18 dic 2026): nel pannello del percorso tre pulsanti Bici / E-bike / Monopattino (`ROUTE_VEHICLES`,
+  `localStorage.ssVehicle`): cambiano la velocità per i minuti (20/30/18 km/h, scelta di Nikolai); col monopattino le strade nere
+  (scorrimento veloce, vietate ai monopattini dal Codice della strada) costano ×20 nel Dijkstra e, se restano nel percorso,
+  avviso "scendi e cammina" (`route.monoNero`). Google Maps resta in modalità bici
+- **Partenza/arrivo su strade a carreggiate separate** (18 dic 2026, bug Tiburtina): il punto scelto si aggancia a UN nodo;
+  se era sulla carreggiata a senso unico sbagliata, il percorso andava oltre l'arrivo e tornava indietro (U-turn a Ponte
+  Mammolo). Ora `dijkstra` parte/arriva da tutti i nodi entro 80 m (`nearNodes`, tratto a piedi con costo ×1,5) e il
+  tratto finale prende il colore della strada a cui si aggancia. Il GRA non è nel dataset, quindi non è mai usato
+- **Tetti di tempo** (18 dic 2026, richiesta), dove possibile: ogni opzione al massimo +20 min sul più veloce; sotto 20 min
+  se il più veloce ci sta; sotto 60 min se il più veloce ci sta, altrimenti al massimo +15% su di esso. Però almeno +5 min sul più veloce sono
+  sempre concessi (la sicurezza vale qualche minuto: senza, a ridosso dei 20/60 min restava solo il più veloce). Un'opzione troppo lunga viene ricalcolata abbassando la penalità
+  colore (ricerca binaria, 5 Dijkstra): sui tragitti lunghi "Più sicuro" diventa meno sicuro, ed è voluto. Tragitti
+  lunghi (Termini→Ostia) ~2 s di calcolo
 - **Interfaccia semplificata** (dicembre 2026, richiesta: "semplice per chiunque"): legenda sempre
   visibile sulla mappa con parole semplici (Sicura/Tranquilla/Attenzione/Pericolosa/Da evitare, chiavi
   `color.*.desc`, usate anche nei bottoni colore di Segnala); tolto il bottone "vista completa";
@@ -158,12 +234,17 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   Segnala/Sentinelle per città senza quelle feature (vedi sezione Altre città)
 - **Brand**: palette travertino (#EDE8DF), font EB Garamond + Inter
 - **Colori mappa**: nero=#1a1a1a, rosso=#e53935, giallo=#e6940a, blu=#1976D2, verde=#27AE60
-- **PWA**: manifest.json + sw.js (cache `streetsmart-v35`, bump ad ogni cambio
+- **PWA**: manifest.json + sw.js (cache `streetsmart-v41`, bump ad ogni cambio
   significativo di struttura file, altrimenti utenti che tornano sul sito
   vedono asset/tile vecchi), dark mode automatico
 - **Caricamento tile**: ogni tile fetcha con retry (3 tentativi). Se un tile fallisce
   dopo i retry la mappa carica comunque il resto e mostra un toast — non un errore
   bloccante (regressione reale introdotta dal passaggio a tile paralleli, poi corretta)
+- **Statistiche visite**: `analytics.js` (caricato da index/api/grazie/libro) attiva Cloudflare
+  Web Analytics (gratis, senza cookie) solo se `TOKEN` è compilato; vuoto = disattivo. **Attivo dal 18 dic 2026**
+  (dashboard: Cloudflare → Web Analytics → streetsmartnav.com; installazione manuale via snippet, NON automatica:
+  richiederebbe nuvole arancioni e romperebbe il certificato GitHub Pages). Conta solo
+  visite, non i percorsi calcolati (per quello servirebbe un endpoint nel Worker)
 - **Basemap**: Esri World Light/Dark Gray Base (`server.arcgisonline.com`),
   `maxNativeZoom: 16` (oltre non ha tile native, Leaflet fa upscaling). **Non
   CARTO** (`basemaps.cartocdn.com`) — usato fino a settembre 2026, poi CARTO ha
@@ -186,7 +267,8 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
 - **API commerciale**: `worker/` (Cloudflare Worker), doc in `API.md`. Fa da
   gateway con API key sopra gli stessi tile pubblici — nessun database
   proprio, quindi i dati restano sempre sincronizzati con la mappa. Chiavi
-  gestite a mano via `wrangler secret put API_KEYS`.
+  gestite a mano via `wrangler secret put API_KEYS`. Legge i tile da `https://streetsmartnav.com/tiles`
+  (aggiornato e ripubblicato da Nikolai dalla dashboard Cloudflare, "Edit code", 18 dic 2026).
 
 ## Outreach B2B
 - **Primo giro cold outreach** (15 settembre 2026): mandate 5 email da
@@ -245,6 +327,20 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
     (richiede l'interfaccia LinkedIn, non automatizzabile da qui);
     aspettare che Cioffi (Lime) accetti il collegamento e scrivergli con
     lo stesso approccio una volta connesso.
+
+- **Stato a dic 2026**: nessuna risposta da Dott, Lime, Comune (il Comune ha solo chiuso il ticket URP:
+  "email già inviata alla Direttrice Zelinotti"). Follow-up inviati il 18 dic 2026 (Giaretta, Cioffi+Landau, Zelinotti), più una
+  proposta all'Ufficio Mobility Manager di Area (`mobility-manager@romamobilita.it`, Roma Servizi per
+  la Mobilità): coordina la rete dei mobility manager aziendali di Roma e la campagna "Roma corre in
+  Bici" — un solo contatto per arrivare a tutte le aziende con 100+ dipendenti. Inviata anche
+  proposta di articolo a Giacomo Zito via redazione@lacapitalenews.it (email personale non trovata).
+  Inviate anche (18 dic) a FIAB nazionale (comunicazione@, cc comuniciclabili@fiabitalia.it), FIAB Roma
+  Ruotalibera (info@ruotalibera.org), Monte Sole Bike Group/FIAB Bologna (segreteria@montesolebikegroup.it),
+  FIAB Milano Ciclobby (segreteria@ciclobby.it, indirizzo da volantini 2016-17, può rimbalzare). Scelta: niente
+  invii di massa né a partiti (rischio spam sul Gmail, Garante privacy, immagine di parte); per giornali
+  (RomaToday, Bikeitalia…) e Commissione Mobilità (presidente Giovanni Zannola) nessun indirizzo verificato.
+  Zannola contattato da Nikolai: ha suggerito di scrivere a Roma Mobilità → email inviata (18 dic) a
+  tm@romamobilita.it "su suggerimento del Presidente Zannola" (indirizzo dei bollettini, nessuno generale sul sito).
 
 ## Contenuti social
 - **Carousel "Logica Italiota"** (settembre 2026): 10 slide satiriche — comportamenti
@@ -463,6 +559,7 @@ per un eventuale uso dei loro dati.
 ```
 index.html              — PWA principale
 api.html                — Landing B2B con form lead capture
+report.html             — Report sicurezza ciclistica attorno a un indirizzo (Roma), stampabile in PDF
 grazie.html             — Thank-you page post-lead
 404.html                — Redirect PWA
 libro/index.html        — Pagina del libro (Codice della Sopravvivenza / Italian Cycling Survival Guide)

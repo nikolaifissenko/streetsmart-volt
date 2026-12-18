@@ -271,6 +271,14 @@ def main():
     from tiles import write_tiles
     write_tiles(features)
 
+    # Sensi unici per il percorso A→B (property `ow` nei tile): dalla cache data/oneway/roma.json,
+    # rigenerabile con `python scripts/oneway.py roma --refetch`
+    try:
+        from oneway import annotate
+        annotate("roma")
+    except SystemExit as ex:
+        print(f"  ATTENZIONE sensi unici non applicati: {ex}")
+
     # Metadati per la PWA: data aggiornamento + strade verificate da segnalazioni reali
     from datetime import date
     verified = sum(1 for ft in features if str(ft["properties"].get("n_testimonianze") or "0").strip() not in ("", "0"))

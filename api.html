@@ -150,6 +150,7 @@
       .section h2 { font-size: 26px; }
     }
   </style>
+  <script src="analytics.js" defer></script>
 </head>
 <body>
 
@@ -196,11 +197,15 @@
     </div>
     <div class="feature-card">
       <h3>Operatori micromobilità</h3>
-      <p>Lime, Dott, Tier: posiziona i mezzi su strade sicure, riduci incidenti, migliora i KPI per i regolatori comunali.</p>
+      <p>Lime, Dott: posiziona i mezzi su strade sicure, riduci incidenti, migliora i KPI per i regolatori comunali.</p>
     </div>
     <div class="feature-card">
       <h3>Comuni e municipi</h3>
       <p>Sapere dove servono le ciclabili, con i dati. Prioritizza gli interventi sulle strade nere e rosse.</p>
+    </div>
+    <div class="feature-card">
+      <h3>Aziende e mobility manager</h3>
+      <p>Le strade pericolose attorno alla tua sede e i percorsi casa-lavoro sicuri per i dipendenti. <a href="report.html?lat=41.90083&amp;lng=12.49306&amp;r=1000&amp;label=Via%20Nazionale%20200">Guarda un report di esempio</a>.</p>
     </div>
   </div>
 </div>
@@ -298,7 +303,7 @@
   <p>Compila il form e ti contatteremo entro 24 ore con un piano su misura per il tuo caso d'uso.</p>
   <form id="lead-form" action="https://formspree.io/f/xlgookeg" method="POST" style="max-width:440px;margin:0 auto;text-align:left;">
     <input type="hidden" name="_subject" value="StreetSmart API — Nuovo Lead" />
-    <input type="hidden" name="_next" value="https://nikolaifissenko.github.io/streetsmart-volt/grazie.html" />
+    <input type="hidden" name="_next" value="https://streetsmartnav.com/grazie.html" />
     <label style="display:block;margin-bottom:16px;">
       <span style="font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#A09080;display:block;margin-bottom:6px;">Nome e cognome</span>
       <input type="text" name="nome" required style="width:100%;padding:12px 14px;border-radius:10px;border:1.5px solid #D5CBBF;background:#F7F2EA;font-family:'Inter',sans-serif;font-size:14px;color:#2E2820;" />

@@ -8,13 +8,13 @@
  * tiles, so the data behind the paid tier is always in sync with the map.
  */
 
-const TILES_BASE = 'https://nikolaifissenko.github.io/streetsmart-volt/tiles';
+const TILES_BASE = 'https://streetsmartnav.com/tiles';
 const CACHE_TTL_SECONDS = 300;
 
 function corsHeaders() {
   return {
     'Access-Control-Allow-Origin': '*',
-    'Access-Control-Allow-Methods': 'GET, OPTIONS',
+    'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
     'Access-Control-Allow-Headers': 'X-API-Key, Authorization, Content-Type',
   };
 }
@@ -130,6 +130,38 @@ async function handleStreets(request, env) {
   });
 }
 
+// Anonymous usage counter (no personal data: only event, city, month). The PWA sends
+// navigator.sendBeacon(<worker>/hit, '{"ev":"route","city":"roma"}') when a route is computed.
+// Needs a KV namespace bound as STATS (Cloudflare dashboard → Worker → Settings → Bindings);
+// without it /hit is a no-op. Counts are read with GET /stats (same API key as /streets).
+const HIT_EVENTS = ['route'];
+const HIT_CITIES = ['roma', 'napoli', 'bologna', 'milano', 'tutte'];
+
+async function handleHit(request, env) {
+  if (!env.STATS) return new Response(null, { status: 204, headers: corsHeaders() });
+  let body = {};
+  try { body = JSON.parse(await request.text()); } catch (e) { /* ignore */ }
+  if (!HIT_EVENTS.includes(body.ev)) return jsonResponse({ error: 'bad event' }, 400);
+  const city = HIT_CITIES.includes(body.city) ? body.city : 'altro';
+  const key = `${body.ev}:${city}:${new Date().toISOString().slice(0, 7)}`;
+  const n = parseInt((await env.STATS.get(key)) || '0', 10) + 1; // not atomic: fine at this volume
+  await env.STATS.put(key, String(n));
+  return new Response(null, { status: 204, headers: corsHeaders() });
+}
+
+async function handleStats(request, env) {
+  if (!isValidKey(extractApiKey(request), env)) return jsonResponse({ error: 'invalid or missing API key' }, 401);
+  if (!env.STATS) return jsonResponse({ error: 'STATS binding missing' }, 500);
+  const out = {};
+  let cursor;
+  do {
+    const page = await env.STATS.list({ cursor });
+    for (const k of page.keys) out[k.name] = parseInt((await env.STATS.get(k.name)) || '0', 10);
+    cursor = page.list_complete ? null : page.cursor;
+  } while (cursor);
+  return jsonResponse(out, 200);
+}
+
 export default {
   async fetch(request, env) {
     if (request.method === 'OPTIONS') {
@@ -144,6 +176,14 @@ export default {
 
     if (url.pathname === '/streets' && request.method === 'GET') {
       return handleStreets(request, env);
+    }
+
+    if (url.pathname === '/hit' && request.method === 'POST') {
+      return handleHit(request, env);
+    }
+
+    if (url.pathname === '/stats' && request.method === 'GET') {
+      return handleStats(request, env);
     }
 
     return jsonResponse({ error: 'not found' }, 404);
