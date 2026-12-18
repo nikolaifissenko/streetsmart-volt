@@ -280,10 +280,11 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
     lo stesso approccio una volta connesso.
 
 - **Stato a dic 2026**: nessuna risposta da Dott, Lime, Comune (il Comune ha solo chiuso il ticket URP:
-  "email già inviata alla Direttrice Zelinotti"). Follow-up in bozza su Gmail (18 dic 2026), più una
+  "email già inviata alla Direttrice Zelinotti"). Follow-up inviati il 18 dic 2026 (Giaretta, Cioffi+Landau, Zelinotti), più una
   proposta all'Ufficio Mobility Manager di Area (`mobility-manager@romamobilita.it`, Roma Servizi per
   la Mobilità): coordina la rete dei mobility manager aziendali di Roma e la campagna "Roma corre in
-  Bici" — un solo contatto per arrivare a tutte le aziende con 100+ dipendenti.
+  Bici" — un solo contatto per arrivare a tutte le aziende con 100+ dipendenti. Inviata anche
+  proposta di articolo a Giacomo Zito via redazione@lacapitalenews.it (email personale non trovata).
 
 ## Contenuti social
 - **Carousel "Logica Italiota"** (settembre 2026): 10 slide satiriche — comportamenti
