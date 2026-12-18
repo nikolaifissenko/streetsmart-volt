@@ -183,8 +183,8 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   benvenuto alla prima apertura (`#welcome`, `localStorage.ssWelcome`); su iPhone Safari dalla 2ª visita banner con
   istruzioni Condividi → Aggiungi a Home (`ssVisits`). **Contatore percorsi anonimo**: `trackRoute()` manda un beacon a
   `STATS_URL` (vuoto = spento) → Worker `POST /hit` incrementa KV `STATS` (`route:<città>:<YYYY-MM>`), `GET /stats` con
-  API key. Per attivarlo: creare KV namespace, binding `STATS` sul Worker, ripubblicare `worker/src/index.js`,
-  mettere `<url worker>/hit` in `STATS_URL`. **`report.html`**: report "strade pericolose attorno a un indirizzo"
+  API key. **Attivo dal 18 dic 2026**: KV `STATS` legato al Worker `https://streetsmart-api.nikolai-fissenko1.workers.dev`
+  (stesso URL in `STATS_URL`). Per leggere i conteggi: `GET /stats` con una API key di `API_KEYS`. **`report.html`**: report "strade pericolose attorno a un indirizzo"
   (Roma, raggio 500 m/1/2 km, % per colore, tabella strade rosse/nere con metri e verifiche, stampa → PDF; link
   condivisibile `?lat&lng&r&label`), linkato da api.html (card "Aziende e mobility manager"). Prodotto per mobility manager
 - **Interfaccia semplificata** (dicembre 2026, richiesta: "semplice per chiunque"): legenda sempre

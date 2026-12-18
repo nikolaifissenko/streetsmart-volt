@@ -1707,7 +1707,7 @@ function fetchJsonWithRetry(url, attemptsLeft) {
 // coordinate dei nodi agli incroci). Costo = metri × peso del colore.
 const ROUTE_WEIGHT = { verde: 1.0, blu: 1.2, giallo: 1.6, rosso: 3.5, nero: 8.0 };
 // Anonymous route counter: URL of the commercial API Worker + '/hit' (see worker/src/index.js). Empty = off.
-const STATS_URL = '';
+const STATS_URL = 'https://streetsmart-api.nikolai-fissenko1.workers.dev/hit';
 function trackRoute() { try { if (STATS_URL && navigator.sendBeacon) navigator.sendBeacon(STATS_URL, JSON.stringify({ ev: 'route', city: currentCity })); } catch (e) { /* never block the route */ } }
 const ROUTE_LINE = '#6D3FD9'; // route color: violet, distinct from the 5 legend colors
 let routeGraph = null, routeMode = false, routeStart = null, routeEnd = null, routeLayer = null;
