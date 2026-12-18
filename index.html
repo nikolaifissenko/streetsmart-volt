@@ -211,6 +211,17 @@
       background: none; color: #7A6F65; font-size: 18px; padding: 0; margin-left: auto;
     }
 
+    /* ── WELCOME (first open) ── */
+    .welcome { position: fixed; inset: 0; z-index: 3000; background: rgba(30,26,22,.55); display: none; align-items: center; justify-content: center; padding: 20px; }
+    .welcome.show { display: flex; }
+    .welcome-card { background: #F7F2EA; color: #2E2820; border-radius: 18px; padding: 22px 22px 18px; max-width: 340px; width: 100%; box-shadow: 0 10px 40px rgba(0,0,0,.3); font-family: 'Inter', sans-serif; }
+    .welcome-card h2 { font-family: 'EB Garamond', serif; font-size: 1.5rem; margin: 0 0 6px; }
+    .welcome-card p { font-size: 0.9rem; line-height: 1.45; margin: 8px 0; color: #5A5048; }
+    .welcome-colors { display: flex; flex-direction: column; gap: 5px; margin: 12px 0; font-size: 0.88rem; font-weight: 600; }
+    .welcome-colors i { display: inline-block; width: 26px; height: 5px; border-radius: 3px; vertical-align: middle; margin-right: 10px; }
+    .welcome-card button { width: 100%; margin-top: 10px; padding: 13px; border: none; border-radius: 12px; background: #27AE60; color: #fff; font: 700 1rem 'Inter', sans-serif; cursor: pointer; }
+    @media (prefers-color-scheme: dark) { .welcome-card { background: #252119; color: #EDE8DF; } .welcome-card p { color: #A09080; } }
+
     /* ── HIGHLIGHT STREET ── */
     .street-item.highlighted { background: #E0D9CF; }
     @media (prefers-color-scheme: dark) {
@@ -342,10 +353,17 @@
     body.route-shown .route-title { font-family: 'Inter', sans-serif; font-weight: 700; font-size: 1.15rem; cursor: pointer; }
     .route-sum { display: flex; align-items: center; gap: 4px; width: 100%; margin: 2px 0; padding: 9px 12px; border: none; border-radius: 12px; font: 700 0.88rem 'Inter', sans-serif; text-align: left; cursor: pointer; }
     .route-sum span { margin-left: auto; font-size: 0.7rem; }
-    .route-danger ul { margin: 4px 0; padding-left: 18px; }
+    .route-danger ul { margin: 4px 0; padding-left: 18px; max-height: 18vh; overflow-y: auto; }
     .route-danger li { margin: 3px 0; }
+    /* short screens (iPhone SE): with the danger list open, hide what isn't needed so the route stays visible */
+    @media (max-height: 740px) {
+      .route-panel.danger-open .route-fromto, .route-panel.danger-open .route-opts, .route-panel.danger-open .route-links,
+      .route-panel.danger-open .route-mode-desc, .route-panel.danger-open .route-gmaps { display: none !important; }
+      .route-panel.danger-open .route-danger > div:last-child { display: none; }
+    }
+    .route-rep { background: none; border: none; padding: 0; font: inherit; font-size: 0.75rem; color: #7A6F65; text-decoration: underline; cursor: pointer; }
     .route-cbar { display: flex; width: 100%; height: 5px; border-radius: 3px; overflow: hidden; margin-top: 4px; }
-    .ss-pin { font-size: 26px; line-height: 34px; text-align: center; filter: drop-shadow(0 1px 2px rgba(0,0,0,.45)); }
+    .ss-pin svg { display: block; filter: drop-shadow(0 1px 2px rgba(0,0,0,.45)); }
     .route-fromto { font-size: 0.8rem; color: #5A5048; margin: 2px 0 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .route-fromto span { color: #A09080; margin: 0 2px; }
     .route-mode-desc { font-size: 0.74rem; color: #5A5048; margin: -4px 0 6px; text-align: center; }
@@ -723,6 +741,21 @@
   <button class="dismiss" onclick="dismissInstall()">✕</button>
 </div>
 <div class="toast" id="toast"></div>
+<div class="welcome" id="welcome" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+  <div class="welcome-card">
+    <h2 id="welcome-title" data-i18n="welcome.title">Pedala più sicuro</h2>
+    <p data-i18n="welcome.colors">Ogni strada ha un colore in base a quanto è pericolosa in bici:</p>
+    <div class="welcome-colors">
+      <div><i style="background:#27AE60"></i><span data-i18n="color.verde.desc">Sicura</span></div>
+      <div><i style="background:#1976D2"></i><span data-i18n="color.blu.desc">Tranquilla</span></div>
+      <div><i style="background:#e6940a"></i><span data-i18n="color.giallo.desc">Attenzione</span></div>
+      <div><i style="background:#e53935"></i><span data-i18n="color.rosso.desc">Pericolosa</span></div>
+      <div><i style="background:#1a1a1a"></i><span data-i18n="color.nero.desc">Da evitare</span></div>
+    </div>
+    <p data-i18n-html="welcome.route">Premi il bottone verde <b>🚲 Portami lì in sicurezza</b>: ti diamo il percorso che evita le strade pericolose.</p>
+    <button onclick="closeWelcome()" data-i18n="welcome.go">Inizia</button>
+  </div>
+</div>
 
 <!-- ════════ MAPPA VIEW ════════ -->
 <div class="view active" id="view-mappa">
@@ -945,6 +978,8 @@ const I18N = {
     'nav.business': 'Per aziende', 'nav.aria': 'Navigazione principale',
     'nav.mappa': 'Mappa', 'nav.segnala': 'Segnala', 'nav.sentinelle': 'Sentinelle',
     'install.text': 'Installa StreetSmart sul tuo telefono', 'install.btn': 'Installa',
+    'install.ios': 'Per averla come app: tocca Condividi ⬆︎ e poi "Aggiungi alla schermata Home"',
+    'welcome.title': 'Pedala più sicuro', 'welcome.colors': 'Ogni strada ha un colore in base a quanto è pericolosa in bici:', 'welcome.route': 'Premi il bottone verde <b>🚲 Portami lì in sicurezza</b>: ti diamo il percorso che evita le strade pericolose.', 'welcome.go': 'Inizia',
     'search.placeholder': 'Cerca strada...', 'sidebar.filters': 'Filtri',
     'sidebar.filterByClass': 'Filtra per classe', 'sidebar.legend': 'Legenda',
     'legend.nero': 'Nero — pericolosissimo', 'legend.rosso': 'Rosso — trafficato',
@@ -1008,7 +1043,7 @@ const I18N = {
     'route.modeDesc.safe': 'Evita le strade pericolose, anche se è più lungo', 'route.modeDesc.bal': 'Un buon compromesso tra sicurezza e tempo', 'route.modeDesc.fast': 'La strada più corta, anche su strade trafficate',
     'route.new': 'Nuovo percorso', 'route.close': 'Chiudi', 'route.note': 'Segui sempre i cartelli: la mappa non conosce sensi unici e divieti di svolta.',
     'popup.lanes': 'Corsie', 'popup.oneWay': 'Senso unico', 'popup.bikeLane': 'Ciclabile', 'popup.reports': 'Testimonianze',
-    'popup.report': 'Segnala', 'popup.share': 'Condividi', 'popup.goHere': 'Portami qui',
+    'popup.report': 'Segnala', 'route.report': 'segnala', 'popup.share': 'Condividi', 'popup.goHere': 'Portami qui',
     'popup.verified': 'Verificata da {n} segnalazioni reali', 'popup.verified1': 'Verificata da 1 segnalazione reale', 'popup.auto': 'Classificazione automatica (OSM), non ancora verificata', 'popup.manual': 'Aggiornata a mano da StreetSmart', 'popup.history': 'Storico', 'popup.otherSections': 'Altri tratti segnalati con valutazione diversa', 'meta.updated': 'Dati aggiornati al {d}',
     'nearby.text': '<strong>{danger}</strong> pericolose e <strong>{safe}</strong> sicure nel raggio di 1 km',
     'search.result': 'risultato', 'search.results': 'risultati',
@@ -1026,6 +1061,8 @@ const I18N = {
     'nav.business': 'For businesses', 'nav.aria': 'Main navigation',
     'nav.mappa': 'Map', 'nav.segnala': 'Report', 'nav.sentinelle': 'Sentinels',
     'install.text': 'Install StreetSmart on your phone', 'install.btn': 'Install',
+    'install.ios': 'To get it as an app: tap Share ⬆︎ then "Add to Home Screen"',
+    'welcome.title': 'Ride safer', 'welcome.colors': 'Every street has a color based on how dangerous it is by bike:', 'welcome.route': 'Tap the green button <b>🚲 Take me there safely</b>: we give you the route that avoids dangerous streets.', 'welcome.go': 'Start',
     'search.placeholder': 'Search street...', 'sidebar.filters': 'Filters',
     'sidebar.filterByClass': 'Filter by class', 'sidebar.legend': 'Legend',
     'legend.nero': 'Black — extremely dangerous', 'legend.rosso': 'Red — heavy traffic',
@@ -1089,7 +1126,7 @@ const I18N = {
     'route.modeDesc.safe': 'Avoids dangerous streets, even if longer', 'route.modeDesc.bal': 'A good balance between safety and time', 'route.modeDesc.fast': 'The shortest way, even on busy streets',
     'route.new': 'New route', 'route.close': 'Close', 'route.note': 'Always follow road signs: the map does not know one-way streets or turn bans.',
     'popup.lanes': 'Lanes', 'popup.oneWay': 'One-way', 'popup.bikeLane': 'Bike lane', 'popup.reports': 'Reports',
-    'popup.report': 'Report', 'popup.share': 'Share', 'popup.goHere': 'Take me here',
+    'popup.report': 'Report', 'route.report': 'report', 'popup.share': 'Share', 'popup.goHere': 'Take me here',
     'popup.verified': 'Verified by {n} real reports', 'popup.verified1': 'Verified by 1 real report', 'popup.auto': 'Automatic classification (OSM), not yet verified', 'popup.manual': 'Manually updated by StreetSmart', 'popup.history': 'History', 'popup.otherSections': 'Other reported sections with a different rating', 'meta.updated': 'Data updated {d}',
     'nearby.text': '<strong>{danger}</strong> dangerous and <strong>{safe}</strong> safe within 1 km',
     'search.result': 'result', 'search.results': 'results',
@@ -1669,6 +1706,9 @@ function fetchJsonWithRetry(url, attemptsLeft) {
 // Grafo costruito dalle geometrie già caricate (le vie OSM condividono le
 // coordinate dei nodi agli incroci). Costo = metri × peso del colore.
 const ROUTE_WEIGHT = { verde: 1.0, blu: 1.2, giallo: 1.6, rosso: 3.5, nero: 8.0 };
+// Anonymous route counter: URL of the commercial API Worker + '/hit' (see worker/src/index.js). Empty = off.
+const STATS_URL = '';
+function trackRoute() { try { if (STATS_URL && navigator.sendBeacon) navigator.sendBeacon(STATS_URL, JSON.stringify({ ev: 'route', city: currentCity })); } catch (e) { /* never block the route */ } }
 const ROUTE_LINE = '#6D3FD9'; // route color: violet, distinct from the 5 legend colors
 let routeGraph = null, routeMode = false, routeStart = null, routeEnd = null, routeLayer = null;
 
@@ -1789,7 +1829,7 @@ function toggleRouteMode(force) {
 
 function clearRouteLayers() {
   routeDestPoint = null; document.body.classList.remove('route-shown'); routeCur = null; routeDangerOpen = false;
-  const rp = document.getElementById('route-panel'); rp.classList.remove('min');
+  const rp = document.getElementById('route-panel'); rp.classList.remove('min', 'danger-open');
   document.getElementById('route-min').style.display = 'none';
   if (routeLayer) { mapInstance.removeLayer(routeLayer); routeLayer = null; }
   routeStart = routeEnd = null;
@@ -1800,10 +1840,11 @@ function routeDot(nid, kind) {
   if (!routeLayer) routeLayer = L.layerGroup().addTo(mapInstance);
   const c = routeGraph.coords[nid], ll = [c[1], c[0]];
   if (kind === 'end') {
-    L.marker(ll, { icon: L.divIcon({ className: '', html: '<div class="ss-pin">&#127937;</div>', iconSize: [34, 34], iconAnchor: [17, 34] }), zIndexOffset: 1000 })
+    // SVG pin whose tip is exactly on the arrival point (the 🏁 emoji drew its pole ~10-30px off the line end)
+    L.marker(ll, { icon: L.divIcon({ className: 'ss-pin', html: '<svg width="30" height="40" viewBox="0 0 30 40"><path d="M15 39C15 39 2 24 2 15a13 13 0 1 1 26 0c0 9-13 24-13 24z" fill="#2E2820" stroke="#fff" stroke-width="2"/><path d="M10 9v13M10 9h9l-2 3 2 3h-9" fill="#fff" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>', iconSize: [30, 40], iconAnchor: [15, 39] }), zIndexOffset: 1000 })
       .bindTooltip(t('route.arrive'), { direction: 'top', offset: [0, -30] }).addTo(routeLayer);
   } else {
-    L.circleMarker(ll, { radius: 9, color: '#fff', weight: 3, fillColor: kind === 'gps' ? '#1A73E8' : '#2E2820', fillOpacity: 1 })
+    L.circleMarker(ll, { radius: 9, color: '#fff', weight: 3, fillColor: kind === 'gps' ? '#1A73E8' : '#2E2820', fillOpacity: 1, className: 'ss-route' })
       .bindTooltip(t(kind === 'gps' ? 'route.you' : 'route.start'), { direction: 'top', offset: [0, -10] }).addTo(routeLayer);
   }
 }
@@ -2094,6 +2135,7 @@ function computeRoute() {
   }
   const pref = localStorage.getItem('ssRouteMode') || 'bal';
   showRouteOption(routeOpts[pref] ? pref : (routeOpts.bal ? 'bal' : 'safe'), true);
+  trackRoute();
 }
 function routeStats(r) {
   const danger = r.total ? Math.round(100 * ((r.byCls.rosso || 0) + (r.byCls.nero || 0)) / r.total) : 0;
@@ -2108,10 +2150,21 @@ function routeFit(pts, maxZoom) {
   mapInstance.fitBounds(L.latLngBounds(pts), { paddingTopLeft: [30, 30], paddingBottomRight: [30, Math.min(ph + 30, mapInstance.getSize().y - 100)], maxZoom });
 }
 function routeZoomDanger(i) { routeCollapse(true); routeFit(routeDangerPts[i], 17); }
+// "segnala" next to a dangerous stretch: open Segnala prefilled with that street (the rider knows it first-hand)
+let routeDangerInfo = [];
+function routeReport(i) {
+  const [nome, cls] = routeDangerInfo[i] || [];
+  if (!nome) return;
+  toggleRouteMode(false);
+  segnalaDaPopup({ getAttribute: k => ({ 'data-nome': nome, 'data-classificazione': cls })[k] || '' });
+}
 function routeToggleDanger() {
   routeDangerOpen = !routeDangerOpen;
   document.getElementById('route-danger').style.display = routeDangerOpen ? '' : 'none';
+  document.getElementById('route-panel').classList.toggle('danger-open', routeDangerOpen);
   document.querySelector('.route-sum span').innerHTML = routeDangerOpen ? '&#9650;' : '&#9660;';
+  // the panel just changed height: re-center so no part of the route ends up under it (iPhone SE)
+  if (routeCur) routeFit(routeOpts[routeCurMode].path, 17);
 }
 // Collapsed result panel: only time/km + Google Maps button, so the whole map is visible
 function routeCollapse(force) {
@@ -2125,11 +2178,13 @@ function routeCollapse(force) {
 }
 // Dangerous streets (red/black), longest first; returns { n, html } — html = tappable names that zoom on the stretch
 function routeDangerList(r) {
-  const by = {}, pts = {};
-  r.cls.forEach((c, k) => { if (c === 'rosso' || c === 'nero') { const n = r.names[k] || '?'; by[n] = (by[n] || 0) + r.lens[k]; (pts[n] = pts[n] || []).push(r.path[k], r.path[k + 1]); } });
+  const by = {}, pts = {}, worst = {};
+  r.cls.forEach((c, k) => { if (c === 'rosso' || c === 'nero') { const n = r.names[k] || '?'; by[n] = (by[n] || 0) + r.lens[k]; (pts[n] = pts[n] || []).push(r.path[k], r.path[k + 1]); if (worst[n] !== 'nero') worst[n] = c; } });
   const list = Object.entries(by).filter(([, m]) => m >= 30).sort((a, b) => b[1] - a[1]);
   routeDangerPts = list.map(([n]) => pts[n]);
-  const items = list.slice(0, 5).map(([n, m], i) => `<li><button class="route-dlink" onclick="routeZoomDanger(${i})">${esc(n)}</button> &middot; ${Math.round(m / 10) * 10} m</li>`).join('');
+  routeDangerInfo = list.map(([n]) => [n, worst[n]]);
+  const canReport = CITIES[currentCity].communityFeatures;
+  const items = list.slice(0, 5).map(([n, m], i) => `<li><button class="route-dlink" onclick="routeZoomDanger(${i})">${esc(n)}</button> &middot; ${Math.round(m / 10) * 10} m${canReport && n !== '?' ? ` &middot; <button class="route-rep" onclick="routeReport(${i})">${t('route.report')}</button>` : ''}</li>`).join('');
   const more = list.length > 5 ? `<li>${t('route.dangerMore', { n: list.length - 5 })}</li>` : '';
   return { n: list.length, html: `<div>${t('route.dangerTap')}</div><ul>${items}${more}</ul><div>${t('route.dangerTip')}</div>` };
 }
@@ -2521,6 +2576,20 @@ function dismissInstall() {
   document.getElementById('install-banner').classList.remove('show');
   localStorage.setItem('ss-install-dismissed', '1');
 }
+
+/* ── WELCOME (first open) + iPhone install hint (Safari has no install prompt) ── */
+function closeWelcome() { document.getElementById('welcome').classList.remove('show'); localStorage.setItem('ssWelcome', '1'); }
+(function () {
+  if (!localStorage.getItem('ssWelcome')) document.getElementById('welcome').classList.add('show');
+  const visits = +(localStorage.getItem('ssVisits') || 0) + 1; localStorage.setItem('ssVisits', visits);
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent), standalone = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
+  if (ios && !standalone && visits >= 2 && !localStorage.getItem('ss-install-dismissed')) {
+    const b = document.getElementById('install-banner');
+    b.querySelector('span').textContent = t('install.ios');
+    document.getElementById('install-btn').style.display = 'none';
+    b.classList.add('show');
+  }
+})();
 
 /* ── KEYBOARD SHORTCUTS ── */
 document.addEventListener('keydown', e => {

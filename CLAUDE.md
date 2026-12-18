@@ -174,6 +174,19 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   **Prossimo giro previsto: 18 gennaio 2027** (attività programmata). Idee rimaste aperte: con la lista dei tratti
   pericolosi aperta il pannello copre ancora la parte bassa del percorso su iPhone SE; ricerca luoghi via Photon mai
   testata da sessioni cloud (host non raggiungibile da lì); navigazione passo-passo in-app scartata (la fa Google Maps)
+- **Giro migliorie 18 dic 2026**: linea percorso sottile viola `ROUTE_LINE` (#6D3FD9, fuori dalla legenda) con alone,
+  rosso/nero solo sui tratti pericolosi (feedback: la linea multicolore era una "salsiccia"); arrivo = pin SVG con la punta
+  esattamente sul nodo d'arrivo (l'emoji 🏁 era spostata); pallino di partenza non più attenuato (`className: 'ss-route'`);
+  con la lista pericoli aperta il percorso si ricentra e, su schermi bassi (≤740px, iPhone SE), il pannello nasconde
+  opzioni/Google Maps/link (`.danger-open`) — testato: nessun punto sotto il pannello su SE/13/Pixel 7; link "segnala"
+  accanto a ogni tratto pericoloso (`routeReport`: chiude il percorso e apre Segnala precompilato); schermata di
+  benvenuto alla prima apertura (`#welcome`, `localStorage.ssWelcome`); su iPhone Safari dalla 2ª visita banner con
+  istruzioni Condividi → Aggiungi a Home (`ssVisits`). **Contatore percorsi anonimo**: `trackRoute()` manda un beacon a
+  `STATS_URL` (vuoto = spento) → Worker `POST /hit` incrementa KV `STATS` (`route:<città>:<YYYY-MM>`), `GET /stats` con
+  API key. Per attivarlo: creare KV namespace, binding `STATS` sul Worker, ripubblicare `worker/src/index.js`,
+  mettere `<url worker>/hit` in `STATS_URL`. **`report.html`**: report "strade pericolose attorno a un indirizzo"
+  (Roma, raggio 500 m/1/2 km, % per colore, tabella strade rosse/nere con metri e verifiche, stampa → PDF; link
+  condivisibile `?lat&lng&r&label`), linkato da api.html (card "Aziende e mobility manager"). Prodotto per mobility manager
 - **Interfaccia semplificata** (dicembre 2026, richiesta: "semplice per chiunque"): legenda sempre
   visibile sulla mappa con parole semplici (Sicura/Tranquilla/Attenzione/Pericolosa/Da evitare, chiavi
   `color.*.desc`, usate anche nei bottoni colore di Segnala); tolto il bottone "vista completa";
@@ -193,7 +206,7 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   Segnala/Sentinelle per città senza quelle feature (vedi sezione Altre città)
 - **Brand**: palette travertino (#EDE8DF), font EB Garamond + Inter
 - **Colori mappa**: nero=#1a1a1a, rosso=#e53935, giallo=#e6940a, blu=#1976D2, verde=#27AE60
-- **PWA**: manifest.json + sw.js (cache `streetsmart-v40`, bump ad ogni cambio
+- **PWA**: manifest.json + sw.js (cache `streetsmart-v41`, bump ad ogni cambio
   significativo di struttura file, altrimenti utenti che tornano sul sito
   vedono asset/tile vecchi), dark mode automatico
 - **Caricamento tile**: ogni tile fetcha con retry (3 tentativi). Se un tile fallisce
@@ -516,6 +529,7 @@ per un eventuale uso dei loro dati.
 ```
 index.html              — PWA principale
 api.html                — Landing B2B con form lead capture
+report.html             — Report sicurezza ciclistica attorno a un indirizzo (Roma), stampabile in PDF
 grazie.html             — Thank-you page post-lead
 404.html                — Redirect PWA
 libro/index.html        — Pagina del libro (Codice della Sopravvivenza / Italian Cycling Survival Guide)
