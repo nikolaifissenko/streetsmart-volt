@@ -76,6 +76,14 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   dato corrente; poi rigenerare con `build_fast.py`. Se ne scrive uno nuovo ad ogni
   lotto di segnalazioni da riconciliare (nome file = periodo coperto)
 
+- **Cantieri** (regola di Nikolai, 18 dic 2026): a OGNI aggiornamento mensile (task programmato "aggiornamento mensile
+  segnalazioni e cantieri", il 1° del mese) si considerano i cantieri, anche senza segnalazioni nuove: (1) sensi unici
+  freschi `oneway.py <città> --refetch`; (2) cantieri attivi da fonti (romamobilita.it, comune.roma.it, stampa, Overpass
+  `highway=construction`); (3) log in `data/master/cantieri.csv` (id, nome, descrizione, inizio, fine_prevista, fonte,
+  colore_prima, colore_durante, stato) e ricolorazione con nota "Ricolorato da X a Y: cantiere … fino a …" solo se il
+  cantiere toglie la ciclabile o aumenta il pericolo; a fine cantiere si ripristina colore_prima; (4) riscaricare la
+  geometria delle strade ridisegnate (togliere il nome da `.geocode_cache.json`) perché geometria vecchia + sensi unici
+  nuovi = contromano (caso Piazza Venezia/Metro C). Mai cantieri senza fonte
 ## PWA
 - **URL**: https://streetsmartnav.com/ (dominio comprato dic 2026 su Cloudflare Registrar, rinnovo automatico; DNS su
   Cloudflare con nuvole GRIGIE: 4 record A GitHub Pages + CNAME www; dominio impostato in Settings → Pages, file `CNAME`,
