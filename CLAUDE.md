@@ -174,8 +174,8 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   **Prossimo giro previsto: 18 gennaio 2027** (attività programmata). Idee rimaste aperte: con la lista dei tratti
   pericolosi aperta il pannello copre ancora la parte bassa del percorso su iPhone SE; ricerca luoghi via Photon mai
   testata da sessioni cloud (host non raggiungibile da lì); navigazione passo-passo in-app scartata (la fa Google Maps)
-- **Giro migliorie 18 dic 2026**: linea percorso sottile viola `ROUTE_LINE` (#6D3FD9, fuori dalla legenda) con alone,
-  rosso/nero solo sui tratti pericolosi (feedback: la linea multicolore era una "salsiccia"); arrivo = pin SVG con la punta
+- **Giro migliorie 18 dic 2026**: linea percorso sottile (4px, bordo bianco, alone scuro) nei colori reali delle strade
+  (prima viola `ROUTE_LINE`: tolto su richiesta, confondeva; la vecchia linea spessa multicolore era una "salsiccia"); arrivo = pin SVG con la punta
   esattamente sul nodo d'arrivo (l'emoji 🏁 era spostata); pallino di partenza non più attenuato (`className: 'ss-route'`);
   con la lista pericoli aperta il percorso si ricentra e, su schermi bassi (≤740px, iPhone SE), il pannello nasconde
   opzioni/Google Maps/link (`.danger-open`) — testato: nessun punto sotto il pannello su SE/13/Pixel 7; link "segnala"
