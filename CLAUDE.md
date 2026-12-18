@@ -213,7 +213,9 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   dopo i retry la mappa carica comunque il resto e mostra un toast — non un errore
   bloccante (regressione reale introdotta dal passaggio a tile paralleli, poi corretta)
 - **Statistiche visite**: `analytics.js` (caricato da index/api/grazie/libro) attiva Cloudflare
-  Web Analytics (gratis, senza cookie) solo se `TOKEN` è compilato; vuoto = disattivo. Conta solo
+  Web Analytics (gratis, senza cookie) solo se `TOKEN` è compilato; vuoto = disattivo. **Attivo dal 18 dic 2026**
+  (dashboard: Cloudflare → Web Analytics → streetsmartnav.com; installazione manuale via snippet, NON automatica:
+  richiederebbe nuvole arancioni e romperebbe il certificato GitHub Pages). Conta solo
   visite, non i percorsi calcolati (per quello servirebbe un endpoint nel Worker)
 - **Basemap**: Esri World Light/Dark Gray Base (`server.arcgisonline.com`),
   `maxNativeZoom: 16` (oltre non ha tile native, Leaflet fa upscaling). **Non
