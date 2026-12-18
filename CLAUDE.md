@@ -285,6 +285,11 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   la Mobilità): coordina la rete dei mobility manager aziendali di Roma e la campagna "Roma corre in
   Bici" — un solo contatto per arrivare a tutte le aziende con 100+ dipendenti. Inviata anche
   proposta di articolo a Giacomo Zito via redazione@lacapitalenews.it (email personale non trovata).
+  Inviate anche (18 dic) a FIAB nazionale (comunicazione@, cc comuniciclabili@fiabitalia.it), FIAB Roma
+  Ruotalibera (info@ruotalibera.org), Monte Sole Bike Group/FIAB Bologna (segreteria@montesolebikegroup.it),
+  FIAB Milano Ciclobby (segreteria@ciclobby.it, indirizzo da volantini 2016-17, può rimbalzare). Scelta: niente
+  invii di massa né a partiti (rischio spam sul Gmail, Garante privacy, immagine di parte); per giornali
+  (RomaToday, Bikeitalia…) e Commissione Mobilità (presidente Giovanni Zannola) nessun indirizzo verificato.
 
 ## Contenuti social
 - **Carousel "Logica Italiota"** (settembre 2026): 10 slide satiriche — comportamenti
