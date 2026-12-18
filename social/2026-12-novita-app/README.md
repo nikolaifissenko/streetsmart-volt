@@ -115,3 +115,24 @@ sostituire con lo screenshot (Canva: rimuovi sfondo o metti lo screenshot sopra 
 Prompt completi in chat del 17 dic 2026, stessi testi qui sotto in forma breve:
 1 "Dove vai in bici oggi?" · 2 "Scrivi dove vuoi andare." · 3 "Scegli quanto rischiare." ·
 4 "Poi pedali con Google Maps." · 5 "Arrivi tranquilla." + "GRATIS · LINK IN BIO".
+
+## Caption IG v2 — carousel tutorial (definitiva)
+
+Ora puoi navigare con StreetSmart. 🚲
+
+Ti diamo il percorso più sicuro per arrivare dove vuoi in bici, evitando le strade pericolose. Funziona così:
+
+1️⃣ Tocca "Portami lì in sicurezza"
+2️⃣ Scrivi dove vuoi andare: una via, un indirizzo, un luogo ("Colosseo", "Stazione Termini")
+3️⃣ Scegli il percorso: più sicuro, equilibrato o più veloce
+4️⃣ Si apre su Google Maps con il nostro percorso. Tu pedali.
+
+Da Termini all'EUR: 38 minuti sul percorso più veloce, solo il 26% su strade sicure. Con l'equilibrato ci metti 43 minuti, ma il 70% è su strade sicure.
+Cinque minuti in più. Molta meno ansia.
+
+Gratis, senza registrazione. Funziona a Roma, Milano, Napoli e Bologna.
+👉 Link in bio
+
+Salva il post per quando ti serve e scrivi nei commenti il tragitto che fai ogni giorno: lo proviamo noi.
+
+#StreetSmart #RomaInBici #Roma #bici #ciclabili #mobilitasostenibile #sicurezzastradale #ciclisti #biketocommute #navigazione
