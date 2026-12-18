@@ -76,7 +76,12 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   lotto di segnalazioni da riconciliare (nome file = periodo coperto)
 
 ## PWA
-- **URL**: https://streetsmartnav.com/ (dominio Cloudflare Registrar, dic 2026; DNS su Cloudflare con nuvole GRIGIE: 4 record A GitHub Pages + CNAME www; file `CNAME` nel repo). Il vecchio https://nikolaifissenko.github.io/streetsmart-volt/ reindirizza qui (QR stampati inclusi): il dominio va rinnovato ogni anno o i QR si rompono
+- **URL**: https://streetsmartnav.com/ (dominio comprato dic 2026 su Cloudflare Registrar, rinnovo automatico; DNS su
+  Cloudflare con nuvole GRIGIE: 4 record A GitHub Pages + CNAME www; dominio impostato in Settings → Pages, file `CNAME`,
+  Enforce HTTPS attivo, certificato Let's Encrypt). Il vecchio https://nikolaifissenko.github.io/streetsmart-volt/
+  reindirizza qui (QR stampati inclusi): se il dominio scade si rompono anche i QR. Lezione: il primo tentativo (solo file
+  CNAME, nuvole inizialmente arancioni) non ha mai avuto il certificato e il sito è rimasto in http, quindi GPS e PWA
+  bloccati; ha funzionato salvando il dominio da Settings → Pages con le nuvole già grigie (certificato in pochi minuti)
 - **File**: `index.html` — 3 tab (Mappa, Segnala, Sentinelle) + bottone "Per aziende" nell'header
 - **Onboarding Sentinelle**: le iscrizioni arrivano via form Formspree (endpoint `xlgookeg`,
   `form_type=sentinella`) — nessuna integrazione Instagram automatica, quindi ogni nuova
