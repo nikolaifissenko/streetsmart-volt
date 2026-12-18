@@ -1258,6 +1258,11 @@ mapInstance.on('click', e => {
   mapInstance.closePopup(); routeClick(e.latlng);
 });
 document.getElementById('route-input').addEventListener('input', () => routeSuggest());
+// Enter = first suggestion (like a search box)
+document.getElementById('route-input').addEventListener('keydown', e => {
+  if (e.key !== 'Enter') return; e.preventDefault();
+  const b = document.querySelector('#route-sugg button'); if (b) b.click();
+});
 ['route-panel', 'btn-route'].forEach(id => {
   const el = document.getElementById(id);
   L.DomEvent.disableClickPropagation(el); L.DomEvent.disableScrollPropagation(el);
@@ -1938,7 +1943,7 @@ function routeGo(nid) {
   setTimeout(computeRoute, 20);
 }
 
-function normName(x) { return (x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
+function normName(x) { return (x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[,;]/g, ' ').replace(/\s+/g, ' ').trim(); }
 
 // Destination search: streets from the dataset (instant) + addresses/places like Google
 // via Photon (OSM geocoder, free, no key, typeahead allowed); Nominatim as fallback if Photon is down.
@@ -1957,12 +1962,16 @@ function routeGeocode(q) {
   const isStation = (k, v) => (k === 'railway' && /^(station|halt|stop)$/.test(v)) || (k === 'public_transport' && v === 'station');
   const fromPhoton = j => j.features.filter(f => f.properties.osm_key !== 'highway').map(f => { const p = f.properties, addr = [p.street, p.housenumber].filter(Boolean).join(' ');
     return { name: p.name || addr || p.city, sub: [p.name ? addr : '', p.district || p.locality || p.city].filter(Boolean).join(' · '),
-      station: isStation(p.osm_key, p.osm_value), lat: f.geometry.coordinates[1], lng: f.geometry.coordinates[0] }; });
+      station: isStation(p.osm_key, p.osm_value), house: !!p.housenumber, lat: f.geometry.coordinates[1], lng: f.geometry.coordinates[0] }; });
   const nomi = `https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=10&bounded=1&viewbox=${w},${n},${e},${s_}&q=${encodeURIComponent(q)}`;
   const fromNomi = j => j.filter(r => r.category !== 'highway').map(r => { const a = r.address || {}, addr = [a.road, a.house_number].filter(Boolean).join(' ');
     return { name: r.name || addr, sub: [r.name ? addr : '', a.suburb || a.quarter || a.city_district].filter(Boolean).join(' · '),
-      station: isStation(r.category, r.type), lat: +r.lat, lng: +r.lon }; });
+      station: isStation(r.category, r.type), house: !!a.house_number, lat: +r.lat, lng: +r.lon }; });
   const get = (u, f) => fetch(u).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(f);
+  // Specific address (a house number in the query): if Photon has no matching civic number, ask Nominatim once
+  // (only after the debounce, never per keystroke: Nominatim does not allow typeahead)
+  if (/\d/.test(q)) return get(photon, fromPhoton).catch(() => []).then(l => l.some(r => r.house) ? l
+    : get(nomi, fromNomi).then(n => n.concat(l)).catch(() => l));
   return get(photon, fromPhoton).catch(() => get(nomi, fromNomi));
 }
 // Italian stations are named "Roma Tiburtina", "Roma Ostiense"…: people type "Stazione Tiburtina"
@@ -1983,10 +1992,12 @@ function routeSuggest() {
   if (!q) { routeShowRecent(); return; }
   if (q.length < 3 || !allGeoFeatures) return;
   const words = q.split(/\s+/);
+  // dataset streets: ignore the house number ("via del corso 300" → Via del Corso) if OSM has no such civic number
+  const wordsL = words.filter(w => !/^\d+[a-z]?$/.test(w));
   const seen = new Set(), cand = [];
   for (const f of allGeoFeatures.features) {
     const n = normName(f.properties.nome);
-    if (!f.geometry || seen.has(n) || !words.every(w => n.includes(w))) continue;
+    if (!f.geometry || seen.has(n) || !wordsL.every(w => n.includes(w))) continue;
     seen.add(n); cand.push([f, (n === q ? 0 : n.startsWith(q) ? 1 : 2) * 1000 + n.length]);
   }
   const hits = cand.sort((a, b) => a[1] - b[1]).slice(0, 3).map(c => c[0]);
@@ -2000,7 +2011,7 @@ function routeSuggest() {
   const seq = ++routeSuggSeq;
   const searching = document.createElement('div');
   searching.className = 'route-msg'; searching.textContent = t('route.searching'); box.appendChild(searching);
-  const wantStation = /\bstazion|\bstation\b/.test(q);
+  const wantStation = /\bstazion|\bstation\b/.test(q), hasNum = /\d/.test(q);
   routeSuggTimer = setTimeout(() => {
     routeGeocodeAll(raw).then(list => {
       if (seq !== routeSuggSeq) return;
@@ -2008,15 +2019,15 @@ function routeSuggest() {
       // stations first only if the user asked for one; dataset streets in the middle.
       const names = new Set();
       const score = r => { const n = normName(r.name);
-        return (n === q ? 4 : words.every(w => n.includes(w)) ? 2 : 0) + (r.station && wantStation ? 5 : 0); };
+        return (n === q ? 4 : words.every(w => n.includes(w)) ? 2 : 0) + (r.station && wantStation ? 5 : 0) + (r.house && hasNum ? 3 : 0); };
       const geo = list.filter(r => r.name && !names.has(normName(r.name)) && names.add(normName(r.name)))
         .map(r => ({ r, sc: score(r) })).sort((a, b) => b.sc - a.sc).slice(0, 5);
       const fpt = f => { const g = f.geometry, c0 = g.type === 'Point' ? g.coordinates : g.type === 'LineString' ? g.coordinates[0] : g.coordinates[0][0]; return c0; };
       const local = hits.filter(f => !list.some(r => normName(r.name) === normName(f.properties.nome) &&
         haversine([r.lng, r.lat], fpt(f)) < 1500));
       box.innerHTML = '';
-      const addGeo = ({ r }) => add((r.station ? '&#128649; ' : '&#128205; ') + r.name,
-        (r.station ? t('route.station') + (r.sub ? ' · ' : '') : '') + r.sub, () =>
+      const addGeo = ({ r }) => add((r.station ? '&#128649; ' : r.house ? '&#127968; ' : '&#128205; ') + esc(r.name),
+        (r.station ? t('route.station') + (r.sub ? ' · ' : '') : '') + esc(r.sub), () =>
         routeToFeature({ properties: { nome: r.name }, geometry: { type: 'Point', coordinates: [r.lng, r.lat] } }, [r.lat, r.lng]));
       geo.filter(g => g.sc > 0).forEach(addGeo);
       local.forEach(addLocal);
@@ -2027,7 +2038,7 @@ function routeSuggest() {
       searching.remove();
       if (!box.querySelector('button')) box.innerHTML = `<div class="route-msg">${t('route.noMatch')}</div>`;
     });
-  }, 350);
+  }, hasNum ? 600 : 350);
 }
 
 function routeToFeature(f, exact) {
