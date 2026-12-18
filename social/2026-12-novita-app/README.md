@@ -49,7 +49,7 @@ Un esempio su Roma, Termini → Viale Europa: 38 minuti sul percorso più rapido
 
 Abbiamo anche fatto pulizia nel dataset: municipi riassegnati sui confini ufficiali, geometrie ripulite dagli omonimi fuori comune, nuove ciclabili aggiunte.
 
-Il routing gira interamente sul nostro dato. Se lavorate su micromobilità, navigazione o pianificazione urbana e volete integrarlo, il layer è disponibile via API: nikolaifissenko.github.io/streetsmart-volt/api.html
+Il routing gira interamente sul nostro dato. Se lavorate su micromobilità, navigazione o pianificazione urbana e volete integrarlo, il layer è disponibile via API: streetsmartnav.com/api.html
 
 #MicroMobilità #SmartCity #SicurezzaStradale #Mobilità #OpenData
 
@@ -131,8 +131,8 @@ Da Termini all'EUR: 38 minuti sul percorso più veloce, solo il 26% su strade si
 Cinque minuti in più. Molta meno ansia.
 
 Gratis, senza registrazione. Funziona a Roma, Milano, Napoli e Bologna.
-👉 Link in bio
+👉 streetsmartnav.com (link in bio)
 
 Salva il post per quando ti serve e scrivi nei commenti il tragitto che fai ogni giorno: lo proviamo noi.
 
-#StreetSmart #RomaInBici #Roma #bici #ciclabili #mobilitasostenibile #sicurezzastradale #ciclisti #biketocommute #navigazione
+#StreetSmart #RomaInBici #ciclabili #mobilitasostenibile #sicurezzastradale
