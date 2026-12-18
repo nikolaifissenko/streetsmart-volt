@@ -188,12 +188,15 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   Segnala/Sentinelle per città senza quelle feature (vedi sezione Altre città)
 - **Brand**: palette travertino (#EDE8DF), font EB Garamond + Inter
 - **Colori mappa**: nero=#1a1a1a, rosso=#e53935, giallo=#e6940a, blu=#1976D2, verde=#27AE60
-- **PWA**: manifest.json + sw.js (cache `streetsmart-v39`, bump ad ogni cambio
+- **PWA**: manifest.json + sw.js (cache `streetsmart-v40`, bump ad ogni cambio
   significativo di struttura file, altrimenti utenti che tornano sul sito
   vedono asset/tile vecchi), dark mode automatico
 - **Caricamento tile**: ogni tile fetcha con retry (3 tentativi). Se un tile fallisce
   dopo i retry la mappa carica comunque il resto e mostra un toast — non un errore
   bloccante (regressione reale introdotta dal passaggio a tile paralleli, poi corretta)
+- **Statistiche visite**: `analytics.js` (caricato da index/api/grazie/libro) attiva Cloudflare
+  Web Analytics (gratis, senza cookie) solo se `TOKEN` è compilato; vuoto = disattivo. Conta solo
+  visite, non i percorsi calcolati (per quello servirebbe un endpoint nel Worker)
 - **Basemap**: Esri World Light/Dark Gray Base (`server.arcgisonline.com`),
   `maxNativeZoom: 16` (oltre non ha tile native, Leaflet fa upscaling). **Non
   CARTO** (`basemaps.cartocdn.com`) — usato fino a settembre 2026, poi CARTO ha
@@ -275,6 +278,12 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
     (richiede l'interfaccia LinkedIn, non automatizzabile da qui);
     aspettare che Cioffi (Lime) accetti il collegamento e scrivergli con
     lo stesso approccio una volta connesso.
+
+- **Stato a dic 2026**: nessuna risposta da Dott, Lime, Comune (il Comune ha solo chiuso il ticket URP:
+  "email già inviata alla Direttrice Zelinotti"). Follow-up in bozza su Gmail (18 dic 2026), più una
+  proposta all'Ufficio Mobility Manager di Area (`mobility-manager@romamobilita.it`, Roma Servizi per
+  la Mobilità): coordina la rete dei mobility manager aziendali di Roma e la campagna "Roma corre in
+  Bici" — un solo contatto per arrivare a tutte le aziende con 100+ dipendenti.
 
 ## Contenuti social
 - **Carousel "Logica Italiota"** (settembre 2026): 10 slide satiriche — comportamenti

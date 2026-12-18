@@ -1,4 +1,4 @@
-const CACHE_NAME = 'streetsmart-v39';
+const CACHE_NAME = 'streetsmart-v40';
 const ASSETS = [
   './',
   './index.html',
@@ -24,7 +24,7 @@ self.addEventListener('activate', e => {
 
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
-  if (/photon\.komoot\.io|nominatim\.openstreetmap\.org/.test(e.request.url)) return;
+  if (/cloudflareinsights\.com|photon\.komoot\.io|nominatim\.openstreetmap\.org/.test(e.request.url)) return;
   e.respondWith(
     fetch(e.request)
       .then(res => {
