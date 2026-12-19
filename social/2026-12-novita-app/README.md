@@ -136,3 +136,31 @@ Gratis, senza registrazione. Funziona a Roma, Milano, Napoli e Bologna.
 Salva il post per quando ti serve e scrivi nei commenti il tragitto che fai ogni giorno: lo proviamo noi.
 
 #StreetSmart #RomaInBici #ciclabili #mobilitasostenibile #sicurezzastradale
+
+## Post LinkedIn v2 — "Il Waze delle bici" (19 dic 2026)
+
+Immagine: `linkedin.png` (1200×1500, sorgente `linkedin.html`, screenshot `4-percorso-sicuro.png`:
+Termini → Viale Europa, Più sicuro selezionato). Numeri reali al 19 dic 2026: più veloce 29 min,
+equilibrato 30, più sicuro 45 min con l'82% su strade sicure (cambiati dopo i tetti di tempo e il
+default "Più veloce": i 38/43 della caption IG v2 sono superati, da riallineare).
+
+Sto costruendo il Waze delle bici. La prima versione è online.
+
+Chi va in bici a Roma lo sa: i navigatori ti portano per la via più corta, anche se è uno stradone a quattro corsie. Nessuno ti dice quale strada è pericolosa e quale no.
+
+StreetSmart nasce da qui. Ogni strada della città ha un colore, dal verde (pista ciclabile) al nero (scorrimento veloce, da evitare). Oltre 15.000 strade solo a Roma, con classificazioni verificate e corrette da chi le pedala ogni giorno.
+
+Da questa settimana StreetSmart ti porta anche a destinazione:
+1. Scrivi dove vuoi andare
+2. Scegli tra il percorso più veloce, equilibrato o più sicuro
+3. Il percorso si apre su Google Maps e pedali
+
+Un esempio reale: dalla stazione Termini all'EUR, il percorso più sicuro richiede 45 minuti invece di 29, ma l'82% del tragitto è su strade sicure. È una scelta che oggi nessun navigatore ti fa fare.
+
+Funziona per bici, e-bike e monopattino, a Roma, Milano, Napoli e Bologna. È gratuito e non serve registrarsi: streetsmartnav.com
+
+Come Waze, cresce con chi lo usa: ogni segnalazione migliora la mappa per tutti.
+
+È una prima versione e cerco feedback: se pedali in città, provala sul tuo tragitto e dimmi cosa cambieresti. Se lavori nella micromobilità, nella mobilità urbana o in una pubblica amministrazione, scrivimi: il dato è disponibile anche come API.
+
+#MobilitàSostenibile #Bici #Roma #SmartCity #Startup
