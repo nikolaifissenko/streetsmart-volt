@@ -2093,45 +2093,12 @@ function routeToFeature(f, exact) {
 // Export to Google Maps: waypoints placed mid-edge where the safe route leaves the shortest one
 // (Google tends to the shortest), plus fill every ~800 m; >9 waypoints → split into legs.
 let routeGmapsLink = '', routeGmapsLegs = [], routeGmapsLeg = 0;
-// Google Maps re-plans between consecutive points, so to make it follow OUR route we drop a point
-// in the middle of every significant street of the route (Google must then ride that street).
-// Max 9 intermediate points per link: when the route has more streets than that, it is split into
-// parts (max 3) opened one after the other with the same button.
+// One single link straight to the destination, NO intermediate waypoints: Google Maps treats every
+// waypoint as a stop ("Continue" to tap while riding = dangerous) and the old split into parts ended
+// part 1 halfway (Monteverde → Via dei Marsi stopped at Circo Massimo). Google picks its own streets.
 function gmapsLink(r) {
-  const P = r.path, N = r.names || [], D = [0];
-  for (let i = 1; i < P.length; i++) D.push(D[i - 1] + haversine([P[i-1][1], P[i-1][0]], [P[i][1], P[i][0]]));
-  const total = D[D.length - 1];
-  const at = d => { let i = 1; while (i < D.length - 1 && D[i] < d) i++;
-    const f = D[i] > D[i-1] ? (d - D[i-1]) / (D[i] - D[i-1]) : 0;
-    return [P[i-1][0] + f * (P[i][0] - P[i-1][0]), P[i-1][1] + f * (P[i][1] - P[i-1][1])]; };
-  // runs of consecutive edges on the same street
-  const runs = [];
-  for (let k = 0; k < N.length; k++) {
-    const last = runs[runs.length - 1];
-    if (last && last.name === N[k]) last.b = D[k + 1];
-    else runs.push({ name: N[k], a: D[k], b: D[k + 1] });
-  }
-  let pts = runs.filter(x => x.b - x.a >= 120).map(x => ({ d: (x.a + x.b) / 2, w: x.b - x.a }));
-  // very long streets get extra points (Google may leave them halfway)
-  runs.filter(x => x.b - x.a > 1500).forEach(x => { const k = Math.floor((x.b - x.a) / 1000);
-    for (let j = 1; j <= k; j++) pts.push({ d: x.a + (x.b - x.a) * j / (k + 1), w: 0 }); });
-  pts = pts.filter(p => p.d > 60 && p.d < total - 60).sort((x, y) => x.d - y.d);
-  // drop near-duplicates
-  pts = pts.filter((p, i) => !i || p.d - pts[i - 1].d > 50);
-  // one link up to ~4 km, two up to ~9 km, three beyond: few parts, longest streets first
-  const nLegs = Math.min(total < 4000 ? 1 : total < 9000 ? 2 : 3, Math.max(1, Math.ceil((pts.length - 2) / 9)));
-  if (pts.length > nLegs * 9) pts = pts.slice().sort((x, y) => y.w - x.w).slice(0, nLegs * 9).sort((x, y) => x.d - y.d);
-  const ll = q => q[0].toFixed(6) + ',' + q[1].toFixed(6);
-  const stops = [P[0], ...pts.map(p => at(p.d)), routeDestPoint || P[P.length - 1]];
-  const per = Math.ceil((stops.length - 2) / nLegs), legs = [];
-  for (let k = 0; k < nLegs; k++) {
-    const a = k * (per + 1), seg = stops.slice(a, Math.min(a + per + 2, stops.length));
-    if (seg.length < 2) break;
-    let u = 'https://www.google.com/maps/dir/?api=1&travelmode=bicycling&origin=' + ll(seg[0]) + '&destination=' + ll(seg[seg.length - 1]);
-    if (seg.length > 2) u += '&waypoints=' + encodeURIComponent(seg.slice(1, -1).map(ll).join('|'));
-    legs.push(u);
-  }
-  return legs;
+  const P = r.path, ll = q => q[0].toFixed(6) + ',' + q[1].toFixed(6);
+  return ['https://www.google.com/maps/dir/?api=1&travelmode=bicycling&origin=' + ll(P[0]) + '&destination=' + ll(routeDestPoint || P[P.length - 1])];
 }
 function routeGmapsBtn() {
   const n = routeGmapsLegs.length, k = routeGmapsLeg;

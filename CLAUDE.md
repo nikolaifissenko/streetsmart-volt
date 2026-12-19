@@ -158,14 +158,7 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   geocode e possono essere più vecchie di OSM (Piazza Venezia ridisegnata coi lavori Metro C), quindi le coordinate non
   coincidono coi sensi unici attuali e la strada risultava a doppio senso. `oneway.py` ora, se il segmento non coincide,
   cerca un segmento oneway parallelo (cos ≥ 0,85) entro 6 m (`near_matcher`): +826 strade corrette, 0 inversioni di verso Overpass a dic 2026 instabile: lo script divide le celle in timeout e
-  scarta kumi/private.coffee (rispondono 200 ma vuoti). **Export Google Maps** (`gmapsLink()`, v2 dic 2026): Google ricalcola tra un punto e l'altro, quindi
-  per fargli seguire il NOSTRO percorso si mette un punto a metà di ogni via del percorso lunga ≥120 m
-  (il grafo porta il nome della via su ogni arco, `dijkstra` restituisce `names`), più punti extra
-  ogni ~1 km sulle vie molto lunghe. Max 9 punti per link: il percorso si divide in parti (1 fino a
-  ~4 km, 2 fino a ~9 km, 3 oltre); lo stesso bottone apre la parte 1 e poi diventa "Prosegui: parte
-  2 di N". Destinazione = punto esatto scelto. La v1 metteva punti solo dove il percorso sicuro si
-  separava dal più corto, ma Google in bici non fa il più corto → percorsi troppo diversi.
-  Divergenze residue inevitabili: vie fuori dal dataset, sensi unici non mappati su OSM
+  scarta kumi/private.coffee (rispondono 200 ma vuoti). **Export Google Maps** (`gmapsLink()`, v3 19 dic 2026): UN solo link origine → destinazione (punto esatto scelto), NESSUNA tappa intermedia. La v2 metteva un punto su ogni via e divideva in 2-3 parti: test reale di Nikolai (Monteverde → Via dei Marsi) → Google tratta ogni tappa come fermata e chiede "Continua" mentre pedali (pericoloso) e la parte 1 finiva a metà (Circo Massimo, scambiato per l'arrivo). Prezzo accettato: Google sceglie le sue vie, può non seguire il nostro percorso. Non reintrodurre waypoint.
 - **Risultato percorso più chiaro** (dic 2026, 3° giro): il percorso è disegnato coi colori delle strade
   che attraversa (bordo scuro, `className: 'ss-route'`) e, finché è mostrato, le altre strade sono attenuate
   (`body.route-shown`) e la legenda nascosta. Pannello risultato: riga "📍 partenza → 🏁 arrivo"
@@ -234,7 +227,7 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   Segnala/Sentinelle per città senza quelle feature (vedi sezione Altre città)
 - **Brand**: palette travertino (#EDE8DF), font EB Garamond + Inter
 - **Colori mappa**: nero=#1a1a1a, rosso=#e53935, giallo=#e6940a, blu=#1976D2, verde=#27AE60
-- **PWA**: manifest.json + sw.js (cache `streetsmart-v41`, bump ad ogni cambio
+- **PWA**: manifest.json + sw.js (cache `streetsmart-v42`, bump ad ogni cambio
   significativo di struttura file, altrimenti utenti che tornano sul sito
   vedono asset/tile vecchi), dark mode automatico
 - **Caricamento tile**: ogni tile fetcha con retry (3 tentativi). Se un tile fallisce
