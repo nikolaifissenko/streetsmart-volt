@@ -127,8 +127,8 @@ Ti diamo il percorso più sicuro per arrivare dove vuoi in bici, evitando le str
 3️⃣ Scegli il percorso: più sicuro, equilibrato o più veloce
 4️⃣ Si apre su Google Maps con il nostro percorso. Tu pedali.
 
-Da Termini all'EUR: 38 minuti sul percorso più veloce, solo il 26% su strade sicure. Con l'equilibrato ci metti 43 minuti, ma il 70% è su strade sicure.
-Cinque minuti in più. Molta meno ansia.
+Da Termini all'EUR: il percorso più veloce ci mette 29 minuti, ma solo il 33% è su strade sicure. Il più sicuro ci mette 45 minuti, con l'82% su strade sicure.
+Un quarto d'ora in più. Molta meno ansia.
 
 Gratis, senza registrazione. Funziona a Roma, Milano, Napoli e Bologna.
 👉 streetsmartnav.com (link in bio)
@@ -142,7 +142,7 @@ Salva il post per quando ti serve e scrivi nei commenti il tragitto che fai ogni
 Immagine: `linkedin.png` (1200×1500, sorgente `linkedin.html`, screenshot `4-percorso-sicuro.png`:
 Termini → Viale Europa, Più sicuro selezionato). Numeri reali al 19 dic 2026: più veloce 29 min,
 equilibrato 30, più sicuro 45 min con l'82% su strade sicure (cambiati dopo i tetti di tempo e il
-default "Più veloce": i 38/43 della caption IG v2 sono superati, da riallineare).
+default "Più veloce": caption IG v2 riallineata il 19 dic: 29/30/45 min, 33/48/82% su strade sicure; screenshot 1-3 rifatti con la UI attuale).
 
 Sto costruendo il Waze delle bici. La prima versione è online.
 
