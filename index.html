@@ -806,6 +806,7 @@
       <div class="street-list" id="street-list"></div>
     </div>
     <div class="no-geom-note" id="no-geom-note"></div>
+    <a href="privacy.html" class="no-geom-note" style="display:block;color:inherit;" data-i18n="privacy.link">Privacy</a>
     <button class="btn-mobile-close" id="btn-mobile-close" onclick="toggleMobileSidebar()" data-i18n="sidebar.close">Chiudi</button>
   </aside>
   <div id="map">
@@ -984,7 +985,7 @@ const I18N = {
     'nav.mappa': 'Mappa', 'nav.segnala': 'Segnala', 'nav.sentinelle': 'Sentinelle',
     'install.text': 'Installa StreetSmart sul tuo telefono', 'install.btn': 'Installa',
     'install.ios': 'Per averla come app: tocca Condividi ⬆︎ e poi "Aggiungi alla schermata Home"',
-    'welcome.title': 'Pedala più sicuro', 'welcome.colors': 'Ogni strada ha un colore in base a quanto è pericolosa in bici:', 'welcome.route': 'Premi il bottone verde <b>🚲 Portami lì in sicurezza</b>: ti diamo il percorso che evita le strade pericolose.', 'welcome.go': 'Inizia',
+    'privacy.link': 'Privacy', 'welcome.title': 'Pedala più sicuro', 'welcome.colors': 'Ogni strada ha un colore in base a quanto è pericolosa in bici:', 'welcome.route': 'Premi il bottone verde <b>🚲 Portami lì in sicurezza</b>: ti diamo il percorso che evita le strade pericolose.', 'welcome.go': 'Inizia',
     'search.placeholder': 'Cerca strada...', 'sidebar.filters': 'Filtri',
     'sidebar.filterByClass': 'Filtra per classe', 'sidebar.legend': 'Legenda',
     'legend.nero': 'Nero — pericolosissimo', 'legend.rosso': 'Rosso — trafficato',
@@ -1067,7 +1068,7 @@ const I18N = {
     'nav.mappa': 'Map', 'nav.segnala': 'Report', 'nav.sentinelle': 'Sentinels',
     'install.text': 'Install StreetSmart on your phone', 'install.btn': 'Install',
     'install.ios': 'To get it as an app: tap Share ⬆︎ then "Add to Home Screen"',
-    'welcome.title': 'Ride safer', 'welcome.colors': 'Every street has a color based on how dangerous it is by bike:', 'welcome.route': 'Tap the green button <b>🚲 Take me there safely</b>: we give you the route that avoids dangerous streets.', 'welcome.go': 'Start',
+    'privacy.link': 'Privacy policy', 'welcome.title': 'Ride safer', 'welcome.colors': 'Every street has a color based on how dangerous it is by bike:', 'welcome.route': 'Tap the green button <b>🚲 Take me there safely</b>: we give you the route that avoids dangerous streets.', 'welcome.go': 'Start',
     'search.placeholder': 'Search street...', 'sidebar.filters': 'Filters',
     'sidebar.filterByClass': 'Filter by class', 'sidebar.legend': 'Legend',
     'legend.nero': 'Black — extremely dangerous', 'legend.rosso': 'Red — heavy traffic',
@@ -1986,7 +1987,7 @@ function routeGeocode(q) {
   // bias results toward the start point (or the map centre): matters in "Tutte le città"
   const [w, s_, e, n] = routeCityBox(), sc = routeStart !== null && routeGraph ? routeGraph.coords[routeStart] : null,
     c = sc ? { lat: sc[1], lng: sc[0] } : mapInstance.getCenter();
-  const photon = `https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&limit=10&lat=${c.lat.toFixed(4)}&lon=${c.lng.toFixed(4)}&bbox=${w},${s_},${e},${n}`;
+  const photon = `https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&limit=10&lat=${c.lat.toFixed(2)}&lon=${c.lng.toFixed(2)}&bbox=${w},${s_},${e},${n}`;
   // highway hits (motorway junctions, street pieces) are dropped: streets come from our dataset, and
   // a junction named "Stazione Tiburtina" would send people to the ring road instead of the station
   const isStation = (k, v) => (k === 'railway' && /^(station|halt|stop)$/.test(v)) || (k === 'public_transport' && v === 'station');

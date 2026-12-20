@@ -1,12 +1,21 @@
 {
-  "name": "StreetSmart Roma",
+  "id": "/",
+  "name": "StreetSmart – Bici sicura",
   "short_name": "StreetSmart",
-  "description": "Database pericolosità ciclistica delle strade di Roma",
-  "start_url": "./",
+  "description": "Mappa delle strade classificate per pericolosità in bici (Roma, Napoli, Bologna, Milano) e percorsi che evitano le strade pericolose.",
+  "lang": "it",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#EDE8DF",
   "theme_color": "#F7F2EA",
   "orientation": "any",
+  "categories": [
+    "navigation",
+    "travel",
+    "maps"
+  ],
   "icons": [
     {
       "src": "icon-192.png",

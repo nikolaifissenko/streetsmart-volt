@@ -555,6 +555,10 @@ api.html                — Landing B2B con form lead capture
 report.html             — Report sicurezza ciclistica attorno a un indirizzo (Roma), stampabile in PDF
 grazie.html             — Thank-you page post-lead
 404.html                — Redirect PWA
+privacy.html            — Informativa privacy IT+EN (richiesta da Google Play)
+android/README.md       — Guida Google Play (TWA via PWABuilder, package com.streetsmartnav.app,
+                          scheda store, Data safety); .well-known/assetlinks.json va completato con lo
+                          SHA-256 della firma app di Play. .nojekyll serve a pubblicare .well-known/
 libro/index.html        — Pagina del libro (Codice della Sopravvivenza / Italian Cycling Survival Guide)
                           in 6 lingue (IT/EN/FR/NL/ES/RU, auto da navigator.language, ?lang=xx forza),
                           target del QR sui volantini dei tour in bici. Link Amazon: costanti ASIN_IT/ASIN_EN;
