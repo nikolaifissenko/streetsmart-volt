@@ -247,6 +247,23 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   un account CARTO gratuito con una API key propria — non reintrodurre
   `basemaps.cartocdn.com` senza key, si rompe di nuovo
 
+## Prossimi passi (decisi il 20 dic 2026)
+- **Google Play**: tutto il lato repo è pronto (vedi `android/README.md`). In attesa di Nikolai: account Play
+  Console (decidere i dati trader DSA pubblici), pacchetto PWABuilder con package `com.streetsmartnav.app`
+  (keystore fuori dal repo), poi mandare lo SHA-256 della firma app di Play → completare
+  `.well-known/assetlinks.json`. Poi test chiuso 12 tester × 14 giorni (Sentinelle). Da fare da Claude:
+  screenshot store + feature graphic 1024×500 (Playwright).
+- **Navigatore in-app (stile Waze)**, prossima sessione, fattibile nella PWA/TWA attuale senza codice nativo
+  e sostituisce l'export Google Maps (che non segue fedelmente il percorso): segui-GPS con mappa orientata,
+  istruzioni di svolta (dal cambio di nome via + angolo: oggi il routing ignora le svolte, va costruito),
+  voce con `speechSynthesis`, ricalcolo se fuori percorso >~30 m, Wake Lock per schermo acceso, arrivo e
+  tempo/km residui. Limiti: niente navigazione a schermo bloccato o con altra app in primo piano (serve
+  nativo/Capacitor), svolte imprecise agli incroci complessi. Nikolai deve scegliere: versione completa
+  o prima versione economica (segui + ricalcolo + prossima via, senza voce). Avviso sicurezza: voce prima,
+  "non toccare il telefono mentre pedali". Testare su iPhone SE, iPhone 13, Pixel 7.
+- **Dopo**: segnalazioni live a un tocco con scadenza (cantiere, auto sulla ciclabile, buca) via Worker +
+  KV/D1 con moderazione; app nativa solo se serve navigazione in background o iOS store.
+
 ## Monetizzazione
 - **Landing B2B**: `api.html` — posizionamento: "Il layer di pericolosità ciclistica per la tua app"
 - **Pricing**: Mappa gratuita (uso personale) / Licenza commerciale €199/mese / Multi-città custom
