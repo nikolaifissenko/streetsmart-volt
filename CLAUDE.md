@@ -261,6 +261,12 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   nativo/Capacitor), svolte imprecise agli incroci complessi. Nikolai deve scegliere: versione completa
   o prima versione economica (segui + ricalcolo + prossima via, senza voce). Avviso sicurezza: voce prima,
   "non toccare il telefono mentre pedali". Testare su iPhone SE, iPhone 13, Pixel 7.
+- **Outreach Europa (richiesta di Nikolai, 20 dic 2026)**: contattare (1) la federazione ciclistica danese
+  (Cyklistforbundet / Danish Cyclists' Federation); (2) l'organizzazione che aiuta le città europee a diventare
+  città ciclabili: probabilmente **Cycling Embassy of Denmark** (rete danese che porta il modello danese
+  all'estero), da valutare anche **ECF – European Cyclists' Federation** (Bruxelles, di cui FIAB è membro).
+  Indirizzi non ancora verificati: trovarli sui siti ufficiali prima di scrivere. Pitch in inglese, taglio
+  dato verificato dai ciclisti + Roma come caso, stessi principi del messaggio a Giaretta.
 - **Dopo**: segnalazioni live a un tocco con scadenza (cantiere, auto sulla ciclabile, buca) via Worker +
   KV/D1 con moderazione; app nativa solo se serve navigazione in background o iOS store.
 
