@@ -15,7 +15,7 @@ Object.assign(I18N.it, {
   'nav.in': 'Tra {d}, {i}', 'nav.then': 'Poi', 'nav.reroute': 'Ricalcolo il percorso', 'nav.rerouteFail': 'Nessun percorso da qui: torna su una strada vicina',
   'nav.started': 'Navigazione avviata. {i}', 'nav.dangerAhead': 'Attenzione: tra {d}, tratto pericoloso su {n}', 'nav.dangerNow': 'Tratto pericoloso: {n}', 'nav.dangerChip': 'Pericoloso tra {d}',
   'nav.m': '{n} metri', 'nav.kmv': '{n} chilometri', 'nav.close': 'Chiudi', 'nav.lockNote': 'Tieni lo schermo acceso e la PWA aperta: a schermo bloccato la navigazione si ferma.',
-  'nav.walk': 'Qui scendi e porta la bici a mano',
+  'nav.walk': 'Qui scendi e porta la bici a mano', 'nav.exitSure': 'Esci?', 'nav.cancel': 'Annulla', 'nav.gpsWeak': 'GPS debole',
 });
 Object.assign(I18N.en, {
   'nav.start': 'Start navigation', 'nav.exit': 'Exit', 'nav.overview': 'Overview', 'nav.resume': 'Resume',
@@ -28,7 +28,7 @@ Object.assign(I18N.en, {
   'nav.in': 'In {d}, {i}', 'nav.then': 'Then', 'nav.reroute': 'Recalculating', 'nav.rerouteFail': 'No route from here: get back to a nearby street',
   'nav.started': 'Navigation started. {i}', 'nav.dangerAhead': 'Caution: in {d}, dangerous stretch on {n}', 'nav.dangerNow': 'Dangerous stretch: {n}', 'nav.dangerChip': 'Dangerous in {d}',
   'nav.m': '{n} meters', 'nav.kmv': '{n} kilometers', 'nav.close': 'Close', 'nav.lockNote': 'Keep the screen on and the app open: with the screen locked navigation stops.',
-  'nav.walk': 'Get off and walk the bike here',
+  'nav.walk': 'Get off and walk the bike here', 'nav.exitSure': 'Exit?', 'nav.cancel': 'Cancel', 'nav.gpsWeak': 'Weak GPS',
 });
 
 const NAV = {
@@ -136,16 +136,25 @@ function navSayDist(d) {
 }
 
 /* ── voce ── */
+function navVoice() {
+  if (NAV.voice) return NAV.voice;
+  const vs = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+  const c = vs.filter(v => v.lang.toLowerCase().replace('_', '-').startsWith(LANG === 'en' ? 'en' : 'it'));
+  // voci migliori prima (Google/Siri/"enhanced"), poi quelle locali (funzionano anche senza rete)
+  NAV.voice = c.find(v => /google|enhanced|premium|siri|alice|federica|luca|samantha/i.test(v.name)) || c.find(v => v.localService) || c[0] || null;
+  return NAV.voice;
+}
 function navSay(text, force) {
   if (NAV.muted && !force) return;
   try {
     if (!window.speechSynthesis) return;
     speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = LANG === 'en' ? 'en-US' : 'it-IT'; u.rate = 1.02;
+    const u = new SpeechSynthesisUtterance(text), v = navVoice();
+    u.lang = LANG === 'en' ? 'en-US' : 'it-IT'; u.rate = 1.02; if (v) u.voice = v;
     speechSynthesis.speak(u);
   } catch (e) { /* voce non disponibile: restano le istruzioni a schermo */ }
 }
+function navBuzz(p) { try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) {} }
 
 /* ── interfaccia ── */
 function navUI() {
@@ -184,6 +193,15 @@ function navUI() {
   .nav-me div { width: 36px; height: 36px; transition: transform .6s linear; }
   .route-nav-start { display: block; width: 100%; margin-top: 10px; padding: 15px; border: 0; border-radius: 14px; background: #27AE60; color: #fff; font-weight: 800; font-size: 1.15rem; cursor: pointer; box-shadow: 0 3px 10px rgba(39,174,96,.35); }
   .route-panel.min .route-nav-start { margin-top: 6px; padding: 11px; }
+  .nav-txt { min-height: 2.4em; display: -webkit-box; align-items: center; }
+  .nav-chip { white-space: normal; text-align: center; border-radius: 16px; line-height: 1.25; overflow: visible; left: 0; right: 0; margin: 0 auto; width: fit-content; max-width: calc(100vw - 32px); transform: none; }
+  .nav-txt { -webkit-line-clamp: 3; }
+  #nav-me { position: absolute; width: 44px; height: 44px; transform: translate(-50%, -50%); pointer-events: none !important; filter: drop-shadow(0 2px 4px rgba(0,0,0,.35)); }
+  body.nav-ov #nav-me, body.nav-mode:not(.nav-ov) .leaflet-marker-pane .nav-me { display: none; }
+  .nav-gps { position: absolute; right: 12px; background: #5F5A52; color: #fff; padding: 5px 10px; border-radius: 999px; font-size: .8rem; font-weight: 600; }
+  .nav-btn.exit.armed { background: #7A1712; }
+  #nav-safety { position: fixed; inset: 0; z-index: 3100; background: rgba(0,0,0,.55); display: flex; align-items: center; justify-content: center; padding: 20px; font-family: 'Inter', sans-serif; }
+  #nav-safety .nav-cancel { background: transparent; color: inherit; opacity: .7; margin-top: 6px; font-weight: 600; }
   .route-panel.min #route-result > .route-nav-start { display: block; }
   .route-panel.min #route-result > .route-gmaps { display: none; }
   #route-result .route-gmaps { background: transparent; color: #1A73E8 !important; border: 2px solid #1A73E8; padding: 9px; font-size: .95rem; }
@@ -195,9 +213,11 @@ function navUI() {
     <div class="nav-top" id="nav-top"><div class="nav-ic"><div id="nav-icon"></div><div class="nav-d" id="nav-d"></div></div><div class="nav-txt" id="nav-txt"></div></div>
     <div class="nav-then" id="nav-then" style="display:none"></div>
     <div class="nav-chip" id="nav-chip" style="display:none"></div>
+    <div id="nav-me"><svg viewBox="0 0 44 44" width="44" height="44"><circle cx="22" cy="22" r="19" fill="#1A73E8" stroke="#fff" stroke-width="3.5"/><path d="M22 9l8.5 21-8.5-5-8.5 5z" fill="#fff"/></svg></div>
+    <div class="nav-gps" id="nav-gps" style="display:none">&#128225; ${t('nav.gpsWeak')}</div>
     <div class="nav-attr" id="nav-attr">© OpenStreetMap · Esri</div>
     <div class="nav-bot" id="nav-bot">
-      <button class="nav-btn exit" onclick="navStop()">${t('nav.exit')}</button>
+      <button class="nav-btn exit" id="nav-exit" onclick="navExitTap()">${t('nav.exit')}</button>
       <div class="nav-eta"><b id="nav-eta-t" data-l="${t('nav.eta')}"></b><div id="nav-eta-s"></div></div>
       <button class="nav-btn" id="nav-mute" onclick="navToggleMute()" aria-label="${t('nav.mute')}"></button>
       <button class="nav-btn" id="nav-ov" onclick="navOverview()" aria-label="${t('nav.overview')}">&#128506;&#65039;</button>
@@ -211,51 +231,95 @@ function navToggleMute() {
   navMuteBtn();
 }
 function navMuteBtn() { const b = document.getElementById('nav-mute'); b.innerHTML = NAV.muted ? '&#128263;' : '&#128266;'; b.classList.toggle('off', NAV.muted); }
+
+/* ── layout: il contenitore mappa è un quadrato centrato sul punto dell'utente sullo schermo (72% dell'area libera
+   tra i pannelli), grande abbastanza da coprire lo schermo a qualunque rotazione. Così la mappa ruota attorno
+   all'utente: rotazione e spostamento sono indipendenti e la freccia non salta mai fuori dal percorso in curva ── */
+function navGeom() {
+  const w = innerWidth, h = innerHeight;
+  const barTop = document.getElementById('nav-top').getBoundingClientRect().bottom;
+  const botTop = document.getElementById('nav-bot').getBoundingClientRect().top;
+  const sx = w / 2, sy = barTop + (botTop - barTop) * 0.72;
+  const D = Math.ceil(2 * Math.hypot(Math.max(sx, w - sx), Math.max(sy, h - sy))) + 4;
+  return { w, h, sx, sy, D, left: sx - D / 2, top: sy - D / 2, barTop, barBot: h - botTop };
+}
 function navLayout() {
-  // il contenitore mappa è un quadrato grande quanto la diagonale dello schermo, ruotato: niente angoli vuoti
-  const m = document.getElementById('map'), w = innerWidth, h = innerHeight, s = Math.ceil(Math.hypot(w, h));
-  Object.assign(m.style, { width: s + 'px', height: s + 'px', left: (w - s) / 2 + 'px', top: (h - s) / 2 + 'px' });
-  const bot = document.getElementById('nav-bot').offsetHeight;
-  document.getElementById('nav-attr').style.bottom = bot + 4 + 'px';
-  const top = document.getElementById('nav-top'), tb = top.getBoundingClientRect().bottom;
-  document.getElementById('nav-then').style.top = tb - 2 + 'px';
-  document.getElementById('nav-chip').style.top = tb + (document.getElementById('nav-then').style.display === 'none' ? 10 : 40) + 'px';
+  const g = NAV.g = navGeom(), m = document.getElementById('map');
+  Object.assign(m.style, { width: g.D + 'px', height: g.D + 'px', left: g.left + 'px', top: g.top + 'px' });
+  const me = document.getElementById('nav-me'); me.style.left = g.sx + 'px'; me.style.top = g.sy + 'px';
+  document.getElementById('nav-attr').style.bottom = g.barBot + 4 + 'px';
+  navLayout2();
   mapInstance.invalidateSize({ pan: false });
+  if (NAV.pos && NAV.follow) mapInstance.setView(NAV.pos, NAV.zoom, { animate: false });
+}
+function navLayout2() { // "poi", chip pericolo e badge GPS sotto il banner
+  const tb = document.getElementById('nav-top').getBoundingClientRect().bottom, then = document.getElementById('nav-then');
+  then.style.top = tb - 2 + 'px';
+  const y = tb + (then.style.display === 'none' ? 10 : 40);
+  document.getElementById('nav-chip').style.top = y + 'px';
+  document.getElementById('nav-gps').style.top = y + (document.getElementById('nav-chip').style.display === 'none' ? 0 : 42) + 'px';
+}
+
+/* ── strade attorno al percorso: durante la navigazione le 15.000 strade vengono sostituite da quelle entro ~250 m
+   dal percorso. Ridisegnarle tutte a ogni posizione GPS bloccava un telefono medio ~200 ms al secondo (scatti) ── */
+function navCorridor(r) {
+  if (NAV.corr) { mapInstance.removeLayer(NAV.corr); NAV.corr = null; }
+  const P = r.path, boxes = [], By = 0.0023, Bx = 0.003;
+  for (let i = 0; i < P.length - 1; i += 12) {
+    let a = Infinity, b = Infinity, c = -Infinity, d = -Infinity;
+    for (let j = i; j <= Math.min(P.length - 1, i + 12); j++) { a = Math.min(a, P[j][0]); b = Math.min(b, P[j][1]); c = Math.max(c, P[j][0]); d = Math.max(d, P[j][1]); }
+    boxes.push([a - By, b - Bx, c + By, d + Bx]);
+  }
+  const feats = (allGeoFeatures ? allGeoFeatures.features : []).filter(f => {
+    if (!f.geometry) return false;
+    if (!f._bb) { let a = Infinity, b = Infinity, c = -Infinity, d = -Infinity;
+      const walk = x => { if (typeof x[0] === 'number') { b = Math.min(b, x[0]); a = Math.min(a, x[1]); d = Math.max(d, x[0]); c = Math.max(c, x[1]); } else x.forEach(walk); };
+      walk(f.geometry.coordinates); f._bb = [a, b, c, d]; }
+    const q = f._bb;
+    return boxes.some(k => q[0] <= k[2] && q[2] >= k[0] && q[1] <= k[3] && q[3] >= k[1]);
+  });
+  NAV.corr = L.geoJSON({ type: 'FeatureCollection', features: feats }, { interactive: false,
+    style: f => ({ color: (COLORS[f.properties.classificazione] || COLORS.giallo).stroke, weight: 3, opacity: 1 }) }).addTo(mapInstance);
+  NAV.corr.bringToBack();
 }
 
 /* ── avvio / uscita ── */
 function navStart() {
   if (!routeOpts || !routeOpts[routeCurMode]) return;
   if (!navigator.geolocation) { alert(t('nav.noGps')); return; }
-  navUI();
   // la prima frase va pronunciata dentro il tocco dell'utente (iOS sblocca la voce solo così)
   navSay(' ', true);
-  if (!localStorage.getItem('ssNavSafety')) {
-    const md = document.getElementById('nav-modal');
-    md.innerHTML = `<div class="nav-card"><div style="font-size:2.2rem">&#128690;</div><h3>${t('nav.safetyTitle')}</h3><p>${t('nav.safetyText')}</p><p style="font-size:.85rem;opacity:.7">${t('nav.lockNote')}</p><button onclick="localStorage.setItem('ssNavSafety','1');document.getElementById('nav-modal').style.display='none';navGo()">${t('nav.safetyOk')}</button></div>`;
-    md.style.display = '';
-    document.body.classList.add('nav-mode');
-    return;
-  }
-  navGo();
+  if (localStorage.getItem('ssNavSafety')) return navGo();
+  const md = document.createElement('div'); md.id = 'nav-safety';
+  md.innerHTML = `<div class="nav-card"><div style="font-size:2.2rem">&#128690;</div><h3>${t('nav.safetyTitle')}</h3><p>${t('nav.safetyText')}</p><p style="font-size:.85rem;opacity:.7">${t('nav.lockNote')}</p><button id="nav-safety-ok">${t('nav.safetyOk')}</button><button class="nav-cancel" id="nav-safety-no">${t('nav.cancel')}</button></div>`;
+  document.body.appendChild(md);
+  document.getElementById('nav-safety-ok').onclick = () => { localStorage.setItem('ssNavSafety', '1'); md.remove(); navSay(' ', true); navGo(); };
+  document.getElementById('nav-safety-no').onclick = () => md.remove();
 }
 function navGo() {
-  NAV.on = true; NAV.follow = true; NAV.offCount = 0; NAV.gotFix = false; NAV.lastReroute = 0;
-  document.body.classList.add('nav-mode');
+  Object.assign(NAV, { on: true, follow: true, offCount: 0, lastReroute: 0, rerouted: false, zoom: 17, panDur: 1, lastFixT: 0, hist: [], exitArm: false });
+  document.body.classList.add('nav-mode'); document.body.classList.remove('nav-ov');
+  document.getElementById('nav-modal').style.display = 'none';
+  document.getElementById('nav-ov').innerHTML = '&#128506;&#65039;';
   NAV.saved = {};
   ['dragging', 'touchZoom', 'doubleClickZoom', 'scrollWheelZoom', 'boxZoom', 'keyboard'].forEach(h => {
     if (mapInstance[h]) { NAV.saved[h] = mapInstance[h].enabled(); mapInstance[h].disable(); }
   });
+  mapInstance.closePopup();
+  if (typeof userLocationMarker !== 'undefined' && userLocationMarker) mapInstance.removeLayer(userLocationMarker); // posizione vecchia, la freccia è quella vera
   // nasconde i pallini di partenza: si naviga dalla posizione reale
   if (routeLayer) routeLayer.eachLayer(l => { if (l instanceof L.CircleMarker) l.setStyle({ opacity: 0, fillOpacity: 0 }); });
+  NAV.hadMain = !!(mainGeoLayer && mapInstance.hasLayer(mainGeoLayer));
+  if (NAV.hadMain) mapInstance.removeLayer(mainGeoLayer);
   navBuild(routeOpts[routeCurMode]);
+  navCorridor(NAV.r);
+  navDone();
   navMuteBtn();
   navLayout();
   addEventListener('resize', navLayout);
   navWakeLock();
   document.addEventListener('visibilitychange', navWakeLock);
-  const first = navInstrNow();
-  navSay(t('nav.started', { i: first }));
+  navSay(t('nav.started', { i: navInstrNow() }));
   document.getElementById('nav-txt').textContent = t('nav.waitGps');
   document.getElementById('nav-d').textContent = '';
   document.getElementById('nav-icon').innerHTML = navIcon('straight');
@@ -263,6 +327,8 @@ function navGo() {
   const p0 = NAV.r.path[0];
   NAV.heading = navBearing(p0, navPointAt(30));
   navApply(p0, false);
+  clearInterval(NAV.gpsTimer);
+  NAV.gpsTimer = setInterval(navGpsCheck, 3000);
   if (/[?&]navsim=1/.test(location.search)) { navSimulate(); }
   else NAV.watch = navigator.geolocation.watchPosition(navOnPos, err => {
     if (err.code === 1) { alert(t('nav.noGps')); navStop(); }
@@ -275,23 +341,41 @@ function navInstrNow() {
   if (NAV.firstName && m && m.at > 60) return t('nav.follow', { n: NAV.firstName });
   return m ? navInstr(m) : '';
 }
+// "Esci" va toccato due volte: un tocco accidentale (buca, guanto) non deve chiudere la navigazione mentre pedali
+function navExitTap() {
+  const b = document.getElementById('nav-exit');
+  if (NAV.exitArm || !NAV.on) return navStop();
+  NAV.exitArm = true; b.textContent = t('nav.exitSure'); b.classList.add('armed');
+  clearTimeout(NAV.exitTimer);
+  NAV.exitTimer = setTimeout(() => { NAV.exitArm = false; b.textContent = t('nav.exit'); b.classList.remove('armed'); }, 3000);
+}
 function navStop() {
-  NAV.on = false;
-  if (NAV.watch !== null) { navigator.geolocation.clearWatch(NAV.watch); NAV.watch = null; }
+  NAV.on = false; NAV.exitArm = false;
+  const eb = document.getElementById('nav-exit'); eb.textContent = t('nav.exit'); eb.classList.remove('armed');
+  if (NAV.watch !== null && NAV.watch !== undefined) { navigator.geolocation.clearWatch(NAV.watch); NAV.watch = null; }
   if (NAV.sim) { clearInterval(NAV.sim); NAV.sim = null; }
-  clearTimeout(NAV.overviewTimer);
+  clearInterval(NAV.gpsTimer); clearTimeout(NAV.overviewTimer);
   try { speechSynthesis.cancel(); } catch (e) {}
   if (NAV.wake) { NAV.wake.release().catch(() => {}); NAV.wake = null; }
   document.removeEventListener('visibilitychange', navWakeLock);
   removeEventListener('resize', navLayout);
-  document.body.classList.remove('nav-mode');
+  document.body.classList.remove('nav-mode', 'nav-ov');
   document.getElementById('nav-modal').style.display = 'none';
+  document.getElementById('nav-gps').style.display = 'none';
   const m = document.getElementById('map');
   ['position', 'width', 'height', 'left', 'top', 'transform'].forEach(k => { m.style[k] = ''; });
-  NAV.rot = 0;
+  NAV.rot = 0; NAV.pos = null;
   if (NAV.marker) { mapInstance.removeLayer(NAV.marker); NAV.marker = null; }
+  if (NAV.corr) { mapInstance.removeLayer(NAV.corr); NAV.corr = null; }
+  if (NAV.done) { mapInstance.removeLayer(NAV.done); NAV.done = null; }
+  if (NAV.hadMain && mainGeoLayer && !mapInstance.hasLayer(mainGeoLayer)) mainGeoLayer.addTo(mapInstance);
+  if (routeLayer) routeLayer.eachLayer(l => l.bringToFront && l.bringToFront()); // sopra le strade appena riaggiunte
   Object.entries(NAV.saved || {}).forEach(([h, on]) => { if (on) mapInstance[h].enable(); });
-  if (routeLayer) routeLayer.eachLayer(l => { if (l instanceof L.CircleMarker) l.setStyle({ opacity: 1, fillOpacity: 1 }); });
+  if (routeLayer) routeLayer.eachLayer(l => { if (l instanceof L.CircleMarker) {
+    // dopo un ricalcolo la partenza vecchia non c'entra più: il pallino va dove è ripartito il percorso
+    if (NAV.rerouted) routeLayer.removeLayer(l); else l.setStyle({ opacity: 1, fillOpacity: 1 });
+  } });
+  if (NAV.rerouted && routeStart !== null) routeDot(routeStart, 'gps');
   mapInstance.invalidateSize({ pan: false });
   if (routeMode && routeOpts && routeOpts[routeCurMode]) routeFit(routeOpts[routeCurMode].path, 17);
 }
@@ -299,12 +383,21 @@ async function navWakeLock() {
   if (!NAV.on || document.visibilityState !== 'visible' || !('wakeLock' in navigator)) return;
   try { NAV.wake = await navigator.wakeLock.request('screen'); } catch (e) { /* non supportato: pazienza */ }
 }
+function navGpsCheck() { // nessuna posizione da 10 s (gallerie, palazzi alti): lo diciamo invece di restare fermi in silenzio
+  if (!NAV.on) return;
+  const weak = !NAV.lastFixT || Date.now() - NAV.lastFixT > 10000;
+  const el = document.getElementById('nav-gps');
+  if ((el.style.display !== 'none') !== weak) { el.style.display = weak ? '' : 'none'; navLayout2(); }
+}
 
 /* ── posizione ── */
 function navOnPos(pos) {
   if (!NAV.on) return;
-  const c = pos.coords, p = [c.latitude, c.longitude];
-  NAV.acc = c.accuracy || 30; NAV.gotFix = true;
+  const c = pos.coords, p = [c.latitude, c.longitude], now = Date.now();
+  // la mappa scorre in continuo: ogni spostamento dura quanto l'intervallo tra due posizioni GPS
+  if (NAV.lastFixT) NAV.panDur = Math.max(0.3, Math.min(1.2, (now - NAV.lastFixT) / 1000));
+  NAV.lastFixT = now; NAV.acc = c.accuracy || 30;
+  if (document.getElementById('nav-gps').style.display !== 'none') navGpsCheck();
   const P = NAV.r.path, D = NAV.D;
   // proiezione sul percorso, cercando prima vicino all'ultimo punto (niente salti indietro su strade parallele)
   let best = { d: Infinity, s: 0, i: 0 };
@@ -325,14 +418,19 @@ function navOnPos(pos) {
     // fuori percorso: freccia sulla posizione reale; dopo 2 letture consecutive si ricalcola
     if (c.heading != null && !isNaN(c.heading) && (c.speed || 0) > 1) NAV.heading = c.heading;
     navApply(p, true);
-    if (NAV.offCount >= 2 && Date.now() - NAV.lastReroute > 6000) navReroute(p);
+    if (NAV.offCount >= 2 && now - NAV.lastReroute > 6000) navReroute(p);
     return;
   }
   NAV.offCount = 0;
   if (best.s + 5 >= NAV.along || best.d < 15) { NAV.along = best.s; NAV.idx = best.i; }
   const snap = navPointAt(NAV.along);
-  NAV.heading = navBearing(snap, navPointAt(NAV.along + 25));
+  // fermi al semaforo il GPS "balla": la direzione cambia solo se ci si è mossi davvero
+  const ahead = navBearing(snap, navPointAt(NAV.along + 25));
+  if (!NAV.pos || navDist(NAV.pos, snap) > 1.5 || NAV.heading === undefined) NAV.heading = ahead;
+  NAV.hist.push([now, NAV.along]);
+  while (NAV.hist.length && now - NAV.hist[0][0] > 180000) NAV.hist.shift();
   navApply(snap, true);
+  navDone();
   navUpdate();
 }
 function navReroute(p) {
@@ -342,17 +440,25 @@ function navReroute(p) {
   let r = s >= 0 ? dijkstra(G, s, routeEnd, a) : null;
   if (!r && s >= 0) r = dijkstra(G, s, routeEnd, a, true);
   if (!r) { navSay(t('nav.rerouteFail')); document.getElementById('nav-txt').textContent = t('nav.rerouteFail'); return; }
-  navSay(t('nav.reroute'));
-  routeStart = s; routeOpts[routeCurMode] = r;
+  navSay(t('nav.reroute')); navBuzz(60);
+  routeStart = s; routeOpts[routeCurMode] = r; NAV.rerouted = true;
   showRouteOption(routeCurMode, false); // ridisegna la linea (pannello nascosto durante la navigazione)
   if (routeLayer) routeLayer.eachLayer(l => { if (l instanceof L.CircleMarker) l.setStyle({ opacity: 0, fillOpacity: 0 }); });
-  navBuild(r); NAV.offCount = 0;
+  navBuild(r); navCorridor(r); NAV.offCount = 0; NAV.hist = [];
+  if (NAV.done) { mapInstance.removeLayer(NAV.done); NAV.done = null; }
   navOnPos({ coords: { latitude: p[0], longitude: p[1], accuracy: NAV.acc } });
 }
+// tratto già percorso in grigio, come Waze: si vede subito quanto manca
+function navDone() {
+  const P = NAV.r.path, pts = P.slice(0, NAV.idx + 1).concat([navPointAt(NAV.along)]);
+  if (!NAV.done) NAV.done = L.polyline(pts, { color: '#9A948A', weight: 5, opacity: 1, lineCap: 'round', interactive: false, className: 'ss-route' }).addTo(mapInstance);
+  else NAV.done.setLatLngs(pts);
+}
 
-/* ── mappa: segue la posizione, orientata nella direzione di marcia, utente nel terzo basso ── */
+/* ── mappa: segue la posizione, orientata nella direzione di marcia ── */
 function navApply(p, animate) {
   NAV.pos = p;
+  // marcatore sulla mappa solo per la panoramica; seguendo, la freccia è fissa sullo schermo (#nav-me)
   if (!NAV.marker) {
     NAV.marker = L.marker(p, { icon: L.divIcon({ className: 'nav-me', iconSize: [36, 36], iconAnchor: [18, 18],
       html: '<div><svg viewBox="0 0 36 36" width="36" height="36"><circle cx="18" cy="18" r="16" fill="#1A73E8" stroke="#fff" stroke-width="3"/><path d="M18 7l7 17-7-4-7 4z" fill="#fff"/></svg></div>' }),
@@ -362,28 +468,26 @@ function navApply(p, animate) {
   if (inner) inner.style.transform = `rotate(${NAV.heading}deg)`;
   if (!NAV.follow) return;
   // rotazione cumulativa: niente giro di 360° passando da 359 a 1
-  const target = -NAV.heading;
-  NAV.rot += navNorm(target - NAV.rot);
+  NAV.rot += navNorm(-NAV.heading - NAV.rot);
   document.getElementById('map').style.transform = `rotate(${NAV.rot}deg)`;
-  const z = 17, top = document.getElementById('nav-top').getBoundingClientRect().bottom;
-  const bot = document.getElementById('nav-bot').getBoundingClientRect().top;
-  // l'utente sta al 72% dell'area libera tra i due pannelli
-  const sy = top + (bot - top) * 0.72 - innerHeight / 2;
-  // offset sullo schermo (0, sy) → nel riferimento della mappa ruotata v = Rot(heading)·(0, sy) = (−sy·sin h, sy·cos h)
-  const h = NAV.heading * navR, pt = mapInstance.project(p, z);
-  const c = L.point(pt.x + sy * Math.sin(h), pt.y - sy * Math.cos(h));
-  mapInstance.setView(mapInstance.unproject(c, z), z, { animate: !!animate, duration: 0.8, easeLinearity: 1 });
+  mapInstance.setView(p, NAV.zoom, { animate: !!animate, duration: NAV.panDur, easeLinearity: 1 });
 }
 function navOverview() {
   clearTimeout(NAV.overviewTimer);
-  if (!NAV.follow) { NAV.follow = true; document.getElementById('nav-ov').innerHTML = '&#128506;&#65039;'; if (NAV.pos) navApply(NAV.pos, true); return; }
-  NAV.follow = false;
-  document.getElementById('nav-ov').innerHTML = '&#10148; ' + t('nav.resume');
-  NAV.rot = 0; document.getElementById('map').style.transform = 'rotate(0deg)';
-  const rest = NAV.r.path.slice(NAV.idx); if (NAV.pos) rest.unshift(NAV.pos);
-  const top = document.getElementById('nav-top').getBoundingClientRect().bottom, bot = innerHeight - document.getElementById('nav-bot').getBoundingClientRect().top;
-  const m = document.getElementById('map'), off = (m.offsetHeight - innerHeight) / 2, offx = (m.offsetWidth - innerWidth) / 2;
-  setTimeout(() => mapInstance.fitBounds(L.latLngBounds(rest), { paddingTopLeft: [offx + 30, off + top + 20], paddingBottomRight: [offx + 30, off + bot + 20], maxZoom: 17 }), 650);
+  const b = document.getElementById('nav-ov');
+  if (!NAV.follow) {
+    NAV.follow = true; document.body.classList.remove('nav-ov'); b.innerHTML = '&#128506;&#65039;';
+    if (NAV.pos) navApply(NAV.pos, false);
+    return;
+  }
+  NAV.follow = false; document.body.classList.add('nav-ov');
+  b.innerHTML = '&#10148; ' + t('nav.resume');
+  NAV.rot = Math.round(NAV.rot / 360) * 360; // nord in alto, girando dal lato più corto
+  document.getElementById('map').style.transform = `rotate(${NAV.rot}deg)`;
+  const rest = NAV.r.path.slice(NAV.idx + 1); if (NAV.pos) rest.unshift(NAV.pos);
+  const g = NAV.g, x0 = -g.left, y0 = -g.top; // area visibile dentro il contenitore (più grande dello schermo)
+  setTimeout(() => mapInstance.fitBounds(L.latLngBounds(rest), { paddingTopLeft: [x0 + 30, y0 + g.barTop + 20],
+    paddingBottomRight: [g.D - x0 - g.w + 30, g.D - y0 - g.h + g.barBot + 20], maxZoom: 17 }), 650);
   NAV.overviewTimer = setTimeout(() => { if (NAV.on && !NAV.follow) navOverview(); }, 12000);
 }
 
@@ -393,18 +497,20 @@ function navUpdate() {
   let i = man.findIndex(m => m.at > s + 3);
   if (i < 0) i = man.length - 1;
   const m = man[i], dist = Math.max(0, m.at - s);
-  // arrivo
   if (m.type === 'arrive' && dist < 20) return navArrive();
-  document.getElementById('nav-icon').innerHTML = navIcon(m.type);
-  document.getElementById('nav-d').textContent = navFmtDist(dist);
-  // svolta lontana: "Segui <via attuale>", come Waze
+  // zoom: più vicino quando arriva la svolta, più largo sui rettilinei lunghi (si vede più avanti)
+  NAV.zoom = dist < 250 ? 17 : dist > 600 ? 16 : NAV.zoom;
+  // svolta lontana: "Segui <via attuale>" con freccia dritta, come Waze
   const curName = NAV.nm[Math.min(NAV.idx, NAV.nm.length - 1)];
   const far = curName && dist > 400 && m.type !== 'arrive';
-  document.getElementById('nav-txt').textContent = far ? t('nav.follow', { n: curName }) : navInstr(m);
+  document.getElementById('nav-icon').innerHTML = navIcon(far ? 'straight' : m.type);
+  document.getElementById('nav-d').textContent = navFmtDist(dist);
+  const txt = far ? t('nav.follow', { n: curName }) : navInstr(m), te = document.getElementById('nav-txt');
+  if (te.textContent !== txt) { te.textContent = txt; te.style.fontSize = txt.length > 40 ? '1.02rem' : txt.length > 28 ? '1.15rem' : ''; }
   // "poi": istruzione successiva se è vicina (<150 m dopo questa)
   const nx = man[i + 1], then = document.getElementById('nav-then');
   if (nx && nx.at - m.at < 150) { then.innerHTML = `${t('nav.then')} ${navIcon(nx.type)}`; then.style.display = ''; } else then.style.display = 'none';
-  // voce: annuncio lontano (~200 m, se c'è spazio) e vicino (~40 m)
+  // voce: annuncio lontano (~200 m, se c'è spazio) e vicino (~45 m) + vibrazione
   const key = i + ':' + Math.round(m.at);
   const vfar = routeVehicle === 'ebike' ? 280 : 200;
   if (dist <= vfar && dist > 90 && !NAV.said[key + 'f'] && m.type !== 'straight') {
@@ -412,6 +518,7 @@ function navUpdate() {
   } else if (dist <= 45 && !NAV.said[key + 'n']) {
     NAV.said[key + 'n'] = NAV.said[key + 'f'] = 1;
     navSay(m.type === 'arrive' ? t('nav.in', { d: navSayDist(dist), i: t('nav.arrive') }) : navInstr(m));
+    if (m.type !== 'arrive') navBuzz([120, 80, 120]);
   }
   // tratti pericolosi: avviso prima (≤150 m) e durante
   const chip = document.getElementById('nav-chip'), top = document.getElementById('nav-top');
@@ -423,32 +530,33 @@ function navUpdate() {
     chip.textContent = '⚠️ ' + t('nav.dangerChip', { d: navFmtDist(nextD.from - s) }) + (nextD.name ? ' · ' + nextD.name : '');
     chip.style.display = '';
     const dk = 'd' + Math.round(nextD.from);
-    if (!NAV.said[dk] && !(window.speechSynthesis && speechSynthesis.speaking)) { NAV.said[dk] = 1; navSay(t('nav.dangerAhead', { d: navSayDist(nextD.from - s), n: nextD.name || '' })); }
+    if (!NAV.said[dk] && !(window.speechSynthesis && speechSynthesis.speaking)) { NAV.said[dk] = 1; navSay(t('nav.dangerAhead', { d: navSayDist(nextD.from - s), n: nextD.name || '' })); navBuzz(300); }
   } else chip.style.display = 'none';
-  // tempo e km residui, ora di arrivo
-  const kmh = (ROUTE_VEHICLES.find(([k]) => k === routeVehicle) || ROUTE_VEHICLES[0])[1];
-  const rem = Math.max(0, total - s), min = Math.max(1, Math.round(rem / 1000 / kmh * 60));
+  // tempo residuo: velocità nominale del mezzo, corretta dal ritmo reale degli ultimi minuti (semafori inclusi)
+  const kmh = (ROUTE_VEHICLES.find(([k]) => k === routeVehicle) || ROUTE_VEHICLES[0])[1], nom = kmh / 3.6;
+  let v = nom;
+  const h = NAV.hist, dt = h.length > 1 ? (h[h.length - 1][0] - h[0][0]) / 1000 : 0;
+  if (dt > 90 && h[h.length - 1][1] - h[0][1] > 150) v = Math.max(0.6 * nom, Math.min(1.4 * nom, (h[h.length - 1][1] - h[0][1]) / dt));
+  const rem = Math.max(0, total - s), min = Math.max(1, Math.round(rem / v / 60));
   const eta = new Date(Date.now() + min * 60000);
   document.getElementById('nav-eta-t').textContent = eta.toLocaleTimeString(LANG === 'en' ? 'en-GB' : 'it-IT', { hour: '2-digit', minute: '2-digit' });
   document.getElementById('nav-eta-s').textContent = `${min} ${t('nav.min')} · ${navFmtDist(rem)}`;
   navLayout2();
 }
-function navLayout2() { // il chip sotto il "poi" se presente
-  const tb = document.getElementById('nav-top').getBoundingClientRect().bottom, then = document.getElementById('nav-then');
-  then.style.top = tb - 2 + 'px';
-  document.getElementById('nav-chip').style.top = tb + (then.style.display === 'none' ? 10 : 40) + 'px';
-}
 function navArrive() {
-  navSay(t('nav.arrived'));
+  navSay(t('nav.arrived')); navBuzz([200, 100, 200, 100, 400]);
   const md = document.getElementById('nav-modal');
   md.innerHTML = `<div class="nav-card"><div style="font-size:2.4rem">&#127937;</div><h3>${t('nav.arrived')}</h3><p>${esc(routeEndLabel || '')}</p><p style="opacity:.75">${t('nav.arrivedSub')}</p><button onclick="navStop()">${t('nav.close')}</button></div>`;
   md.style.display = '';
   NAV.on = false;
-  if (NAV.watch !== null) { navigator.geolocation.clearWatch(NAV.watch); NAV.watch = null; }
+  if (NAV.watch !== null && NAV.watch !== undefined) { navigator.geolocation.clearWatch(NAV.watch); NAV.watch = null; }
   if (NAV.sim) { clearInterval(NAV.sim); NAV.sim = null; }
+  clearInterval(NAV.gpsTimer);
+  document.getElementById('nav-gps').style.display = 'none';
+  if (NAV.wake) { NAV.wake.release().catch(() => {}); NAV.wake = null; }
 }
 
-/* ── simulazione (?navsim=1): percorre il tragitto a velocità bici, per demo e test senza uscire ── */
+/* ── simulazione (?navsim=1&navspeed=m/s): percorre il tragitto, per demo e test senza uscire ── */
 function navSimulate() {
   let s = 0; const total = NAV.D[NAV.D.length - 1], step = (/[?&]navspeed=(\d+)/.exec(location.search) || [0, 6])[1] * 1;
   NAV.sim = setInterval(() => {
@@ -459,4 +567,5 @@ function navSimulate() {
   }, 1000);
 }
 
+if (window.speechSynthesis) try { speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = () => { NAV.voice = null; navVoice(); }; } catch (e) {}
 navUI();

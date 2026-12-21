@@ -210,6 +210,16 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   (m/s) percorre il tragitto simulato. Testato con Playwright su iPhone SE/13 e Pixel 7 (Termini→Colosseo, Monteverde→Via
   dei Marsi, ricalcolo, arrivo, uscita). Limiti: si ferma a schermo bloccato/app in background (serve nativo), svolte
   imprecise agli incroci complessi, voce e GPS reali mai provati da un telefono vero dal cloud: **da testare in bici**
+  **2° giro fluidità (21 dic 2026)**: misurato con CPU rallentata ×4 (telefono medio): ridisegnare le 15.000 strade a
+  ogni posizione GPS bloccava ~200 ms al secondo (~20 fps, scatti). Ora durante la navigazione `mainGeoLayer` è tolto e
+  sostituito da `navCorridor()` (solo strade entro ~250 m dal percorso, ~470 path) → 60 fps, 0 scatti; rimesso all'uscita.
+  Il contenitore mappa è centrato sul punto dell'utente sullo schermo e ruota attorno a lui (`navGeom`): rotazione e
+  spostamento indipendenti, la freccia è un elemento fisso (`#nav-me`, errore 0 px verificato) e non salta più in curva;
+  spostamento continuo (durata = intervallo tra due fix). Aggiunti: tratto percorso in grigio, zoom 16 sui rettilinei /
+  17 vicino alle svolte, vibrazione alle svolte e ai pericoli, scelta della voce migliore per la lingua, badge "GPS debole"
+  dopo 10 s senza fix, ETA corretta dal ritmo reale degli ultimi 3 min (limiti 0,6-1,4× la velocità del mezzo), "Esci" da
+  toccare due volte, avviso sicurezza con "Annulla", direzione ferma quando si è fermi (GPS che balla al semaforo),
+  testo lungo del banner ridotto e su 3 righe
 - **Mezzo** (18 dic 2026): nel pannello del percorso tre pulsanti Bici / E-bike / Monopattino (`ROUTE_VEHICLES`,
   `localStorage.ssVehicle`): cambiano la velocità per i minuti (20/30/18 km/h, scelta di Nikolai); col monopattino le strade nere
   (scorrimento veloce, vietate ai monopattini dal Codice della strada) costano ×20 nel Dijkstra e, se restano nel percorso,
@@ -242,7 +252,7 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   Segnala/Sentinelle per città senza quelle feature (vedi sezione Altre città)
 - **Brand**: palette travertino (#EDE8DF), font EB Garamond + Inter
 - **Colori mappa**: nero=#1a1a1a, rosso=#e53935, giallo=#e6940a, blu=#1976D2, verde=#27AE60
-- **PWA**: manifest.json + sw.js (cache `streetsmart-v44`, bump ad ogni cambio
+- **PWA**: manifest.json + sw.js (cache `streetsmart-v45`, bump ad ogni cambio
   significativo di struttura file, altrimenti utenti che tornano sul sito
   vedono asset/tile vecchi), dark mode automatico
 - **Caricamento tile**: ogni tile fetcha con retry (3 tentativi). Se un tile fallisce
