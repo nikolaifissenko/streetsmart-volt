@@ -500,6 +500,12 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   chiave rosso mattone #B8352A, occhiello maiuscolo spaziato, banda 5 colori in fondo (come `amazon-ad.png`)
   — mai testo bianco sans-serif generico; (3) frasi ≤7 parole o Gemini le storpia. Stato: foto da generare.
 
+- **Lancio navigatore** (21 dic 2026): `social/2026-12-lancio-app/` — carousel IG 5 slide da screenshot REALI
+  (iPhone 13 + `?navsim=1`, sorgente `carousel.html?s=N`, render Playwright 1080×1350), immagine singola LinkedIn
+  `linkedin.png` (`?s=7`), carousel PDF LinkedIn alternativo, caption IG + post LinkedIn finale nel README. Fare gli
+  screenshot ha fatto trovare 2 bug (icona rotonda che sembrava ♂, etichetta "Partenza" ruotata in navigazione).
+  Mai scrivere "15.000 strade verificate": la maggior parte è classificazione automatica OSM. Stato: da pubblicare.
+
 - **Banca prompt copertine reel** (novembre 2026): `social/reel-cover-prompts.md` — 10 prompt Gemini
   POV bici a Roma (stagioni/meteo/ambienti diversi, terzo superiore libero per il titolo), da ruotare
   invece di rigenerarne di nuovi ogni volta. Colonna "Last used" per non ripetere.

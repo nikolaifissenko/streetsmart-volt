@@ -56,23 +56,27 @@ Due opzioni per il visual (stesso testo sotto):
 - **Carousel PDF** `linkedin-carousel.pdf` (slide 1-4 + `slide-6.png` di chiusura B2B al posto di «link in bio»),
   da caricare come "Documento" (titolo: «StreetSmart: il navigatore per la bici»).
 
-StreetSmart non è più solo una mappa del rischio ciclistico: da oggi è un navigatore per la bici, con guida vocale.
+Versione finale (prima persona; consiglio: link API nel primo commento, LinkedIn penalizza i link nel testo):
 
-Il routing è costruito direttamente sul nostro layer di pericolosità (oltre 15.000 strade a Roma, più Milano, Napoli e Bologna). Ogni strada pesa in base alla sua classe di rischio, non solo alla lunghezza, e l'utente sceglie tra percorso più veloce, equilibrato o più sicuro.
+Ho costruito un navigatore per la bici che sa quali strade di Roma sono pericolose. 🚲
 
-Cosa abbiamo rilasciato:
-- Navigazione passo-passo con istruzioni vocali, comprese le rotonde con il numero d'uscita
-- Avvisi prima di ogni tratto classificato pericoloso
-- Ricalcolo automatico se si esce dal percorso, con gli stessi limiti di tempo del pianificatore
-- Sensi unici rispettati: se l'unica via è contromano, l'app chiede di portare la bici a mano
-- Segnalazione a un tocco o a voce durante la corsa: il ciclista dice «gialla» o «pericolosa» e la segnalazione entra nel ciclo di aggiornamento mensile del dato
+StreetSmart è nato come mappa: oltre 15.000 strade di Roma, ognuna con un colore in base al rischio per chi pedala. Da oggi la mappa ti porta dove vuoi andare, con la guida vocale.
 
-L'ultimo punto è quello che conta per chi usa il dato. Ogni corsa può diventare una verifica sul campo, e la classificazione si aggiorna ogni mese con una regola fissa: almeno due segnalazioni concordi negli ultimi tre mesi. Più persone pedalano con StreetSmart, più il dato diventa affidabile. È la differenza rispetto alle mappe derivate solo dai tag OpenStreetMap.
+Il percorso non sceglie solo la strada più corta. Ogni strada pesa in base al suo livello di pericolo, e chi pedala decide: più veloce, equilibrato o più sicuro.
 
-È tutto gratuito per i ciclisti, come web app installabile senza store.
+Cosa fa:
+→ Ti guida a voce svolta per svolta, anche nelle rotonde («prendi la 3ª uscita»)
+→ Ti avvisa prima di ogni tratto pericoloso
+→ Ricalcola da solo se sbagli strada, rispettando i sensi unici
+→ Ti fa segnalare una strada mentre pedali, con un tocco o a voce: basta dire «gialla» o «pericolosa»
 
-Per operatori di micromobilità, app di navigazione e amministrazioni, lo stesso layer è disponibile via API con licenza commerciale: streetsmartnav.com/api
+L'ultimo punto è quello che conta di più. Ogni corsa può diventare una verifica sul campo, e ogni mese la mappa si aggiorna con una regola fissa: almeno due segnalazioni concordi negli ultimi tre mesi. Più persone la usano, più il dato diventa affidabile. È questo che la distingue dalle mappe calcolate solo dai dati di OpenStreetMap.
+
+Per chi pedala è gratis, senza registrazione e senza store: streetsmartnav.com
+
+Per operatori di micromobilità, app di navigazione e Comuni, lo stesso dato è disponibile via API con licenza commerciale: streetsmartnav.com/api
 
 Se lavorate su sicurezza stradale o mobilità urbana e volete vedere il dato sulla vostra città, scrivetemi.
 
-#mobilitàsostenibile #sicurezzastradale #micromobilità #smartcity #ciclabilità #opendata #Roma
+#mobilitàsostenibile #sicurezzastradale #micromobilità #smartcity #ciclabilità #Roma
+
