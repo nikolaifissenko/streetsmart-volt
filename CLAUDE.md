@@ -181,7 +181,7 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   percorso finisca sotto il pannello (`latLngToContainerPoint` vs `getBoundingClientRect` del pannello)
   **Prossimo giro previsto: 18 gennaio 2027** (attività programmata). Idee rimaste aperte: con la lista dei tratti
   pericolosi aperta il pannello copre ancora la parte bassa del percorso su iPhone SE; ricerca luoghi via Photon mai
-  testata da sessioni cloud (host non raggiungibile da lì); navigazione passo-passo in-app scartata (la fa Google Maps)
+  testata da sessioni cloud (host non raggiungibile da lì); navigazione passo-passo in-app: prima scartata, poi decisa il 20 dic 2026 (vedi Prossimi passi)
 - **Giro migliorie 18 dic 2026**: linea percorso sottile (4px, bordo bianco, alone scuro) nei colori reali delle strade
   (prima viola `ROUTE_LINE`: tolto su richiesta, confondeva; la vecchia linea spessa multicolore era una "salsiccia"); arrivo = pin SVG con la punta
   esattamente sul nodo d'arrivo (l'emoji 🏁 era spostata); pallino di partenza non più attenuato (`className: 'ss-route'`);
