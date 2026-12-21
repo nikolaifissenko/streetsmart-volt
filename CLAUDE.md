@@ -220,6 +220,13 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   dopo 10 s senza fix, ETA corretta dal ritmo reale degli ultimi 3 min (limiti 0,6-1,4× la velocità del mezzo), "Esci" da
   toccare due volte, avviso sicurezza con "Annulla", direzione ferma quando si è fermi (GPS che balla al semaforo),
   testo lungo del banner ridotto e su 3 righe
+  **3° giro (21 dic 2026)**: (1) voce con coda per tipo (`navSay(testo, force, kind)`): 'turn' sostituisce solo
+  un'istruzione di svolta vecchia, 'danger' va in coda e se una svolta nuova svuota la coda viene rimesso dopo (prima un
+  avviso di pericolo detto mentre la voce parlava andava perso), 'clear' (ricalcolo/arrivo) zittisce tutto; testato con
+  un finto motore vocale. (2) Il ricalcolo applica gli stessi tetti di tempo del pianificatore: formula estratta in
+  `routeMaxLen()` (index.html) e usata da `computeRoute` e `navReroute` (Termini→Ostia "più sicuro": 39,3 km → 33,9 km,
+  limite 34,3). (3) Dark mode del navigatore: verde ETA leggibile, etichetta "arrivo", attribuzione, banner, bottone
+  Google Maps nel pannello (testati pannello, avviso sicurezza e navigazione)
 - **Mezzo** (18 dic 2026): nel pannello del percorso tre pulsanti Bici / E-bike / Monopattino (`ROUTE_VEHICLES`,
   `localStorage.ssVehicle`): cambiano la velocità per i minuti (20/30/18 km/h, scelta di Nikolai); col monopattino le strade nere
   (scorrimento veloce, vietate ai monopattini dal Codice della strada) costano ×20 nel Dijkstra e, se restano nel percorso,
@@ -252,7 +259,7 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   Segnala/Sentinelle per città senza quelle feature (vedi sezione Altre città)
 - **Brand**: palette travertino (#EDE8DF), font EB Garamond + Inter
 - **Colori mappa**: nero=#1a1a1a, rosso=#e53935, giallo=#e6940a, blu=#1976D2, verde=#27AE60
-- **PWA**: manifest.json + sw.js (cache `streetsmart-v45`, bump ad ogni cambio
+- **PWA**: manifest.json + sw.js (cache `streetsmart-v46`, bump ad ogni cambio
   significativo di struttura file, altrimenti utenti che tornano sul sito
   vedono asset/tile vecchi), dark mode automatico
 - **Caricamento tile**: ogni tile fetcha con retry (3 tentativi). Se un tile fallisce

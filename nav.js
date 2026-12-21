@@ -144,14 +144,29 @@ function navVoice() {
   NAV.voice = c.find(v => /google|enhanced|premium|siri|alice|federica|luca|samantha/i.test(v.name)) || c.find(v => v.localService) || c[0] || null;
   return NAV.voice;
 }
-function navSay(text, force) {
+// kind: 'turn' sostituisce un'istruzione di svolta ormai vecchia; 'danger' e le altre si mettono in coda (prima un avviso
+// di pericolo detto mentre la voce parlava andava perso); 'clear' (ricalcolo, arrivo) zittisce tutto il resto
+function navSay(text, force, kind) {
   if (NAV.muted && !force) return;
   try {
     if (!window.speechSynthesis) return;
-    speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text), v = navVoice();
-    u.lang = LANG === 'en' ? 'en-US' : 'it-IT'; u.rate = 1.02; if (v) u.voice = v;
-    speechSynthesis.speak(u);
+    const busy = speechSynthesis.speaking || speechSynthesis.pending;
+    NAV.pend = NAV.pend || [];
+    let keep = [];
+    if (kind === 'clear') { speechSynthesis.cancel(); NAV.pend = []; }
+    else if (kind === 'turn' && busy && NAV.sayKind === 'turn') {
+      // cancel() svuota anche la coda: gli avvisi non ancora detti vengono rimessi dopo la nuova svolta
+      keep = NAV.pend; NAV.pend = []; speechSynthesis.cancel();
+    }
+    const mk = (txt, k) => {
+      const u = new SpeechSynthesisUtterance(txt), v = navVoice();
+      u.lang = LANG === 'en' ? 'en-US' : 'it-IT'; u.rate = 1.02; if (v) u.voice = v;
+      u.onstart = () => { NAV.sayKind = k || ''; NAV.pend = NAV.pend.filter(x => x !== u); };
+      if (k !== 'turn') NAV.pend.push(u);
+      speechSynthesis.speak(u);
+    };
+    mk(text, kind);
+    keep.forEach(u => mk(u.text, 'danger'));
   } catch (e) { /* voce non disponibile: restano le istruzioni a schermo */ }
 }
 function navBuzz(p) { try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) {} }
@@ -205,7 +220,15 @@ function navUI() {
   .route-panel.min #route-result > .route-nav-start { display: block; }
   .route-panel.min #route-result > .route-gmaps { display: none; }
   #route-result .route-gmaps { background: transparent; color: #1A73E8 !important; border: 2px solid #1A73E8; padding: 9px; font-size: .95rem; }
-  @media (prefers-color-scheme: dark) { .nav-bot { background: #23201C; color: #eee; } .nav-btn { background: #3A342C; color: #eee; } .nav-card { background: #23201C; color: #eee; } }
+  @media (prefers-color-scheme: dark) {
+    .nav-bot { background: #23201C; color: #eee; box-shadow: 0 -4px 18px rgba(0,0,0,.5); }
+    .nav-btn { background: #3A342C; color: #eee; } .nav-btn.exit { background: #B3261E; color: #fff; }
+    .nav-card { background: #23201C; color: #eee; }
+    .nav-eta b { color: #4CD68A; } .nav-eta b::after { color: #eee; }
+    .nav-attr { background: rgba(0,0,0,.55); color: #ddd; }
+    .nav-top { background: #17573A; } .nav-then { background: #0F3F29; }
+    #route-result .route-gmaps { color: #8AB4F8 !important; border-color: #8AB4F8; }
+  }
   `;
   document.head.appendChild(css);
   const ui = document.createElement('div'); ui.id = 'nav-ui';
@@ -319,7 +342,7 @@ function navGo() {
   addEventListener('resize', navLayout);
   navWakeLock();
   document.addEventListener('visibilitychange', navWakeLock);
-  navSay(t('nav.started', { i: navInstrNow() }));
+  navSay(t('nav.started', { i: navInstrNow() }), false, 'clear');
   document.getElementById('nav-txt').textContent = t('nav.waitGps');
   document.getElementById('nav-d').textContent = '';
   document.getElementById('nav-icon').innerHTML = navIcon('straight');
@@ -437,10 +460,22 @@ function navReroute(p) {
   NAV.lastReroute = Date.now();
   const G = routeGraph, s = nearestNode(G, p[1], p[0]);
   const a = (ROUTE_MODES.find(([k]) => k === routeCurMode) || ROUTE_MODES[0])[1];
-  let r = s >= 0 ? dijkstra(G, s, routeEnd, a) : null;
-  if (!r && s >= 0) r = dijkstra(G, s, routeEnd, a, true);
-  if (!r) { navSay(t('nav.rerouteFail')); document.getElementById('nav-txt').textContent = t('nav.rerouteFail'); return; }
-  navSay(t('nav.reroute')); navBuzz(60);
+  // stessi tetti di tempo del pianificatore (routeMaxLen): prima il ricalcolo "più sicuro" poteva allungare molto il giro
+  let walk = false, r = s >= 0 ? dijkstra(G, s, routeEnd, a) : null;
+  if (!r && s >= 0) { r = dijkstra(G, s, routeEnd, a, true); walk = !!r; }
+  if (r && a > 0) {
+    const fast = dijkstra(G, s, routeEnd, 0, walk);
+    if (fast && r.total > routeMaxLen(fast.total)) {
+      const maxLen = routeMaxLen(fast.total); let lo = 0, hi = a, best = fast;
+      for (let it = 0; it < 5; it++) {
+        const mid = (lo + hi) / 2, x = dijkstra(G, s, routeEnd, mid, walk);
+        if (x && x.total <= maxLen) { best = x; lo = mid; } else hi = mid;
+      }
+      r = best;
+    }
+  }
+  if (!r) { navSay(t('nav.rerouteFail'), false, 'clear'); document.getElementById('nav-txt').textContent = t('nav.rerouteFail'); return; }
+  navSay(t('nav.reroute'), false, 'clear'); navBuzz(60);
   routeStart = s; routeOpts[routeCurMode] = r; NAV.rerouted = true;
   showRouteOption(routeCurMode, false); // ridisegna la linea (pannello nascosto durante la navigazione)
   if (routeLayer) routeLayer.eachLayer(l => { if (l instanceof L.CircleMarker) l.setStyle({ opacity: 0, fillOpacity: 0 }); });
@@ -514,10 +549,10 @@ function navUpdate() {
   const key = i + ':' + Math.round(m.at);
   const vfar = routeVehicle === 'ebike' ? 280 : 200;
   if (dist <= vfar && dist > 90 && !NAV.said[key + 'f'] && m.type !== 'straight') {
-    NAV.said[key + 'f'] = 1; navSay(t('nav.in', { d: navSayDist(dist), i: navInstr(m) }));
+    NAV.said[key + 'f'] = 1; navSay(t('nav.in', { d: navSayDist(dist), i: navInstr(m) }), false, 'turn');
   } else if (dist <= 45 && !NAV.said[key + 'n']) {
     NAV.said[key + 'n'] = NAV.said[key + 'f'] = 1;
-    navSay(m.type === 'arrive' ? t('nav.in', { d: navSayDist(dist), i: t('nav.arrive') }) : navInstr(m));
+    navSay(m.type === 'arrive' ? t('nav.in', { d: navSayDist(dist), i: t('nav.arrive') }) : navInstr(m), false, 'turn');
     if (m.type !== 'arrive') navBuzz([120, 80, 120]);
   }
   // tratti pericolosi: avviso prima (≤150 m) e durante
@@ -530,7 +565,7 @@ function navUpdate() {
     chip.textContent = '⚠️ ' + t('nav.dangerChip', { d: navFmtDist(nextD.from - s) }) + (nextD.name ? ' · ' + nextD.name : '');
     chip.style.display = '';
     const dk = 'd' + Math.round(nextD.from);
-    if (!NAV.said[dk] && !(window.speechSynthesis && speechSynthesis.speaking)) { NAV.said[dk] = 1; navSay(t('nav.dangerAhead', { d: navSayDist(nextD.from - s), n: nextD.name || '' })); navBuzz(300); }
+    if (!NAV.said[dk]) { NAV.said[dk] = 1; navSay(t('nav.dangerAhead', { d: navSayDist(nextD.from - s), n: nextD.name || '' }), false, 'danger'); navBuzz(300); }
   } else chip.style.display = 'none';
   // tempo residuo: velocità nominale del mezzo, corretta dal ritmo reale degli ultimi minuti (semafori inclusi)
   const kmh = (ROUTE_VEHICLES.find(([k]) => k === routeVehicle) || ROUTE_VEHICLES[0])[1], nom = kmh / 3.6;
@@ -544,7 +579,7 @@ function navUpdate() {
   navLayout2();
 }
 function navArrive() {
-  navSay(t('nav.arrived')); navBuzz([200, 100, 200, 100, 400]);
+  navSay(t('nav.arrived'), false, 'clear'); navBuzz([200, 100, 200, 100, 400]);
   const md = document.getElementById('nav-modal');
   md.innerHTML = `<div class="nav-card"><div style="font-size:2.4rem">&#127937;</div><h3>${t('nav.arrived')}</h3><p>${esc(routeEndLabel || '')}</p><p style="opacity:.75">${t('nav.arrivedSub')}</p><button onclick="navStop()">${t('nav.close')}</button></div>`;
   md.style.display = '';

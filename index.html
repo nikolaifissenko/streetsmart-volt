@@ -2193,6 +2193,13 @@ function routeSetVehicle(k) {
 // possible, even on red streets: the options are there for safety")
 const ROUTE_MODES = [['fast', 0, '&#9889;'], ['bal', 0.3, '&#9878;&#65039;'], ['safe', 1, '&#128737;&#65039;']];
 let routeOpts = null, routeShort = null, routeWalkBit = false;
+// Longest acceptable route (metres) given the fastest one; also used by the navigator when it reroutes (nav.js)
+function routeMaxLen(f) {
+  const kmh = (ROUTE_VEHICLES.find(([k]) => k === routeVehicle) || ROUTE_VEHICLES[0])[1];
+  const perMin = kmh * 1000 / 60;
+  // ...but safety is always worth a few minutes: at least +5 min over the fastest, even past the 20/60 min marks
+  return Math.max(f + 5 * perMin, Math.min(f + 20 * perMin, f <= 20 * perMin ? 20 * perMin : f <= 60 * perMin ? 60 * perMin : f * 1.15));
+}
 function computeRoute(track = true) {
   const G = routeGraph;
   const all = {};
@@ -2207,10 +2214,7 @@ function computeRoute(track = true) {
   // Time caps (requests dic 2026), where possible: at most +20 min over the fastest; under 20 min if the fastest
   // is; under 1 hour if the fastest is (else at most +15%). An option that is too long is recomputed with a lower
   // safety penalty until it fits (binary search, few Dijkstra runs)
-  const kmh = (ROUTE_VEHICLES.find(([k]) => k === routeVehicle) || ROUTE_VEHICLES[0])[1];
-  const perMin = kmh * 1000 / 60, f = all.fast.total;
-  // ...but safety is always worth a few minutes: at least +5 min over the fastest, even past the 20/60 min marks
-  const maxLen = Math.max(f + 5 * perMin, Math.min(f + 20 * perMin, f <= 20 * perMin ? 20 * perMin : f <= 60 * perMin ? 60 * perMin : f * 1.15));
+  const maxLen = routeMaxLen(all.fast.total);
   for (const [k, a] of ROUTE_MODES) {
     if (!all[k] || all[k].total <= maxLen) continue;
     let lo = 0, hi = a, best = all.fast;
