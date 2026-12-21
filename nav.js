@@ -195,7 +195,7 @@ function navType(d) {
 const NAV_ARROW = { straight: 0, slightRight: 45, slightLeft: -45, right: 90, left: -90, sharpRight: 135, sharpLeft: -135 };
 function navIcon(type) {
   if (type === 'arrive') return '<svg viewBox="0 0 24 24" width="44" height="44"><path d="M6 3v18M6 4h11l-2.5 3.5L17 11H6" fill="#fff" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>';
-  if (type === 'roundabout') return '<svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="10" r="4.5"/><path d="M12 22v-7.5"/><path d="M15.2 6.8L19 3M15.5 3H19v3.5"/></svg>';
+  if (type === 'roundabout') return '<svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-7A5 5 0 1 0 7 10H2.5"/><path d="M5.5 7L2.5 10l3 3"/></svg>';
   if (type === 'uturn') return '<svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21V9a5 5 0 0 1 10 0v4"/><path d="M14 10l4 4 4-4"/></svg>';
   const r = NAV_ARROW[type] || 0;
   return `<svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(${r} 12 12)"><path d="M12 21V4"/><path d="M6 10l6-6 6 6"/></g></svg>`;
@@ -299,6 +299,7 @@ function navUI() {
   .nav-rep { position: absolute; right: 12px; width: 62px; height: 62px; border-radius: 50%; border: 0; background: #F28C28; color: #fff; font-size: 1.7rem; box-shadow: 0 4px 14px rgba(0,0,0,.3); cursor: pointer; }
   body.nav-ov .nav-rep { display: none; }
   .nav-sheet { position: absolute; left: 0; right: 0; bottom: 0; background: #fff; color: #222; border-radius: 22px 22px 0 0; padding: 16px 14px calc(env(safe-area-inset-bottom, 0px) + 14px); box-shadow: 0 -6px 24px rgba(0,0,0,.3); z-index: 2; }
+  body.nav-mode .leaflet-tooltip { display: none; }
   .nav-sheet h4 { margin: 0 0 2px; font-size: 1.15rem; padding-right: 30px; } .nav-sheet .sub { font-size: .85rem; opacity: .7; margin-bottom: 10px; }
   .nav-sheet .hint { font-weight: 700; margin: 6px 0 10px; color: #1A73E8; }
   .nav-cols { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }

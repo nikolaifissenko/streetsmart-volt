@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<!-- Carousel IG lancio app (21 dic 2026). Render: ?s=1..5 a 1080x1350 (vedi README) -->
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 1080px; height: 1350px; overflow: hidden; background: #EDE8DF; color: #2E2820; font-family: 'Inter', sans-serif; position: relative; }
+  .top { position: absolute; left: 80px; right: 80px; top: 70px; }
+  .brand { display: flex; align-items: center; gap: 14px; font: 700 26px 'EB Garamond', serif; letter-spacing: .5px; }
+  .brand img { width: 54px; height: 54px; }
+  .kicker { margin-top: 44px; font: 800 22px 'Inter'; letter-spacing: 4px; text-transform: uppercase; color: #B8352A; }
+  h1 { margin-top: 14px; font: 700 76px/1.02 'EB Garamond', serif; letter-spacing: -1px; }
+  h1 em { color: #B8352A; font-style: italic; }
+  .sub { margin-top: 18px; font: 500 30px/1.35 'Inter'; color: #5A5048; max-width: 900px; }
+  .phone { position: absolute; left: 50%; transform: translateX(-50%); bottom: -120px; width: 560px; padding: 16px; border-radius: 70px; background: #1E1B17; box-shadow: 0 30px 80px rgba(46,40,32,.35); }
+  .phone img { display: block; width: 100%; border-radius: 56px; }
+  .band { position: absolute; left: 0; right: 0; bottom: 0; height: 22px; display: flex; z-index: 5; }
+  .band i { flex: 1; } 
+  .handle { position: absolute; right: 80px; top: 84px; font: 700 22px 'Inter'; color: #7A6F65; }
+  .s1 h1 { font-size: 92px; } .s1 .phone { width: 600px; bottom: -224px; }
+  .s4 .phone { width: 500px; bottom: 34px; }
+  .chips { margin-top: 26px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .chips span { background: #fff; border-radius: 40px; padding: 12px 22px; font: 700 24px 'Inter'; }
+  .steps { position: absolute; left: 80px; right: 80px; top: 560px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .card { background: #fff; border-radius: 32px; padding: 34px 32px; }
+  .card h3 { font: 800 30px 'Inter'; margin-bottom: 18px; }
+  .card ol { padding-left: 34px; font: 500 27px/1.45 'Inter'; }
+  .card li { margin: 8px 0; } .card b { font-weight: 800; }
+  .url { position: absolute; left: 80px; right: 80px; top: 1080px; text-align: center; font: 700 58px 'EB Garamond', serif; }
+  .url small { display: block; font: 700 26px 'Inter'; color: #27AE60; margin-top: 10px; letter-spacing: 1px; }
+  .slide { display: none; } .slide.on { display: block; }
+</style></head><body>
+<div class="band"><i style="background:#27AE60"></i><i style="background:#1976D2"></i><i style="background:#e6940a"></i><i style="background:#e53935"></i><i style="background:#1a1a1a"></i></div>
+
+<section class="slide s1" data-s="1">
+  <div class="top"><div class="brand"><img src="../../streetsmart_logo.png">StreetSmart</div>
+    <div class="kicker">Nuovo · Gratis</div>
+    <h1>Il navigatore per la bici. <em>A voce.</em></h1>
+    <div class="sub">Ti porta dove vuoi evitando le strade pericolose di Roma.</div></div>
+  <div class="phone"><img src="shot-nav.png"></div>
+</section>
+
+<section class="slide" data-s="2">
+  <div class="top"><div class="brand"><img src="../../streetsmart_logo.png">StreetSmart</div>
+    <div class="kicker">1 · Scegli</div>
+    <h1>Più veloce o <em>più sicuro</em>: decidi tu.</h1>
+    <div class="sub">Scrivi dove vai. Ti diciamo quanta strada è sicura e dove fare attenzione.</div></div>
+  <div class="phone"><img src="shot-route.png"></div>
+</section>
+
+<section class="slide" data-s="3">
+  <div class="top"><div class="brand"><img src="../../streetsmart_logo.png">StreetSmart</div>
+    <div class="kicker">2 · Pedala</div>
+    <h1>Ti avvisa <em>prima</em> dei tratti pericolosi.</h1>
+    <div class="sub">Svolte a voce, anche nelle rotonde. Gli occhi restano sulla strada.</div></div>
+  <div class="phone"><img src="shot-danger.png"></div>
+</section>
+
+<section class="slide s4" data-s="4">
+  <div class="top"><div class="brand"><img src="../../streetsmart_logo.png">StreetSmart</div>
+    <div class="kicker">3 · Migliora la mappa</div>
+    <h1>Strada cambiata? <em>Diccelo.</em></h1>
+    <div class="sub">Tocca 📣 e di' «gialla», «pericolosa»… Ogni mese la mappa si aggiorna con le vostre segnalazioni.</div></div>
+  <div class="phone"><img src="shot-report.png"></div>
+</section>
+
+<section class="slide" data-s="5">
+  <div class="top"><div class="brand"><img src="../../streetsmart_logo.png">StreetSmart</div>
+    <div class="kicker">Scaricala gratis</div>
+    <h1>Mettila sulla Home <em>in 3 tocchi.</em></h1>
+    <div class="sub">Niente store, niente registrazione. Si apre come un'app.</div></div>
+  <div class="steps">
+    <div class="card"><h3>📱 iPhone (Safari)</h3><ol><li>Tocca <b>Condividi</b></li><li><b>Aggiungi alla schermata Home</b></li><li>Tocca <b>Aggiungi</b></li></ol></div>
+    <div class="card"><h3>🤖 Android</h3><ol><li>Apri il sito</li><li>Tocca <b>Installa</b></li><li>Fatto</li></ol></div>
+  </div>
+  <div class="url">streetsmartnav.com<small>LINK IN BIO · DA INSTAGRAM: «APRI NEL BROWSER»</small></div>
+</section>
+<script>const s = new URLSearchParams(location.search).get('s') || '1'; document.querySelector(`[data-s="${s}"]`).classList.add('on');</script>
+</body></html>
