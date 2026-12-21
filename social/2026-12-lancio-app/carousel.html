@@ -28,6 +28,15 @@
   .card li { margin: 8px 0; } .card b { font-weight: 800; }
   .url { position: absolute; left: 80px; right: 80px; top: 1080px; text-align: center; font: 700 58px 'EB Garamond', serif; }
   .url small { display: block; font: 700 26px 'Inter'; color: #27AE60; margin-top: 10px; letter-spacing: 1px; }
+  .s7 h1 { font-size: 68px; }
+  .s7 .phone { left: auto; right: 70px; transform: none; width: 470px; bottom: 110px; }
+  .s7 .phone img { height: 760px; object-fit: cover; object-position: top; }
+  .pts { position: absolute; left: 80px; width: 440px; top: 470px; list-style: none; padding: 0; }
+  .pts li { font: 500 26px/1.35 'Inter'; color: #5A5048; margin-bottom: 30px; padding-left: 22px; border-left: 6px solid #27AE60; }
+  .pts li:nth-child(2) { border-color: #e53935; } .pts li:nth-child(3) { border-color: #e6940a; } .pts li:nth-child(4) { border-color: #1976D2; }
+  .pts b { display: block; font: 800 32px 'Inter'; color: #2E2820; margin-bottom: 2px; }
+  .foot { position: absolute; left: 80px; right: 80px; bottom: 46px; font: 500 25px 'Inter'; color: #5A5048; }
+  .foot b { color: #2E2820; }
   .slide { display: none; } .slide.on { display: block; }
 </style></head><body>
 <div class="band"><i style="background:#27AE60"></i><i style="background:#1976D2"></i><i style="background:#e6940a"></i><i style="background:#e53935"></i><i style="background:#1a1a1a"></i></div>
@@ -85,6 +94,19 @@
     <div class="card"><h3>🔄 Aggiornate ogni mese</h3><ol style="list-style:none;padding:0"><li>Con le segnalazioni dei ciclisti e i cantieri</li></ol></div>
   </div>
   <div class="url">streetsmartnav.com/api<small>MICROMOBILITÀ · APP DI NAVIGAZIONE · COMUNI</small></div>
+</section>
+<section class="slide s7" data-s="7">
+  <div class="top"><div class="brand"><img src="../../streetsmart_logo.png">StreetSmart</div>
+    <div class="kicker">Nuovo · Navigatore</div>
+    <h1>Il navigatore per la bici, <em>costruito sul dato di rischio.</em></h1></div>
+  <ul class="pts">
+    <li><b>Guida vocale</b>svolta per svolta, rotonde comprese</li>
+    <li><b>Avvisi</b>prima di ogni tratto pericoloso</li>
+    <li><b>Segnalazioni a voce</b>che aggiornano il dato ogni mese</li>
+    <li><b>15.000+ strade</b>Roma, Milano, Napoli, Bologna</li>
+  </ul>
+  <div class="phone"><img src="shot-nav.png"></div>
+  <div class="foot">API per micromobilità, app e Comuni · <b>streetsmartnav.com/api</b></div>
 </section>
 <script>const s = new URLSearchParams(location.search).get('s') || '1'; document.querySelector(`[data-s="${s}"]`).classList.add('on');</script>
 </body></html>

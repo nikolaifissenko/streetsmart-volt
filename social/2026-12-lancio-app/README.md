@@ -51,8 +51,10 @@ Sì / Già lo uso».
 
 ## LinkedIn
 
-Carousel PDF `linkedin-carousel.pdf` (slide 1-4 + `slide-6.png` di chiusura B2B al posto di «link in bio»).
-Caricarlo come "Documento" nel post (titolo documento: «StreetSmart: il navigatore per la bici»).
+Due opzioni per il visual (stesso testo sotto):
+- **Immagine singola** `linkedin.png` (2160×2700, 4:5; sorgente `carousel.html?s=7`): titolo, 4 punti, telefono col navigatore, link API.
+- **Carousel PDF** `linkedin-carousel.pdf` (slide 1-4 + `slide-6.png` di chiusura B2B al posto di «link in bio»),
+  da caricare come "Documento" (titolo: «StreetSmart: il navigatore per la bici»).
 
 StreetSmart non è più solo una mappa del rischio ciclistico: da oggi è un navigatore per la bici, con guida vocale.
 
