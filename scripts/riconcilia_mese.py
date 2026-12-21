@@ -16,16 +16,21 @@ Regola (conservativa: i dati sono venduti a operatori e Comuni):
   quella la cui geometria nei tile è più vicina al punto segnalato (lat/lng), se c'è.
 - Doppioni tolti: stessa via + stesso colore + stesso giorno + stessa persona
   (o, per le segnalazioni anonime del navigatore, stessa cella di ~100 m).
-- Ricolorazione se il colore più votato del mese ha ALMENO 2 segnalazioni, batte
-  tutti gli altri colori del mese, ed è più votato delle segnalazioni già contate
-  sulla via (`n_testimonianze`): una via verificata da 5 persone non cambia per 2.
-- Segnalazioni che confermano il colore attuale: +n_testimonianze, nota "Confermato".
+- Voti contati sugli ULTIMI 3 MESI (FINESTRA_GIORNI): le segnalazioni nuove più quelle già
+  nel log (`streetsmart_segnalazioni_aggiornamento.csv`) degli ~90 giorni prima, così 1 voto a
+  ottobre + 1 a novembre fanno 2. Si rivalutano solo le vie con almeno una segnalazione nuova.
+- Ricolorazione se il colore più votato nella finestra ha ALMENO 2 segnalazioni, batte tutti
+  gli altri colori della finestra (colore attuale compreso) ed è più votato delle testimonianze
+  più vecchie della finestra (`n_testimonianze` meno le conferme già nella finestra): una via
+  verificata da 5 persone non cambia per 2.
+- Segnalazioni nuove che confermano il colore attuale: +n_testimonianze, nota "Confermato".
 - Tutto il resto (1 sola segnalazione diversa, parità, vie assenti dal dataset)
   finisce in "Da valutare a mano" nell'output: vie nuove → parse_segnalazioni.py.
 Idempotente: `data/master/riconcilia_ultimo.txt` tiene data e ora dell'ultima segnalazione
 riconciliata; quelle uguali o precedenti vengono saltate (si può riusare un export cumulativo).
 """
 import csv
+import datetime as dt
 import json
 import math
 import re
@@ -41,6 +46,7 @@ TILES = ROOT / "tiles"
 STATE = ROOT / "data" / "master" / "riconcilia_ultimo.txt"  # data+ora dell'ultima segnalazione riconciliata
 SCORES = {"nero": 5, "rosso": 4, "giallo": 3, "blu": 2, "verde": 1}
 MIN_VOTI = 2
+FINESTRA_GIORNI = 91
 
 
 def norm(s):
@@ -137,47 +143,74 @@ def main():
             continue
         seen.add(key)
         votes[row["id"]].append(rp)
-        new_log.append([rp["data"], rp["ora"], rp["chi"] or rp["fonte"], rp["via"],
+        # anonimi (navigatore): la cella resta nel log, serve a togliere i doppioni nei mesi dopo
+        chi = rp["chi"] or (f"{rp['fonte']}@{cell}" if cell else rp["fonte"])
+        new_log.append([rp["data"], rp["ora"], chi, rp["via"],
                         row["municipio"], rp["col"], rp["note"]])
+
+    # voti già nel log negli ultimi 3 mesi (prima di questo lotto)
+    fine = max((v["data"] for vs in votes.values() for v in vs if v["data"]), default=str(dt.date.today()))
+    inizio = str(dt.date.fromisoformat(fine) - dt.timedelta(days=FINESTRA_GIORNI))
+    past = defaultdict(list)
+    if LOG.exists() and votes:
+        with open(LOG, newline="", encoding="utf-8") as f:
+            for l in csv.DictReader(f):
+                if not (inizio <= (l.get("data") or "") <= fine) or l.get("classificazione") not in SCORES:
+                    continue
+                cands = by_name.get(norm(l.get("strada")))
+                if not cands:
+                    continue
+                row = next((c for c in cands if c["municipio"] == l.get("municipio")), cands[0])
+                if row["id"] not in votes:
+                    continue
+                key = (row["id"], l["classificazione"], l["data"], l.get("sentinella") or l.get("ora"))
+                if key in seen:
+                    continue
+                seen.add(key)
+                past[row["id"]].append(l["classificazione"])
 
     by_id = {r["id"]: r for r in rows}
     ricolorate, confermate, manuali = [], [], []
     for rid, vs in votes.items():
         r = by_id[rid]
-        cnt = Counter(v["col"] for v in vs)
+        new = Counter(v["col"] for v in vs)
+        cnt = new + Counter(past[rid])
         (top, n), *rest = cnt.most_common()
         ultima = max(v["data"] for v in vs) or r["data_segnalazione"]
         prev = int(r["n_testimonianze"] or 0)
+        # testimonianze più vecchie della finestra (le conferme nella finestra sono già in prev)
+        vecchie = max(0, prev - past[rid].count(r["classificazione"]))
         parts = [x for x in (r["note"] or "").split(" | ") if x]
-        if top != r["classificazione"] and n >= MIN_VOTI and (not rest or rest[0][1] < n) and n > prev:
+        if top != r["classificazione"] and n >= MIN_VOTI and (not rest or rest[0][1] < n) and n > vecchie:
             parts.append(f"Ricolorato da {r['classificazione']} a {top}: {n} segnalazioni reali "
-                         f"(mese fino al {ultima}, regola automatica)")
-            ricolorate.append((r["nome"], rid, r["classificazione"], top, dict(cnt), prev))
+                         f"negli ultimi 3 mesi (fino al {ultima}, regola automatica)")
+            ricolorate.append((r["nome"], rid, r["classificazione"], top, dict(cnt), vecchie))
             r["classificazione"], r["score"] = top, str(SCORES[top])
             r["n_testimonianze"] = str(prev + n)
-        elif cnt.get(r["classificazione"]):
-            k = cnt[r["classificazione"]]
+        elif new.get(r["classificazione"]):
+            k = new[r["classificazione"]]
             parts.append(f"Confermato {r['classificazione']} da {k} segnalazione reale (ultima: {ultima})")
             confermate.append((r["nome"], rid, r["classificazione"], k))
             r["n_testimonianze"] = str(prev + k)
             if len(cnt) > 1:
-                manuali.append((r["nome"], rid, r["classificazione"], dict(cnt), prev))
+                manuali.append((r["nome"], rid, r["classificazione"], dict(cnt), vecchie))
         else:
-            manuali.append((r["nome"], rid, r["classificazione"], dict(cnt), prev))
+            manuali.append((r["nome"], rid, r["classificazione"], dict(cnt), vecchie))
             continue
         r["note"] = " | ".join(parts)
         r["data_segnalazione"] = max(ultima, r["data_segnalazione"] or "")
 
-    print(f"Segnalazioni lette: {len(reps)} · Roma agganciate: {sum(map(len, votes.values()))}")
+    print(f"Segnalazioni lette: {len(reps)} · Roma agganciate: {sum(map(len, votes.values()))}"
+          f" · finestra voti {inizio} → {fine} (+{sum(map(len, past.values()))} dal log)")
     print(f"\nRICOLORATE ({len(ricolorate)})")
     for x in ricolorate:
-        print(f"  {x[0]} [{x[1]}]: {x[2]} -> {x[3]}  voti {x[4]}, già verificata da {x[5]}")
+        print(f"  {x[0]} [{x[1]}]: {x[2]} -> {x[3]}  voti 3 mesi {x[4]}, testimonianze più vecchie {x[5]}")
     print(f"\nCONFERMATE ({len(confermate)})")
     for x in confermate:
         print(f"  {x[0]} [{x[1]}]: {x[2]} +{x[3]}")
     print(f"\nDA VALUTARE A MANO ({len(manuali)})")
     for x in manuali:
-        print(f"  {x[0]} [{x[1]}]: ora {x[2]}, voti {x[3]}, già verificata da {x[4]}")
+        print(f"  {x[0]} [{x[1]}]: ora {x[2]}, voti 3 mesi {x[3]}, testimonianze più vecchie {x[4]}")
     print(f"\nVIE NON NEL DATASET ({len(assenti)}) -> parse_segnalazioni.py")
     for x in assenti:
         print(f"  {x['via']} ({x['col']}, {x['data']})")

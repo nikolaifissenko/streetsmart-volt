@@ -76,8 +76,8 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   dato corrente; poi rigenerare con `build_fast.py`. Se ne scrive uno nuovo ad ogni
   lotto di segnalazioni da riconciliare (nome file = periodo coperto). **Da dic 2026 per Roma c'è
   `scripts/riconcilia_mese.py <export.csv> [--apply]`**, automatico e usato dal task mensile: ricolora
-  se ≥2 segnalazioni concordi nel mese (doppioni tolti), colore più votato e più voti di `n_testimonianze`
-  già sulla via (conservativo: dato B2B); conferme → +n_testimonianze; il resto lo elenca "da valutare a
+  se ≥2 segnalazioni concordi negli **ultimi 3 mesi** (nuove + log, doppioni tolti; richiesta di Nikolai
+  21 dic 2026), colore più votato della finestra e più voti delle testimonianze più vecchie (conservativo: dato B2B); conferme → +n_testimonianze; il resto lo elenca "da valutare a
   mano". Tratti omonimi scelti per vicinanza alle coordinate. Stato in `data/master/riconcilia_ultimo.txt`.
   Il colore NON cambia in tempo reale dalle segnalazioni anonime (rischio abusi sul dato venduto)
 
