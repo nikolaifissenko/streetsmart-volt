@@ -46,3 +46,31 @@ Via Appia Nuova» e avvisa «Tratto pericoloso: Via Appia Nuova».
 
 Slide 1 come storia + sticker link a https://streetsmartnav.com/ + sondaggio «Useresti un navigatore a voce in bici?
 Sì / Già lo uso».
+
+---
+
+## LinkedIn
+
+Carousel PDF `linkedin-carousel.pdf` (slide 1-4 + `slide-6.png` di chiusura B2B al posto di «link in bio»).
+Caricarlo come "Documento" nel post (titolo documento: «StreetSmart: il navigatore per la bici»).
+
+StreetSmart non è più solo una mappa del rischio ciclistico: da oggi è un navigatore per la bici, con guida vocale.
+
+Il routing è costruito direttamente sul nostro layer di pericolosità (oltre 15.000 strade a Roma, più Milano, Napoli e Bologna). Ogni strada pesa in base alla sua classe di rischio, non solo alla lunghezza, e l'utente sceglie tra percorso più veloce, equilibrato o più sicuro.
+
+Cosa abbiamo rilasciato:
+- Navigazione passo-passo con istruzioni vocali, comprese le rotonde con il numero d'uscita
+- Avvisi prima di ogni tratto classificato pericoloso
+- Ricalcolo automatico se si esce dal percorso, con gli stessi limiti di tempo del pianificatore
+- Sensi unici rispettati: se l'unica via è contromano, l'app chiede di portare la bici a mano
+- Segnalazione a un tocco o a voce durante la corsa: il ciclista dice «gialla» o «pericolosa» e la segnalazione entra nel ciclo di aggiornamento mensile del dato
+
+L'ultimo punto è quello che conta per chi usa il dato. Ogni corsa può diventare una verifica sul campo, e la classificazione si aggiorna ogni mese con una regola fissa: almeno due segnalazioni concordi negli ultimi tre mesi. Più persone pedalano con StreetSmart, più il dato diventa affidabile. È la differenza rispetto alle mappe derivate solo dai tag OpenStreetMap.
+
+È tutto gratuito per i ciclisti, come web app installabile senza store.
+
+Per operatori di micromobilità, app di navigazione e amministrazioni, lo stesso layer è disponibile via API con licenza commerciale: streetsmartnav.com/api
+
+Se lavorate su sicurezza stradale o mobilità urbana e volete vedere il dato sulla vostra città, scrivetemi.
+
+#mobilitàsostenibile #sicurezzastradale #micromobilità #smartcity #ciclabilità #opendata #Roma
