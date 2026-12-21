@@ -195,6 +195,21 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   (stesso URL in `STATS_URL`). Per leggere i conteggi: `GET /stats` con una API key di `API_KEYS`. **`report.html`**: report "strade pericolose attorno a un indirizzo"
   (Roma, raggio 500 m/1/2 km, % per colore, tabella strade rosse/nere con metri e verifiche, stampa → PDF; link
   condivisibile `?lat&lng&r&label`), linkato da api.html (card "Aziende e mobility manager"). Prodotto per mobility manager
+- **Navigatore passo-passo** (21 dic 2026, `nav.js`, caricato dopo lo script principale e ne usa i globali `routeOpts`,
+  `routeCurMode`, `dijkstra`, `routeGraph`, `routeEnd`, `routeVehicle`): bottone verde "▶ Avvia navigazione" nel pannello
+  del percorso (Google Maps diventa secondario, bordo blu). Mappa a tutto schermo che segue il GPS (`watchPosition`),
+  **orientata nella direzione di marcia**: Leaflet non ruota, quindi `#map` diventa un quadrato grande quanto la diagonale
+  dello schermo ruotato via CSS (`body.nav-mode`), gesti mappa disattivati; utente al 72% dell'area tra i pannelli, freccia
+  agganciata al percorso. Istruzioni di svolta calcolate da cambio di nome + angolo (finestre di 20 m), unite se <40 m o
+  attraverso piazza/largo (<150 m), niente "prosegui dritto" né "tieni la destra" sulla stessa via; "Segui <via>" se la
+  svolta è a >400 m; "Poi ↱" se la successiva è entro 150 m. Voce `speechSynthesis` (it-IT/en-US) a ~200 m (280 e-bike) e
+  ~45 m; avvisi tratti rossi/neri ≥40 m (banner rosso + chip + voce 150 m prima). Ricalcolo dopo 2 letture fuori percorso
+  (>30-60 m secondo l'accuratezza, pausa 6 s) con la stessa opzione. Wake Lock, ETA (ora d'arrivo + min + km), muto
+  (`ssNavMute`), Panoramica 🗺️ (nord in alto, torna a seguire dopo 12 s), avviso sicurezza la prima volta (`ssNavSafety`),
+  schermata di arrivo a <20 m. Beacon `ev: 'nav'` sul contatore. **Demo/test senza uscire**: `?navsim=1&navspeed=12`
+  (m/s) percorre il tragitto simulato. Testato con Playwright su iPhone SE/13 e Pixel 7 (Termini→Colosseo, Monteverde→Via
+  dei Marsi, ricalcolo, arrivo, uscita). Limiti: si ferma a schermo bloccato/app in background (serve nativo), svolte
+  imprecise agli incroci complessi, voce e GPS reali mai provati da un telefono vero dal cloud: **da testare in bici**
 - **Mezzo** (18 dic 2026): nel pannello del percorso tre pulsanti Bici / E-bike / Monopattino (`ROUTE_VEHICLES`,
   `localStorage.ssVehicle`): cambiano la velocità per i minuti (20/30/18 km/h, scelta di Nikolai); col monopattino le strade nere
   (scorrimento veloce, vietate ai monopattini dal Codice della strada) costano ×20 nel Dijkstra e, se restano nel percorso,
@@ -227,7 +242,7 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   Segnala/Sentinelle per città senza quelle feature (vedi sezione Altre città)
 - **Brand**: palette travertino (#EDE8DF), font EB Garamond + Inter
 - **Colori mappa**: nero=#1a1a1a, rosso=#e53935, giallo=#e6940a, blu=#1976D2, verde=#27AE60
-- **PWA**: manifest.json + sw.js (cache `streetsmart-v43`, bump ad ogni cambio
+- **PWA**: manifest.json + sw.js (cache `streetsmart-v44`, bump ad ogni cambio
   significativo di struttura file, altrimenti utenti che tornano sul sito
   vedono asset/tile vecchi), dark mode automatico
 - **Caricamento tile**: ogni tile fetcha con retry (3 tentativi). Se un tile fallisce
@@ -253,7 +268,7 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   (keystore fuori dal repo), poi mandare lo SHA-256 della firma app di Play → completare
   `.well-known/assetlinks.json`. Poi test chiuso 12 tester × 14 giorni (Sentinelle). Da fare da Claude:
   screenshot store + feature graphic 1024×500 (Playwright).
-- **Navigatore in-app (stile Waze)**, prossima sessione, fattibile nella PWA/TWA attuale senza codice nativo
+- **Navigatore in-app (stile Waze)**: FATTO il 21 dic 2026, versione completa con voce, in `nav.js` (vedi sotto). Nota storica: fattibile nella PWA/TWA attuale senza codice nativo
   e sostituisce l'export Google Maps (che non segue fedelmente il percorso): segui-GPS con mappa orientata,
   istruzioni di svolta (dal cambio di nome via + angolo: oggi il routing ignora le svolte, va costruito),
   voce con `speechSynthesis`, ricalcolo se fuori percorso >~30 m, Wake Lock per schermo acceso, arrivo e
@@ -588,6 +603,7 @@ libro/index.html        — Pagina del libro (Codice della Sopravvivenza / Itali
                           IT Kindle live (B0HQ4WYSWS, novembre 2026), EN ancora ricerca per titolo finché
                           non arriva il suo ASIN
 manifest.json / sw.js   — PWA
+nav.js                  — Navigatore passo-passo (stile Waze), vedi PWA
 tiles/index.json        — elenco slug municipio
 tiles/municipio-*.geojson — GeoJSON per municipio, servito dalla PWA
 data/master/            — CSV source of truth + cache

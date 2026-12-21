@@ -2323,6 +2323,7 @@ function showRouteOption(mode, fit) {
     <div class="route-veh">${ROUTE_VEHICLES.map(([k, , ic]) => `<button class="${k === routeVehicle ? 'on' : ''}" onclick="routeSetVehicle('${k}')">${ic} ${t('route.veh.' + k)}</button>`).join('')}</div>
     ${opts}${opts && !fit ? `<div class="route-mode-desc">${t('route.modeDesc.' + mode)}</div>` : ''}
     ${sum}
+    <button class="route-nav-start" onclick="navStart()">&#9654;&#xFE0E; ${t('nav.start')}</button>
     <a class="route-gmaps" href="${routeGmapsLink}" target="_blank" rel="noopener" onclick="routeOpenGmaps(this)">&#129517; ${routeGmapsBtn()}</a>
     ${routeGmapsStops ? `<div class="route-gmaps-note">${t(routeGmapsStops === 1 ? 'route.gmapsStop1' : 'route.gmapsStops', { n: routeGmapsStops })}</div>` : ''}
     ${routeWalkBit ? `<div class="route-msg">&#128694; ${t('route.walkBit')}</div>` : ''}
@@ -2711,5 +2712,6 @@ if ('serviceWorker' in navigator) {
 }
 console.log('StreetSmart v7');
 </script>
+<script src="nav.js"></script>
 </body>
 </html>
