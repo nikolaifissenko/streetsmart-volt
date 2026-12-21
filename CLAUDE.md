@@ -193,8 +193,14 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   con la lista pericoli aperta il percorso si ricentra e, su schermi bassi (≤740px, iPhone SE), il pannello nasconde
   opzioni/Google Maps/link (`.danger-open`) — testato: nessun punto sotto il pannello su SE/13/Pixel 7; link "segnala"
   accanto a ogni tratto pericoloso (`routeReport`: chiude il percorso e apre Segnala precompilato); schermata di
-  benvenuto alla prima apertura (`#welcome`, `localStorage.ssWelcome`); su iPhone Safari dalla 2ª visita banner con
-  istruzioni Condividi → Aggiungi a Home (`ssVisits`). **Contatore percorsi anonimo**: `trackRoute()` manda un beacon a
+  benvenuto alla prima apertura (`#welcome`, `localStorage.ssWelcome`). **Guida all'installazione** (21 dic 2026,
+  richiesta: "dire subito come scaricare l'app"): il benvenuto contiene il box "📲 Scaricala gratis come app" coi passi
+  giusti per il telefono (`installPlatform()`/`installGuideHTML()`): Android con `beforeinstallprompt` = bottone
+  Installa a un tocco; Android senza = menu ⋮ → Installa app; iPhone Safari = Condividi → Aggiungi alla schermata Home
+  → Aggiungi; Chrome/Firefox iOS = Condividi accanto all'indirizzo; browser in-app di Instagram/Facebook/TikTok (da lì
+  NON si installa, ed è da dove arriva il traffico social) = "Apri in Safari/nel browser" + Copia link; computer = niente.
+  Dalla 2ª visita banner "Usa StreetSmart come app" con Installa o "Come fare" (`#install-guide`), finché non è
+  installata o chiusa con ✕ (`ss-install-dismissed`). **Contatore percorsi anonimo**: `trackRoute()` manda un beacon a
   `STATS_URL` (vuoto = spento) → Worker `POST /hit` incrementa KV `STATS` (`route:<città>:<YYYY-MM>`), `GET /stats` con
   API key. **Attivo dal 18 dic 2026**: KV `STATS` legato al Worker `https://streetsmart-api.nikolai-fissenko1.workers.dev`
   (stesso URL in `STATS_URL`). Per leggere i conteggi: `GET /stats` con una API key di `API_KEYS`. **`report.html`**: report "strade pericolose attorno a un indirizzo"
@@ -264,7 +270,7 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   Segnala/Sentinelle per città senza quelle feature (vedi sezione Altre città)
 - **Brand**: palette travertino (#EDE8DF), font EB Garamond + Inter
 - **Colori mappa**: nero=#1a1a1a, rosso=#e53935, giallo=#e6940a, blu=#1976D2, verde=#27AE60
-- **PWA**: manifest.json + sw.js (cache `streetsmart-v47`, bump ad ogni cambio
+- **PWA**: manifest.json + sw.js (cache `streetsmart-v48`, bump ad ogni cambio
   significativo di struttura file, altrimenti utenti che tornano sul sito
   vedono asset/tile vecchi), dark mode automatico
 - **Caricamento tile**: ogni tile fetcha con retry (3 tentativi). Se un tile fallisce

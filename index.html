@@ -221,6 +221,21 @@
     .welcome-colors i { display: inline-block; width: 26px; height: 5px; border-radius: 3px; vertical-align: middle; margin-right: 10px; }
     .welcome-card button { width: 100%; margin-top: 10px; padding: 13px; border: none; border-radius: 12px; background: #27AE60; color: #fff; font: 700 1rem 'Inter', sans-serif; cursor: pointer; }
     @media (prefers-color-scheme: dark) { .welcome-card { background: #252119; color: #EDE8DF; } .welcome-card p { color: #A09080; } }
+    .welcome-card { max-height: calc(100dvh - 40px); overflow-y: auto; }
+    .welcome-card > button:last-child { position: sticky; bottom: 0; box-shadow: 0 -10px 12px -4px #F7F2EA; }
+    @media (prefers-color-scheme: dark) { .welcome-card > button:last-child { box-shadow: 0 -10px 12px -4px #252119; } }
+    @media (max-height: 700px) { .welcome-colors { gap: 2px; margin: 8px 0; } .welcome-card p { margin: 6px 0; } }
+    /* ── INSTALL GUIDE (welcome + #install-guide) ── */
+    .ig:empty { display: none; }
+    .ig { margin: 12px 0 4px; padding: 12px; border-radius: 12px; background: #fff; border: 1.5px solid #27AE60; }
+    .ig h3 { margin: 0 0 6px; font: 700 0.95rem 'Inter', sans-serif; }
+    .ig ol { margin: 0; padding-left: 20px; font-size: 0.88rem; line-height: 1.55; }
+    .ig li { margin: 3px 0; }
+    .ig svg { width: 18px; height: 18px; vertical-align: -3px; color: #1A73E8; }
+    .ig .ig-note { font-size: 0.8rem; color: #7A6F65; margin: 6px 0 0; }
+    .welcome-card .ig button.ig-btn { margin-top: 4px; background: #1A73E8; }
+    .welcome-card .ig-later { background: transparent; color: #7A6F65; font-weight: 600; margin-top: 2px; padding: 8px; }
+    @media (prefers-color-scheme: dark) { .ig { background: #1E1B17; } .ig .ig-note { color: #A09080; } .ig svg { color: #8AB4F8; } }
 
     /* ── HIGHLIGHT STREET ── */
     .street-item.highlighted { background: #E0D9CF; }
@@ -758,7 +773,14 @@
       <div><i style="background:#1a1a1a"></i><span data-i18n="color.nero.desc">Da evitare</span></div>
     </div>
     <p data-i18n-html="welcome.route">Premi il bottone verde <b>🚲 Portami lì in sicurezza</b>: ti diamo il percorso che evita le strade pericolose.</p>
+    <div class="ig" id="welcome-install"></div>
     <button onclick="closeWelcome()" data-i18n="welcome.go">Inizia</button>
+  </div>
+</div>
+<div class="welcome" id="install-guide" role="dialog" aria-modal="true" onclick="if (event.target === this) closeInstallGuide()">
+  <div class="welcome-card">
+    <div class="ig" id="install-guide-body"></div>
+    <button onclick="closeInstallGuide()">OK</button>
   </div>
 </div>
 
@@ -2654,23 +2676,114 @@ document.getElementById('form-sentinelle').addEventListener('submit', async func
   }
 });
 
-/* ── INSTALL PWA ── */
+/* ── INSTALL PWA ──
+   Prima visita: la schermata di benvenuto spiega subito come installare l'app, con i passi giusti per
+   il telefono (Android: un tocco; iPhone Safari: Condividi → Aggiungi alla schermata Home; browser di
+   Instagram/Facebook: da lì non si installa, prima "Apri nel browser"). Visite dopo: banner con
+   "Installa" (Android) o "Come fare" (apre la guida), finché non è installata o chiusa con ✕. */
+Object.assign(I18N.it, {
+  'ig.title': '📲 Scaricala gratis come app', 'ig.btn': '📲 Installa l\'app', 'ig.how': 'Come fare',
+  'ig.oneTap': 'Un tocco e la trovi tra le app del telefono, con la sua icona.',
+  'ig.ios1': 'Tocca {share} <b>Condividi</b> (nella barra di Safari, o in <b>···</b>)',
+  'ig.ios2': 'Scorri e tocca {add} <b>Aggiungi alla schermata Home</b>',
+  'ig.ios3': 'Tocca <b>Aggiungi</b>: l\'icona StreetSmart è sulla Home',
+  'ig.iosOther1': 'Tocca {share} <b>Condividi</b> accanto all\'indirizzo in alto',
+  'ig.iosNote': 'Se non trovi la voce, apri streetsmartnav.com in Safari.',
+  'ig.and1': 'Tocca il menu <b>⋮</b> del browser',
+  'ig.and2': 'Tocca <b>Installa app</b> o <b>Aggiungi a schermata Home</b>',
+  'ig.inapp': 'Sei nel browser di {app}: da qui non si può installare.',
+  'ig.inapp1': 'Tocca <b>···</b> o <b>⋮</b> in alto a destra',
+  'ig.inapp2iOS': 'Tocca <b>Apri in Safari</b> (o «Apri nel browser»)',
+  'ig.inapp2': 'Tocca <b>Apri nel browser</b> (o «Apri in Chrome»)',
+  'ig.inapp3': 'Lì tocca di nuovo «Come fare»',
+  'ig.copy': 'Copia il link', 'ig.copied': 'Link copiato: incollalo nel browser',
+  'install.text': 'Usa StreetSmart come app: è gratis'
+});
+Object.assign(I18N.en, {
+  'ig.title': '📲 Get it free as an app', 'ig.btn': '📲 Install the app', 'ig.how': 'How',
+  'ig.oneTap': 'One tap and it\'s with your phone\'s apps, with its own icon.',
+  'ig.ios1': 'Tap {share} <b>Share</b> (in Safari\'s bar, or under <b>···</b>)',
+  'ig.ios2': 'Scroll and tap {add} <b>Add to Home Screen</b>',
+  'ig.ios3': 'Tap <b>Add</b>: the StreetSmart icon is on your Home Screen',
+  'ig.iosOther1': 'Tap {share} <b>Share</b> next to the address at the top',
+  'ig.iosNote': 'Can\'t find it? Open streetsmartnav.com in Safari.',
+  'ig.and1': 'Tap the browser menu <b>⋮</b>',
+  'ig.and2': 'Tap <b>Install app</b> or <b>Add to Home screen</b>',
+  'ig.inapp': 'You\'re in {app}\'s browser: apps can\'t be installed from here.',
+  'ig.inapp1': 'Tap <b>···</b> or <b>⋮</b> at the top right',
+  'ig.inapp2iOS': 'Tap <b>Open in Safari</b> (or "Open in browser")',
+  'ig.inapp2': 'Tap <b>Open in browser</b> (or "Open in Chrome")',
+  'ig.inapp3': 'Then tap "How" again',
+  'ig.copy': 'Copy link', 'ig.copied': 'Link copied: paste it in your browser',
+  'install.text': 'Use StreetSmart as an app: it\'s free'
+});
+const IG_SHARE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 11v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8"/></svg>';
+const IG_ADD = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg>';
 let deferredPrompt = null;
+function isStandalone() { return navigator.standalone || matchMedia('(display-mode: standalone)').matches; }
+function installPlatform() {
+  const ua = navigator.userAgent;
+  const ios = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const app = /Instagram/i.test(ua) ? 'Instagram' : /FBAN|FBAV|FB_IAB/i.test(ua) ? 'Facebook'
+    : /musical_ly|TikTok|Bytedance/i.test(ua) ? 'TikTok' : /Line\//.test(ua) ? 'LINE' : '';
+  if (isStandalone()) return { k: 'installed' };
+  if (app) return { k: 'inapp', ios, app };
+  if (ios) return { k: /CriOS|FxiOS|EdgiOS|OPiOS/.test(ua) ? 'ios-other' : 'ios' };
+  if (/android/i.test(ua)) return { k: 'android' };
+  return { k: 'desktop' };
+}
+function installGuideHTML() {
+  const p = installPlatform(), li = a => '<ol>' + a.map(x => '<li>' + x + '</li>').join('') + '</ol>';
+  const sub = k => t(k).replace('{share}', IG_SHARE).replace('{add}', IG_ADD);
+  const h = '<h3>' + t('ig.title') + '</h3>';
+  if (deferredPrompt) return h + '<p class="ig-note" style="margin:0 0 6px">' + t('ig.oneTap') + '</p><button class="ig-btn" onclick="installPWA()">' + t('ig.btn') + '</button>';
+  if (p.k === 'ios') return h + li([sub('ig.ios1'), sub('ig.ios2'), sub('ig.ios3')]);
+  if (p.k === 'ios-other') return h + li([sub('ig.iosOther1'), sub('ig.ios2'), sub('ig.ios3')]) + '<p class="ig-note">' + t('ig.iosNote') + '</p>';
+  if (p.k === 'android') return h + li([t('ig.and1'), t('ig.and2')]);
+  if (p.k === 'inapp') return h + '<p class="ig-note" style="margin:0 0 6px">' + t('ig.inapp').replace('{app}', p.app) + '</p>'
+    + li([t('ig.inapp1'), t(p.ios ? 'ig.inapp2iOS' : 'ig.inapp2'), t('ig.inapp3')])
+    + '<button class="ig-btn" onclick="copyAppLink()">' + t('ig.copy') + '</button>';
+  return '';   // computer o già installata: niente guida
+}
+function copyAppLink() {
+  const url = 'https://streetsmartnav.com/';
+  (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => showToast(t('ig.copied')), () => prompt('', url));
+}
+function renderInstallGuide() {
+  const w = document.getElementById('welcome-install'); if (w) w.innerHTML = installGuideHTML();
+  const g = document.getElementById('install-guide-body'); if (g) g.innerHTML = installGuideHTML();
+}
+function openInstallGuide() { renderInstallGuide(); document.getElementById('install-guide').classList.add('show'); }
+function closeInstallGuide() { document.getElementById('install-guide').classList.remove('show'); }
+function showInstallBanner() {
+  if (localStorage.getItem('ss-install-dismissed') || !installGuideHTML()) return;
+  const btn = document.getElementById('install-btn');
+  btn.textContent = deferredPrompt ? t('install.btn') : t('ig.how');
+  btn.style.display = '';
+  const b = document.getElementById('install-banner');
+  b.querySelector('span').textContent = t('install.text');
+  b.classList.add('show');
+}
 window.addEventListener('beforeinstallprompt', e => {
   e.preventDefault();
   deferredPrompt = e;
-  if (!localStorage.getItem('ss-install-dismissed')) {
-    document.getElementById('install-banner').classList.add('show');
-  }
+  renderInstallGuide();
+  if (+localStorage.getItem('ssVisits') >= 2) showInstallBanner();
+});
+window.addEventListener('appinstalled', () => {
+  deferredPrompt = null;
+  document.getElementById('install-banner').classList.remove('show');
+  closeInstallGuide(); renderInstallGuide();
 });
 
 function installPWA() {
-  if (!deferredPrompt) return;
+  if (!deferredPrompt) { openInstallGuide(); return; }
   deferredPrompt.prompt();
   deferredPrompt.userChoice.then(result => {
     if (result.outcome === 'accepted') showToast(t('toast.appInstalled'));
     deferredPrompt = null;
     document.getElementById('install-banner').classList.remove('show');
+    renderInstallGuide();
   });
 }
 
@@ -2679,18 +2792,13 @@ function dismissInstall() {
   localStorage.setItem('ss-install-dismissed', '1');
 }
 
-/* ── WELCOME (first open) + iPhone install hint (Safari has no install prompt) ── */
+/* ── WELCOME (first open, con la guida all'installazione) ── */
 function closeWelcome() { document.getElementById('welcome').classList.remove('show'); localStorage.setItem('ssWelcome', '1'); }
 (function () {
+  renderInstallGuide();
   if (!localStorage.getItem('ssWelcome')) document.getElementById('welcome').classList.add('show');
   const visits = +(localStorage.getItem('ssVisits') || 0) + 1; localStorage.setItem('ssVisits', visits);
-  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent), standalone = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
-  if (ios && !standalone && visits >= 2 && !localStorage.getItem('ss-install-dismissed')) {
-    const b = document.getElementById('install-banner');
-    b.querySelector('span').textContent = t('install.ios');
-    document.getElementById('install-btn').style.display = 'none';
-    b.classList.add('show');
-  }
+  if (visits >= 2) showInstallBanner();
 })();
 
 /* ── KEYBOARD SHORTCUTS ── */
