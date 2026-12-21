@@ -15,7 +15,9 @@ Object.assign(I18N.it, {
   'nav.in': 'Tra {d}, {i}', 'nav.then': 'Poi', 'nav.reroute': 'Ricalcolo il percorso', 'nav.rerouteFail': 'Nessun percorso da qui: torna su una strada vicina',
   'nav.started': 'Navigazione avviata. {i}', 'nav.dangerAhead': 'Attenzione: tra {d}, tratto pericoloso su {n}', 'nav.dangerNow': 'Tratto pericoloso: {n}', 'nav.dangerChip': 'Pericoloso tra {d}',
   'nav.m': '{n} metri', 'nav.kmv': '{n} chilometri', 'nav.close': 'Chiudi', 'nav.lockNote': 'Tieni lo schermo acceso e la PWA aperta: a schermo bloccato la navigazione si ferma.',
-  'nav.walk': 'Qui scendi e porta la bici a mano', 'nav.rb': 'Alla rotonda', 'nav.rbAt': 'In {p}', 'nav.rbExit': '{at} prendi la {x} uscita', 'nav.rbExitOnto': '{at} prendi la {x} uscita su {n}', 'nav.exitSure': 'Esci?', 'nav.cancel': 'Annulla', 'nav.gpsWeak': 'GPS debole',
+  'nav.walk': 'Qui scendi e porta la bici a mano', 'nav.rep': 'Segnala', 'nav.repQ': 'Com\'è {n}?', 'nav.repNow': 'Ora sulla mappa: {c}',
+  'nav.repListen': '🎤 Dimmi il colore… oppure tocca', 'nav.repTap': 'Tocca un colore', 'nav.repNoHear': 'Non ho capito: tocca un colore', 'nav.repThanks': 'Grazie! {n}: {c}. La verificheremo.',
+  'nav.repQueued': 'Salvata: la invio appena c\'è campo', 'nav.repSay': 'Grazie, segnalata', 'nav.repNoStreet': 'Nessuna strada qui da segnalare', 'nav.rb': 'Alla rotonda', 'nav.rbAt': 'In {p}', 'nav.rbExit': '{at} prendi la {x} uscita', 'nav.rbExitOnto': '{at} prendi la {x} uscita su {n}', 'nav.exitSure': 'Esci?', 'nav.cancel': 'Annulla', 'nav.gpsWeak': 'GPS debole',
 });
 Object.assign(I18N.en, {
   'nav.start': 'Start navigation', 'nav.exit': 'Exit', 'nav.overview': 'Overview', 'nav.resume': 'Resume',
@@ -28,7 +30,9 @@ Object.assign(I18N.en, {
   'nav.in': 'In {d}, {i}', 'nav.then': 'Then', 'nav.reroute': 'Recalculating', 'nav.rerouteFail': 'No route from here: get back to a nearby street',
   'nav.started': 'Navigation started. {i}', 'nav.dangerAhead': 'Caution: in {d}, dangerous stretch on {n}', 'nav.dangerNow': 'Dangerous stretch: {n}', 'nav.dangerChip': 'Dangerous in {d}',
   'nav.m': '{n} meters', 'nav.kmv': '{n} kilometers', 'nav.close': 'Close', 'nav.lockNote': 'Keep the screen on and the app open: with the screen locked navigation stops.',
-  'nav.walk': 'Get off and walk the bike here', 'nav.rb': 'At the roundabout', 'nav.rbAt': 'At {p}', 'nav.rbExit': '{at}, take the {x} exit', 'nav.rbExitOnto': '{at}, take the {x} exit onto {n}', 'nav.exitSure': 'Exit?', 'nav.cancel': 'Cancel', 'nav.gpsWeak': 'Weak GPS',
+  'nav.walk': 'Get off and walk the bike here', 'nav.rep': 'Report', 'nav.repQ': 'How is {n}?', 'nav.repNow': 'Now on the map: {c}',
+  'nav.repListen': '🎤 Say the color… or tap', 'nav.repTap': 'Tap a color', 'nav.repNoHear': 'Didn\'t catch that: tap a color', 'nav.repThanks': 'Thanks! {n}: {c}. We\'ll check it.',
+  'nav.repQueued': 'Saved: it will be sent when you have signal', 'nav.repSay': 'Thanks, reported', 'nav.repNoStreet': 'No street here to report', 'nav.rb': 'At the roundabout', 'nav.rbAt': 'At {p}', 'nav.rbExit': '{at}, take the {x} exit', 'nav.rbExitOnto': '{at}, take the {x} exit onto {n}', 'nav.exitSure': 'Exit?', 'nav.cancel': 'Cancel', 'nav.gpsWeak': 'Weak GPS',
 });
 
 const NAV = {
@@ -292,6 +296,18 @@ function navUI() {
   .nav-txt { min-height: 2.4em; display: -webkit-box; align-items: center; }
   .nav-chip { white-space: normal; text-align: center; border-radius: 16px; line-height: 1.25; overflow: visible; left: 0; right: 0; margin: 0 auto; width: fit-content; max-width: calc(100vw - 32px); transform: none; }
   .nav-txt { -webkit-line-clamp: 3; }
+  .nav-rep { position: absolute; right: 12px; width: 62px; height: 62px; border-radius: 50%; border: 0; background: #F28C28; color: #fff; font-size: 1.7rem; box-shadow: 0 4px 14px rgba(0,0,0,.3); cursor: pointer; }
+  body.nav-ov .nav-rep { display: none; }
+  .nav-sheet { position: absolute; left: 0; right: 0; bottom: 0; background: #fff; color: #222; border-radius: 22px 22px 0 0; padding: 16px 14px calc(env(safe-area-inset-bottom, 0px) + 14px); box-shadow: 0 -6px 24px rgba(0,0,0,.3); z-index: 2; }
+  .nav-sheet h4 { margin: 0 0 2px; font-size: 1.15rem; padding-right: 30px; } .nav-sheet .sub { font-size: .85rem; opacity: .7; margin-bottom: 10px; }
+  .nav-sheet .hint { font-weight: 700; margin: 6px 0 10px; color: #1A73E8; }
+  .nav-cols { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+  .nav-cols button { border: 0; border-radius: 16px; padding: 18px 2px 10px; color: #fff; font-weight: 800; font-size: .74rem; line-height: 1.1; overflow-wrap: anywhere; hyphens: auto; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; min-height: 78px; justify-content: flex-end; }
+  .nav-cols button.cur { outline: 3px solid #1A73E8; outline-offset: 2px; }
+  .nav-sheet .x { position: absolute; top: 10px; right: 12px; border: 0; background: transparent; font-size: 1.6rem; color: inherit; opacity: .6; }
+  .nav-toast { position: absolute; left: 50%; transform: translateX(-50%); bottom: 120px; background: #2E2820; color: #fff; padding: 10px 16px; border-radius: 14px; font-weight: 600; max-width: 88vw; text-align: center; }
+  @media (prefers-color-scheme: dark) { .nav-sheet { background: #23201C; color: #eee; } .nav-sheet .hint { color: #8AB4F8; } .nav-cols button.c-nero { box-shadow: inset 0 0 0 2px #777; } }
+  @media (max-width: 360px) { .nav-cols button { font-size: .66rem; } }
   #nav-me { position: absolute; width: 44px; height: 44px; transform: translate(-50%, -50%); pointer-events: none !important; filter: drop-shadow(0 2px 4px rgba(0,0,0,.35)); }
   body.nav-ov #nav-me, body.nav-mode:not(.nav-ov) .leaflet-marker-pane .nav-me { display: none; }
   .nav-gps { position: absolute; right: 12px; background: #5F5A52; color: #fff; padding: 5px 10px; border-radius: 999px; font-size: .8rem; font-weight: 600; }
@@ -326,6 +342,9 @@ function navUI() {
       <button class="nav-btn" id="nav-mute" onclick="navToggleMute()" aria-label="${t('nav.mute')}"></button>
       <button class="nav-btn" id="nav-ov" onclick="navOverview()" aria-label="${t('nav.overview')}">&#128506;&#65039;</button>
     </div>
+    <button class="nav-rep" id="nav-rep" onclick="navRepOpen()" aria-label="${t('nav.rep')}">&#128227;</button>
+    <div class="nav-sheet" id="nav-sheet" style="display:none"></div>
+    <div class="nav-toast" id="nav-toast" style="display:none"></div>
     <div class="nav-modal" id="nav-modal" style="display:none"></div>`;
   document.body.appendChild(ui);
 }
@@ -352,6 +371,7 @@ function navLayout() {
   Object.assign(m.style, { width: g.D + 'px', height: g.D + 'px', left: g.left + 'px', top: g.top + 'px' });
   const me = document.getElementById('nav-me'); me.style.left = g.sx + 'px'; me.style.top = g.sy + 'px';
   document.getElementById('nav-attr').style.bottom = g.barBot + 4 + 'px';
+  document.getElementById('nav-rep').style.bottom = g.barBot + 26 + 'px';
   navLayout2();
   mapInstance.invalidateSize({ pan: false });
   if (NAV.pos && NAV.follow) mapInstance.setView(NAV.pos, NAV.zoom, { animate: false });
@@ -423,6 +443,7 @@ function navGo() {
   addEventListener('resize', navLayout);
   navWakeLock();
   document.addEventListener('visibilitychange', navWakeLock);
+  navRepFlush(); // segnalazioni rimaste in coda da un giro senza campo
   navSay(t('nav.started', { i: navInstrNow() }), false, 'clear');
   document.getElementById('nav-txt').textContent = t('nav.waitGps');
   document.getElementById('nav-d').textContent = '';
@@ -454,7 +475,7 @@ function navExitTap() {
   NAV.exitTimer = setTimeout(() => { NAV.exitArm = false; b.textContent = t('nav.exit'); b.classList.remove('armed'); }, 3000);
 }
 function navStop() {
-  NAV.on = false; NAV.exitArm = false;
+  NAV.on = false; NAV.exitArm = false; navRepClose(); navRepFlush();
   const eb = document.getElementById('nav-exit'); eb.textContent = t('nav.exit'); eb.classList.remove('armed');
   if (NAV.watch !== null && NAV.watch !== undefined) { navigator.geolocation.clearWatch(NAV.watch); NAV.watch = null; }
   if (NAV.sim) { clearInterval(NAV.sim); NAV.sim = null; }
@@ -681,6 +702,96 @@ function navSimulate() {
     const p = navPointAt(s);
     navOnPos({ coords: { latitude: p[0], longitude: p[1], accuracy: 8, speed: step, heading: null } });
   }, 1000);
+}
+
+/* ── segnalazione del colore mentre si pedala (stile Waze): un tocco su 📣, poi si DICE il colore oppure si tocca
+   un bottone grande. Va allo stesso Formspree del tab Segnala (form_type=segnalazione, fonte=navigatore), quindi
+   finisce nel normale flusso di riconciliazione: la mappa non cambia subito. Senza campo resta in coda
+   (localStorage.ssNavReports) e parte al prossimo invio o all'uscita dalla navigazione ── */
+const NAV_COLS = ['verde', 'blu', 'giallo', 'rosso', 'nero'];
+const NAV_COL_WORDS = { // parole riconosciute a voce (IT + EN), anche le descrizioni della legenda
+  verde: ['verde', 'green', 'sicura', 'sicuro', 'ciclabile', 'safe', 'bike lane'],
+  blu: ['blu', 'blue', 'azzurro', 'azzurra', 'tranquilla', 'tranquillo', 'pedonale', 'ztl', 'quiet'],
+  giallo: ['giallo', 'gialla', 'yellow', 'attenzione', 'caution', 'careful'],
+  rosso: ['rosso', 'rossa', 'red', 'pericolosa', 'pericoloso', 'dangerous', 'danger'],
+  nero: ['nero', 'nera', 'black', 'da evitare', 'evitare', 'avoid', 'pericolosissima', 'pericolosissimo'],
+};
+function navColorFromSpeech(txt) {
+  txt = ' ' + txt.toLowerCase().replace(/[.,!?]/g, ' ').replace(/\s+/g, ' ') + ' ';
+  let best = null, bl = 0; // la frase più lunga vince: "da evitare" su "evitare", "pericolosissima" su "pericolosa"
+  for (const c of NAV_COLS) for (const w of NAV_COL_WORDS[c]) if (w.length > bl && txt.includes(' ' + w + ' ')) { best = c; bl = w.length; }
+  return best;
+}
+function navRepOpen() {
+  if (!NAV.r || !NAV.pos) return;
+  const k = Math.min(NAV.idx, NAV.nm.length - 1), name = NAV.nm[k] || '';
+  if (!name) return navToast(t('nav.repNoStreet'));
+  NAV.rep = { name, cur: NAV.r.cls[k] || '', pos: NAV.pos.slice() };
+  const sh = document.getElementById('nav-sheet');
+  sh.innerHTML = `<button class="x" onclick="navRepClose()" aria-label="${t('nav.close')}">&times;</button>
+    <h4>${t('nav.repQ', { n: esc(name) })}</h4>
+    <div class="sub">${NAV.rep.cur ? t('nav.repNow', { c: t('color.' + NAV.rep.cur + '.desc') }) : ''}</div>
+    <div class="hint" id="nav-rep-hint">${navRecog() ? t('nav.repListen') : t('nav.repTap')}</div>
+    <div class="nav-cols">${NAV_COLS.map(c => `<button class="c-${c}${c === NAV.rep.cur ? ' cur' : ''}" style="background:${COLORS[c].stroke}${c === 'giallo' ? ';color:#2E2820' : ''}" onclick="navRepSend('${c}')">${t('color.' + c + '.desc')}</button>`).join('')}</div>`;
+  sh.style.display = '';
+  clearTimeout(NAV.repTimer); NAV.repTimer = setTimeout(navRepClose, 15000); // si chiude da solo: niente da toccare
+  navRepListen();
+}
+function navRecog() { return window.SpeechRecognition || window.webkitSpeechRecognition || null; }
+function navRepListen() {
+  const R = navRecog(); if (!R) return;
+  try {
+    try { speechSynthesis.cancel(); } catch (e) {} // la voce del navigatore non deve finire nel microfono
+    const rec = new R(); NAV.rec = rec;
+    rec.lang = LANG === 'en' ? 'en-US' : 'it-IT'; rec.interimResults = false; rec.maxAlternatives = 3;
+    rec.onresult = ev => {
+      const alts = [...ev.results[0]].map(a => a.transcript);
+      const c = alts.map(navColorFromSpeech).find(Boolean);
+      if (c) navRepSend(c); else { const h = document.getElementById('nav-rep-hint'); if (h) h.textContent = t('nav.repNoHear'); }
+    };
+    rec.onerror = () => { const h = document.getElementById('nav-rep-hint'); if (h) h.textContent = t('nav.repTap'); };
+    rec.start();
+  } catch (e) { const h = document.getElementById('nav-rep-hint'); if (h) h.textContent = t('nav.repTap'); }
+}
+function navRepClose() {
+  clearTimeout(NAV.repTimer);
+  if (NAV.rec) { try { NAV.rec.abort(); } catch (e) {} NAV.rec = null; }
+  const sh = document.getElementById('nav-sheet'); if (sh) sh.style.display = 'none';
+}
+function navToast(msg) {
+  const el = document.getElementById('nav-toast'); el.textContent = msg; el.style.display = '';
+  clearTimeout(NAV.toastTimer); NAV.toastTimer = setTimeout(() => { el.style.display = 'none'; }, 3500);
+}
+function navRepSend(c) {
+  const rep = NAV.rep; if (!rep) return;
+  NAV.rep = null; navRepClose();
+  const city = CITIES[currentCity];
+  const label = city.cities ? city.cities.reduce((a, k) => haversine([rep.pos[1], rep.pos[0]], [CITY_CENTERS[k][1], CITY_CENTERS[k][0]]) <
+    haversine([rep.pos[1], rep.pos[0]], [CITY_CENTERS[a][1], CITY_CENTERS[a][0]]) ? k : a) : city.label;
+  const data = { form_type: 'segnalazione', fonte: 'navigatore', citta: CITIES[label] ? CITIES[label].label : label, strada: rep.name, classificazione: c,
+    latitudine: rep.pos[0].toFixed(6), longitudine: rep.pos[1].toFixed(6),
+    note: `Dal navigatore, in bici, ${new Date().toISOString().slice(0, 16).replace('T', ' ')}` + (rep.cur && rep.cur !== c ? ` (sulla mappa era ${rep.cur})` : '') };
+  const q = JSON.parse(localStorage.getItem('ssNavReports') || '[]'); q.push(data);
+  localStorage.setItem('ssNavReports', JSON.stringify(q));
+  navToast(t('nav.repThanks', { n: rep.name, c: t('color.' + c + '.desc') }));
+  navSay(t('nav.repSay'), false, 'danger'); navBuzz(80);
+  navRepFlush();
+}
+async function navRepFlush() {
+  let q; try { q = JSON.parse(localStorage.getItem('ssNavReports') || '[]'); } catch (e) { q = []; }
+  if (!q.length || NAV.flushing) return;
+  NAV.flushing = true;
+  const left = [];
+  for (const d of q) {
+    try {
+      const fd = new FormData(); Object.entries(d).forEach(([k, v]) => fd.append(k, v));
+      const res = await fetch('https://formspree.io/f/mrernnwd', { method: 'POST', body: fd, headers: { Accept: 'application/json' } });
+      if (!res.ok && res.status >= 500) left.push(d); // 4xx: dato rifiutato, inutile riprovare
+    } catch (e) { left.push(d); }
+  }
+  localStorage.setItem('ssNavReports', JSON.stringify(left));
+  NAV.flushing = false;
+  if (left.length && NAV.on) navToast(t('nav.repQueued'));
 }
 
 if (window.speechSynthesis) try { speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = () => { NAV.voice = null; navVoice(); }; } catch (e) {}

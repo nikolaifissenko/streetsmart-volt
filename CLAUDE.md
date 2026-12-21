@@ -74,7 +74,12 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   aggiorna classificazione/score/note/n_testimonianze/municipio delle vie già presenti
   quando le segnalazioni reali (raggruppate per via, maggioranza vince) divergono dal
   dato corrente; poi rigenerare con `build_fast.py`. Se ne scrive uno nuovo ad ogni
-  lotto di segnalazioni da riconciliare (nome file = periodo coperto)
+  lotto di segnalazioni da riconciliare (nome file = periodo coperto). **Da dic 2026 per Roma c'è
+  `scripts/riconcilia_mese.py <export.csv> [--apply]`**, automatico e usato dal task mensile: ricolora
+  se ≥2 segnalazioni concordi nel mese (doppioni tolti), colore più votato e più voti di `n_testimonianze`
+  già sulla via (conservativo: dato B2B); conferme → +n_testimonianze; il resto lo elenca "da valutare a
+  mano". Tratti omonimi scelti per vicinanza alle coordinate. Stato in `data/master/riconcilia_ultimo.txt`.
+  Il colore NON cambia in tempo reale dalle segnalazioni anonime (rischio abusi sul dato venduto)
 
 - **Cantieri** (regola di Nikolai, 18 dic 2026): a OGNI aggiornamento mensile (task programmato "aggiornamento mensile
   segnalazioni e cantieri", il 1° del mese) si considerano i cantieri, anche senza segnalazioni nuove: (1) sensi unici
@@ -259,7 +264,7 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   Segnala/Sentinelle per città senza quelle feature (vedi sezione Altre città)
 - **Brand**: palette travertino (#EDE8DF), font EB Garamond + Inter
 - **Colori mappa**: nero=#1a1a1a, rosso=#e53935, giallo=#e6940a, blu=#1976D2, verde=#27AE60
-- **PWA**: manifest.json + sw.js (cache `streetsmart-v46`, bump ad ogni cambio
+- **PWA**: manifest.json + sw.js (cache `streetsmart-v47`, bump ad ogni cambio
   significativo di struttura file, altrimenti utenti che tornano sul sito
   vedono asset/tile vecchi), dark mode automatico
 - **Caricamento tile**: ogni tile fetcha con retry (3 tentativi). Se un tile fallisce
