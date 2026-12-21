@@ -15,7 +15,7 @@ Object.assign(I18N.it, {
   'nav.in': 'Tra {d}, {i}', 'nav.then': 'Poi', 'nav.reroute': 'Ricalcolo il percorso', 'nav.rerouteFail': 'Nessun percorso da qui: torna su una strada vicina',
   'nav.started': 'Navigazione avviata. {i}', 'nav.dangerAhead': 'Attenzione: tra {d}, tratto pericoloso su {n}', 'nav.dangerNow': 'Tratto pericoloso: {n}', 'nav.dangerChip': 'Pericoloso tra {d}',
   'nav.m': '{n} metri', 'nav.kmv': '{n} chilometri', 'nav.close': 'Chiudi', 'nav.lockNote': 'Tieni lo schermo acceso e la PWA aperta: a schermo bloccato la navigazione si ferma.',
-  'nav.walk': 'Qui scendi e porta la bici a mano', 'nav.exitSure': 'Esci?', 'nav.cancel': 'Annulla', 'nav.gpsWeak': 'GPS debole',
+  'nav.walk': 'Qui scendi e porta la bici a mano', 'nav.rb': 'Alla rotonda', 'nav.rbAt': 'In {p}', 'nav.rbExit': '{at} prendi la {x} uscita', 'nav.rbExitOnto': '{at} prendi la {x} uscita su {n}', 'nav.exitSure': 'Esci?', 'nav.cancel': 'Annulla', 'nav.gpsWeak': 'GPS debole',
 });
 Object.assign(I18N.en, {
   'nav.start': 'Start navigation', 'nav.exit': 'Exit', 'nav.overview': 'Overview', 'nav.resume': 'Resume',
@@ -28,7 +28,7 @@ Object.assign(I18N.en, {
   'nav.in': 'In {d}, {i}', 'nav.then': 'Then', 'nav.reroute': 'Recalculating', 'nav.rerouteFail': 'No route from here: get back to a nearby street',
   'nav.started': 'Navigation started. {i}', 'nav.dangerAhead': 'Caution: in {d}, dangerous stretch on {n}', 'nav.dangerNow': 'Dangerous stretch: {n}', 'nav.dangerChip': 'Dangerous in {d}',
   'nav.m': '{n} meters', 'nav.kmv': '{n} kilometers', 'nav.close': 'Close', 'nav.lockNote': 'Keep the screen on and the app open: with the screen locked navigation stops.',
-  'nav.walk': 'Get off and walk the bike here', 'nav.exitSure': 'Exit?', 'nav.cancel': 'Cancel', 'nav.gpsWeak': 'Weak GPS',
+  'nav.walk': 'Get off and walk the bike here', 'nav.rb': 'At the roundabout', 'nav.rbAt': 'At {p}', 'nav.rbExit': '{at}, take the {x} exit', 'nav.rbExitOnto': '{at}, take the {x} exit onto {n}', 'nav.exitSure': 'Exit?', 'nav.cancel': 'Cancel', 'nav.gpsWeak': 'Weak GPS',
 });
 
 const NAV = {
@@ -67,24 +67,37 @@ function navBuild(r) {
   const clean = x => (x || '').replace(/\s*\(.*\)\s*$/, '').trim(); // "Via X (tratto …)" → "Via X"
   for (let k = 0; k < r.names.length; k++) { const c = clean(r.names[k]); if (c) last = c; nm[k] = c || last; }
   for (let k = r.names.length - 1, nx = ''; k >= 0; k--) { if (nm[k]) nx = nm[k]; else nm[k] = nx; }
+  // rotonde e piazze circolari attraversate: "prendi la N-esima uscita", al posto delle svolte lungo l'anello
+  const rb = navRoundabouts(r, D, nm);
+  const inRb = at => rb.some(x => at >= x.from - 25 && at <= x.to + 25);
   const raw = [];
   for (let k = 1; k < n - 1; k++) {
+    if (inRb(D[k])) continue;
     const inB = navBearing(navPointAt(Math.max(0, D[k] - 20)), P[k]);
     const outB = navBearing(P[k], navPointAt(Math.min(D[n - 1], D[k] + 20)));
     if (navDist(P[k], navPointAt(Math.max(0, D[k] - 20))) < 2 || navDist(P[k], navPointAt(D[k] + 20)) < 2) continue;
     const delta = navNorm(outB - inB), changed = nm[k] !== nm[k - 1];
-    if (changed || Math.abs(delta) > 70) raw.push({ at: D[k], delta, name: nm[k] || '', k });
+    if (changed || Math.abs(delta) > 70) raw.push({ at: D[k], delta, name: nm[k] || '', k, from: D[k] });
   }
-  // svolte ravvicinate (incroci in due tempi, piazzette) → una sola istruzione con l'angolo totale
+  // una curva viene vista da più nodi consecutivi (le finestre di ±20 m si sovrappongono): prima gli angoli venivano
+  // SOMMATI e una svolta a sinistra di 95° diventava un'"inversione" di 177°. Ora si raggruppano i nodi vicini
+  // (<40 m, o attraverso una piazza/largo <150 m) e si misura il cambio di direzione NETTO del gruppo:
+  // direzione 20 m prima del primo nodo → direzione 20 m dopo l'ultimo
   const man = [];
   for (const m of raw) {
     const p = man[man.length - 1];
-    // ravvicinate (<40 m), oppure attraverso una piazza/largo (<150 m): una sola istruzione, angolo netto, via d'uscita
     const viaPiazza = p && /^(piazza|piazzale|largo|piazzetta|rotonda)\b/i.test(p.name) && m.at - p.at < 150;
-    if (p && (m.at - p.at < 40 || viaPiazza)) { p.delta = navNorm(p.delta + m.delta); p.name = m.name; p.at = m.at; p.k = m.k; continue; }
+    if (p && (m.at - p.at < 40 || viaPiazza)) { p.name = m.name; p.at = m.at; p.k = m.k; continue; }
     man.push({ ...m });
   }
-  man.forEach(m => { m.type = navType(m.delta); });
+  man.forEach(m => {
+    const inB = navBearing(navPointAt(Math.max(0, m.from - 20)), navPointAt(m.from));
+    const outB = navBearing(navPointAt(m.at), navPointAt(Math.min(D[n - 1], m.at + 20)));
+    m.delta = navNorm(outB - inB);
+  });
+  rb.forEach(x => man.push({ at: x.from, type: 'roundabout', exit: x.exit, name: x.name, ring: x.ring, delta: 0 }));
+  man.sort((a, b) => a.at - b.at);
+  man.forEach(m => { if (m.type !== 'roundabout') m.type = navType(m.delta); });
   // niente "prosegui dritto" (attraversare una piazza, una via che cambia nome) né "tieni la destra/sinistra"
   // restando sulla stessa via: Waze parla solo quando c'è davvero da fare qualcosa
   NAV.man = []; let cur = nm[0] || '';
@@ -105,6 +118,68 @@ function navBuild(r) {
   }
   NAV.idx = 0; NAV.along = 0; NAV.said = {};
 }
+// Anelli chiusi e circolari nei dati (perimetro 60-700 m, circolarità 4πA/P², soglie sotto): rotonde e piazze
+// che si girano attorno. Calcolati una volta per città; le parti di una stessa via vengono unite prima del controllo
+function navRingIndex() {
+  if (NAV.ringsFor === allGeoFeatures) return NAV.ringKey;
+  const key = c => c[0].toFixed(6) + ',' + c[1].toFixed(6), ringKey = new Map(); NAV.ringName = [];
+  (allGeoFeatures ? allGeoFeatures.features : []).forEach(f => {
+    const g = f.geometry; if (!g) return;
+    let parts = (g.type === 'LineString' ? [g.coordinates] : g.type === 'MultiLineString' ? g.coordinates : []).map(l => l.slice());
+    // unisce le parti che si toccano agli estremi (una rotonda su OSM è spesso divisa in più way)
+    for (let changed = true; changed;) { changed = false;
+      for (let i = 0; i < parts.length && !changed; i++) for (let j = 0; j < parts.length && !changed; j++) {
+        if (i === j) continue; const a = parts[i], b = parts[j];
+        if (key(a[a.length - 1]) === key(b[0]) && key(a[0]) !== key(a[a.length - 1])) { parts[i] = a.concat(b.slice(1)); parts.splice(j, 1); changed = true; }
+      } }
+    parts.forEach(l => {
+      if (l.length < 5 || key(l[0]) !== key(l[l.length - 1])) return;
+      let P = 0, A = 0;
+      for (let i = 1; i < l.length; i++) { P += haversine(l[i - 1], l[i]); A += l[i - 1][0] * l[i][1] - l[i][0] * l[i - 1][1]; }
+      A = Math.abs(A / 2) * 111320 * 111320 * Math.cos(l[0][1] * navR);
+      const circ = 4 * Math.PI * A / (P * P);
+      // rotonda = molto circolare (≥0,85) di qualunque misura, oppure abbastanza circolare (≥0,62) e grande (≥180 m):
+      // le piazze rettangolari del centro (Firenze 0,73, Campo Marzio 0,71, San Marcello 0,80) sono tutte < 120 m,
+      // mentre rotonde vere ma irregolari (Bologna 0,64, Navigatori 0,72, Ungheria 0,74) sono grandi
+      if (P < 60 || P > 700 || !(circ >= 0.85 || (circ >= 0.62 && P >= 180))) return;
+      const id = NAV.ringName.length; NAV.ringName.push((f.properties.nome || '').replace(/\s*\(.*\)\s*$/, '').trim());
+      l.forEach(c => { const k = key(c); if (!ringKey.has(k)) ringKey.set(k, id); });
+    });
+  });
+  NAV.ringsFor = allGeoFeatures; NAV.ringKey = ringKey;
+  return ringKey;
+}
+function navRoundabouts(r, D, nm) {
+  const ringKey = navRingIndex(), G = routeGraph, P = r.path, out = [];
+  if (!ringKey.size || !G) return out;
+  if (!G.keyIdx) { G.keyIdx = new Map(); G.coords.forEach((c, i) => G.keyIdx.set(c[0].toFixed(6) + ',' + c[1].toFixed(6), i)); }
+  const pk = p => p[1].toFixed(6) + ',' + p[0].toFixed(6); // path = [lat,lng], chiavi = lng,lat come nel grafo
+  const ringOf = k => { const a = ringKey.get(pk(P[k])), b = ringKey.get(pk(P[k + 1])); return a !== undefined && a === b ? a : -1; };
+  for (let k = 0; k < P.length - 1;) {
+    const id = ringOf(k); if (id < 0) { k++; continue; }
+    let j = k; while (j < P.length - 1 && ringOf(j) === id) j++;
+    // j = primo segmento fuori dall'anello; nodo d'uscita = P[j]. Serve un tratto vero sull'anello e un'uscita prima dell'arrivo
+    if (D[j] - D[k] >= 15 && j < P.length - 1) {
+      // uscite contate: nodi dell'anello dopo l'ingresso (uscita presa inclusa) con almeno una strada percorribile
+      // che si allontana dall'anello (le entrate a senso unico non contano)
+      // Non contano: i pezzi della piazza stessa (stesso nome dell'anello) e la stessa via che si stacca in due punti
+      // vicini (Largo Vercelli a Re di Roma): chi pedala vede UNA uscita. L'uscita presa conta sempre
+      let exit = 0, prev = '';
+      const ringNm = NAV.ringName[id];
+      for (let q = k + 1; q <= j; q++) {
+        const u = G.keyIdx.get(pk(P[q])); if (u === undefined) continue;
+        const names = [...new Set(G.adj[u].filter(e => !e[5] && ringKey.get(G.coords[e[0]][0].toFixed(6) + ',' + G.coords[e[0]][1].toFixed(6)) !== id)
+          .map(e => String(e[4] || '').replace(/\s*\(.*\)\s*$/, '').trim()).filter(n => q === j || n !== ringNm))].sort().join('|');
+        if (q === j) { exit++; break; }
+        if (names && names !== prev) exit++;
+        prev = names;
+      }
+      out.push({ from: D[k], to: D[j], exit: Math.max(1, exit), name: nm[j] || '', ring: NAV.ringName[id] });
+    }
+    k = j;
+  }
+  return out;
+}
 function navType(d) {
   const a = Math.abs(d), s = d > 0 ? 'Right' : 'Left';
   if (a < 25) return 'straight';
@@ -116,12 +191,18 @@ function navType(d) {
 const NAV_ARROW = { straight: 0, slightRight: 45, slightLeft: -45, right: 90, left: -90, sharpRight: 135, sharpLeft: -135 };
 function navIcon(type) {
   if (type === 'arrive') return '<svg viewBox="0 0 24 24" width="44" height="44"><path d="M6 3v18M6 4h11l-2.5 3.5L17 11H6" fill="#fff" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>';
+  if (type === 'roundabout') return '<svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="10" r="4.5"/><path d="M12 22v-7.5"/><path d="M15.2 6.8L19 3M15.5 3H19v3.5"/></svg>';
   if (type === 'uturn') return '<svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21V9a5 5 0 0 1 10 0v4"/><path d="M14 10l4 4 4-4"/></svg>';
   const r = NAV_ARROW[type] || 0;
   return `<svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(${r} 12 12)"><path d="M12 21V4"/><path d="M6 10l6-6 6 6"/></g></svg>`;
 }
 function navInstr(m) {
   if (m.type === 'arrive') return t('nav.arrive');
+  if (m.type === 'roundabout') {
+    const ord = LANG === 'en' ? m.exit + ([, 'st', 'nd', 'rd'][m.exit % 10 > 3 || Math.floor(m.exit / 10) === 1 ? 0 : m.exit % 10] || 'th') : m.exit + 'ª';
+    const at = m.ring && !/rotatoria|rotonda/i.test(m.ring) ? t('nav.rbAt', { p: m.ring }) : t('nav.rb');
+    return t(m.name && m.name !== m.ring ? 'nav.rbExitOnto' : 'nav.rbExit', { at, x: ord, n: m.name });
+  }
   const a = t('nav.turn.' + m.type);
   return m.name ? t('nav.onto', { a, n: m.name }) : a;
 }
