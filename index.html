@@ -2824,6 +2824,42 @@ if ('serviceWorker' in navigator) {
 }
 console.log('StreetSmart v7');
 </script>
+<script>
+// iPhone "shake to undo": bumps on the bike count as a shake, and iOS asks to undo typing whenever a typed
+// address is in the undo history. A page can't switch that off, so on iOS we write the text ourselves:
+// changes made by script never enter the undo history, so there is nothing to ask about.
+(function () {
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (!ios) return;
+  ['route-input', 'mobile-search', 'desktop-search'].forEach(id => {
+    const el = document.getElementById(id);
+    el.setAttribute('autocorrect', 'off');
+    el.setAttribute('spellcheck', 'false');
+    el.addEventListener('beforeinput', e => {
+      if (!e.cancelable || e.isComposing) return;
+      const type = e.inputType, v = el.value;
+      let a = el.selectionStart, b = el.selectionEnd, text = '';
+      if (type === 'insertText' || type === 'insertReplacementText' || type === 'insertFromPaste') {
+        text = e.data != null ? e.data : (e.dataTransfer ? e.dataTransfer.getData('text/plain') : '');
+        if (!text) return;
+        text = text.replace(/[\r\n]+/g, ' ');
+        if (type === 'insertReplacementText' && a === b) a -= v.slice(0, a).match(/\S*$/)[0].length;
+      } else if (/^delete.*Backward$/.test(type)) {
+        if (a === b) {
+          const before = v.slice(0, a);
+          a -= type === 'deleteContentBackward' ? (Array.from(before).pop() || '').length
+             : type === 'deleteWordBackward' ? before.match(/\S*\s*$/)[0].length : a;
+        }
+      } else if (type !== 'deleteByCut' || a === b) return;
+      e.preventDefault();
+      if (a === b && !text) return;
+      el.value = v.slice(0, a) + text + v.slice(b);
+      el.setSelectionRange(a + text.length, a + text.length);
+      el.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+  });
+})();
+</script>
 <script src="nav.js"></script>
 </body>
 </html>
