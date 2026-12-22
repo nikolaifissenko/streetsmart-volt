@@ -2831,8 +2831,8 @@ console.log('StreetSmart v7');
 (function () {
   const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   if (!ios) return;
-  ['route-input', 'mobile-search', 'desktop-search'].forEach(id => {
-    const el = document.getElementById(id);
+  document.querySelectorAll('input[type="text"], textarea').forEach(el => {
+    const multi = el.tagName === 'TEXTAREA';
     el.setAttribute('autocorrect', 'off');
     el.setAttribute('spellcheck', 'false');
     el.addEventListener('beforeinput', e => {
@@ -2842,8 +2842,10 @@ console.log('StreetSmart v7');
       if (type === 'insertText' || type === 'insertReplacementText' || type === 'insertFromPaste') {
         text = e.data != null ? e.data : (e.dataTransfer ? e.dataTransfer.getData('text/plain') : '');
         if (!text) return;
-        text = text.replace(/[\r\n]+/g, ' ');
+        if (!multi) text = text.replace(/[\r\n]+/g, ' ');
         if (type === 'insertReplacementText' && a === b) a -= v.slice(0, a).match(/\S*$/)[0].length;
+      } else if (multi && (type === 'insertLineBreak' || type === 'insertParagraph')) {
+        text = '\n';
       } else if (/^delete.*Backward$/.test(type)) {
         if (a === b) {
           const before = v.slice(0, a);
@@ -2853,8 +2855,10 @@ console.log('StreetSmart v7');
       } else if (type !== 'deleteByCut' || a === b) return;
       e.preventDefault();
       if (a === b && !text) return;
+      const top = el.scrollTop;
       el.value = v.slice(0, a) + text + v.slice(b);
       el.setSelectionRange(a + text.length, a + text.length);
+      if (multi) el.scrollTop = b === v.length ? el.scrollHeight : top;
       el.dispatchEvent(new Event('input', { bubbles: true }));
     });
   });
