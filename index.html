@@ -706,6 +706,15 @@
     }
   </style>
   <script src="analytics.js" defer></script>
+<style>html.android-app .b2b-link { display: none !important; }</style>
+<script>
+/* App Google Play (TWA): niente link commerciale "Per aziende". Il sito e la PWA lo mantengono. */
+(function () {
+  var on = /[?&]app=android/.test(location.search) || document.referrer.indexOf('android-app://com.streetsmartnav.app') === 0;
+  try { if (on) sessionStorage.setItem('ssAndroidApp', '1'); else on = sessionStorage.getItem('ssAndroidApp') === '1'; } catch (e) { /* storage bloccato */ }
+  if (on) document.documentElement.classList.add('android-app');
+})();
+</script>
 </head>
 <body>
 
@@ -729,7 +738,7 @@
     <div class="stat"><span class="stat-num" id="stat-danger">—</span><span class="stat-label" data-i18n="stat.danger">pericolose</span></div>
     <div class="stat"><span class="stat-num" id="stat-safe">—</span><span class="stat-label" data-i18n="stat.safe">sicure</span></div>
   </div>
-  <a href="api.html" data-i18n="nav.business" style="font-size:0.72rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#F7F2EA;background:#27AE60;padding:6px 14px;border-radius:8px;text-decoration:none;white-space:nowrap;">Per aziende</a>
+  <a href="api.html" class="b2b-link" data-i18n="nav.business" style="font-size:0.72rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#F7F2EA;background:#27AE60;padding:6px 14px;border-radius:8px;text-decoration:none;white-space:nowrap;">Per aziende</a>
 </header>
 
 <!-- ════════ TOP TAB NAV ════════ -->

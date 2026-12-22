@@ -273,7 +273,7 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   Segnala/Sentinelle per città senza quelle feature (vedi sezione Altre città)
 - **Brand**: palette travertino (#EDE8DF), font EB Garamond + Inter
 - **Colori mappa**: nero=#1a1a1a, rosso=#e53935, giallo=#e6940a, blu=#1976D2, verde=#27AE60
-- **PWA**: manifest.json + sw.js (cache `streetsmart-v51`, bump ad ogni cambio
+- **PWA**: manifest.json + sw.js (cache `streetsmart-v52`, bump ad ogni cambio
   significativo di struttura file, altrimenti utenti che tornano sul sito
   vedono asset/tile vecchi), dark mode automatico
 - **Caricamento tile**: ogni tile fetcha con retry (3 tentativi). Se un tile fallisce
@@ -298,7 +298,8 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   `android/README.md`); keystore consegnato a Nikolai, mai nel repo. In attesa di Nikolai: account Play Console
   (decidere i dati trader DSA pubblici), caricamento, poi lo SHA-256 della firma app di Play da AGGIUNGERE a
   `.well-known/assetlinks.json` (ora c'è solo la chiave di caricamento). Poi test chiuso 12 tester × 14 giorni
-  (Sentinelle). Se cambia cosa invia l'app, aggiornare insieme `privacy.html` e la Data safety.
+  (Sentinelle). L'app Android parte da `/?app=android`: classe `android-app` su `<html>`, che nasconde "Per aziende"
+  (scelta di Nikolai: account personale; il sito lo mantiene). Se cambia cosa invia l'app, aggiornare insieme `privacy.html` e la Data safety.
 - **Navigatore in-app (stile Waze)**: FATTO il 21 dic 2026, versione completa con voce, in `nav.js` (vedi sotto). Nota storica: fattibile nella PWA/TWA attuale senza codice nativo
   e sostituisce l'export Google Maps (che non segue fedelmente il percorso): segui-GPS con mappa orientata,
   istruzioni di svolta (dal cambio di nome via + angolo: oggi il routing ignora le svolte, va costruito),

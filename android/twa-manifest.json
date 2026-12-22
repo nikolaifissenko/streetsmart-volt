@@ -13,7 +13,7 @@
   "navigationDividerColorDark": "#1E1B18",
   "backgroundColor": "#EDE8DF",
   "enableNotifications": false,
-  "startUrl": "/",
+  "startUrl": "/?app=android",
   "iconUrl": "https://streetsmartnav.com/icon-512.png",
   "maskableIconUrl": "https://streetsmartnav.com/icon-maskable-512.png",
   "webManifestUrl": "https://streetsmartnav.com/manifest.json",
