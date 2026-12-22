@@ -4,9 +4,9 @@ L'app Android è una Trusted Web Activity: un guscio che apre https://streetsmar
 schermo. Ogni push su `main` aggiorna anche l'app, senza ripubblicare su Play (si ripubblica solo per
 cambiare icona, nome o package).
 
-Già pronto nel repo (20 dic 2026): `privacy.html` (IT+EN, linkata da mappa e api.html),
-`manifest.json` con `id`/`scope`/`categories`, `.nojekyll` (sennò GitHub Pages non pubblica
-`.well-known/`), `.well-known/assetlinks.json` con il fingerprint DA COMPILARE.
+Pronto (22 dic 2026): pacchetto `.aab` 1.0.0 compilato e firmato (Android 16 / API 36, consegnato a
+Nikolai insieme a keystore e password, che NON stanno in questo repo), `privacy.html`, `assetlinks.json`
+con l'impronta della chiave di caricamento (fa funzionare l'APK di prova), grafica in `android/store/`.
 
 ## 1. Account (lo fa Nikolai)
 - play.google.com/console → account **personale**, 25 $ una tantum, verifica identità.
@@ -16,26 +16,19 @@ Già pronto nel repo (20 dic 2026): `privacy.html` (IT+EN, linkata da mappa e ap
   consecutivi** prima di poter chiedere la produzione. Tester = account Google (email) di
   Sentinelle/amici; devono installare l'app dal link di test e tenerla per 14 giorni.
 
-## 2. Pacchetto Android (PWABuilder, 5 minuti, dal browser)
-1. pwabuilder.com → inserisci `https://streetsmartnav.com` → Package for stores → Android.
-2. Opzioni (importante che coincidano con `assetlinks.json`):
-   - Package ID: `com.streetsmartnav.app`
-   - App name: `StreetSmart – Bici sicura` · Short name: `StreetSmart`
-   - Host: `streetsmartnav.com` · Start URL: `/`
-   - Version code 1, version name 1.0.0
-   - Status bar / nav bar color: `#F7F2EA` · Splash: `#EDE8DF`
-   - Display: standalone · Notifications: off · Location delegation: **on** (il GPS passa a Chrome)
-   - Signing key: **Create new**
-3. Scarica lo zip: dentro ci sono `.aab` (da caricare), `signing.keystore` + `signing-key-info.txt`.
-   **Salva keystore e password in un posto sicuro (non in questo repo, è pubblico).** Se li perdi,
-   si recupera con un reset della chiave di caricamento da Play, ma è lento.
+## 2. Pacchetto Android (già compilato)
+Configurazione in `twa-manifest.json`, compilato con Bubblewrap 1.28.1 (`@bubblewrap/core`, `TwaGenerator`) e
+Gradle + SDK 36 (JDK 21). Note per rifarlo dal cloud: servire le icone da un server locale e, in
+`build.gradle`, sostituire `jcenter()` col mirror
+`https://maven-central.storage-download.googleapis.com/maven2/` (Maven Central risponde 429).
+Il GPS passa dalla delega di posizione. **Conservare `signing.keystore` e password**: servono per ogni
+aggiornamento; se persi, si chiede a Play il reset della chiave di caricamento.
 
 ## 3. Collegare dominio e app (assetlinks)
 - Play Console → app → Test e rilascio → Configurazione → **Firma dell'app** → copia
   "Certificato chiave di firma dell'app" **SHA-256** (non quello della chiave di caricamento).
-- Mandalo a Claude (o sostituisci `REPLACE_WITH_PLAY_APP_SIGNING_SHA256` in
-  `.well-known/assetlinks.json`), push su `main`, verifica che
-  https://streetsmartnav.com/.well-known/assetlinks.json risponda.
+- Mandalo a Claude: va **aggiunto** alla lista in `.well-known/assetlinks.json` (senza togliere quello
+  già presente, della chiave di caricamento), poi push su `main`.
 - Se l'app mostra una barra con l'URL in alto, il fingerprint è sbagliato.
 
 ## 4. Scheda dello store
@@ -47,19 +40,39 @@ Già pronto nel repo (20 dic 2026): `privacy.html` (IT+EN, linkata da mappa e ap
   > giallo attenzione, rosso pericolosa, nero da evitare. Oltre 15.000 strade a Roma, più Napoli,
   > Bologna e Milano.
   >
-  > Premi "Portami lì in sicurezza": scegli tra il percorso più veloce, equilibrato o più sicuro,
-  > vedi quanti tratti pericolosi incontri e aprilo in Google Maps. Bici, e-bike o monopattino.
+  > Scrivi dove vuoi andare e scegli il percorso: più veloce, equilibrato o più sicuro. Vedi subito
+  > quali tratti pericolosi incontri, poi parti con il navigatore: indicazioni a voce, mappa che ti
+  > segue e avviso prima dei tratti pericolosi. Per bici, e-bike e monopattino.
   >
-  > I colori sono verificati dalle Sentinelle, ciclisti che segnalano le strade dal vivo. Vedi una
-  > strada colorata male? Segnalala dall'app.
+  > I colori partono dai dati di OpenStreetMap e vengono corretti dalle segnalazioni di chi pedala
+  > davvero. Una strada è colorata male? Segnalala dall'app.
   >
-  > Nessun account, nessuna pubblicità. La posizione resta sul telefono.
-- **Descrizione (EN)**: stessa struttura, traduci il testo sopra (l'app è già in inglese se il
-  telefono è in inglese).
+  > Nessun account, nessuna pubblicità. La posizione serve al percorso e viene inviata solo se segnali
+  > una strada mentre navighi; per la ricerca dei luoghi si usa una posizione approssimata.
+  >
+  > I colori sono indicativi: rispetta sempre la segnaletica e il Codice della strada. Il navigatore
+  > funziona con lo schermo acceso.
+- **Descrizione (EN)**:
+  > Every street has a colour showing how dangerous it is by bike: green safe, blue quiet, yellow
+  > caution, red dangerous, black avoid. Over 15,000 streets in Rome, plus Naples, Bologna and Milan.
+  >
+  > Type where you want to go and choose your route: fastest, balanced or safest. See the dangerous
+  > stretches on the way, then start navigation: voice directions, a map that follows you and a warning
+  > before dangerous stretches. For bikes, e-bikes and e-scooters.
+  >
+  > Colours start from OpenStreetMap data and are corrected by reports from people who actually ride.
+  > Is a street the wrong colour? Report it from the app.
+  >
+  > No account, no ads. Your location is used for the route and is sent only if you report a street
+  > while navigating; place search uses an approximate location.
+  >
+  > Colours are indicative: always follow road signs and traffic law. Navigation works while the
+  > screen is on.
 - **Categoria**: Mappe e navigazione · **Email di contatto**: obbligatoria (pubblica)
 - **Privacy policy**: https://streetsmartnav.com/privacy.html
-- **Grafica**: icona 512×512 (`icon-512.png`), feature graphic 1024×500, almeno 2 screenshot
-  telefono (mappa colorata, percorso con opzioni). Claude può generarli con Playwright.
+- **Grafica** (in repo): icona `icon-512.png`; feature graphic `android/store/feature-graphic.png`;
+  screenshot telefono, in ordine: `android/store/1-mappa.png`, poi da `social/2026-12-lancio-app/`:
+  `shot-route.png`, `shot-nav.png`, `shot-danger.png`.
 
 ## 5. Questionari (risposte)
 - **Accesso all'app**: tutto accessibile senza login.
@@ -75,8 +88,9 @@ Già pronto nel repo (20 dic 2026): `privacy.html` (IT+EN, linkata da mappa e ap
     cancellazione account richiesto.
   - Posizione **approssimativa**: condivisa (geocoder Photon/Nominatim), funzionalità dell'app,
     non memorizzata da noi, facoltativa.
-  - Posizione **precisa**: raccolta solo nelle segnalazioni (punto scelto sulla mappa), funzionalità
-    dell'app, facoltativa. (Il GPS per il percorso resta sul dispositivo: non va dichiarato.)
+  - Posizione **precisa**: raccolta solo con le segnalazioni (punto scelto sulla mappa, oppure posizione
+    GPS quando si preme il bottone 📣 durante la navigazione), funzionalità dell'app, facoltativa.
+    Il GPS usato per percorso e navigazione resta sul dispositivo.
   - Informazioni personali → **Nome** e **Altri ID** (username Instagram): raccolti, facoltativi,
     funzionalità dell'app e comunicazioni con lo sviluppatore.
   - Contenuti generati dagli utenti → **Altro** (note delle segnalazioni): raccolti, facoltativi.
@@ -91,5 +105,5 @@ Già pronto nel repo (20 dic 2026): `privacy.html` (IT+EN, linkata da mappa e ap
 
 ## Aggiornamenti futuri
 - Contenuti e funzioni: solo push su `main`, come sempre.
-- Nuovo `.aab` solo per cambiare icona/nome/colori del guscio: PWABuilder con lo **stesso keystore**
+- Nuovo `.aab` solo per cambiare icona/nome/colori del guscio: ricompilare con lo **stesso keystore**
   e `version code` +1.

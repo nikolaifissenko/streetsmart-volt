@@ -294,11 +294,11 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   `basemaps.cartocdn.com` senza key, si rompe di nuovo
 
 ## Prossimi passi (decisi il 20 dic 2026)
-- **Google Play**: tutto il lato repo è pronto (vedi `android/README.md`). In attesa di Nikolai: account Play
-  Console (decidere i dati trader DSA pubblici), pacchetto PWABuilder con package `com.streetsmartnav.app`
-  (keystore fuori dal repo), poi mandare lo SHA-256 della firma app di Play → completare
-  `.well-known/assetlinks.json`. Poi test chiuso 12 tester × 14 giorni (Sentinelle). Da fare da Claude:
-  screenshot store + feature graphic 1024×500 (Playwright).
+- **Google Play** (22 dic 2026): `.aab` 1.0.0 compilato e firmato dal cloud, grafica e testi pronti (vedi
+  `android/README.md`); keystore consegnato a Nikolai, mai nel repo. In attesa di Nikolai: account Play Console
+  (decidere i dati trader DSA pubblici), caricamento, poi lo SHA-256 della firma app di Play da AGGIUNGERE a
+  `.well-known/assetlinks.json` (ora c'è solo la chiave di caricamento). Poi test chiuso 12 tester × 14 giorni
+  (Sentinelle). Se cambia cosa invia l'app, aggiornare insieme `privacy.html` e la Data safety.
 - **Navigatore in-app (stile Waze)**: FATTO il 21 dic 2026, versione completa con voce, in `nav.js` (vedi sotto). Nota storica: fattibile nella PWA/TWA attuale senza codice nativo
   e sostituisce l'export Google Maps (che non segue fedelmente il percorso): segui-GPS con mappa orientata,
   istruzioni di svolta (dal cambio di nome via + angolo: oggi il routing ignora le svolte, va costruito),
@@ -631,8 +631,8 @@ report.html             — Report sicurezza ciclistica attorno a un indirizzo (
 grazie.html             — Thank-you page post-lead
 404.html                — Redirect PWA
 privacy.html            — Informativa privacy IT+EN (richiesta da Google Play)
-android/README.md       — Guida Google Play (TWA via PWABuilder, package com.streetsmartnav.app,
-                          scheda store, Data safety); .well-known/assetlinks.json va completato con lo
+android/README.md       — Guida Google Play (TWA con Bubblewrap, package com.streetsmartnav.app,
+                          scheda store, Data safety); a .well-known/assetlinks.json va aggiunto lo
                           SHA-256 della firma app di Play. .nojekyll serve a pubblicare .well-known/
 libro/index.html        — Pagina del libro (Codice della Sopravvivenza / Italian Cycling Survival Guide)
                           in 6 lingue (IT/EN/FR/NL/ES/RU, auto da navigator.language, ?lang=xx forza),
