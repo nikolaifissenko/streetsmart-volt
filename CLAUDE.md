@@ -148,7 +148,7 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   `ROUTE_WEIGHT`). **Tre opzioni** (`ROUTE_MODES`, richiesta: il più sicuro era "troppo lungo"):
   Più veloce (solo metri, **default e primo** dal 18 dic 2026: "percorsi più diretti possibile anche su strade
   rosse, per questo esistono le opzioni"), Equilibrato (30% della penalità), Più sicuro (penalità piena);
-  costo = metri × (1 + α·(peso−1)). Opzioni quasi uguali (±3% lunghezza) vengono nascoste;
+  costo = metri × (1 + α·(peso−1)). Opzioni quasi uguali vengono nascoste solo se simili per lunghezza (±3%) E sicurezza (<5 punti; corretto il 24 dic 2026);
   l'ultima scelta resta in `localStorage.ssRouteMode2` (chiave nuova: chi aveva Equilibrato salvato riparte dal più veloce). Es. Termini→Viale Europa: 59/43/37 min. Attenzione: il tocco su un suggerimento non deve propagarsi alla mappa
   (`disableClickPropagation` + `routeIgnoreUntil`), altrimenti resetta il percorso. Limiti: solo
   strade del dataset, svolte ignorate. **Sensi unici** (dic 2026): `scripts/oneway.py [roma|napoli|bologna|milano|all] [--refetch]`
@@ -260,6 +260,13 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   `localStorage.ssVehicle`): cambiano la velocità per i minuti (20/30/18 km/h, scelta di Nikolai); col monopattino le strade nere
   (scorrimento veloce, vietate ai monopattini dal Codice della strada) costano ×20 nel Dijkstra e, se restano nel percorso,
   avviso "scendi e cammina" (`route.monoNero`). Google Maps resta in modalità bici
+- **Profilo "Come pedali?"** (24 dic 2026): facoltativo, SENZA account, solo `localStorage.ssProfile` (`{kids, conf}`; mezzo in
+  `ssVehicle`), mai inviato. 3 domande: mezzo, bambini, come ti senti nel traffico (Lo evito/Così così/Tranquillo → opzione di partenza
+  safe/bal/fast). Invito a una riga dopo il primo percorso (chiudibile, `ssProfileNo`), poi bottone 👤/👶 accanto ai mezzi. Con bambini
+  (`withKids()`, ignorato sul monopattino: passeggeri vietati): si parte sempre da "Più sicuro", 13 km/h bici / 18 e-bike (stime,
+  `KIDS_KMH`), tetto = +20 min di bici normale senza soglie 20/60, e `kidsRoute()` prova un percorso con rosse/nere ×2,5 tenendolo
+  solo se più sicuro: mai peggio di "Più sicuro" senza profilo. Mai scrivere "percorso sicuro per bambini": solo "più tranquillo".
+  Account con login scartato per ora (attrito, privacy); ha senso solo per percorsi su più dispositivi o storico Sentinelle
 - **Partenza/arrivo su strade a carreggiate separate** (18 dic 2026, bug Tiburtina): il punto scelto si aggancia a UN nodo;
   se era sulla carreggiata a senso unico sbagliata, il percorso andava oltre l'arrivo e tornava indietro (U-turn a Ponte
   Mammolo). Ora `dijkstra` parte/arriva da tutti i nodi entro 80 m (`nearNodes`, tratto a piedi con costo ×1,5) e il
@@ -288,7 +295,7 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   Segnala/Sentinelle per città senza quelle feature (vedi sezione Altre città)
 - **Brand**: palette travertino (#EDE8DF), font EB Garamond + Inter
 - **Colori mappa**: nero=#1a1a1a, rosso=#e53935, giallo=#e6940a, blu=#1976D2, verde=#27AE60
-- **PWA**: manifest.json + sw.js (cache `streetsmart-v55`, bump ad ogni cambio
+- **PWA**: manifest.json + sw.js (cache `streetsmart-v56`, bump ad ogni cambio
   significativo di struttura file, altrimenti utenti che tornano sul sito
   vedono asset/tile vecchi), dark mode automatico
 - **Caricamento tile**: ogni tile fetcha con retry (3 tentativi). Se un tile fallisce
@@ -334,10 +341,6 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   (idee: Marsiglia, Siviglia, Valencia, mercati non studiati). I civici ANNCSU coprono solo l'Italia
 - **Dopo**: segnalazioni live a un tocco con scadenza (cantiere, auto sulla ciclabile, buca) via Worker +
   KV/D1 con moderazione; app nativa solo se serve navigazione in background o iOS store.
-- **Difetto da correggere (trovato il 24 dic 2026, in attesa dell'ok di Nikolai)**: `computeRoute` in `index.html` nasconde
-  le opzioni con lunghezza entro il 3% di quella già mostrata, senza guardare la sicurezza. Caso reale verso Via dell'Acqua
-  Bullicante 30: mostrato solo "Più veloce" 0% sicuro, nascosto quello 100% sicuro lungo uguale (1,2 km). Correzione
-  proposta: nascondere solo se anche la % sicura è simile; "Più veloce" resta il default
 
 ## Monetizzazione
 - **Landing B2B**: `api.html` — posizionamento: "Il layer di pericolosità ciclistica per la tua app"

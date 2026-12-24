@@ -208,6 +208,23 @@
       background: none; color: #7A6F65; font-size: 18px; padding: 0; margin-left: auto;
     }
 
+    /* ── PROFILE ("Come pedali?"), saved only on the phone ── */
+    .prof-q { font-weight: 700; font-size: 0.92rem; margin: 14px 0 6px; }
+    .prof-row { display: flex; gap: 6px; }
+    .welcome-card .prof-row button { flex: 1; width: auto; margin: 0; padding: 11px 4px; border-radius: 12px; border: 2px solid #D5CBBF; background: transparent; color: inherit; font: 600 0.8rem 'Inter', sans-serif; }
+    .welcome-card .prof-row button[aria-pressed="true"] { border-color: #1A73E8; background: #1A73E81F; }
+    .welcome-card .prof-hint { font-size: 0.78rem; margin: 6px 0 0; }
+    .welcome-card .prof-links { display: flex; justify-content: center; gap: 18px; margin-top: 8px; }
+    .welcome-card .prof-links button { width: auto; margin: 0; padding: 8px; background: none; color: #7A6F65; font: 500 0.82rem 'Inter', sans-serif; text-decoration: underline; }
+    .prof-tease { display: flex; align-items: center; gap: 4px; margin: 0 0 6px; border-radius: 10px; background: #1A73E814; }
+    .prof-tease button { border: none; background: none; color: inherit; font: 600 0.78rem 'Inter', sans-serif; padding: 8px 10px; cursor: pointer; text-align: left; }
+    .prof-tease button:first-child { flex: 1; }
+    .prof-kids { margin: 0 0 6px; }
+    @media (max-height: 740px) { .route-result:has(.prof-tease, .prof-kids) .route-fromto { display: none; } .prof-tease button { padding: 5px 10px; } }
+    .route-veh button.prof-btn { flex: 0 0 38px; }
+    .route-panel.danger-open :is(.prof-tease, .prof-kids) { display: none; }
+    @media (prefers-color-scheme: dark) { .welcome-card .prof-row button { border-color: #4A4038; } .welcome-card .prof-links button { color: #B0A595; } .prof-tease { color: #E8E0D4; background: #1A73E833; } }
+
     /* ── WELCOME (first open) ── */
     .welcome { position: fixed; inset: 0; z-index: 3000; background: rgba(30,26,22,.55); display: none; align-items: center; justify-content: center; padding: 20px; }
     .welcome.show { display: flex; }
@@ -786,6 +803,15 @@
     <button onclick="closeWelcome()" data-i18n="welcome.go">Inizia</button>
   </div>
 </div>
+<div class="welcome" id="profile" role="dialog" aria-modal="true" aria-labelledby="profile-title" onclick="if (event.target === this) closeProfile()">
+  <div class="welcome-card">
+    <h2 id="profile-title" data-i18n="prof.title">Come pedali?</h2>
+    <div id="profile-body"></div>
+    <p class="prof-hint" data-i18n="prof.local">Le risposte restano solo su questo telefono.</p>
+    <button onclick="saveProfile()" data-i18n="prof.save">Salva</button>
+    <div class="prof-links"><button onclick="closeProfile()" data-i18n="prof.cancel">Annulla</button><button onclick="clearProfile()" id="profile-clear" data-i18n="prof.clear">Cancella il profilo</button></div>
+  </div>
+</div>
 <div class="welcome" id="install-guide" role="dialog" aria-modal="true" onclick="if (event.target === this) closeInstallGuide()">
   <div class="welcome-card">
     <div class="ig" id="install-guide-body"></div>
@@ -1073,6 +1099,10 @@ const I18N = {
     'map.yourLocation': 'La tua posizione',
     'route.bigButton': 'Portami lì in sicurezza', 'route.title': 'Dove vuoi andare?', 'route.inputPh': 'Via e numero civico, o un luogo',
     'route.locating': 'Cerco dove sei…', 'route.tapStart': 'Non trovo la tua posizione: scrivi da dove parti o tocca la mappa.', 'route.askStart': 'Scrivi da dove parti o tocca la mappa.', 'route.titleStart': 'Da dove parti?', 'route.inputPhStart': 'Indirizzo o luogo di partenza', 'route.from': 'Da', 'route.change': 'cambia', 'route.myPos': 'la tua posizione', 'route.mapPoint': 'punto sulla mappa',
+    'prof.title': 'Come pedali?', 'prof.local': 'Le risposte restano solo su questo telefono.', 'prof.save': 'Salva', 'prof.cancel': 'Annulla', 'prof.clear': 'Cancella il profilo',
+    'prof.vehicle': 'Con cosa ti muovi?', 'prof.kids': 'Porti bambini?', 'prof.yes': 'Sì', 'prof.no': 'No', 'prof.conf': 'Come ti senti nel traffico?',
+    'prof.low': 'Lo evito', 'prof.mid': 'Così così', 'prof.high': 'Tranquillo', 'prof.kidsMono': 'Sul monopattino non si possono portare passeggeri: vale quando scegli bici o e-bike.',
+    'prof.tease': 'Come pedali? 3 domande veloci', 'prof.close': 'Chiudi', 'prof.kidsOn': 'Con bambini: più tranquillo, a {v} km/h', 'prof.kidsNote': 'Partiamo dal percorso più tranquillo, con tempi più lenti. Non è una garanzia: resta sempre attento.', 'prof.saved': 'Profilo salvato su questo telefono',
     'route.needStart': 'Prima tocca sulla mappa il punto da cui parti.', 'route.you': 'Tu', 'route.arrive': 'Arrivo', 'route.searching': 'Cerco…', 'route.addNum': 'Aggiungi il numero civico per arrivare al punto esatto.', 'route.nearNum': 'Il {n} non risulta: questo è il più vicino', 'route.goAddr': 'Portami qui in sicurezza', 'route.walkBit': 'Per arrivare serve un breve tratto contromano: scendi e porta la bici a mano.', 'route.station': 'Stazione', 'route.noMatch': 'Non trovato. Prova a scriverlo diversamente o tocca la mappa.',
     'route.computing': 'Cerco la strada più sicura…', 'route.noRoute': 'Non trovo una strada fino a lì. Prova un punto vicino.', 'route.tooFar': 'Tocca più vicino a una strada.',
     'route.resultTitle': 'Scegli il percorso', 'route.mode.safe': 'Più sicuro', 'route.mode.bal': 'Equilibrato', 'route.mode.fast': 'Più veloce', 'route.safeShort': 'sicure', 'route.safePct': '{p}% su strade sicure', 'route.avoided': 'Evita il {p}% di strade pericolose rispetto alla più corta ({m} m in più).',
@@ -1156,6 +1186,10 @@ const I18N = {
     'map.yourLocation': 'Your location',
     'route.bigButton': 'Take me there safely', 'route.title': 'Where do you want to go?', 'route.inputPh': 'Street and number, or a place',
     'route.locating': 'Finding where you are…', 'route.tapStart': "Can't find your location: type where you start or tap the map.", 'route.askStart': 'Type where you start or tap the map.', 'route.titleStart': 'Where do you start?', 'route.inputPhStart': 'Starting address or place', 'route.from': 'From', 'route.change': 'change', 'route.myPos': 'your location', 'route.mapPoint': 'point on the map',
+    'prof.title': 'How do you ride?', 'prof.local': 'Your answers stay on this phone only.', 'prof.save': 'Save', 'prof.cancel': 'Cancel', 'prof.clear': 'Delete profile',
+    'prof.vehicle': 'What do you ride?', 'prof.kids': 'Do you ride with children?', 'prof.yes': 'Yes', 'prof.no': 'No', 'prof.conf': 'How do you feel in traffic?',
+    'prof.low': 'I avoid it', 'prof.mid': 'So-so', 'prof.high': 'Confident', 'prof.kidsMono': 'Passengers are not allowed on e-scooters: this applies when you pick bike or e-bike.',
+    'prof.tease': 'How do you ride? 3 quick questions', 'prof.close': 'Close', 'prof.kidsOn': 'With children: calmer, at {v} km/h', 'prof.kidsNote': 'We start from the calmest route, with slower times. It is not a guarantee: always ride with care.', 'prof.saved': 'Profile saved on this phone',
     'route.needStart': 'First tap on the map where you start.', 'route.you': 'You', 'route.arrive': 'Arrival', 'route.searching': 'Searching…', 'route.addNum': 'Add the house number to reach the exact spot.', 'route.nearNum': 'No. {n} is not on record: this is the closest', 'route.goAddr': 'Take me here safely', 'route.walkBit': 'A short stretch goes against a one-way street: get off and walk the bike.', 'route.station': 'Station', 'route.noMatch': 'Not found. Try writing it differently or tap the map.',
     'route.computing': 'Finding the safest way…', 'route.noRoute': "Can't find a way there. Try a nearby point.", 'route.tooFar': 'Tap closer to a street.',
     'route.resultTitle': 'Choose your route', 'route.mode.safe': 'Safest', 'route.mode.bal': 'Balanced', 'route.mode.fast': 'Fastest', 'route.safeShort': 'safe', 'route.safePct': '{p}% on safe streets', 'route.avoided': 'Avoids {p}% of dangerous streets compared with the shortest ({m} m longer).',
@@ -1838,7 +1872,7 @@ function nearNodes(G, i, r) {
     });
   return out;
 }
-function dijkstra(G, s, t, safe, ignoreOneway) {
+function dijkstra(G, s, t, safe, ignoreOneway, dangerK = 1) { // dangerK: extra weight on red/black streets only
   const n = G.coords.length, dist = new Float64Array(n).fill(Infinity), prev = new Int32Array(n).fill(-1);
   const pcls = new Array(n), heap = [];
   const push = (d, v) => { heap.push([d, v]); let i = heap.length - 1; while (i > 0) { const p = (i - 1) >> 1; if (heap[p][0] <= heap[i][0]) break; [heap[p], heap[i]] = [heap[i], heap[p]]; i = p; } };
@@ -1858,7 +1892,7 @@ function dijkstra(G, s, t, safe, ignoreOneway) {
       // fallback with no legal route: a wrong-way stretch (bike walked) only where unavoidable, never cheap on
       // main roads (red/black/green); before, the fallback ignored every one-way street on the whole route
       const ww = wrongWay ? (cls === 'rosso' || cls === 'nero' || cls === 'verde' ? 50 : 10) : 1;
-      const nd = d + len * (1 + safe * (w - 1)) * (cls === 'nero' && routeVehicle === 'mono' ? 20 : 1) * ww;
+      const nd = d + len * (1 + safe * (w - 1) * (cls === 'rosso' || cls === 'nero' ? dangerK : 1)) * (cls === 'nero' && routeVehicle === 'mono' ? 20 : 1) * ww;
       if (nd < dist[v]) { dist[v] = nd; prev[v] = u; pcls[v] = [len, cls, nm]; push(nd, v); }
     }
   }
@@ -2252,6 +2286,56 @@ function routeShare(btn) {
 // so those are avoided almost at any cost (×20), not forbidden, to always return a route.
 const ROUTE_VEHICLES = [['bici', 20, '&#128690;'], ['ebike', 30, '&#128267;'], ['mono', 18, '&#128756;']];
 let routeVehicle = ROUTE_VEHICLES.some(([k]) => k === localStorage.getItem('ssVehicle')) ? localStorage.getItem('ssVehicle') : 'bici';
+// Optional profile ("Come pedali?"): { kids: bool, conf: 'low'|'mid'|'high' }, only in localStorage, never sent
+let PROFILE = {};
+try { PROFILE = JSON.parse(localStorage.getItem('ssProfile')) || {}; } catch (e) { /* corrupted: ignore */ }
+const PROFILE_MODE = { low: 'safe', mid: 'bal', high: 'fast' };
+const withKids = () => !!PROFILE.kids && routeVehicle !== 'mono'; // passengers are forbidden on e-scooters
+const KIDS_KMH = { bici: 13, ebike: 18 }; // slower ride
+const routeKmh = () => withKids() ? KIDS_KMH[routeVehicle] : (ROUTE_VEHICLES.find(([k]) => k === routeVehicle) || ROUTE_VEHICLES[0])[1];
+// With children, try an extra-cautious route too: kept only if within the time cap and really safer, so the profile
+// never gives a more dangerous route than "Più sicuro" without it (also used by the navigator when it reroutes)
+function kidsRoute(r, from, maxLen, walk) {
+  if (!withKids() || !r) return r;
+  const x = dijkstra(routeGraph, from, routeEnd, 1, walk, 2.5);
+  return x && x.total <= maxLen && routeStats(x).pctSafe > routeStats(r).pctSafe ? x : r;
+}
+let profDraft = {};
+function openProfile() {
+  profDraft = { vehicle: routeVehicle, kids: PROFILE.kids, conf: PROFILE.conf };
+  document.getElementById('profile-clear').style.display = localStorage.getItem('ssProfile') ? '' : 'none';
+  renderProfile(); document.getElementById('profile').classList.add('show');
+}
+function closeProfile() { document.getElementById('profile').classList.remove('show'); }
+function renderProfile() {
+  const row = (key, opts) => `<div class="prof-row">${opts.map(([v, lab]) => `<button aria-pressed="${profDraft[key] === v}" onclick="profPick('${key}', ${typeof v === 'string' ? `'${v}'` : v})">${lab}</button>`).join('')}</div>`;
+  document.getElementById('profile-body').innerHTML =
+    `<div class="prof-q">${t('prof.vehicle')}</div>${row('vehicle', ROUTE_VEHICLES.map(([k, , ic]) => [k, ic + ' ' + t('route.veh.' + k)]))}
+     <div class="prof-q">${t('prof.kids')}</div>${row('kids', [[true, '&#128118; ' + t('prof.yes')], [false, t('prof.no')]])}
+     ${profDraft.kids ? `<p class="prof-hint">${t(profDraft.vehicle === 'mono' ? 'prof.kidsMono' : 'prof.kidsNote')}</p>` : ''}
+     <div class="prof-q">${t('prof.conf')}</div>${row('conf', ['low', 'mid', 'high'].map(k => [k, t('prof.' + k)]))}`;
+}
+// a second tap on the same answer clears it (every question is optional), except the vehicle
+function profPick(key, v) { profDraft[key] = profDraft[key] === v && key !== 'vehicle' ? undefined : v; renderProfile(); }
+function applyProfile() { closeProfile(); if (routeCur) computeRoute(false); }
+function saveProfile() {
+  const confChanged = profDraft.conf !== PROFILE.conf;
+  PROFILE = { kids: profDraft.kids, conf: profDraft.conf };
+  localStorage.setItem('ssProfile', JSON.stringify(PROFILE));
+  routeVehicle = profDraft.vehicle; localStorage.setItem('ssVehicle', routeVehicle);
+  if (confChanged && PROFILE.conf) localStorage.setItem('ssRouteMode2', PROFILE_MODE[PROFILE.conf]);
+  applyProfile(); showToast(t('prof.saved'));
+}
+function clearProfile() {
+  PROFILE = {}; routeVehicle = 'bici';
+  ['ssProfile', 'ssVehicle', 'ssRouteMode2'].forEach(k => localStorage.removeItem(k));
+  applyProfile();
+}
+function profileRow() {
+  if (withKids()) return `<div class="route-msg prof-kids">&#128118; ${t('prof.kidsOn', { v: routeKmh() })}</div>`;
+  if (localStorage.getItem('ssProfile') || localStorage.getItem('ssProfileNo')) return '';
+  return `<div class="prof-tease"><button onclick="openProfile()">&#128100; ${t('prof.tease')}</button><button onclick="localStorage.setItem('ssProfileNo', '1'); this.parentNode.remove()" aria-label="${t('prof.close')}">&#10005;</button></div>`;
+}
 function routeSetVehicle(k) {
   if (k === routeVehicle) return;
   routeVehicle = k; localStorage.setItem('ssVehicle', k);
@@ -2263,8 +2347,10 @@ const ROUTE_MODES = [['fast', 0, '&#9889;'], ['bal', 0.3, '&#9878;&#65039;'], ['
 let routeOpts = null, routeShort = null, routeWalkBit = false;
 // Longest acceptable route (metres) given the fastest one; also used by the navigator when it reroutes (nav.js)
 function routeMaxLen(f) {
-  const kmh = (ROUTE_VEHICLES.find(([k]) => k === routeVehicle) || ROUTE_VEHICLES[0])[1];
-  const perMin = kmh * 1000 / 60;
+  const perMin = routeKmh() * 1000 / 60;
+  // with children: +20 min of a normal bike (in metres), without the 20/60 min marks. At the slower speed those caps
+  // would shrink the detour and give a more dangerous route than without the profile
+  if (withKids()) return f + 20 * 20000 / 60;
   // ...but safety is always worth a few minutes: at least +5 min over the fastest, even past the 20/60 min marks
   return Math.max(f + 5 * perMin, Math.min(f + 20 * perMin, f <= 20 * perMin ? 20 * perMin : f <= 60 * perMin ? 60 * perMin : f * 1.15));
 }
@@ -2292,21 +2378,27 @@ function computeRoute(track = true) {
     }
     all[k] = best;
   }
+  all.safe = kidsRoute(all.safe, routeStart, maxLen, routeWalkBit);
   routeShort = all.fast;
-  // drop options that are practically the same route (within 3% length)
+  // drop options that are practically the same route: similar length (3%) AND similar safety (a 100% safe route as
+  // long as a 0% safe one must be shown)
   routeOpts = {};
+  const same = {};
   for (const [k] of ROUTE_MODES) {
     const r = all[k]; if (!r) continue;
-    if (Object.values(routeOpts).some(o => Math.abs(o.total - r.total) / o.total < 0.03)) continue;
-    routeOpts[k] = r;
+    const twin = Object.keys(routeOpts).find(j => Math.abs(routeOpts[j].total - r.total) / routeOpts[j].total < 0.03
+      && Math.abs(routeStats(routeOpts[j]).pctSafe - routeStats(r).pctSafe) < 5);
+    if (twin) same[k] = twin; else routeOpts[k] = r;
   }
-  const pref = localStorage.getItem('ssRouteMode2') || 'fast';
+  const pref = withKids() ? 'safe' : localStorage.getItem('ssRouteMode2') || 'fast';
+  // same route under two names: keep the name the rider asked for (unless it is also the fastest)
+  if (same[pref] && same[pref] !== 'fast') { routeOpts[pref] = routeOpts[same[pref]]; delete routeOpts[same[pref]]; }
   showRouteOption(routeOpts[pref] ? pref : 'fast', true);
   if (track) trackRoute();
 }
 function routeStats(r) {
   const danger = r.total ? Math.round(100 * ((r.byCls.rosso || 0) + (r.byCls.nero || 0)) / r.total) : 0;
-  return { pctSafe: 100 - danger, min: Math.max(1, Math.round(r.total / 1000 / (ROUTE_VEHICLES.find(([k]) => k === routeVehicle) || ROUTE_VEHICLES[0])[1] * 60)),
+  return { pctSafe: 100 - danger, min: Math.max(1, Math.round(r.total / 1000 / routeKmh() * 60)),
     km: (r.total / 1000).toFixed(1).replace('.', LANG === 'en' ? '.' : ',') };
 }
 const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -2363,7 +2455,8 @@ function routeColorBar(r) {
 let routeCurMode = 'bal';
 function showRouteOption(mode, fit) {
   const r = routeOpts[mode]; routeCurMode = mode;
-  localStorage.setItem('ssRouteMode2', mode);
+  // only a tap is a choice: with children the calmest route is always the starting one, whatever was tapped before
+  if (fit === undefined && !withKids()) localStorage.setItem('ssRouteMode2', mode);
   routeLayer.eachLayer(l => { if (l instanceof L.Polyline && !(l instanceof L.CircleMarker)) routeLayer.removeLayer(l); });
   // thin line (feedback dic 2026: no "sausage") but in the real street colors (feedback: violet was confusing):
   // soft dark glow + white casing + each stretch in its legend color
@@ -2392,7 +2485,8 @@ function showRouteOption(mode, fit) {
   document.querySelector('#route-panel .route-title').textContent = `${st.min} min · ${st.km} km`;
   document.getElementById('route-result').innerHTML = `
     <div class="route-fromto">&#128205; ${esc(routeStartLabel)} <span>&rarr;</span> &#127937; ${esc(routeEndLabel || t('route.arrive'))}</div>
-    <div class="route-veh">${ROUTE_VEHICLES.map(([k, , ic]) => `<button class="${k === routeVehicle ? 'on' : ''}" onclick="routeSetVehicle('${k}')">${ic} ${t('route.veh.' + k)}</button>`).join('')}</div>
+    <div class="route-veh">${ROUTE_VEHICLES.map(([k, , ic]) => `<button class="${k === routeVehicle ? 'on' : ''}" onclick="routeSetVehicle('${k}')">${ic} ${t('route.veh.' + k)}</button>`).join('')}<button class="prof-btn${withKids() ? ' on' : ''}" onclick="openProfile()" aria-label="${t('prof.title')}">${withKids() ? '&#128118;' : '&#128100;'}</button></div>
+    ${profileRow()}
     ${opts}${opts && !fit ? `<div class="route-mode-desc">${t('route.modeDesc.' + mode)}</div>` : ''}
     ${sum}
     <button class="route-nav-start" onclick="navStart()">&#9654;&#xFE0E; ${t('nav.start')}</button>

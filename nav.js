@@ -576,6 +576,7 @@ function navReroute(p) {
       }
       r = best;
     }
+    if (fast && routeCurMode === 'safe') r = kidsRoute(r, s, routeMaxLen(fast.total), walk);
   }
   if (!r) { navSay(t('nav.rerouteFail'), false, 'clear'); document.getElementById('nav-txt').textContent = t('nav.rerouteFail'); return; }
   navSay(t('nav.reroute'), false, 'clear'); navBuzz(60);
@@ -671,7 +672,7 @@ function navUpdate() {
     if (!NAV.said[dk]) { NAV.said[dk] = 1; navSay(t('nav.dangerAhead', { d: navSayDist(nextD.from - s), n: nextD.name || '' }), false, 'danger'); navBuzz(300); }
   } else chip.style.display = 'none';
   // tempo residuo: velocità nominale del mezzo, corretta dal ritmo reale degli ultimi minuti (semafori inclusi)
-  const kmh = (ROUTE_VEHICLES.find(([k]) => k === routeVehicle) || ROUTE_VEHICLES[0])[1], nom = kmh / 3.6;
+  const kmh = routeKmh(), nom = kmh / 3.6;
   let v = nom;
   const h = NAV.hist, dt = h.length > 1 ? (h[h.length - 1][0] - h[0][0]) / 1000 : 0;
   if (dt > 90 && h[h.length - 1][1] - h[0][1] > 150) v = Math.max(0.6 * nom, Math.min(1.4 * nom, (h[h.length - 1][1] - h[0][1]) / dt));
