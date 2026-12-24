@@ -1,25 +1,29 @@
-# Post di Natale: letterina a Babbo Natale (24 dicembre 2026)
+# Post di Natale: «andare a scuola in bici senza morire» (24 dicembre 2026)
 
-Carousel IG 1080×1350, 4 slide (`slide-1..4.png`). Sorgente `carousel.html?s=1..4`; la slide 3 usa lo
-screenshot reale `../2026-12-lancio-app/shot-route.png`. Le luci sono i 5 colori della mappa (nera = spenta)
-e il filo continua da una slide all'altra.
+Carousel IG 1080×1350, 4 slide (`slide-1..4.png`), sorgente `carousel.html?s=1..4`. Identità StreetSmart
+(travertino, EB Garamond, logo, banda) + luminarie nei 5 colori della mappa (nera = spenta) + disegno a pastello.
+Slide 3: `shot-scuola.png`, screenshot reale verso Via dell'Acqua Bullicante 30 (più veloce 3 min, 9% sicuro;
+equilibrato 4 min, 100% sicuro). «Casa» e «Scuola» sono etichette messe per l'esempio.
+Versioni scartate da Nikolai: solo testo su beige; cartone animato blu; quaderno a quadretti (fuori brand).
 
 ## Caption Instagram
 
-Caro Babbo Natale, la bici ce l'ho già. Mi porti le strade? 🎄🚲
+«Caro Babbo Natale, vorrei andare a scuola in bici senza morire.» 🎄🚲
 
-Quest'anno chiedo poco: una ciclabile che non finisca nel nulla, un metro e mezzo quando mi sorpassano e un Natale senza doppia fila. (Lo so, l'ultima è difficile anche per te.)
+Non dovrebbe essere un desiderio da letterina.
 
-Nell'attesa le strade di Roma le ho colorate: dal verde, dove c'è la ciclabile, al nero, da evitare. Così chi ha paura di pedalare in città sa almeno dove fare attenzione.
+Le strade di Roma non le possiamo cambiare in una notte. Però possiamo dirvi quali evitare: su StreetSmart ognuna ha un colore, dal verde della ciclabile al nero da non fare mai.
 
-È gratis e senza registrazione. Link in bio.
+Nella slide 3 c'è un percorso vero: la strada più veloce è quasi tutta rossa. Quella tranquilla dura un minuto in più. Uno.
 
-👇 E tu, quale strada gli chiedi di sistemare? Le più citate diventano un post.
+🎁 Quest'anno cercate insieme il percorso casa–scuola. E la prima volta fatelo insieme, col casco.
 
-Buon Natale a chi pedala. E anche a chi parcheggia sulla ciclabile: c'è il carbone.
+Gratis, senza registrazione. Link in bio.
 
-#StreetSmart #Roma #RomaInBici #Natale #BuonNatale #bici #ciclabili #ciclistiurbani #mobilitasostenibile #sicurezzastradale
+👇 I vostri figli vanno a scuola in bici? Se no, qual è la strada che vi ferma?
+
+#StreetSmart #Roma #RomaInBici #Natale #bici #bambiniinbici #scuola #genitori #ciclabili #sicurezzastradale
 
 ## Storia
 
-Slide 1 + adesivo domande: «Quale strada di Roma chiedi a Babbo Natale di sistemare?»
+Slide 1 + sondaggio: «Mandereste vostro figlio a scuola in bici a Roma?» Sì / Mai

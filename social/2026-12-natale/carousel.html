@@ -1,52 +1,55 @@
 <!DOCTYPE html>
 <html lang="it"><head><meta charset="utf-8">
 <!-- Carousel IG Natale (24 dic 2026). Render: ?s=1..4 a 1080x1350 -->
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Inter:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0}
 body{width:1080px;height:1350px;overflow:hidden;background:#EDE8DF;color:#2E2820;font-family:Inter,sans-serif;position:relative}
-#lights{position:absolute;left:0;top:0;z-index:4}
-.brand{position:absolute;left:80px;bottom:62px;display:flex;align-items:center;gap:14px;font:700 28px 'EB Garamond',serif;z-index:6}
+svg.f{position:absolute;inset:0}
+.brand{position:absolute;left:80px;bottom:58px;display:flex;align-items:center;gap:14px;font:700 28px 'EB Garamond',serif;z-index:6}
 .brand img{width:54px;height:54px}
-.next{position:absolute;right:80px;bottom:74px;font:700 24px Inter;color:#5A5048;z-index:6}
+.next{position:absolute;right:80px;bottom:70px;font:700 24px Inter;color:#5A5048;z-index:6}
 .band{position:absolute;left:0;right:0;bottom:0;height:22px;display:flex;z-index:7}.band i{flex:1}
-.slide{display:none}.slide.on{display:block}
-.in{position:absolute;left:80px;right:80px;top:300px}
-h1{font:700 86px/1.04 'EB Garamond',serif;letter-spacing:-1px;text-wrap:balance}
+.in{position:absolute;left:80px;right:60px;top:262px}
+.caro{font:italic 600 62px 'EB Garamond',serif;color:#5A5048}
+h1{font:700 104px/1 'EB Garamond',serif;letter-spacing:-1px}
 em{color:#B8352A;font-style:italic}
-.sub{margin-top:22px;font:500 32px/1.4 Inter;color:#5A5048}
-.s1 .in{top:310px}.s1 .caro{font:italic 600 74px 'EB Garamond',serif;color:#5A5048}
-.s1 h1{font-size:158px;line-height:.98;margin-top:34px}.s1 h1+h1{margin-top:56px}
-ul{list-style:none;padding:0;margin-top:44px}
-li{display:flex;gap:28px;align-items:flex-start;font:600 50px/1.16 'EB Garamond',serif;padding:36px 0;border-top:2px solid #CFC6B8}
-li i{flex:none;width:40px;height:40px;margin-top:6px;border:4px solid #2E2820;border-radius:8px}
-.phone{position:absolute;left:50%;transform:translateX(-50%);top:640px;width:560px;padding:16px;border-radius:70px;background:#1E1B17;box-shadow:0 30px 80px rgba(46,40,32,.35)}
+.sub{margin-top:18px;font:500 31px/1.38 Inter;color:#5A5048}
+.leg{position:absolute;left:250px;font:700 58px/1 'EB Garamond',serif}.leg small{display:block;margin-top:8px;font:500 29px Inter;color:#5A5048}
+.phone{position:absolute;left:50%;transform:translateX(-50%);top:605px;width:540px;padding:16px;border-radius:70px;background:#1E1B17;box-shadow:0 30px 80px rgba(46,40,32,.35)}
 .phone img{display:block;width:100%;border-radius:56px}
-.s4 .in{top:370px}.s4 h1{font-size:132px}
-.s4 .aug{margin-top:70px;font:italic 600 72px/1.15 'EB Garamond',serif}
 </style></head><body>
-<svg id="lights" width="1080" height="270"></svg>
-<section class="slide s1" data-s="1"><div class="in"><div class="caro">Caro Babbo Natale,</div><h1>la bici<br>ce l’ho già.</h1><h1><em>Mi porti le strade?</em></h1></div></section>
-<section class="slide" data-s="2"><div class="in"><h1>La mia <em>lista</em>:</h1><ul>
-<li><i></i>Una ciclabile che non finisca nel nulla</li>
-<li><i></i>Un Natale senza doppia fila</li>
-<li><i></i>Un metro e mezzo quando mi sorpassano</li>
-<li><i></i>Meno buche. Il carbone mettilo lì</li>
-<li><i></i>Arrivare al cenone senza infarto</li></ul></div></section>
-<section class="slide s3" data-s="3"><div class="in"><h1>Nell’attesa, <em>le ho colorate.</em></h1><div class="sub">Verde: ciclabile. Rosso: pericolosa. Nero: da evitare.<br>Oltre 15.000 strade di Roma, gratis.</div></div><div class="phone"><img src="../2026-12-lancio-app/shot-route.png"></div></section>
-<section class="slide s4" data-s="4"><div class="in"><h1>Tu quale strada gli chiedi di <em>sistemare?</em></h1><div class="sub">Scrivila nei commenti. Le più citate diventano un post.</div><div class="aug">Buon Natale a chi pedala.</div></div></section>
+<svg class="f" viewBox="0 0 1080 1350"><defs>
+<filter id="ink" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="6"/></filter>
+<filter id="wax" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".025" numOctaves="2" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="14" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".5" numOctaves="2" seed="2"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -7 4.6" result="g"/><feComposite in="d" in2="g" operator="in"/></filter>
+</defs><g id="d" filter="url(#wax)"></g></svg>
+<svg class="f" id="lights" viewBox="0 0 1080 1350"></svg><div id="t"></div>
 <div class="brand"><img src="../../streetsmart_logo.png">StreetSmart</div><div class="next"></div>
 <div class="band"><i style="background:#27AE60"></i><i style="background:#1976D2"></i><i style="background:#e6940a"></i><i style="background:#e53935"></i><i style="background:#1a1a1a"></i></div>
 <script>
-const s=new URLSearchParams(location.search).get('s')||'1';
-document.querySelector(`[data-s="${s}"]`).classList.add('on');
-document.querySelector('.next').textContent=s=='4'?'streetsmartnav.com · link in bio':'Scorri →';
-if(s=='3')document.querySelectorAll('.brand,.next').forEach(e=>e.style.display='none');
-// Filo di luci continuo da una slide all'altra (periodo 540px)
-const C=['#27AE60','#1976D2','#e6940a','#e53935','#1a1a1a'],y=x=>95+55*Math.sin(Math.PI*((x%540+540)%540)/540);
-let d='';for(let x=0;x<=1080;x+=6)d+=(x?'L':'M')+x+' '+y(x);
-let o=`<path d="${d}" fill="none" stroke="#2E2820" stroke-width="5"/>`;
-for(let i=0;i<10;i++){const x=54+i*108,c=C[i%5],Y=y(x);
-o+=`<g transform="translate(${x} ${Y})">${i%5<4?`<circle cy="48" r="50" fill="${c}" opacity=".16"/>`:''}<rect x="-11" y="-4" width="22" height="22" rx="4" fill="#2E2820"/><path d="M-13 18C-34 40-24 72 0 88C24 72 34 40 13 18Z" fill="${c}"/><path d="M-12 38Q-16 50-9 62" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".6"/></g>`}
-document.getElementById('lights').innerHTML=o;
+const s=+(new URLSearchParams(location.search).get('s')||1);
+const L=(d,c,w=11)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const O=(x,y,r,c,w=11)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${c}" stroke-width="${w}"/>`;
+// riempimento a scarabocchio
+const scr=(x,y,w,h,c,n)=>{let d=`M${x} ${y+h}`;for(let i=1;i<=n;i++)d+=`L${x+w*i/n} ${i%2?y:y+h}`;return L(d,c,11)};
+const car=(x,y,c,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})">${scr(12,52,236,58,c,17)}${scr(66,8,118,40,'#8EC5EE',9)}${L('M4 112V52H58L82 4H180L206 52H254V112Z',c,12)}${L('M130 6V50',c,8)}${O(62,116,24,'#222',13)}${O(198,116,24,'#222',13)}${L('M20 66L38 76M20 88H34','#222',7)}</g>`;
+const kid=(x,y,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})">${O(60,250,54,'#222')}${O(260,250,54,'#222')}${L('M60 250L110 170H215L260 250M110 170L145 250L215 170L205 135H235M145 250H60','#1E9E4E',12)}${L('M118 160L150 78','#D8291F',30)}${L('M150 95L185 120L228 132','#F0A070',12)}${L('M118 165L175 195L150 250','#1976D2',18)}${O(165,38,36,'#F0A070',10)}${scr(128,-6,76,26,'#D8291F',10)}${L('M124 26Q165 -48 206 26Z','#D8291F',11)}${L('M168 34V38M186 34V38','#222',9)}${L('M160 54Q174 64 188 52','#222',7)}${scr(76,82,38,58,'#8E44AD',6)}</g>`;
+const tree=(x,y,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})">${L('M70 0L20 80H45L0 160H140L95 80H120Z','#15813F',12)}${scr(22,95,96,58,'#1E9E4E',11)}${scr(42,38,56,38,'#1E9E4E',7)}${L('M70 162V200','#8A5A33',22)}${O(50,120,7,'#D8291F',10)}${O(92,135,7,'#E6940A',10)}${O(72,70,7,'#1976D2',10)}${L('M70 -26V0M56 -14H84','#E6B400',9)}</g>`;
+
+const COL=['#27AE60','#1976D2','#e6940a','#e53935','#1a1a1a'];
+const bulb=(x,y,c,k=1,r=0)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${k})">${c!=COL[4]?`<circle cy="48" r="50" fill="${c}" opacity=".16"/>`:''}<rect x="-11" y="-4" width="22" height="22" rx="4" fill="#2E2820"/><path d="M-13 18C-34 40-24 72 0 88C24 72 34 40 13 18Z" fill="${c}"/><path d="M-12 38Q-16 50-9 62" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".6"/></g>`;
+const y=x=>75+55*Math.sin(Math.PI*((x%540+540)%540)/540);
+let l='',p='';for(let x=0;x<=1080;x+=6)p+=(x?'L':'M')+x+' '+y(x);
+l=`<path d="${p}" fill="none" stroke="#2E2820" stroke-width="5"/>`;for(let i=0;i<10;i++)l+=bulb(54+i*108,y(54+i*108),COL[i%5]);
+let d='',t='';
+if(s==1){t='<div class="in"><div class="caro">Caro Babbo Natale,</div><h1 style="margin-top:14px">vorrei andare<br>a scuola in bici</h1><h1 style="font-size:158px;margin-top:10px"><em>senza morire.</em></h1></div>';
+ d=L('M-20 1218H1100','#6b645b',12)+car(-70,1050,'#1a1a1a',1.1)+kid(290,850,1.2)+car(775,1020,'#e53935',1.28)+L('M700 930L660 905M694 970H650M700 1010L662 1032','#e6940a',10)}
+if(s==2){t='<div class="in"><h1 style="font-size:92px">Ogni strada di Roma<br>ha <em>una luce.</em></h1></div>';
+ [['Verde','c’è la ciclabile'],['Blu','pedoni e ZTL: vai piano'],['Giallo','passano le auto: occhi aperti'],['Rosso','pericolosa: meglio un’altra'],['Nero','mai']].forEach((r,i)=>{const Y=512+i*142;l+=bulb(150,Y,COL[i],1.35);t+=`<div class="leg" style="top:${Y+18}px;color:${COL[i]}">${r[0]}<small>${r[1]}</small></div>`})}
+if(s==3)t='<div class="in"><h1 style="font-size:88px">Da casa a scuola:<br><em>un minuto in più,</em></h1><div class="sub" style="font-size:36px;margin-top:14px">zero strade rosse. Percorso reale, Roma Est.</div></div><div class="phone"><img src="shot-scuola.png"></div>';
+if(s==4){t='<div class="in"><h1 style="font-size:108px">Quest’anno regalategli<br>la strada <em>giusta.</em></h1><div class="sub" style="font-size:33px">Cercate insieme il percorso casa–scuola.<br>E la prima volta fatelo insieme. Col casco.</div></div>';
+ d=kid(110,800,1.25)+kid(530,896,.92)+tree(845,850,1.25)+L('M-20 1180H1100','#27AE60',20)}
+document.querySelector('.next').textContent=s==4?'streetsmartnav.com · gratis · link in bio':'Scorri →';
+if(s==3)document.querySelectorAll('.brand,.next').forEach(e=>e.style.display='none');
+document.getElementById('d').innerHTML=d;document.getElementById('lights').innerHTML=l;document.getElementById('t').innerHTML=t;
 </script></body></html>
