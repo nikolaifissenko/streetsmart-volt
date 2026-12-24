@@ -162,7 +162,10 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   **Aggancio per vicinanza** (dic 2026, bug Piazza Venezia contromano): le geometrie dei tile vengono dalla cache
   geocode e possono essere più vecchie di OSM (Piazza Venezia ridisegnata coi lavori Metro C), quindi le coordinate non
   coincidono coi sensi unici attuali e la strada risultava a doppio senso. `oneway.py` ora, se il segmento non coincide,
-  cerca un segmento oneway parallelo (cos ≥ 0,85) entro 6 m (`near_matcher`): +826 strade corrette, 0 inversioni di verso Overpass a dic 2026 instabile: lo script divide le celle in timeout e
+  cerca un segmento oneway parallelo (cos ≥ 0,85) entro 6 m (`near_matcher`): +826 strade corrette, 0 inversioni di verso. **Parità tra versi opposti** (24 dic 2026): dove due carreggiate si uniscono i due versi
+  sono alla stessa distanza e vinceva il primo letto (ordine casuale: 28 strade di Roma cambiavano a ogni build). Ora lo spezzone
+  ambiguo non vota, e in quelle linee il resto vota per metri (soglia 40%, nel dubbio resta il divieto): build ripetibili, ~320 tratti
+  in 4 città corretti, quasi tutti a doppio senso bloccati per errore. Overpass a dic 2026 instabile: lo script divide le celle in timeout e
   scarta kumi/private.coffee (rispondono 200 ma vuoti). **Export Google Maps** (`gmapsLink()`, v4 19 dic 2026): UN solo link origine → destinazione (punto esatto), mai diviso in parti, con POCHE tappe (0 sotto 1,5 km, 1 sotto 3 km, 2 sotto 6 km, max 3). Ogni waypoint è una fermata su Google ("Continua" da toccare): la v2 ne metteva uno per via + 2-3 parti → test reale Monteverde → Via dei Marsi: tocchi continui e parte 1 finita al Circo Massimo. Scelta di Nikolai: percorso quasi uguale con 2-3 tappe. Le tappe vanno prima dove il percorso scelto si allontana di >120 m dal più veloce (`routeShort`, proxy della scelta di Google; punto di massimo scarto), poi a metà della via più lunga di ogni terzo del percorso ancora senza tappa; punto tenuto ≥30 m dagli incroci, ≥600 m tra tappe. Sotto il bottone: "Google farà N tappe… «Continua» solo da fermi". Non verificato dal cloud quanto Google si discosti tra una tappa e l'altra.
 - **Indirizzi con numero civico** (24 dic 2026, richiesta: "la via non basta"): Photon/Nominatim non trovavano molti civici
   perché in OSM mancano (Nomentana 233, Tiburtina 500, Tuscolana 851...). Ora si usano i civici ufficiali **ANNCSU** (Agenzia
@@ -285,7 +288,7 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   Segnala/Sentinelle per città senza quelle feature (vedi sezione Altre città)
 - **Brand**: palette travertino (#EDE8DF), font EB Garamond + Inter
 - **Colori mappa**: nero=#1a1a1a, rosso=#e53935, giallo=#e6940a, blu=#1976D2, verde=#27AE60
-- **PWA**: manifest.json + sw.js (cache `streetsmart-v54`, bump ad ogni cambio
+- **PWA**: manifest.json + sw.js (cache `streetsmart-v55`, bump ad ogni cambio
   significativo di struttura file, altrimenti utenti che tornano sul sito
   vedono asset/tile vecchi), dark mode automatico
 - **Caricamento tile**: ogni tile fetcha con retry (3 tentativi). Se un tile fallisce
