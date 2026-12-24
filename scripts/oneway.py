@@ -19,6 +19,7 @@ richiama da solo per Roma; per le altre città va rilanciato dopo build_city.py
 """
 import gzip
 import json
+import math
 import sys
 import time
 import urllib.parse
@@ -159,14 +160,19 @@ def fetch(s, w, n, e, grid=3, partial=None, pts=None):
     return segs
 
 
+def seg_len(a, b):
+    return math.hypot((b[0] - a[0]) * 111320 * math.cos(math.radians(a[1])), (b[1] - a[1]) * 110540)
+
+
 def near_matcher(segs, max_m=6.0, min_cos=0.85, cell=0.0005):
     """Returns near(a, b): +1 / -1 if a one-way segment lies within max_m metres of the midpoint of a->b and
-    runs parallel to it (same / opposite direction), else 0. For tile geometry a bit older than OSM."""
-    import math
+    runs parallel to it (same / opposite direction), else 0. For tile geometry a bit older than OSM.
+    Tie between opposite directions = the node where two carriageways merge: the piece beyond it is two-way,
+    so None: no vote (it used to take whichever came first in set order, different at every run)."""
     kx = 111320 * math.cos(math.radians(42)); ky = 110540
     grid = {}
     lst = []
-    for sg in segs:
+    for sg in sorted(segs):
         pa, pb = sg.split(">")
         ax, ay = map(float, pa.split(",")); bx, by = map(float, pb.split(","))
         i = len(lst); lst.append((ax, ay, bx, by))
@@ -182,7 +188,7 @@ def near_matcher(segs, max_m=6.0, min_cos=0.85, cell=0.0005):
         if L < 0.5:
             return 0
         cx, cy = int(mx // cell), int(my // cell)
-        best, bd = 0, max_m
+        dist = {1: max_m, -1: max_m}
         for gx in (cx - 1, cx, cx + 1):
             for gy in (cy - 1, cy, cy + 1):
                 for i in grid.get((gx, gy), ()):
@@ -197,9 +203,13 @@ def near_matcher(segs, max_m=6.0, min_cos=0.85, cell=0.0005):
                     px, py = (mx - ax) * kx, (my - ay) * ky
                     t = max(0.0, min(1.0, (px * ux + py * uy) / (ul * ul)))
                     d = math.hypot(px - t * ux, py - t * uy)
-                    if d < bd:
-                        bd, best = d, (1 if c > 0 else -1)
-        return best
+                    s = 1 if c > 0 else -1
+                    dist[s] = min(dist[s], d)
+        if dist[1] == dist[-1] == max_m:
+            return 0
+        if abs(dist[1] - dist[-1]) < 0.01:
+            return None
+        return 1 if dist[1] < dist[-1] else -1
     return near
 
 
@@ -227,25 +237,28 @@ def annotate(city, refetch=False):
             f["properties"].pop("ow", None)
             dirs = []
             for line in lines_of(f.get("geometry")):
-                fw = bw = 0
+                votes = []  # +1 / -1 / 0 (two-way) / None (tie) per segment
                 for a, b in zip(line, line[1:]):
                     ka, kb = key(a), key(b)
                     if ka + ">" + kb in segs:
-                        fw += 1
+                        votes.append(1)
                     elif kb + ">" + ka in segs:
-                        bw += 1
+                        votes.append(-1)
                     else:
                         # geometry of the tile slightly different from current OSM (e.g. Piazza Venezia redrawn
                         # after the Metro C works): match a parallel one-way segment within a few metres
-                        m = near(a, b)
-                        if m:
-                            n_near += 1
-                            if m > 0:
-                                fw += 1
-                            else:
-                                bw += 1
-                tot = max(1, len(line) - 1)
-                d = 1 if fw > bw and fw >= tot / 2 else -1 if bw > fw and bw >= tot / 2 else 0
+                        votes.append(near(a, b))
+                        n_near += bool(votes[-1])
+                if None in votes:
+                    # ties don't vote and the rest weighs by length: a 4 m piece must not decide for 140 m
+                    w = [0 if v is None else seg_len(a, b) for v, a, b in zip(votes, line, line[1:])]
+                else:
+                    w = [1] * len(votes)
+                fw = sum(x for x, v in zip(w, votes) if v == 1)
+                bw = sum(x for x, v in zip(w, votes) if v == -1)
+                tot = sum(w)
+                need = tot * (0.4 if None in votes else 0.5)  # when in doubt keep the one-way: riding against traffic is worse
+                d = 1 if fw > bw and fw >= need else -1 if bw > fw and bw >= need else 0
                 dirs.append(d)
             if any(dirs):
                 f["properties"]["ow"] = dirs[0] if f["geometry"]["type"] == "LineString" else dirs
