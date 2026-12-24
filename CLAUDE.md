@@ -295,7 +295,7 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   Segnala/Sentinelle per città senza quelle feature (vedi sezione Altre città)
 - **Brand**: palette travertino (#EDE8DF), font EB Garamond + Inter
 - **Colori mappa**: nero=#1a1a1a, rosso=#e53935, giallo=#e6940a, blu=#1976D2, verde=#27AE60
-- **PWA**: manifest.json + sw.js (cache `streetsmart-v56`, bump ad ogni cambio
+- **PWA**: manifest.json + sw.js (cache `streetsmart-v57`, bump ad ogni cambio
   significativo di struttura file, altrimenti utenti che tornano sul sito
   vedono asset/tile vecchi), dark mode automatico
 - **Caricamento tile**: ogni tile fetcha con retry (3 tentativi). Se un tile fallisce
@@ -635,6 +635,27 @@ inglese ("Italian ~~Driving~~ Cycling Survival Guide").
   (ID duplicati, classificazione fuori dalle 5 classi, mismatch score/colore,
   geometria mancante, coordinate fuori zona) e risultano pulite. Ripetere lo
   stesso controllo per ogni nuova città prima di fidarsi del dataset.
+
+## Tutta Italia (dal 24 dic 2026)
+Richiesta di Nikolai: mappare tutta l'Italia da soli, a piccoli lotti, consumando pochi token.
+- **Automatico, zero token**: `.github/workflows/italia.yml` (attivo solo quando è su main) ogni notte (02:23 UTC) lancia
+  `python scripts/italia.py --next 3`: 3 province nell'ordine di `scripts/italia_province.json` (110, prima le città grandi),
+  commit su main e avvio di Pages. Finite tutte, gira solo il lunedì e rigenera le più vecchie. Controllo fallito = provincia non
+  pubblicata e run rosso; la notte dopo viene ritentata per prima
+- **Fonte**: estratti provinciali OSM Italia `osmit-estratti.wmcloud.org` (giornalieri, ODbL), non Overpass; Geofabrik è bloccato
+  dalle sessioni cloud. Udine, Gorizia, Pordenone e Reggio Emilia usano il file regionale; le province sarde nuove (112-119) hanno
+  comuni coi codici vecchi, quindi valgono tutti i comuni del file
+- **Dati** in `italia/`: `index.json`, `comuni.json`, `<istat provincia>/<cella 0,1°>.json` (~0,8 MB gzip a provincia). Colore =
+  maggioranza dei METRI per via e comune; strade senza nome incluse; strade solo con sigla (SP12) colorate per tratto; sensi unici
+  già dentro; autostrade, `motorroad` e strade private escluse; `bicycle=no` visibile ma mai usata dai percorsi (`nb`).
+  Bologna rifatta così: 96% delle vie uguale al dataset attuale
+- **Le correzioni vincono sempre**: `italia/correzioni.csv` (id stabile `SS-<istat>-<hash>`, visibile nei dati dell'app). Le
+  segnalazioni dei comuni non curati vanno lì, poi `python scripts/italia.py <Provincia>`
+- **App**: `italia.js`, voce "Altro comune…" nel selettore; col GPS fuori dalle 4 città passa da sola al comune giusto. Roma,
+  Napoli, Bologna e Milano restano i dataset curati, esclusi da `italia/`
+- **Aperto**: (1) regole extraurbane da approvare: una terziaria senza limite indicato è gialla anche se fuori città vale 90 km/h;
+  (2) dai comuni confinanti le 4 città curate appaiono vuote; (3) civici ANNCSU solo nelle 4 città (altrove Photon); (4) niente
+  percorsi tra città lontane. Mai dire "verificate" per questi dati: sono classificazione automatica
 
 ## Concorrenza — stressinbici.it
 Mappa nazionale gratuita/open-source dello stress ciclistico (LTS 1-4,

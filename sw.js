@@ -1,8 +1,9 @@
-const CACHE_NAME = 'streetsmart-v56';
+const CACHE_NAME = 'streetsmart-v57';
 const ASSETS = [
   './',
   './index.html',
   './nav.js',
+  './italia.js',
   './civici.js',
   './manifest.json',
   'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css',

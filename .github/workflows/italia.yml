@@ -1,0 +1,54 @@
+name: Italia - nuove province
+
+# Ogni notte mappa le prossime 3 province con scripts/italia.py (nessun token, nessuna AI).
+# Se un controllo di qualità fallisce la provincia non viene pubblicata e il run diventa rosso (email a Nikolai).
+# Finite tutte, gira solo il lunedì e aggiorna le province più vecchie.
+on:
+  schedule:
+    - cron: '23 2 * * *'
+  workflow_dispatch:
+    inputs:
+      n:
+        description: Quante province
+        default: '3'
+
+concurrency: italia
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  italia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q osmium shapely
+      - name: Mappa le prossime province
+        id: build
+        env:
+          N: ${{ inputs.n || '3' }}
+        run: |
+          left=$(python -c "import json;p=json.load(open('scripts/italia_province.json'));i=json.load(open('italia/index.json'));print(sum(x[0] not in i for x in p))")
+          if [ "$left" = 0 ] && [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$(date +%u)" != 1 ]; then echo "Italia completa: aggiornamento solo il lunedì"; exit 0; fi
+          python scripts/italia.py --next "$N"
+      - name: Pubblica
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add italia
+          if git diff --staged --quiet; then exit 0; fi
+          git commit -qm "Italia: nuove province mappate"
+          git pull -q --rebase origin main
+          git push -q origin HEAD:main
+          # i push fatti con il token di Actions non avviano da soli la pubblicazione di GitHub Pages
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"

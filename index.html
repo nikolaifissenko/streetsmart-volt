@@ -239,6 +239,12 @@
     .welcome-card > button:last-child { position: sticky; bottom: 0; box-shadow: 0 -10px 12px -4px #F7F2EA; }
     @media (prefers-color-scheme: dark) { .welcome-card > button:last-child { box-shadow: 0 -10px 12px -4px #252119; } }
     @media (max-height: 700px) { .welcome-colors { gap: 2px; margin: 8px 0; } .welcome-card p { margin: 6px 0; } }
+    /* ── ALTRI COMUNI (italia.js) ── */
+    .it-card input { width: 100%; box-sizing: border-box; padding: 12px; font: 400 16px 'Inter', sans-serif; border: 1.5px solid #D5CBBF; border-radius: 12px; background: #fff; color: #2E2820; }
+    #italia-res { margin-top: 8px; font-size: 0.9rem; min-height: 40px; }
+    .welcome-card button.it-hit { display: block; text-align: left; margin-top: 6px; padding: 10px 12px; background: #EDE8DF; color: #2E2820; font-weight: 600; }
+    .it-hit small { display: block; font-weight: 400; color: #6B6058; }
+    @media (prefers-color-scheme: dark) { .it-card input, .welcome-card button.it-hit { background: #332C24; color: #EDE8DF; border-color: #4A4038; } .it-hit small { color: #B0A595; } }
     /* ── INSTALL GUIDE (welcome + #install-guide) ── */
     .ig:empty { display: none; }
     .ig { margin: 12px 0 4px; padding: 12px; border-radius: 12px; background: #fff; border: 1.5px solid #27AE60; }
@@ -746,6 +752,7 @@
         <option value="bologna">Bologna</option>
         <option value="milano">Milano</option>
         <option value="tutte" data-i18n="city.tutte">Tutte le città</option>
+        <option value="altro" data-i18n="city.altro">Altro comune…</option>
       </select>
     </div>
   </div>
@@ -1122,7 +1129,7 @@ const I18N = {
     'segnala.locationSelected': 'Posizione selezionata',
     'segnala.locationManual': '<strong>Posizione selezionata</strong> &middot; compila i campi manualmente',
     'zone.municipio': 'Municipio', 'zone.zona': 'Zona',
-    'city.tutte': 'Tutte le città',
+    'city.tutte': 'Tutte le città', 'city.altro': 'Altro comune…',
   },
   en: {
     'stat.total': 'streets', 'stat.mapped': 'mapped', 'stat.verified': 'verified', 'stat.danger': 'dangerous', 'stat.safe': 'safe',
@@ -1209,7 +1216,7 @@ const I18N = {
     'segnala.locationSelected': 'Location selected',
     'segnala.locationManual': '<strong>Location selected</strong> &middot; fill in the fields manually',
     'zone.municipio': 'District', 'zone.zona': 'Zone',
-    'city.tutte': 'All cities',
+    'city.tutte': 'All cities', 'city.altro': 'Other town…',
   },
 };
 
@@ -1683,7 +1690,7 @@ function geolocateOnLoad() {
     // fitBounds() from the just-finished city load may still have an animated
     // pan/zoom in flight; let it settle before snapping to the user's location,
     // otherwise its finalize step can silently overwrite this view right after.
-    setTimeout(applyView, 350);
+    ITALIA.auto(latlng[0], latlng[1]).catch(() => false).then(moved => setTimeout(applyView, moved ? 2500 : 350));
   }, () => {});
 }
 
@@ -1766,6 +1773,7 @@ function initSegnalaMap() {
 
 function onCityChange(cityKey) {
   if (cityKey === currentCity) return;
+  if (cityKey === 'altro') { document.getElementById('city-select').value = currentCity; ITALIA.open(); return; }
   loadCity(cityKey);
 }
 
@@ -1812,8 +1820,9 @@ function buildRouteGraph() {
     // ow (da scripts/oneway.py): 1 = solo nel verso dei punti, -1 = solo al contrario, 0/assente = doppio senso.
     // L'arco contromano resta nel grafo marcato "vietato" (6° campo): serve alle componenti connesse e
     // al ripiego "a piedi" quando non esiste un percorso rispettando i sensi unici.
-    const ow = f.properties.ow;
+    const ow = f.properties.ow, nb = f.properties.nb;
     lines.forEach((line, li) => {
+      if (nb && nb[li]) return;  // bikes not allowed here (OSM bicycle=no)
       const dir = Array.isArray(ow) ? (ow[li] || 0) : (ow || 0);
       for (let i = 1; i < line.length; i++) {
         const a = node(line[i - 1]), b = node(line[i]);
@@ -2525,7 +2534,7 @@ function loadCity(cityKey) {
 
   const citiesToLoad = city.cities ? city.cities.map(k => CITIES[k]) : [city];
 
-  Promise.allSettled(citiesToLoad.map(c =>
+  Promise.allSettled(citiesToLoad.map(c => c.istat ? ITALIA.features(c) :
     fetchJsonWithRetry(c.tilesBase + '/index.json')
       .then(slugs => Promise.allSettled(slugs.map(s =>
         fetchJsonWithRetry(c.tilesBase + '/' + c.tilePrefix + encodeURIComponent(s) + '.geojson')
@@ -2538,12 +2547,14 @@ function loadCity(cityKey) {
       })
   ))
     .then(results => {
+      if (currentCity !== cityKey) return null;  // another city was chosen while this one was loading
       const anyOk = results.some(r => r.status === 'fulfilled');
       if (!anyOk) throw new Error(t('map.noZonesLoaded'));
       const features = results.filter(r => r.status === 'fulfilled').flatMap(r => r.value);
       return { features };
     })
     .then(gj => {
+      if (!gj) return;
       const total = gj.features.length;
       const withGeom = gj.features.filter(f => f.geometry !== null);
       const withoutGeom = gj.features.filter(f => f.geometry === null);
@@ -2605,7 +2616,7 @@ function loadCity(cityKey) {
       noGeomEl.textContent = noGeomText;
       if (!city.cities) {
         const loadedCity = currentCity;
-        fetch(city.tilesBase + '/meta.json').then(r => r.ok ? r.json() : null).then(m => {
+        (city.istat ? Promise.resolve({ updated: city.updated }) : fetch(city.tilesBase + '/meta.json').then(r => r.ok ? r.json() : null)).then(m => {
           if (!m || !m.updated || currentCity !== loadedCity) return;
           const d = new Date(m.updated + 'T12:00:00').toLocaleDateString(LANG === 'en' ? 'en-GB' : 'it-IT');
           noGeomEl.textContent = [t('meta.updated', { d }), noGeomText].filter(Boolean).join(' · ');
@@ -2619,7 +2630,8 @@ function loadCity(cityKey) {
         else if (g.type === 'LineString') g.coordinates.forEach(([ln,la]) => allCoords.push([la,ln]));
         else if (g.type === 'MultiLineString') g.coordinates.forEach(seg => seg.forEach(([ln,la]) => allCoords.push([la,ln])));
       });
-      if (allCoords.length) mapInstance.fitBounds(allCoords, { padding: [20,20] });
+      if (city.bbox) mapInstance.fitBounds([[city.bbox[0], city.bbox[1]], [city.bbox[2], city.bbox[3]]]);
+      else if (allCoords.length) mapInstance.fitBounds(allCoords, { padding: [20,20] });
 
       cachedGeoData = { lines, pts, allCoords };
       document.getElementById('map-loader').classList.add('hidden');
@@ -3027,6 +3039,7 @@ console.log('StreetSmart v7');
   });
 })();
 </script>
+<script src="italia.js"></script>
 <script src="nav.js"></script>
 <script src="civici.js"></script>
 </body>
