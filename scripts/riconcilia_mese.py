@@ -122,6 +122,12 @@ def main():
     ultimo = STATE.read_text().strip() if STATE.exists() else ""
     geo = None
 
+    # già registrate a mano nel log (es. lette dalle email): non vanno contate due volte
+    gia = set()
+    if LOG.exists():
+        with open(LOG, newline="", encoding="utf-8") as f:
+            gia = {(l["data"], l["ora"], norm(l["strada"]), l["classificazione"]) for l in csv.DictReader(f)}
+
     altre, assenti, votes, seen, new_log = [], [], defaultdict(list), set(), []
     for rp in reps:
         if norm(rp["citta"]) not in ("roma", ""):
@@ -129,6 +135,8 @@ def main():
             continue
         if ultimo and rp["ts"] and rp["ts"] <= ultimo:
             continue  # già riconciliata in un mese precedente
+        if rp["ora"] and (rp["data"], rp["ora"], norm(rp["via"]), rp["col"]) in gia:
+            continue
         cands = by_name.get(norm(rp["via"]))
         if not cands:
             assenti.append(rp)

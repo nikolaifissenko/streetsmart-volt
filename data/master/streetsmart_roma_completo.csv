@@ -13,7 +13,7 @@ SS-ROM-0011,Via Nazionale,Esquilino,rosso,4,arteria trafficata 2-4 corsie nessun
 SS-ROM-0012,Via Merulana,Esquilino/Celio,rosso,4,trafficata 2 corsie nessuna ciclabile,no,2,no,5,I,
 SS-ROM-0013,Corso Vittorio Emanuele II,Centro Storico,rosso,4,arteria principale 4 corsie nessuna ciclabile,no,4,no,5,I,2026-06-16
 SS-ROM-0014,Via XX Settembre,Castro Pretorio,rosso,4,trafficata 4 corsie nessuna ciclabile,no,4,no,1,I,
-SS-ROM-0015,Via Cavour,Esquilino,blu,2,trafficata 4 corsie nessuna ciclabile | Ricolorato da rosso a blu in base a 1 segnalazione reale (ultima: 2026-06-17).,no,4,no,5,I,2026-06-17
+SS-ROM-0015,Via Cavour,Esquilino,rosso,4,"trafficata 4 corsie nessuna ciclabile | Ricolorato da rosso a blu in base a 1 segnalazione reale (ultima: 2026-06-17). | Ricolorato da blu a rosso: 4 corsie trafficate, nessuna ciclabile (verifica diretta, 2026-12-24)",no,4,no,5,I,2026-12-24
 SS-ROM-0016,Via Nomentana (tratto urbano),Nomentano,verde,1,arteria radiale trafficata,si,4,no,2,I,
 SS-ROM-0017,Via Tiburtina (tratto urbano),Tiburtino,rosso,4,arteria radiale trafficata,no,4,no,1,I,
 SS-ROM-0018,Via Prenestina (tratto urbano),Prenestino,verde,1,"Ricolorato da rosso a verde: ciclabile continua da Porta Maggiore a Viale Togliatti (OSM, confermata da Nikolai dic 2026). Segnalazioni: @smiorodno ciclabile percorsa regolarmente; @hyperpigno corsia a volte invasa da auto parcheggiate",si,4,no,1,V,
@@ -2968,7 +2968,7 @@ SS-ROM-3283,Via Arce,Municipio Roma V,giallo,3,strada urbana senza ciclabile,no,
 SS-ROM-3284,Via Arcesilao,Municipio Roma X,giallo,3,strada urbana senza ciclabile,no,2,no,0,X,2026-06-27
 SS-ROM-3285,Via Arcevia,Municipio Roma IV,giallo,3,strada urbana senza ciclabile (1 corsie),no,1,si,0,IV,2026-06-27
 SS-ROM-3286,Via Archelao di Mileto,Municipio Roma X,giallo,3,strada urbana senza ciclabile (2 corsie),no,2,si,0,X,2026-06-27
-SS-ROM-3287,Via Archiano,Municipio Roma II,giallo,3,strada urbana senza ciclabile (1 corsie),no,1,si,0,II,2026-06-27
+SS-ROM-3287,Via Archiano,Municipio Roma II,blu,2,"strada urbana senza ciclabile (1 corsie) | Ricolorato da giallo a blu: strada interna a senso unico, poco trafficata (1 segnalazione reale, 2026-12-24)",no,1,si,1,II,2026-12-24
 SS-ROM-3288,Via Archimede,Municipio Roma II,giallo,3,strada urbana senza ciclabile (1 corsie),no,1,si,0,II,2026-06-27
 SS-ROM-3289,Via Archippo,Municipio Roma X,giallo,3,strada urbana senza ciclabile (2 corsie),no,2,no,0,X,2026-06-27
 SS-ROM-3290,Via Arcidosso,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,si,0,XI,2026-06-27
@@ -3234,7 +3234,7 @@ SS-ROM-3554,Via Avetrana,Municipio Roma VI,giallo,3,strada urbana senza ciclabil
 SS-ROM-3555,Via Avezzano,Municipio Roma VII,giallo,3,strada urbana senza ciclabile (1 corsie),no,1,si,0,VII,2026-06-27
 SS-ROM-3556,Via Avicenna,Municipio Roma XI,giallo,3,strada urbana senza ciclabile (1 corsie),no,1,si,0,XI,2026-06-27
 SS-ROM-3557,Via Avidio Cassio,Municipio Roma VII,giallo,3,strada urbana senza ciclabile,no,2,si,0,VII,2026-06-27
-SS-ROM-3558,Via Avigliana,Municipio Roma II,giallo,3,strada urbana senza ciclabile (1 corsie),no,1,si,0,II,2026-06-27
+SS-ROM-3558,Via Avigliana,Municipio Roma II,blu,2,"strada urbana senza ciclabile (1 corsie) | Ricolorato da giallo a blu: breve, a senso unico in salita verso Piazza Sabazio, traffico quasi assente (1 segnalazione reale, 2026-12-24)",no,1,si,1,II,2026-12-24
 SS-ROM-3559,Via Avola,Municipio Roma VI,giallo,3,strada urbana senza ciclabile (2 corsie),no,2,no,0,VI,2026-06-27
 SS-ROM-3560,Via Avolasca,Municipio Roma XIII,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIII,2026-06-27
 SS-ROM-3561,Via Azeglio Bemporad,Municipio Roma VIII,giallo,3,strada urbana senza ciclabile,no,2,no,0,VIII,2026-06-27
@@ -3244,7 +3244,7 @@ SS-ROM-3564,Via Azzanello,Municipio Roma X,giallo,3,strada urbana senza ciclabil
 SS-ROM-3565,Via Azzano d'Asti,Municipio Roma XIII,giallo,3,strada urbana senza ciclabile (2 corsie),no,2,no,0,XIII,2026-06-27
 SS-ROM-3566,Via Baccano,Municipio Roma XV,giallo,3,strada urbana senza ciclabile (2 corsie),no,2,no,0,XV,2026-06-27
 SS-ROM-3567,Via Baccarica,Municipio Roma XV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XV,2026-06-27
-SS-ROM-3568,Via Bacchiglione,Municipio Roma II,giallo,3,strada urbana senza ciclabile (1 corsie),no,1,si,0,II,2026-06-27
+SS-ROM-3568,Via Bacchiglione,Municipio Roma II,blu,2,"strada urbana senza ciclabile (1 corsie) | Ricolorato da giallo a blu: corta, a senso unico in discesa verso Via Volsinio, poco traffico (1 segnalazione reale, 2026-12-24)",no,1,si,1,II,2026-12-24
 SS-ROM-3569,Via Bacchilide,Municipio Roma X,giallo,3,strada urbana senza ciclabile (2 corsie),no,2,no,0,X,2026-06-27
 SS-ROM-3570,Via Baccio Baldini,Municipio Roma XI,giallo,3,strada urbana senza ciclabile (1 corsie),no,1,si,0,XI,2026-06-27
 SS-ROM-3571,Via Baccio Pontelli,Municipio Roma I,blu,2,zona pedonale / living street,no,1,no,0,I,2026-06-27
@@ -8026,7 +8026,7 @@ SS-ROM-8480,Via Lavinia Fontana,Municipio Roma V,giallo,3,strada urbana senza ci
 SS-ROM-8481,Via Lavinio,Municipio Roma VII,giallo,3,strada urbana senza ciclabile (1 corsie),no,1,si,0,VII,2026-06-27
 SS-ROM-8482,Via Lazio,Municipio Roma I,giallo,3,strada urbana senza ciclabile (1 corsie),no,1,si,0,I,2026-06-27
 SS-ROM-8483,Via Lazzaro Cattaneo,Municipio Roma X,giallo,3,strada urbana senza ciclabile,no,2,no,0,X,2026-06-27
-SS-ROM-8484,Via Lazzaro Spallanzani,Municipio Roma II,giallo,3,strada urbana senza ciclabile (2 corsie),no,2,no,0,II,2026-06-27
+SS-ROM-8484,Via Lazzaro Spallanzani,Municipio Roma II,rosso,4,"strada urbana senza ciclabile (2 corsie) | Ricolorato da giallo a rosso: due corsie, stretta e molto trafficata (1 segnalazione reale, 2026-12-24)",no,2,no,1,II,2026-12-24
 SS-ROM-8485,Via Lazzero Taldi,Municipio Roma VI,giallo,3,strada urbana senza ciclabile,no,2,si,0,VI,2026-06-27
 SS-ROM-8486,Via Lea Padovani,Municipio Roma III,giallo,3,strada urbana senza ciclabile,no,2,si,0,III,2026-06-27
 SS-ROM-8487,Via Leandro Porzia,Municipio Roma XIII,giallo,3,strada urbana senza ciclabile (1 corsie),no,1,si,0,XIII,2026-06-27
@@ -12637,7 +12637,7 @@ SS-ROM-13203,Via Vizzini,Municipio Roma VI,giallo,3,strada urbana senza ciclabil
 SS-ROM-13204,Via Vodice,Municipio Roma I,giallo,3,strada urbana senza ciclabile (2 corsie),no,2,si,0,I,2026-06-27
 SS-ROM-13206,Via Volpeglino,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
 SS-ROM-13207,Via Volpiano,Municipio Roma XIII,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIII,2026-06-27
-SS-ROM-13208,Via Volsinio,Municipio Roma II,giallo,3,strada urbana senza ciclabile (1 corsie),no,1,si,0,II,2026-06-27
+SS-ROM-13208,Via Volsinio,Municipio Roma II,blu,2,"strada urbana senza ciclabile (1 corsie) | Ricolorato da giallo a blu: strada interna, poco trafficata (1 segnalazione reale, 2026-12-24)",no,1,si,1,II,2026-12-24
 SS-ROM-13209,Via Volta Mantovana,Municipio Roma X,giallo,3,strada urbana senza ciclabile,no,2,no,0,X,2026-06-27
 SS-ROM-13210,Via Voltaggio,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
 SS-ROM-13211,Via Voltaire,Municipio Roma IV,giallo,3,strada urbana senza ciclabile,no,2,no,0,IV,2026-06-27
