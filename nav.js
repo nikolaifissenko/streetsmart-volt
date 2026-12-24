@@ -14,7 +14,8 @@ Object.assign(I18N.it, {
   'nav.onto': '{a} su {n}', 'nav.follow': 'Segui {n}', 'nav.arrive': 'Arrivo', 'nav.arrived': 'Sei arrivato!', 'nav.arrivedSub': 'Buona giornata, e grazie per pedalare sicuro.',
   'nav.in': 'Tra {d}, {i}', 'nav.then': 'Poi', 'nav.reroute': 'Ricalcolo il percorso', 'nav.rerouteFail': 'Nessun percorso da qui: torna su una strada vicina',
   'nav.started': 'Navigazione avviata. {i}', 'nav.dangerAhead': 'Attenzione: tra {d}, tratto pericoloso su {n}', 'nav.dangerNow': 'Tratto pericoloso: {n}', 'nav.dangerChip': 'Pericoloso tra {d}',
-  'nav.m': '{n} metri', 'nav.kmv': '{n} chilometri', 'nav.close': 'Chiudi', 'nav.lockNote': 'Tieni lo schermo acceso e la PWA aperta: a schermo bloccato la navigazione si ferma.',
+  'nav.m': '{n} metri', 'nav.kmv': '{n} chilometri', 'nav.close': 'Chiudi', 'nav.lockNote': 'Telefono in tasca o in borsa? Tocca 🔒: lo schermo diventa nero ma la voce continua. Non premere il tasto laterale: a telefono bloccato la navigazione si ferma.',
+  'nav.pocket': 'Modalità tasca', 'nav.pocketSub': 'La voce ti guida anche con la musica. Non premere il tasto laterale.', 'nav.pocketHold': 'Tieni premuto per tornare alla mappa', 'nav.pocketOn': 'Modalità tasca attiva', 'nav.pocketNoWake': '⚠️ Questo telefono può spegnere lo schermo da solo: allunga il blocco automatico nelle impostazioni.', 'nav.pocketMuted': 'La voce era spenta: l\'ho riaccesa',
   'nav.walk': 'Qui scendi e porta la bici a mano', 'nav.rep': 'Segnala', 'nav.repQ': 'Com\'è {n}?', 'nav.repNow': 'Ora sulla mappa: {c}',
   'nav.repListen': '🎤 Dimmi il colore… oppure tocca', 'nav.repTap': 'Tocca un colore', 'nav.repNoHear': 'Non ho capito: tocca un colore', 'nav.repThanks': 'Grazie! {n}: {c}. La verificheremo.',
   'nav.repQueued': 'Salvata: la invio appena c\'è campo', 'nav.repSay': 'Grazie, segnalata', 'nav.repNoStreet': 'Nessuna strada qui da segnalare', 'nav.rb': 'Alla rotonda', 'nav.rbAt': 'In {p}', 'nav.rbExit': '{at} prendi la {x} uscita', 'nav.rbExitOnto': '{at} prendi la {x} uscita su {n}', 'nav.exitSure': 'Esci?', 'nav.cancel': 'Annulla', 'nav.gpsWeak': 'GPS debole',
@@ -29,7 +30,8 @@ Object.assign(I18N.en, {
   'nav.onto': '{a} onto {n}', 'nav.follow': 'Follow {n}', 'nav.arrive': 'Arrival', 'nav.arrived': 'You have arrived!', 'nav.arrivedSub': 'Have a good day, and thanks for riding safe.',
   'nav.in': 'In {d}, {i}', 'nav.then': 'Then', 'nav.reroute': 'Recalculating', 'nav.rerouteFail': 'No route from here: get back to a nearby street',
   'nav.started': 'Navigation started. {i}', 'nav.dangerAhead': 'Caution: in {d}, dangerous stretch on {n}', 'nav.dangerNow': 'Dangerous stretch: {n}', 'nav.dangerChip': 'Dangerous in {d}',
-  'nav.m': '{n} meters', 'nav.kmv': '{n} kilometers', 'nav.close': 'Close', 'nav.lockNote': 'Keep the screen on and the app open: with the screen locked navigation stops.',
+  'nav.m': '{n} meters', 'nav.kmv': '{n} kilometers', 'nav.close': 'Close', 'nav.lockNote': 'Phone in your pocket or bag? Tap 🔒: the screen goes black but the voice keeps going. Do not press the side button: when the phone is locked, navigation stops.',
+  'nav.pocket': 'Pocket mode', 'nav.pocketSub': 'The voice guides you, even with music on. Do not press the side button.', 'nav.pocketHold': 'Press and hold to return to the map', 'nav.pocketOn': 'Pocket mode on', 'nav.pocketNoWake': '⚠️ This phone may turn its screen off by itself: set a longer auto-lock in Settings.', 'nav.pocketMuted': 'Voice was off: I turned it back on',
   'nav.walk': 'Get off and walk the bike here', 'nav.rep': 'Report', 'nav.repQ': 'How is {n}?', 'nav.repNow': 'Now on the map: {c}',
   'nav.repListen': '🎤 Say the color… or tap', 'nav.repTap': 'Tap a color', 'nav.repNoHear': 'Didn\'t catch that: tap a color', 'nav.repThanks': 'Thanks! {n}: {c}. We\'ll check it.',
   'nav.repQueued': 'Saved: it will be sent when you have signal', 'nav.repSay': 'Thanks, reported', 'nav.repNoStreet': 'No street here to report', 'nav.rb': 'At the roundabout', 'nav.rbAt': 'At {p}', 'nav.rbExit': '{at}, take the {x} exit', 'nav.rbExitOnto': '{at}, take the {x} exit onto {n}', 'nav.exitSure': 'Exit?', 'nav.cancel': 'Cancel', 'nav.gpsWeak': 'Weak GPS',
@@ -261,7 +263,8 @@ function navUI() {
   if (document.getElementById('nav-ui')) return;
   const css = document.createElement('style');
   css.textContent = `
-  body.nav-mode #map { position: fixed !important; z-index: 1; pointer-events: none; transition: transform .6s linear; }
+  body.nav-mode #map { position: fixed !important; z-index: 1; touch-action: none; transition: transform .6s linear; }
+  body.nav-mode #map path, body.nav-mode #map .leaflet-marker-icon { pointer-events: none !important; }
   body.nav-mode .leaflet-control-container, body.nav-mode .map-legend, body.nav-mode .btn-geolocate, body.nav-mode #route-panel, body.nav-mode #btn-route, body.nav-mode .map-loader { display: none !important; }
   body.nav-mode { overflow: hidden; }
   #nav-ui { position: fixed; inset: 0; z-index: 3000; pointer-events: none; font-family: 'Inter', sans-serif; display: none; }
@@ -297,7 +300,14 @@ function navUI() {
   .nav-chip { white-space: normal; text-align: center; border-radius: 16px; line-height: 1.25; overflow: visible; left: 0; right: 0; margin: 0 auto; width: fit-content; max-width: calc(100vw - 32px); transform: none; }
   .nav-txt { -webkit-line-clamp: 3; }
   .nav-rep { position: absolute; right: 12px; width: 62px; height: 62px; border-radius: 50%; border: 0; background: #F28C28; color: #fff; font-size: 1.7rem; box-shadow: 0 4px 14px rgba(0,0,0,.3); cursor: pointer; }
-  body.nav-ov .nav-rep { display: none; }
+  body.nav-ov .nav-rep, body.nav-ov .nav-lock { display: none; }
+  .nav-lock { position: absolute; left: 12px; width: 54px; height: 54px; border-radius: 50%; border: 0; background: #2E2820; color: #fff; font-size: 1.4rem; box-shadow: 0 4px 14px rgba(0,0,0,.3); cursor: pointer; }
+  body.nav-ov #nav-mute { display: none; }
+  body.nav-ov #nav-ov { background: #1A73E8; color: #fff; }
+  #nav-pocket { position: absolute; inset: 0; z-index: 9; background: #000; color: #8d8d8d; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 30px; text-align: center; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  #nav-pocket > * { transition: opacity 1s; } #nav-pocket.dark > * { opacity: 0; }
+  #nav-pocket b { font-size: 1.3rem; color: #cfcfcf; } #nav-pocket .bar { width: 180px; height: 6px; border-radius: 3px; background: #333; overflow: hidden; }
+  #nav-pocket .bar i { display: block; height: 100%; width: 0; background: #27AE60; } #nav-pocket.hold .bar i { width: 100%; transition: width 1.2s linear; }
   .nav-sheet { position: absolute; left: 0; right: 0; bottom: 0; background: #fff; color: #222; border-radius: 22px 22px 0 0; padding: 16px 14px calc(env(safe-area-inset-bottom, 0px) + 14px); box-shadow: 0 -6px 24px rgba(0,0,0,.3); z-index: 2; }
   body.nav-mode .leaflet-tooltip { display: none; }
   .nav-sheet h4 { margin: 0 0 2px; font-size: 1.15rem; padding-right: 30px; } .nav-sheet .sub { font-size: .85rem; opacity: .7; margin-bottom: 10px; }
@@ -343,6 +353,7 @@ function navUI() {
       <button class="nav-btn" id="nav-mute" onclick="navToggleMute()" aria-label="${t('nav.mute')}"></button>
       <button class="nav-btn" id="nav-ov" onclick="navOverview()" aria-label="${t('nav.overview')}">&#128506;&#65039;</button>
     </div>
+    <button class="nav-lock" id="nav-lock" onclick="navPocket(true)" aria-label="${t('nav.pocket')}">&#128274;</button>
     <button class="nav-rep" id="nav-rep" onclick="navRepOpen()" aria-label="${t('nav.rep')}">&#128227;</button>
     <div class="nav-sheet" id="nav-sheet" style="display:none"></div>
     <div class="nav-toast" id="nav-toast" style="display:none"></div>
@@ -372,7 +383,7 @@ function navLayout() {
   Object.assign(m.style, { width: g.D + 'px', height: g.D + 'px', left: g.left + 'px', top: g.top + 'px' });
   const me = document.getElementById('nav-me'); me.style.left = g.sx + 'px'; me.style.top = g.sy + 'px';
   document.getElementById('nav-attr').style.bottom = g.barBot + 4 + 'px';
-  document.getElementById('nav-rep').style.bottom = g.barBot + 26 + 'px';
+  document.getElementById('nav-rep').style.bottom = document.getElementById('nav-lock').style.bottom = g.barBot + 26 + 'px';
   navLayout2();
   mapInstance.invalidateSize({ pan: false });
   if (NAV.pos && NAV.follow) mapInstance.setView(NAV.pos, NAV.zoom, { animate: false });
@@ -413,13 +424,14 @@ function navStart() {
   if (!routeOpts || !routeOpts[routeCurMode]) return;
   if (!navigator.geolocation) { alert(t('nav.noGps')); return; }
   // la prima frase va pronunciata dentro il tocco dell'utente (iOS sblocca la voce solo così)
+  navAudio('transient');
   navSay(' ', true);
   if (localStorage.getItem('ssNavSafety')) return navGo();
   const md = document.createElement('div'); md.id = 'nav-safety';
   md.innerHTML = `<div class="nav-card"><div style="font-size:2.2rem">&#128690;</div><h3>${t('nav.safetyTitle')}</h3><p>${t('nav.safetyText')}</p><p style="font-size:.85rem;opacity:.7">${t('nav.lockNote')}</p><button id="nav-safety-ok">${t('nav.safetyOk')}</button><button class="nav-cancel" id="nav-safety-no">${t('nav.cancel')}</button></div>`;
   document.body.appendChild(md);
   document.getElementById('nav-safety-ok').onclick = () => { localStorage.setItem('ssNavSafety', '1'); md.remove(); navSay(' ', true); navGo(); };
-  document.getElementById('nav-safety-no').onclick = () => md.remove();
+  document.getElementById('nav-safety-no').onclick = () => { md.remove(); navAudio('auto'); };
 }
 function navGo() {
   Object.assign(NAV, { on: true, follow: true, offCount: 0, lastReroute: 0, rerouted: false, zoom: 17, panDur: 1, lastFixT: 0, hist: [], exitArm: false });
@@ -476,6 +488,7 @@ function navExitTap() {
   NAV.exitTimer = setTimeout(() => { NAV.exitArm = false; b.textContent = t('nav.exit'); b.classList.remove('armed'); }, 3000);
 }
 function navStop() {
+  navPocket(false); navFree(false); navAudio('auto');
   NAV.on = false; NAV.exitArm = false; navRepClose(); navRepFlush();
   const eb = document.getElementById('nav-exit'); eb.textContent = t('nav.exit'); eb.classList.remove('armed');
   if (NAV.watch !== null && NAV.watch !== undefined) { navigator.geolocation.clearWatch(NAV.watch); NAV.watch = null; }
@@ -506,7 +519,7 @@ function navStop() {
   if (routeMode && routeOpts && routeOpts[routeCurMode]) routeFit(routeOpts[routeCurMode].path, 17);
 }
 async function navWakeLock() {
-  if (!NAV.on || document.visibilityState !== 'visible' || !('wakeLock' in navigator)) return;
+  if (!NAV.on || document.visibilityState !== 'visible' || !('wakeLock' in navigator) || (NAV.wake && !NAV.wake.released)) return;
   try { NAV.wake = await navigator.wakeLock.request('screen'); } catch (e) { /* non supportato: pazienza */ }
 }
 function navGpsCheck() { // nessuna posizione da 10 s (gallerie, palazzi alti): lo diciamo invece di restare fermi in silenzio
@@ -605,7 +618,7 @@ function navApply(p, animate) {
   } else NAV.marker.setLatLng(p);
   const inner = NAV.marker.getElement() && NAV.marker.getElement().firstChild;
   if (inner) inner.style.transform = `rotate(${NAV.heading}deg)`;
-  if (!NAV.follow) return;
+  if (!NAV.follow || NAV.pocket) return; // in tasca non si ridisegna: meno batteria
   // rotazione cumulativa: niente giro di 360° passando da 359 a 1
   NAV.rot += navNorm(-NAV.heading - NAV.rot);
   document.getElementById('map').style.transform = `rotate(${NAV.rot}deg)`;
@@ -615,7 +628,7 @@ function navOverview() {
   clearTimeout(NAV.overviewTimer);
   const b = document.getElementById('nav-ov');
   if (!NAV.follow) {
-    NAV.follow = true; document.body.classList.remove('nav-ov'); b.innerHTML = '&#128506;&#65039;';
+    navFree(false); NAV.follow = true; document.body.classList.remove('nav-ov'); b.innerHTML = '&#128506;&#65039;';
     if (NAV.pos) navApply(NAV.pos, false);
     return;
   }
@@ -625,10 +638,87 @@ function navOverview() {
   document.getElementById('map').style.transform = `rotate(${NAV.rot}deg)`;
   const rest = NAV.r.path.slice(NAV.idx + 1); if (NAV.pos) rest.unshift(NAV.pos);
   const g = NAV.g, x0 = -g.left, y0 = -g.top; // area visibile dentro il contenitore (più grande dello schermo)
-  setTimeout(() => mapInstance.fitBounds(L.latLngBounds(rest), { paddingTopLeft: [x0 + 30, y0 + g.barTop + 20],
-    paddingBottomRight: [g.D - x0 - g.w + 30, g.D - y0 - g.h + g.barBot + 20], maxZoom: 17 }), 650);
-  NAV.overviewTimer = setTimeout(() => { if (NAV.on && !NAV.follow) navOverview(); }, 12000);
+  setTimeout(() => { if (!NAV.on || NAV.follow || NAV.free) return; mapInstance.fitBounds(L.latLngBounds(rest), { paddingTopLeft: [x0 + 30, y0 + g.barTop + 20],
+    paddingBottomRight: [g.D - x0 - g.w + 30, g.D - y0 - g.h + g.barBot + 20], maxZoom: 17 }); }, 650);
+  navBackSoon(12000);
 }
+function navBackSoon(ms) {
+  clearTimeout(NAV.overviewTimer);
+  NAV.overviewTimer = setTimeout(() => { if (NAV.on && !NAV.follow) navOverview(); }, ms);
+}
+
+/* ── mappa libera: trascinando o pizzicando si guarda altrove (stile Waze), nord in alto e tutte le strade colorate;
+   la voce continua. "Riprendi", o 20 s senza toccare, riporta alla posizione. Il PRIMO gesto lo gestiamo noi: la mappa
+   è ruotata e il trascinamento di Leaflet andrebbe nella direzione sbagliata; dai successivi ci pensa Leaflet ── */
+function navFree(on) {
+  if (!!NAV.free === on) return;
+  NAV.free = on;
+  const m = document.getElementById('map');
+  ['dragging', 'touchZoom', 'scrollWheelZoom', 'doubleClickZoom'].forEach(h => { if (mapInstance[h]) mapInstance[h][on ? 'enable' : 'disable'](); });
+  clearTimeout(NAV.mainTimer);
+  if (on) {
+    NAV.follow = false; document.body.classList.add('nav-ov');
+    document.getElementById('nav-ov').innerHTML = '&#10148; ' + t('nav.resume');
+    m.style.transition = 'none'; NAV.rot = Math.round(NAV.rot / 360) * 360; m.style.transform = `rotate(${NAV.rot}deg)`;
+    // tutte le strade solo quando serve (ridisegnarle pesa) e mai a metà del gesto
+    const show = () => {
+      if (!NAV.free) return;
+      if (NAV.ptr && NAV.ptr.size) { NAV.mainTimer = setTimeout(show, 200); return; }
+      if (NAV.hadMain && mainGeoLayer && !mapInstance.hasLayer(mainGeoLayer)) { mainGeoLayer.addTo(mapInstance); if (routeLayer) routeLayer.eachLayer(l => l.bringToFront && l.bringToFront()); if (NAV.done) NAV.done.bringToFront(); }
+    };
+    NAV.mainTimer = setTimeout(show, 250);
+  } else {
+    m.style.transition = '';
+    if (NAV.on && mainGeoLayer && mapInstance.hasLayer(mainGeoLayer)) mapInstance.removeLayer(mainGeoLayer);
+  }
+}
+(function navGestures() {
+  const m = document.getElementById('map'), P = NAV.ptr = new Map();
+  let start = null, own = false, d0 = 0;
+  const gap = () => { const [a, b] = [...P.values()]; return Math.hypot(a[0] - b[0], a[1] - b[1]); };
+  m.addEventListener('pointerdown', e => {
+    if (!NAV.on) return;
+    P.set(e.pointerId, [e.clientX, e.clientY]);
+    if (P.size === 1) { start = [e.clientX, e.clientY]; own = false; }
+    if (P.size === 2) d0 = gap();
+    if (!NAV.follow) { if (!NAV.free) navFree(true); navBackSoon(20000); }
+  }, true);
+  addEventListener('pointermove', e => {
+    const q = P.get(e.pointerId); if (!q || !NAV.on) return;
+    if (NAV.follow && start && (P.size > 1 || Math.hypot(e.clientX - start[0], e.clientY - start[1]) > 10)) { own = true; navFree(true); }
+    if (own && P.size === 1) mapInstance.panBy([q[0] - e.clientX, q[1] - e.clientY], { animate: false });
+    P.set(e.pointerId, [e.clientX, e.clientY]);
+    if (NAV.free) navBackSoon(20000);
+  }, true);
+  const up = e => {
+    if (!P.has(e.pointerId)) return;
+    if (own && P.size === 2 && d0) { const dz = Math.round(Math.log2(gap() / d0)); if (dz) mapInstance.setZoom(mapInstance.getZoom() + dz); d0 = 0; }
+    P.delete(e.pointerId); if (!P.size) own = false;
+  };
+  addEventListener('pointerup', up, true); addEventListener('pointercancel', up, true);
+})();
+
+/* ── modalità tasca: schermo nero e protetto dai tocchi, ma acceso. Un sito web NON può leggere il GPS né parlare a
+   telefono bloccato (limite di iOS e Android): così la voce continua lo stesso, con poca batteria sugli OLED ── */
+function navPocket(on) {
+  const old = document.getElementById('nav-pocket');
+  if (!on) { if (old) old.remove(); clearTimeout(NAV.dimTimer); if (NAV.pocket) { NAV.pocket = false; if (NAV.on && NAV.pos) navApply(NAV.pos, false); } return; }
+  if (old || !NAV.on) return;
+  NAV.pocket = true;
+  const was = NAV.muted; if (was) navToggleMute(); // senza voce la modalità tasca non serve a niente
+  const d = document.createElement('div'); d.id = 'nav-pocket';
+  d.innerHTML = `<b>&#128274; ${t('nav.pocket')}</b><div>${t('nav.pocketSub')}</div><div id="nav-pocket-w"></div>${was ? `<div>${t('nav.pocketMuted')}</div>` : ''}<div>${t('nav.pocketHold')}</div><div class="bar"><i></i></div>`;
+  document.getElementById('nav-ui').appendChild(d);
+  let hold = null;
+  const dim = () => { clearTimeout(NAV.dimTimer); d.classList.remove('dark'); NAV.dimTimer = setTimeout(() => d.classList.add('dark'), 6000); };
+  d.addEventListener('pointerdown', e => { e.preventDefault(); dim(); d.classList.add('hold'); clearTimeout(hold); hold = setTimeout(() => navPocket(false), 1200); });
+  ['pointerup', 'pointercancel'].forEach(k => d.addEventListener(k, () => { clearTimeout(hold); d.classList.remove('hold'); }));
+  d.addEventListener('contextmenu', e => e.preventDefault());
+  dim(); navSay(t('nav.pocketOn'), true);
+  navWakeLock().then(() => { const w = document.getElementById('nav-pocket-w'); if (w && !(NAV.wake && !NAV.wake.released)) w.textContent = t('nav.pocketNoWake'); });
+}
+// Safari (iOS 16.4+): 'transient' = la voce si sovrappone alla musica invece di fermarla; altrove non fa nulla
+function navAudio(type) { try { if (navigator.audioSession) navigator.audioSession.type = type; } catch (e) {} }
 
 /* ── istruzioni, voce, avvisi, arrivo ── */
 function navUpdate() {
@@ -683,6 +773,7 @@ function navUpdate() {
   navLayout2();
 }
 function navArrive() {
+  navPocket(false); if (!NAV.follow) navOverview();
   navSay(t('nav.arrived'), false, 'clear'); navBuzz([200, 100, 200, 100, 400]);
   const md = document.getElementById('nav-modal');
   md.innerHTML = `<div class="nav-card"><div style="font-size:2.4rem">&#127937;</div><h3>${t('nav.arrived')}</h3><p>${esc(routeEndLabel || '')}</p><p style="opacity:.75">${t('nav.arrivedSub')}</p><button onclick="navStop()">${t('nav.close')}</button></div>`;
@@ -742,6 +833,7 @@ function navRepOpen() {
 function navRecog() { return window.SpeechRecognition || window.webkitSpeechRecognition || null; }
 function navRepListen() {
   const R = navRecog(); if (!R) return;
+  navAudio('auto'); // il microfono non funziona con una sessione di sola riproduzione
   try {
     try { speechSynthesis.cancel(); } catch (e) {} // la voce del navigatore non deve finire nel microfono
     const rec = new R(); NAV.rec = rec;
@@ -757,7 +849,7 @@ function navRepListen() {
 }
 function navRepClose() {
   clearTimeout(NAV.repTimer);
-  if (NAV.rec) { try { NAV.rec.abort(); } catch (e) {} NAV.rec = null; }
+  if (NAV.rec) { try { NAV.rec.abort(); } catch (e) {} NAV.rec = null; if (NAV.on) navAudio('transient'); }
   const sh = document.getElementById('nav-sheet'); if (sh) sh.style.display = 'none';
 }
 function navToast(msg) {

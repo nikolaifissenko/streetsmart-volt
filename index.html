@@ -1329,6 +1329,7 @@ const LABELS = {
 mapInstance = L.map('map', { center: [41.9028, 12.4964], zoom: 12, tap: false });
 let routeIgnoreUntil = 0;
 mapInstance.on('click', e => {
+  if (document.body.classList.contains('nav-mode')) return; // while navigating a tap must not change the destination
   if (!routeMode || Date.now() < routeIgnoreUntil) return;
   const tgt = e.originalEvent && e.originalEvent.target;
   if (tgt && (!tgt.isConnected || tgt.closest('.route-panel, .btn-route-big'))) return;

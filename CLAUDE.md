@@ -256,6 +256,13 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   **"Annulla inserimento" su iPhone** (22 dic 2026): le vibrazioni in bici attivano "Scuoti per annullare" di iOS se nella
   cronologia c'è testo digitato. Su iOS tutti i campi di testo (percorso, ricerca, Segnala, Sentinelle) intercettano `beforeinput` e scrivono il testo via JS, così
   non entra nella cronologia. Correzione automatica disattivata in quei campi su iOS. Da confermare su iPhone vero
+  **4° giro (24 dic 2026, richieste di Nikolai)**: (1) **mappa libera** come Waze (`navFree`): trascinando o pizzicando si guarda
+  altrove, nord in alto, tutte le strade colorate; "➤ Riprendi" o 20 s senza toccare riportano alla posizione; voce sempre attiva. Il primo
+  gesto lo gestisce `navGestures` (mappa ruotata), i successivi Leaflet. Un tocco semplice non fa nulla. (2) **Modalità tasca** 🔒
+  (`navPocket`): schermo nero protetto dai tocchi ma ACCESO, voce attiva, si esce tenendo premuto 1,2 s. Serve perché un sito web non può
+  usare GPS e voce a telefono bloccato: per quello ci vuole l'app nativa. (3) Voce sopra la musica su iPhone con
+  `navigator.audioSession = 'transient'` (`navAudio`; 'auto' mentre si usa il microfono). Testato emulando SE/13/Pixel 7 con motore vocale
+  finto; **da provare su telefono vero**: musica + voce, schermo che resta acceso in tasca
 - **Mezzo** (18 dic 2026): nel pannello del percorso tre pulsanti Bici / E-bike / Monopattino (`ROUTE_VEHICLES`,
   `localStorage.ssVehicle`): cambiano la velocità per i minuti (20/30/18 km/h, scelta di Nikolai); col monopattino le strade nere
   (scorrimento veloce, vietate ai monopattini dal Codice della strada) costano ×20 nel Dijkstra e, se restano nel percorso,
@@ -295,7 +302,7 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   Segnala/Sentinelle per città senza quelle feature (vedi sezione Altre città)
 - **Brand**: palette travertino (#EDE8DF), font EB Garamond + Inter
 - **Colori mappa**: nero=#1a1a1a, rosso=#e53935, giallo=#e6940a, blu=#1976D2, verde=#27AE60
-- **PWA**: manifest.json + sw.js (cache `streetsmart-v57`, bump ad ogni cambio
+- **PWA**: manifest.json + sw.js (cache `streetsmart-v58`, bump ad ogni cambio
   significativo di struttura file, altrimenti utenti che tornano sul sito
   vedono asset/tile vecchi), dark mode automatico
 - **Caricamento tile**: ogni tile fetcha con retry (3 tentativi). Se un tile fallisce
