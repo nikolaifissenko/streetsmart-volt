@@ -197,8 +197,8 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   reale del pannello. **Testare sempre su iPhone SE, iPhone 13 e Pixel 7** e verificare che nessun punto del
   percorso finisca sotto il pannello (`latLngToContainerPoint` vs `getBoundingClientRect` del pannello)
   **Prossimo giro previsto: 18 gennaio 2027** (attività programmata). Idee rimaste aperte: con la lista dei tratti
-  pericolosi aperta il pannello copre ancora la parte bassa del percorso su iPhone SE; ricerca luoghi via Photon mai
-  testata da sessioni cloud (host non raggiungibile da lì); navigazione passo-passo in-app: prima scartata, poi decisa il 20 dic 2026 (vedi Prossimi passi)
+  pericolosi aperta il pannello copre ancora la parte bassa del percorso su iPhone SE; ricerca luoghi via Photon: dal 24 dic 2026
+  raggiungibile anche da sessioni cloud; navigazione passo-passo in-app: prima scartata, poi decisa il 20 dic 2026 (vedi Prossimi passi)
 - **Giro migliorie 18 dic 2026**: linea percorso sottile (4px, bordo bianco, alone scuro) nei colori reali delle strade
   (prima viola `ROUTE_LINE`: tolto su richiesta, confondeva; la vecchia linea spessa multicolore era una "salsiccia"); arrivo = pin SVG con la punta
   esattamente sul nodo d'arrivo (l'emoji 🏁 era spostata); pallino di partenza non più attenuato (`className: 'ss-route'`);
@@ -324,8 +324,11 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   (Cyklistforbundet / Danish Cyclists' Federation); (2) l'organizzazione che aiuta le città europee a diventare
   città ciclabili: probabilmente **Cycling Embassy of Denmark** (rete danese che porta il modello danese
   all'estero), da valutare anche **ECF – European Cyclists' Federation** (Bruxelles, di cui FIAB è membro).
-  Indirizzi non ancora verificati: trovarli sui siti ufficiali prima di scrivere. Pitch in inglese, taglio
-  dato verificato dai ciclisti + Roma come caso, stessi principi del messaggio a Giaretta.
+  **Stato 24 dic 2026**: due email in inglese pronte come BOZZE nel Gmail di Nikolai (indirizzi presi dai siti ufficiali:
+  krag@ + cc post@cyklistforbundet.dk; cykelambassaden@di.dk), NON inviate; promemoria il 7 gennaio 2027, si inviano solo
+  col suo sì. Numeri usati: oltre 15.000 strade, circa 600 controllate da ciclisti. Strategia estero: nessuna città straniera
+  finché non c'è un cliente pagante in Italia o un partner locale con almeno 10 ciclisti che segnalano; poi UNA città test
+  (idee: Marsiglia, Siviglia, Valencia, mercati non studiati). I civici ANNCSU coprono solo l'Italia
 - **Dopo**: segnalazioni live a un tocco con scadenza (cantiere, auto sulla ciclabile, buca) via Worker +
   KV/D1 con moderazione; app nativa solo se serve navigazione in background o iOS store.
 
@@ -406,7 +409,12 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
     aspettare che Cioffi (Lime) accetti il collegamento e scrivergli con
     lo stesso approccio una volta connesso.
 
-- **Stato a dic 2026**: nessuna risposta da Dott, Lime, Comune (il Comune ha solo chiuso il ticket URP:
+- **Risposte bloccate dal filtro SpamEnMoins** (scoperto il 24 dic 2026): il 18 dicembre tre persone di Roma Mobilità hanno
+  scritto sulla proposta Mobility Manager, ma il filtro antispam le ha bloccate e non sono in Gmail (contenuto non letto).
+  Da fare da Nikolai: sbloccarle da "stuck mail" e scorrere i bloccati fino a metà settembre (Dott, Lime, Comune); poi
+  leggerle e preparare la risposta. Bloccate anche notifiche Formspree: 1 dal form Sentinelle (18 dic) e 3 segnalazioni (18, 19, 21
+  dic): per il task mensile usare l'export dalla dashboard Formspree, NON le email. Il filtro sembra spento dal 22 dicembre
+- **Stato a dic 2026** (prima della scoperta sopra): nessuna risposta da Dott, Lime, Comune (il Comune ha solo chiuso il ticket URP:
   "email già inviata alla Direttrice Zelinotti"). Follow-up inviati il 18 dic 2026 (Giaretta, Cioffi+Landau, Zelinotti), più una
   proposta all'Ufficio Mobility Manager di Area (`mobility-manager@romamobilita.it`, Roma Servizi per
   la Mobilità): coordina la rete dei mobility manager aziendali di Roma e la campagna "Roma corre in
