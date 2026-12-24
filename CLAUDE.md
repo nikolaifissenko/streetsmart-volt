@@ -382,14 +382,17 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   > Gentile Andrea, Le scrivo perché è tra le poche persone in Dott ad aver
   > seguito da vicino cosa significa sicurezza nel rapporto con Roma
   > Capitale, dal 2019 a oggi. Ho passato l'ultimo anno a costruire
-  > StreetSmart: 15.791 strade di Roma classificate per pericolosità
-  > ciclistica, non per inferenza da tag OSM come le mappe esistenti, ma
-  > verificate sul campo da una rete di ciclisti reali — abbastanza solido
-  > da finire su La Capitale a luglio. Per Dott significa routing più
-  > sicuro e un argomento concreto nel dialogo con il Comune. Le ho
-  > scritto anche una mail con i dettagli (andrea.giaretta@ridedott.com) —
-  > mi faccia pure sapere lì se Le interessa approfondire, quando ha un
-  > minuto.
+  > StreetSmart: oltre 15.000 strade di Roma classificate per pericolosità
+  > ciclistica. La base è automatica, da OpenStreetMap; la differenza la
+  > fanno i ciclisti che la confermano o la correggono strada per strada:
+  > circa 600 finora. A luglio ne ha parlato La Capitale. Per Dott
+  > significa routing più sicuro e un argomento concreto nel dialogo con il
+  > Comune. Le ho scritto anche una mail con i dettagli
+  > (andrea.giaretta@ridedott.com): mi faccia pure sapere lì se Le
+  > interessa approfondire, quando ha un minuto.
+  - **Corretto il 24 dic 2026**: la versione precedente diceva "15.791 strade
+    verificate sul campo", falso (verificate da segnalazioni: 605 a dic 2026,
+    il resto è automatico OSM). Non riusare quella frase con nessun contatto.
   - **Principi che hanno reso il messaggio buono** (riusabili per i
     prossimi contatti simili): aggancio personalizzato specifico al suo
     ruolo, non un generico "mi presento"; prova sociale (l'articolo)
