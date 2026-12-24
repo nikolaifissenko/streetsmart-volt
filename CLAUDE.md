@@ -164,6 +164,18 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   coincidono coi sensi unici attuali e la strada risultava a doppio senso. `oneway.py` ora, se il segmento non coincide,
   cerca un segmento oneway parallelo (cos ≥ 0,85) entro 6 m (`near_matcher`): +826 strade corrette, 0 inversioni di verso Overpass a dic 2026 instabile: lo script divide le celle in timeout e
   scarta kumi/private.coffee (rispondono 200 ma vuoti). **Export Google Maps** (`gmapsLink()`, v4 19 dic 2026): UN solo link origine → destinazione (punto esatto), mai diviso in parti, con POCHE tappe (0 sotto 1,5 km, 1 sotto 3 km, 2 sotto 6 km, max 3). Ogni waypoint è una fermata su Google ("Continua" da toccare): la v2 ne metteva uno per via + 2-3 parti → test reale Monteverde → Via dei Marsi: tocchi continui e parte 1 finita al Circo Massimo. Scelta di Nikolai: percorso quasi uguale con 2-3 tappe. Le tappe vanno prima dove il percorso scelto si allontana di >120 m dal più veloce (`routeShort`, proxy della scelta di Google; punto di massimo scarto), poi a metà della via più lunga di ogni terzo del percorso ancora senza tappa; punto tenuto ≥30 m dagli incroci, ≥600 m tra tappe. Sotto il bottone: "Google farà N tappe… «Continua» solo da fermi". Non verificato dal cloud quanto Google si discosti tra una tappa e l'altra.
+- **Indirizzi con numero civico** (24 dic 2026, richiesta: "la via non basta"): Photon/Nominatim non trovavano molti civici
+  perché in OSM mancano (Nomentana 233, Tiburtina 500, Tuscolana 851...). Ora si usano i civici ufficiali **ANNCSU** (Agenzia
+  delle Entrate/Istat, CC BY 4.0 da dati.gov.it → attribuzione in mappa, api.html, report.html): 776.000 civici in
+  `civici/<città>/` (`index.json` + blocchi da ~60 KB scaricati al bisogno), generati da `python scripts/civici.py [città|all]`
+  (~1 min, dati mensili: basta rilanciarlo 1-2 volte l'anno). `civici.js` (usato da index.html e report.html): `CIVICI.search()`
+  capisce "v.le", "p.zza", VII = settimo = 7, "10/A", "n. 10", CAP e "Roma" in coda, nomi parziali, un errore di battitura.
+  Civico esatto → nessuna chiamata esterna; civico assente → prima OSM, poi il più vicino dichiarato ("Il 999 non risulta:
+  questo è il più vicino"). Funziona nel percorso (partenza e arrivo), nella ricerca strade (riga verde "Portami qui in
+  sicurezza") e nel report. Invio durante la ricerca aspetta l'indirizzo esatto, non prende la via nuda. Confronto con un
+  campione di ~500 civici OSM per città: esatti Roma 96%, Bologna 96%, Milano 90%, Napoli 84%; distanza mediana 3-6 m.
+  `addrSeq` va dichiarata prima di `loadCity('roma')`. Nello stesso giro: in "Tutte le città" i percorsi funzionavano solo
+  a Roma (`G.main` era la sola componente più grande, ora un Set con la rete principale di ogni città)
 - **Risultato percorso più chiaro** (dic 2026, 3° giro): il percorso è disegnato coi colori delle strade
   che attraversa (bordo scuro, `className: 'ss-route'`) e, finché è mostrato, le altre strade sono attenuate
   (`body.route-shown`) e la legenda nascosta. Pannello risultato: riga "📍 partenza → 🏁 arrivo"
@@ -273,7 +285,7 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   Segnala/Sentinelle per città senza quelle feature (vedi sezione Altre città)
 - **Brand**: palette travertino (#EDE8DF), font EB Garamond + Inter
 - **Colori mappa**: nero=#1a1a1a, rosso=#e53935, giallo=#e6940a, blu=#1976D2, verde=#27AE60
-- **PWA**: manifest.json + sw.js (cache `streetsmart-v52`, bump ad ogni cambio
+- **PWA**: manifest.json + sw.js (cache `streetsmart-v53`, bump ad ogni cambio
   significativo di struttura file, altrimenti utenti che tornano sul sito
   vedono asset/tile vecchi), dark mode automatico
 - **Caricamento tile**: ogni tile fetcha con retry (3 tentativi). Se un tile fallisce
@@ -641,6 +653,8 @@ libro/index.html        — Pagina del libro (Codice della Sopravvivenza / Itali
                           IT Kindle live (B0HQ4WYSWS, novembre 2026), EN ancora ricerca per titolo finché
                           non arriva il suo ASIN
 manifest.json / sw.js   — PWA
+civici.js / civici/      — Ricerca indirizzi con numero civico (dati ANNCSU), vedi PWA
+scripts/civici.py       — Scarica e rigenera i civici
 nav.js                  — Navigatore passo-passo (stile Waze), vedi PWA
 tiles/index.json        — elenco slug municipio
 tiles/municipio-*.geojson — GeoJSON per municipio, servito dalla PWA

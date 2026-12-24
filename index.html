@@ -172,9 +172,6 @@
       position: absolute; right: 28px; top: 50%; transform: translateY(-50%);
       font-size: 10px; color: #A09080; font-weight: 500;
     }
-    @media (max-width: 600px) {
-      .search-count { right: unset; }
-    }
 
     /* ── SMOOTH TRANSITIONS ── */
     .view { transition: opacity 0.2s; }
@@ -362,6 +359,9 @@
     .route-panel.min #route-result > :not(.route-gmaps) { display: none; }
     .route-panel.min .route-gmaps { margin-top: 6px; }
     .route-dlink { background: none; border: none; padding: 0; font: inherit; font-weight: 700; color: inherit; text-decoration: underline dotted; cursor: pointer; }
+    #search-address:not(:empty) { padding: 8px 12px; }
+    #search-address button { display: block; width: 100%; text-align: left; padding: 11px 12px; margin-bottom: 6px; border-radius: 8px; border: 1.5px solid #27AE60; background: rgba(39,174,96,0.12); color: inherit; font-size: 0.92rem; font-weight: 600; cursor: pointer; font-family: 'Inter', sans-serif; }
+    #search-address button small { display: block; font-weight: 400; font-size: 0.74rem; margin-top: 2px; }
     .route-sugg-head { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: #A09080; margin: 4px 0 0; }
     body.route-mode header, body.route-mode .tab-nav, body.route-mode #mobile-toolbar, body.route-mode .sidebar { display: none !important; }
     .route-panel { max-height: calc(100% - 60px); overflow-y: auto; }
@@ -797,7 +797,7 @@
 <div class="view active" id="view-mappa">
   <div class="mobile-toolbar" id="mobile-toolbar">
     <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-    <input type="text" class="search-input" id="mobile-search" data-i18n-placeholder="search.placeholder" placeholder="Cerca strada...">
+    <input type="text" class="search-input" id="mobile-search" data-i18n-placeholder="search.placeholder" placeholder="Cerca via o indirizzo...">
     <button class="btn-mobile-filter" id="btn-mobile-filter" onclick="toggleMobileSidebar()">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="11" y1="18" x2="13" y2="18"/></svg>
       <span data-i18n="sidebar.filters">Filtri</span>
@@ -806,9 +806,10 @@
   <aside class="sidebar" id="sidebar">
     <div class="search-wrap">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      <input type="text" class="search-input" id="desktop-search" data-i18n-placeholder="search.placeholder" placeholder="Cerca strada...">
+      <input type="text" class="search-input" id="desktop-search" data-i18n-placeholder="search.placeholder" placeholder="Cerca via o indirizzo...">
       <span class="search-count" id="search-count"></span>
     </div>
+    <div id="search-address"></div>
     <div class="sidebar-section">
       <h3 data-i18n="sidebar.filterByClass">Filtra per classe</h3>
       <div class="filters" id="filters"></div>
@@ -848,7 +849,7 @@
       <div class="route-head"><span class="route-title" data-i18n="route.title" onclick="if(routeCur)routeCollapse()">Dove vuoi andare?</span><button class="route-mini-btn" id="route-min" style="display:none" onclick="routeCollapse()" aria-label="Riduci">&#9660;</button><button class="route-close" onclick="toggleRouteMode(false)" aria-label="Chiudi">&times;</button></div>
       <div id="route-ask">
         <div class="route-from" id="route-from" style="display:none"></div>
-        <input type="text" class="route-input" id="route-input" autocomplete="off" data-i18n-placeholder="route.inputPh" placeholder="Scrivi una via, es. Via Nazionale">
+        <input type="text" class="route-input" id="route-input" autocomplete="off" data-i18n-placeholder="route.inputPh" placeholder="Via e numero civico, o un luogo">
         <div class="route-sugg" id="route-sugg"></div>
         <div class="route-msg" id="route-msg"></div>
       </div>
@@ -1017,7 +1018,7 @@ const I18N = {
     'install.text': 'Installa StreetSmart sul tuo telefono', 'install.btn': 'Installa',
     'install.ios': 'Per averla come app: tocca Condividi ⬆︎ e poi "Aggiungi alla schermata Home"',
     'privacy.link': 'Privacy', 'welcome.title': 'Pedala più sicuro', 'welcome.colors': 'Ogni strada ha un colore in base a quanto è pericolosa in bici:', 'welcome.route': 'Premi il bottone verde <b>🚲 Portami lì in sicurezza</b>: ti diamo il percorso che evita le strade pericolose.', 'welcome.go': 'Inizia',
-    'search.placeholder': 'Cerca strada...', 'sidebar.filters': 'Filtri',
+    'search.placeholder': 'Cerca via o indirizzo...', 'sidebar.filters': 'Filtri',
     'sidebar.filterByClass': 'Filtra per classe', 'sidebar.legend': 'Legenda',
     'legend.nero': 'Nero — pericolosissimo', 'legend.rosso': 'Rosso — trafficato',
     'legend.giallo': 'Giallo — senza ciclabile', 'legend.blu': 'Blu — ZTL / pedonale',
@@ -1070,9 +1071,9 @@ const I18N = {
     'toast.tilesFailed': '{n} zona/e non caricate — controlla la connessione e ricarica',
     'map.noZonesLoaded': 'Nessuna zona caricata (rete assente o instabile)',
     'map.yourLocation': 'La tua posizione',
-    'route.bigButton': 'Portami lì in sicurezza', 'route.title': 'Dove vuoi andare?', 'route.inputPh': 'Indirizzo o luogo, es. Colosseo',
+    'route.bigButton': 'Portami lì in sicurezza', 'route.title': 'Dove vuoi andare?', 'route.inputPh': 'Via e numero civico, o un luogo',
     'route.locating': 'Cerco dove sei…', 'route.tapStart': 'Non trovo la tua posizione: scrivi da dove parti o tocca la mappa.', 'route.askStart': 'Scrivi da dove parti o tocca la mappa.', 'route.titleStart': 'Da dove parti?', 'route.inputPhStart': 'Indirizzo o luogo di partenza', 'route.from': 'Da', 'route.change': 'cambia', 'route.myPos': 'la tua posizione', 'route.mapPoint': 'punto sulla mappa',
-    'route.needStart': 'Prima tocca sulla mappa il punto da cui parti.', 'route.you': 'Tu', 'route.arrive': 'Arrivo', 'route.searching': 'Cerco…', 'route.walkBit': 'Per arrivare serve un breve tratto contromano: scendi e porta la bici a mano.', 'route.station': 'Stazione', 'route.noMatch': 'Non trovato. Prova a scriverlo diversamente o tocca la mappa.',
+    'route.needStart': 'Prima tocca sulla mappa il punto da cui parti.', 'route.you': 'Tu', 'route.arrive': 'Arrivo', 'route.searching': 'Cerco…', 'route.addNum': 'Aggiungi il numero civico per arrivare al punto esatto.', 'route.nearNum': 'Il {n} non risulta: questo è il più vicino', 'route.goAddr': 'Portami qui in sicurezza', 'route.walkBit': 'Per arrivare serve un breve tratto contromano: scendi e porta la bici a mano.', 'route.station': 'Stazione', 'route.noMatch': 'Non trovato. Prova a scriverlo diversamente o tocca la mappa.',
     'route.computing': 'Cerco la strada più sicura…', 'route.noRoute': 'Non trovo una strada fino a lì. Prova un punto vicino.', 'route.tooFar': 'Tocca più vicino a una strada.',
     'route.resultTitle': 'Scegli il percorso', 'route.mode.safe': 'Più sicuro', 'route.mode.bal': 'Equilibrato', 'route.mode.fast': 'Più veloce', 'route.safeShort': 'sicure', 'route.safePct': '{p}% su strade sicure', 'route.avoided': 'Evita il {p}% di strade pericolose rispetto alla più corta ({m} m in più).',
     'route.gmaps': 'Vai con Google Maps', 'route.gmapsPart': 'Vai con Google Maps (parte {k} di {n})', 'route.gmapsNext': 'Prosegui: parte {k} di {n}', 'route.share': 'Condividi', 'route.gmapsLegs': 'Naviga con Google Maps in {n} tappe', 'route.leg': 'Tappa {n}', 'route.copy': 'Copia link', 'route.copied': 'Copiato ✓', 'route.gmapsStop1': 'Google farà 1 tappa per seguire il percorso: toccare «Continua» solo da fermi', 'route.gmapsStops': 'Google farà {n} tappe per seguire il percorso: toccare «Continua» solo da fermi',
@@ -1100,7 +1101,7 @@ const I18N = {
     'install.text': 'Install StreetSmart on your phone', 'install.btn': 'Install',
     'install.ios': 'To get it as an app: tap Share ⬆︎ then "Add to Home Screen"',
     'privacy.link': 'Privacy policy', 'welcome.title': 'Ride safer', 'welcome.colors': 'Every street has a color based on how dangerous it is by bike:', 'welcome.route': 'Tap the green button <b>🚲 Take me there safely</b>: we give you the route that avoids dangerous streets.', 'welcome.go': 'Start',
-    'search.placeholder': 'Search street...', 'sidebar.filters': 'Filters',
+    'search.placeholder': 'Search street or address...', 'sidebar.filters': 'Filters',
     'sidebar.filterByClass': 'Filter by class', 'sidebar.legend': 'Legend',
     'legend.nero': 'Black — extremely dangerous', 'legend.rosso': 'Red — heavy traffic',
     'legend.giallo': 'Yellow — no bike lane', 'legend.blu': 'Blue — restricted / pedestrian zone',
@@ -1153,9 +1154,9 @@ const I18N = {
     'toast.tilesFailed': '{n} zone(s) failed to load — check your connection and reload',
     'map.noZonesLoaded': 'No zones loaded (no or unstable connection)',
     'map.yourLocation': 'Your location',
-    'route.bigButton': 'Take me there safely', 'route.title': 'Where do you want to go?', 'route.inputPh': 'Address or place, e.g. Colosseum',
+    'route.bigButton': 'Take me there safely', 'route.title': 'Where do you want to go?', 'route.inputPh': 'Street and number, or a place',
     'route.locating': 'Finding where you are…', 'route.tapStart': "Can't find your location: type where you start or tap the map.", 'route.askStart': 'Type where you start or tap the map.', 'route.titleStart': 'Where do you start?', 'route.inputPhStart': 'Starting address or place', 'route.from': 'From', 'route.change': 'change', 'route.myPos': 'your location', 'route.mapPoint': 'point on the map',
-    'route.needStart': 'First tap on the map where you start.', 'route.you': 'You', 'route.arrive': 'Arrival', 'route.searching': 'Searching…', 'route.walkBit': 'A short stretch goes against a one-way street: get off and walk the bike.', 'route.station': 'Station', 'route.noMatch': 'Not found. Try writing it differently or tap the map.',
+    'route.needStart': 'First tap on the map where you start.', 'route.you': 'You', 'route.arrive': 'Arrival', 'route.searching': 'Searching…', 'route.addNum': 'Add the house number to reach the exact spot.', 'route.nearNum': 'No. {n} is not on record: this is the closest', 'route.goAddr': 'Take me here safely', 'route.walkBit': 'A short stretch goes against a one-way street: get off and walk the bike.', 'route.station': 'Station', 'route.noMatch': 'Not found. Try writing it differently or tap the map.',
     'route.computing': 'Finding the safest way…', 'route.noRoute': "Can't find a way there. Try a nearby point.", 'route.tooFar': 'Tap closer to a street.',
     'route.resultTitle': 'Choose your route', 'route.mode.safe': 'Safest', 'route.mode.bal': 'Balanced', 'route.mode.fast': 'Fastest', 'route.safeShort': 'safe', 'route.safePct': '{p}% on safe streets', 'route.avoided': 'Avoids {p}% of dangerous streets compared with the shortest ({m} m longer).',
     'route.gmaps': 'Go with Google Maps', 'route.gmapsPart': 'Go with Google Maps (part {k} of {n})', 'route.gmapsNext': 'Continue: part {k} of {n}', 'route.share': 'Share', 'route.gmapsLegs': 'Navigate with Google Maps in {n} legs', 'route.leg': 'Leg {n}', 'route.copy': 'Copy link', 'route.copied': 'Copied ✓', 'route.gmapsStop1': 'Google will make 1 stop to follow the route: tap «Continue» only when stopped', 'route.gmapsStops': 'Google will make {n} stops to follow the route: tap «Continue» only when stopped',
@@ -1217,6 +1218,7 @@ const CITIES = {
   },
 };
 let currentCity = 'roma';
+let addrSeq = 0, addrTimer = null;  // here, not next to addressRow(): loadCity() runs before that point
 
 /* ── NAVIGATION ── */
 let mapInstance = null;
@@ -1295,7 +1297,7 @@ document.getElementById('route-input').addEventListener('input', () => routeSugg
 // Enter = first suggestion (like a search box)
 document.getElementById('route-input').addEventListener('keydown', e => {
   if (e.key !== 'Enter') return; e.preventDefault();
-  const b = document.querySelector('#route-sugg button'); if (b) b.click();
+  const b = document.querySelector('#route-sugg button'); if (b) b.click(); else routeEnterWait = true;  // still searching: pick when ready
 });
 ['route-panel', 'btn-route'].forEach(id => {
   const el = document.getElementById(id);
@@ -1306,7 +1308,7 @@ const tileUrl = isDark
   ? 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}'
   : 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}';
 L.tileLayer(tileUrl, {
-  attribution: 'Esri, HERE, Garmin, &copy; <a href="https://www.openstreetmap.org/">OpenStreetMap</a> contributors',
+  attribution: 'Esri, HERE, Garmin, &copy; <a href="https://www.openstreetmap.org/">OpenStreetMap</a> contributors, civici ANNCSU (CC BY 4.0)',
   maxZoom: 19, maxNativeZoom: 16,
 }).addTo(mapInstance);
 
@@ -1808,7 +1810,8 @@ function routeComponents(G) {
       for (const e of G.adj[u]) { const v = e[0]; if (comp[v] < 0) { comp[v] = id; stack.push(v); } } }
     size.push(k);
   }
-  G.comp = comp; G.main = size.indexOf(Math.max(...size));
+  // one big network per city: "Tutte le città" has four, not only the largest (Rome)
+  const top = Math.max(...size); G.comp = comp; G.main = new Set(size.map((n, i) => n >= top * 0.1 ? i : -1));
 }
 function nearestNode(G, lng, lat) {
   if (!G.comp) routeComponents(G);
@@ -1816,7 +1819,7 @@ function nearestNode(G, lng, lat) {
   let best = -1, bd = Infinity;
   for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) {
     (G.grid.get((cx + dx) + ',' + (cy + dy)) || []).forEach(i => {
-      if (G.comp[i] !== G.main) return;
+      if (!G.main.has(G.comp[i])) return;
       const d = haversine([lng, lat], G.coords[i]);
       if (d < bd) { bd = d; best = i; }
     });
@@ -1830,7 +1833,7 @@ function nearNodes(G, i, r) {
   const [lng, lat] = G.coords[i], cx = Math.floor(lng / G.cell), cy = Math.floor(lat / G.cell), out = [];
   for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++)
     (G.grid.get((cx + dx) + ',' + (cy + dy)) || []).forEach(j => {
-      if (G.comp[j] !== G.main) return;
+      if (!G.main.has(G.comp[j])) return;
       const d = haversine(G.coords[i], G.coords[j]); if (d <= r) out.push([j, d]);
     });
   return out;
@@ -1892,7 +1895,7 @@ function toggleRouteMode(force) {
   document.getElementById('btn-route').style.display = routeMode ? 'none' : '';
   document.body.classList.toggle('route-mode', routeMode);
   mapInstance.invalidateSize();
-  if (routeMode) { mapInstance.closePopup(); resetRoute(); }
+  if (routeMode) { mapInstance.closePopup(); resetRoute(); cityList().forEach(c => CIVICI.load(c).catch(() => {})); }
   else { clearRouteLayers(); routePendingDest = null; }
 }
 
@@ -1959,7 +1962,7 @@ function routeSetStart(nid, label) {
   routeStart = nid; routeStartLabel = label;
   routeDot(nid, label === t('route.myPos') ? 'gps' : 'start');
   routeAskState(); routeMsg('route.orTap');
-  if (routePendingDest) { const f = routePendingDest; routePendingDest = null; routeToFeature(f); }
+  if (routePendingDest) { const f = routePendingDest; routePendingDest = null; routeToFeature(f, f.exact); }
 }
 function routeSwap() {
   const s0 = routeStart, e0 = routeEnd, sl = routeStartLabel, el = routeEndLabel;
@@ -2045,7 +2048,21 @@ function routeGeocodeAll(q) {
   return Promise.allSettled([routeGeocode(city.replace(/[^\p{L} ]/gu, '').trim() + ' ' + m[2]), routeGeocode(q)])
     .then(rs => rs.filter(r => r.status === 'fulfilled').flatMap(r => r.value));
 }
+let routeEnterWait = false;
+const cityList = () => CITIES[currentCity].cities || [currentCity];
+function streetLookup(raw, max = 3) {
+  const p = CIVICI.parse(raw), q = CIVICI.tokens(p.street), fs = allGeoFeatures.features;
+  if (!q.words.some(w => w.length > 2)) return [];
+  if (streetLookup.src !== fs) { streetLookup.src = fs; streetLookup.tok = fs.map(f => CIVICI.tokens(f.properties.nome)); }
+  const seen = new Set();
+  return CIVICI.rank(q, streetLookup.tok, 40).map(([i]) => fs[i])
+    .filter(f => f.geometry && !seen.has(f.properties.nome) && seen.add(f.properties.nome)).slice(0, max);
+}
+function routeToAddress(r) {
+  routeToFeature({ properties: { nome: r.name }, geometry: { type: 'Point', coordinates: [r.lng, r.lat] } }, [r.lat, r.lng]);
+}
 function routeSuggest() {
+  routeEnterWait = false;
   const raw = document.getElementById('route-input').value.trim();
   const q = normName(raw);
   const box = document.getElementById('route-sugg');
@@ -2062,19 +2079,32 @@ function routeSuggest() {
     if (!f.geometry || seen.has(n) || !wordsL.every(w => n.includes(w))) continue;
     seen.add(n); cand.push([f, (n === q ? 0 : n.startsWith(q) ? 1 : 2) * 1000 + n.length]);
   }
-  const hits = cand.sort((a, b) => a[1] - b[1]).slice(0, 3).map(c => c[0]);
+  let hits = cand.sort((a, b) => a[1] - b[1]).slice(0, 3).map(c => c[0]);
+  if (!hits.length) hits = streetLookup(raw);  // "v.le Marconi", "Gregorio VII", typos
   const add = (label, sub, onclick) => {
     const btn = document.createElement('button');
     btn.innerHTML = `${label}${sub ? `<small>${sub}</small>` : ''}`;
     btn.onclick = onclick; box.appendChild(btn);
   };
   const addLocal = f => add(f.properties.nome, f.properties.quartiere || '', () => routeToFeature(f));
-  hits.forEach(addLocal);
+  const wantStation = /\bstazion|\bstation\b/.test(q), hasNum = /\d/.test(q);
+  if (!hasNum) hits.forEach(addLocal);  // with a number, wait for the exact address (Enter must not pick the bare street)
   const seq = ++routeSuggSeq;
   const searching = document.createElement('div');
   searching.className = 'route-msg'; searching.textContent = t('route.searching'); box.appendChild(searching);
-  const wantStation = /\bstazion|\bstation\b/.test(q), hasNum = /\d/.test(q);
-  routeSuggTimer = setTimeout(() => {
+  const addCivico = r => add('&#127968; ' + esc(r.name),
+    [r.exact ? '' : t('route.nearNum', { n: r.asked }), cityList().length > 1 ? CITIES[r.city].label : ''].filter(Boolean).join(' · '),
+    () => routeToAddress(r));
+  const finish = () => { if (routeEnterWait) { routeEnterWait = false; const b = box.querySelector('button'); if (b) b.click(); } };
+  routeSuggTimer = setTimeout(async () => {
+    // 1) official house numbers (civici.js, our own data); 2) OSM geocoder for places and anything not found
+    const civ = hasNum ? await CIVICI.search(raw, cityList()).catch(() => []) : [];
+    if (seq !== routeSuggSeq) return;
+    if (civ.length && civ[0].exact && civ[0].cost < 1) {
+      const c0 = routeGraph && routeStart !== null ? routeGraph.coords[routeStart] : null;
+      if (c0 && cityList().length > 1) civ.sort((a, b) => a.cost - b.cost || haversine([a.lng, a.lat], c0) - haversine([b.lng, b.lat], c0));
+      box.innerHTML = ''; civ.forEach(addCivico); finish(); return;
+    }
     routeGeocodeAll(raw).then(list => {
       if (seq !== routeSuggSeq) return;
       // Order like a search engine: what matches the typed name first (exact name on top),
@@ -2091,16 +2121,23 @@ function routeSuggest() {
       const addGeo = ({ r }) => add((r.station ? '&#128649; ' : r.house ? '&#127968; ' : '&#128205; ') + esc(r.name),
         (r.station ? t('route.station') + (r.sub ? ' · ' : '') : '') + esc(r.sub), () =>
         routeToFeature({ properties: { nome: r.name }, geometry: { type: 'Point', coordinates: [r.lng, r.lat] } }, [r.lat, r.lng]));
-      geo.filter(g => g.sc > 0).forEach(addGeo);
+      const sure = g => g.sc > (civ.length ? 4 : 0);  // OSM has that very address: before our "closest number"
+      geo.filter(sure).forEach(addGeo);
+      civ.forEach(addCivico);
+      geo.filter(g => g.sc > 0 && !sure(g)).forEach(addGeo);
       local.forEach(addLocal);
       geo.filter(g => g.sc === 0).slice(0, 2).forEach(addGeo);
       if (!box.querySelector('button')) box.innerHTML = `<div class="route-msg">${t('route.noMatch')}</div>`;
+      else if (!hasNum && local.length) box.insertAdjacentHTML('beforeend', `<div class="route-msg">${t('route.addNum')}</div>`);
+      finish();
     }).catch(() => {
       if (seq !== routeSuggSeq) return;
       searching.remove();
+      if (hasNum) { civ.forEach(addCivico); hits.forEach(addLocal); }
       if (!box.querySelector('button')) box.innerHTML = `<div class="route-msg">${t('route.noMatch')}</div>`;
+      finish();
     });
-  }, hasNum ? 600 : 350);
+  }, 350);
 }
 
 function routeToFeature(f, exact) {
@@ -2380,7 +2417,7 @@ function loadCity(cityKey) {
   routeGraph = null;
   layersByClass = {};
   activeFilters = new Set(Object.keys(COLORS));
-  document.getElementById('search-count').textContent = '';
+  document.getElementById('search-count').textContent = ''; addressRow('');
   document.getElementById('desktop-search').value = '';
   document.getElementById('mobile-search').value = '';
   document.getElementById('muni-section').style.display = 'none';
@@ -2532,19 +2569,42 @@ document.querySelectorAll('.sort-btn').forEach(btn => {
 /* ── SEARCH ── */
 let allFeatures = [];
 
+// "Via Merulana 10" typed in the street search: the exact address on top of the list, one tap = safe route there
+function addressRow(query) {
+  const box = document.getElementById('search-address'), seq = ++addrSeq;
+  clearTimeout(addrTimer); box.innerHTML = '';
+  if (!/\d/.test(query)) return;
+  addrTimer = setTimeout(() => CIVICI.search(query, cityList()).then(l => {
+    if (seq !== addrSeq) return;
+    l.slice(0, 3).forEach(r => {
+      const b = document.createElement('button');
+      b.innerHTML = `&#127968; ${esc(r.name)}<small>${r.exact ? '' : t('route.nearNum', { n: r.asked }) + ' · '}&#128690; ${t('route.goAddr')}</small>`;
+      b.onclick = () => { document.getElementById('sidebar').classList.remove('mobile-open'); toggleRouteMode(true);
+        routePendingDest = { properties: { nome: r.name }, geometry: { type: 'Point', coordinates: [r.lng, r.lat] }, exact: [r.lat, r.lng] }; };
+      box.appendChild(b);
+    });
+  }).catch(() => {}), 200);
+}
+
 function filterStreetList(query) {
   const q = query.toLowerCase().trim();
   const counter = document.getElementById('search-count');
+  if (!q) addressRow('');
   if (!q) {
     buildStreetList(sortFeatures(currentFeatures, currentSort));
     counter.textContent = '';
     return;
   }
-  const filtered = currentFeatures.filter(f => {
+  let filtered = currentFeatures.filter(f => {
     const name = (f.properties.nome || '').toLowerCase();
     const quarter = (f.properties.quartiere || '').toLowerCase();
     return name.includes(q) || quarter.includes(q);
   });
+  if (!filtered.length && allGeoFeatures && q.length > 3) {  // address with a number, abbreviations, typos
+    const names = new Set(streetLookup(query, 20).map(f => f.properties.nome));
+    filtered = currentFeatures.filter(f => names.has(f.properties.nome));
+  }
+  addressRow(query);
   buildStreetList(sortFeatures(filtered, currentSort));
   counter.textContent = filtered.length + ' ' + t(filtered.length === 1 ? 'search.result' : 'search.results');
 }
@@ -2874,5 +2934,6 @@ console.log('StreetSmart v7');
 })();
 </script>
 <script src="nav.js"></script>
+<script src="civici.js"></script>
 </body>
 </html>

@@ -55,12 +55,13 @@
 
   <div class="foot">
     Classificazione StreetSmart: 5 livelli (Sicura, Tranquilla, Attenzione, Pericolosa, Da evitare), basata su OpenStreetMap
-    e verificata dalle segnalazioni dei ciclisti (Sentinelle). Dati © contributori OpenStreetMap, licenza ODbL.
+    e verificata dalle segnalazioni dei ciclisti (Sentinelle). Dati © contributori OpenStreetMap, licenza ODbL. Numeri civici: ANNCSU, Agenzia delle Entrate e Istat (CC BY 4.0).
     Report generato il <span id="date"></span> · streetsmartnav.com
   </div>
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="civici.js"></script>
 <script>
 const COLORS = { verde: '#27AE60', blu: '#1976D2', giallo: '#e6940a', rosso: '#e53935', nero: '#1a1a1a' };
 const LABEL = { verde: 'Sicura', blu: 'Tranquilla', giallo: 'Attenzione', rosso: 'Pericolosa', nero: 'Da evitare' };
@@ -91,6 +92,8 @@ document.getElementById('radius').addEventListener('change', () => { if (center)
 async function searchAddr() {
   const q = document.getElementById('addr').value.trim(); if (!q) return;
   const box = '12.23,41.65,12.86,42.1';
+  const civ = (await CIVICI.search(q, ['roma']).catch(() => []))[0];  // official house numbers first
+  if (civ && civ.exact) return analyze(L.latLng(civ.lat, civ.lng), civ.name);
   try {
     let r = await fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&limit=1&bbox=${box}`).then(r => r.json());
     let f = r.features && r.features[0];
