@@ -7,23 +7,25 @@ equilibrato 4 min, 100% sicuro). «Casa» e «Scuola» sono etichette messe per 
 Concetto di Nikolai: ogni mamma ha diritto di accompagnare il figlio a scuola in sicurezza, e per questo ha fatto
 un navigatore. Scartati prima: letterina a Babbo Natale, «senza morire», cartone blu, quaderno a quadretti.
 
-## Caption Instagram
+## Caption Instagram (finale, 5 hashtag)
 
 Ogni mamma ha diritto di portare suo figlio a scuola in sicurezza. Anche in bici. Anche a Roma. 🚲
 
-Oggi non è così. Io le strade non le posso rifare, ma so quali sono pericolose. Allora ho fatto un navigatore.
+Oggi non è così. Io le strade non le posso rifare, ma so quali sono pericolose.
 
-Si chiama StreetSmart: scrivi dove vai, ti propone la strada più tranquilla, ti guida a voce e ti avvisa prima dei tratti pericolosi.
+Allora ho fatto un navigatore.
 
-Nella slide 3 c'è un percorso vero: la strada più veloce è quasi tutta rossa. L'altra dura un minuto in più. Uno.
+Scrivi dove vai e scegli il percorso più tranquillo. StreetSmart ti guida a voce e ti avvisa prima dei tratti pericolosi.
 
-È gratis, senza registrazione. Link in bio.
+Guarda la slide 3: la strada più veloce è quasi tutta rossa. L'altra dura un minuto in più. Uno.
+
+Gratis, senza registrazione. Link in bio.
 
 🎄 Buon Natale alle mamme che pedalano, ai papà, ai nonni e a chi vorrebbe ma ha paura.
 
-👇 Qual è il punto del tragitto casa–scuola che vi spaventa di più?
+👇 Qual è il punto del tragitto casa–scuola che ti spaventa di più?
 
-#StreetSmart #Roma #RomaInBici #mamme #mammeroma #scuola #bambiniinbici #ciclabili #sicurezzastradale #Natale
+#StreetSmart #Roma #mammeroma #bambiniinbici #sicurezzastradale
 
 ## Storia
 

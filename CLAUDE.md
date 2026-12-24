@@ -331,6 +331,10 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   (idee: Marsiglia, Siviglia, Valencia, mercati non studiati). I civici ANNCSU coprono solo l'Italia
 - **Dopo**: segnalazioni live a un tocco con scadenza (cantiere, auto sulla ciclabile, buca) via Worker +
   KV/D1 con moderazione; app nativa solo se serve navigazione in background o iOS store.
+- **Difetto da correggere (trovato il 24 dic 2026, in attesa dell'ok di Nikolai)**: `computeRoute` in `index.html` nasconde
+  le opzioni con lunghezza entro il 3% di quella già mostrata, senza guardare la sicurezza. Caso reale verso Via dell'Acqua
+  Bullicante 30: mostrato solo "Più veloce" 0% sicuro, nascosto quello 100% sicuro lungo uguale (1,2 km). Correzione
+  proposta: nascondere solo se anche la % sicura è simile; "Più veloce" resta il default
 
 ## Monetizzazione
 - **Landing B2B**: `api.html` — posizionamento: "Il layer di pericolosità ciclistica per la tua app"
@@ -532,6 +536,17 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   `linkedin.png` (`?s=7`), carousel PDF LinkedIn alternativo, caption IG + post LinkedIn finale nel README. Fare gli
   screenshot ha fatto trovare 2 bug (icona rotonda che sembrava ♂, etichetta "Partenza" ruotata in navigazione).
   Mai scrivere "15.000 strade verificate": la maggior parte è classificazione automatica OSM. Stato: da pubblicare.
+
+- **Carousel di Natale "Ogni mamma ha diritto"** (24 dic 2026): `social/2026-12-natale/`, 4 slide + caption finale nel
+  README. Concetto di Nikolai: ogni mamma ha diritto di portare il figlio a scuola in sicurezza → "allora ho fatto un
+  navigatore" → percorso reale (un minuto in più, zero strade rosse) → auguri. Stile approvato: identità del brand
+  (travertino, EB Garamond, banda 5 colori) + luminarie nei 5 colori della mappa + disegno a pastello. Scartati: solo
+  testo su beige, cartone animato, quaderno a quadretti (fuori brand), "senza morire" e letterina a Babbo Natale.
+  Mai promettere "strade sicure": "più tranquille" o "zero strade rosse". Stato: pronto, da pubblicare.
+- **Idea per il 7-8 gennaio 2027**: carousel sulla paura di andare in bici a Roma ("In bici a Roma? Ma sei matto?" →
+  mappa → percorso → avvisi → "qual è la strada che ti fa più paura?"). Slide non fatte, serve una foto POV nel traffico.
+  "Waze" solo nella caption, mai in copertina (marchio altrui, fa pensare a segnalazioni in tempo reale). Non riusare
+  "Hai paura di andare in bici a Roma?": è già il gancio del carousel del libro
 
 - **Banca prompt copertine reel** (novembre 2026): `social/reel-cover-prompts.md` — 10 prompt Gemini
   POV bici a Roma (stagioni/meteo/ambienti diversi, terzo superiore libero per il titolo), da ruotare
