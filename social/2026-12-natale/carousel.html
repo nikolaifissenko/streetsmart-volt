@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<!-- Carousel IG Natale (24 dic 2026). Render: ?s=1..4 a 1080x1350 -->
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1350px;overflow:hidden;background:#EDE8DF;color:#2E2820;font-family:Inter,sans-serif;position:relative}
+#lights{position:absolute;left:0;top:0;z-index:4}
+.brand{position:absolute;left:80px;bottom:62px;display:flex;align-items:center;gap:14px;font:700 28px 'EB Garamond',serif;z-index:6}
+.brand img{width:54px;height:54px}
+.next{position:absolute;right:80px;bottom:74px;font:700 24px Inter;color:#5A5048;z-index:6}
+.band{position:absolute;left:0;right:0;bottom:0;height:22px;display:flex;z-index:7}.band i{flex:1}
+.slide{display:none}.slide.on{display:block}
+.in{position:absolute;left:80px;right:80px;top:300px}
+h1{font:700 86px/1.04 'EB Garamond',serif;letter-spacing:-1px;text-wrap:balance}
+em{color:#B8352A;font-style:italic}
+.sub{margin-top:22px;font:500 32px/1.4 Inter;color:#5A5048}
+.s1 .in{top:310px}.s1 .caro{font:italic 600 74px 'EB Garamond',serif;color:#5A5048}
+.s1 h1{font-size:158px;line-height:.98;margin-top:34px}.s1 h1+h1{margin-top:56px}
+ul{list-style:none;padding:0;margin-top:44px}
+li{display:flex;gap:28px;align-items:flex-start;font:600 50px/1.16 'EB Garamond',serif;padding:36px 0;border-top:2px solid #CFC6B8}
+li i{flex:none;width:40px;height:40px;margin-top:6px;border:4px solid #2E2820;border-radius:8px}
+.phone{position:absolute;left:50%;transform:translateX(-50%);top:640px;width:560px;padding:16px;border-radius:70px;background:#1E1B17;box-shadow:0 30px 80px rgba(46,40,32,.35)}
+.phone img{display:block;width:100%;border-radius:56px}
+.s4 .in{top:370px}.s4 h1{font-size:132px}
+.s4 .aug{margin-top:70px;font:italic 600 72px/1.15 'EB Garamond',serif}
+</style></head><body>
+<svg id="lights" width="1080" height="270"></svg>
+<section class="slide s1" data-s="1"><div class="in"><div class="caro">Caro Babbo Natale,</div><h1>la bici<br>ce l’ho già.</h1><h1><em>Mi porti le strade?</em></h1></div></section>
+<section class="slide" data-s="2"><div class="in"><h1>La mia <em>lista</em>:</h1><ul>
+<li><i></i>Una ciclabile che non finisca nel nulla</li>
+<li><i></i>Un Natale senza doppia fila</li>
+<li><i></i>Un metro e mezzo quando mi sorpassano</li>
+<li><i></i>Meno buche. Il carbone mettilo lì</li>
+<li><i></i>Arrivare al cenone senza infarto</li></ul></div></section>
+<section class="slide s3" data-s="3"><div class="in"><h1>Nell’attesa, <em>le ho colorate.</em></h1><div class="sub">Verde: ciclabile. Rosso: pericolosa. Nero: da evitare.<br>Oltre 15.000 strade di Roma, gratis.</div></div><div class="phone"><img src="../2026-12-lancio-app/shot-route.png"></div></section>
+<section class="slide s4" data-s="4"><div class="in"><h1>Tu quale strada gli chiedi di <em>sistemare?</em></h1><div class="sub">Scrivila nei commenti. Le più citate diventano un post.</div><div class="aug">Buon Natale a chi pedala.</div></div></section>
+<div class="brand"><img src="../../streetsmart_logo.png">StreetSmart</div><div class="next"></div>
+<div class="band"><i style="background:#27AE60"></i><i style="background:#1976D2"></i><i style="background:#e6940a"></i><i style="background:#e53935"></i><i style="background:#1a1a1a"></i></div>
+<script>
+const s=new URLSearchParams(location.search).get('s')||'1';
+document.querySelector(`[data-s="${s}"]`).classList.add('on');
+document.querySelector('.next').textContent=s=='4'?'streetsmartnav.com · link in bio':'Scorri →';
+if(s=='3')document.querySelectorAll('.brand,.next').forEach(e=>e.style.display='none');
+// Filo di luci continuo da una slide all'altra (periodo 540px)
+const C=['#27AE60','#1976D2','#e6940a','#e53935','#1a1a1a'],y=x=>95+55*Math.sin(Math.PI*((x%540+540)%540)/540);
+let d='';for(let x=0;x<=1080;x+=6)d+=(x?'L':'M')+x+' '+y(x);
+let o=`<path d="${d}" fill="none" stroke="#2E2820" stroke-width="5"/>`;
+for(let i=0;i<10;i++){const x=54+i*108,c=C[i%5],Y=y(x);
+o+=`<g transform="translate(${x} ${Y})">${i%5<4?`<circle cy="48" r="50" fill="${c}" opacity=".16"/>`:''}<rect x="-11" y="-4" width="22" height="22" rx="4" fill="#2E2820"/><path d="M-13 18C-34 40-24 72 0 88C24 72 34 40 13 18Z" fill="${c}"/><path d="M-12 38Q-16 50-9 62" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".6"/></g>`}
+document.getElementById('lights').innerHTML=o;
+</script></body></html>
