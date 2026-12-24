@@ -1,29 +1,30 @@
-# Post di Natale: «andare a scuola in bici senza morire» (24 dicembre 2026)
+# Post di Natale: «Ogni mamma ha diritto» (24 dicembre 2026)
 
 Carousel IG 1080×1350, 4 slide (`slide-1..4.png`), sorgente `carousel.html?s=1..4`. Identità StreetSmart
 (travertino, EB Garamond, logo, banda) + luminarie nei 5 colori della mappa (nera = spenta) + disegno a pastello.
 Slide 3: `shot-scuola.png`, screenshot reale verso Via dell'Acqua Bullicante 30 (più veloce 3 min, 9% sicuro;
 equilibrato 4 min, 100% sicuro). «Casa» e «Scuola» sono etichette messe per l'esempio.
-Versioni scartate da Nikolai: solo testo su beige; cartone animato blu; quaderno a quadretti (fuori brand).
+Concetto di Nikolai: ogni mamma ha diritto di accompagnare il figlio a scuola in sicurezza, e per questo ha fatto
+un navigatore. Scartati prima: letterina a Babbo Natale, «senza morire», cartone blu, quaderno a quadretti.
 
 ## Caption Instagram
 
-«Caro Babbo Natale, vorrei andare a scuola in bici senza morire.» 🎄🚲
+Ogni mamma ha diritto di portare suo figlio a scuola in sicurezza. Anche in bici. Anche a Roma. 🚲
 
-Non dovrebbe essere un desiderio da letterina.
+Oggi non è così. Io le strade non le posso rifare, ma so quali sono pericolose. Allora ho fatto un navigatore.
 
-Le strade di Roma non le possiamo cambiare in una notte. Però possiamo dirvi quali evitare: su StreetSmart ognuna ha un colore, dal verde della ciclabile al nero da non fare mai.
+Si chiama StreetSmart: scrivi dove vai, ti propone la strada più tranquilla, ti guida a voce e ti avvisa prima dei tratti pericolosi.
 
-Nella slide 3 c'è un percorso vero: la strada più veloce è quasi tutta rossa. Quella tranquilla dura un minuto in più. Uno.
+Nella slide 3 c'è un percorso vero: la strada più veloce è quasi tutta rossa. L'altra dura un minuto in più. Uno.
 
-🎁 Quest'anno cercate insieme il percorso casa–scuola. E la prima volta fatelo insieme, col casco.
+È gratis, senza registrazione. Link in bio.
 
-Gratis, senza registrazione. Link in bio.
+🎄 Buon Natale alle mamme che pedalano, ai papà, ai nonni e a chi vorrebbe ma ha paura.
 
-👇 I vostri figli vanno a scuola in bici? Se no, qual è la strada che vi ferma?
+👇 Qual è il punto del tragitto casa–scuola che vi spaventa di più?
 
-#StreetSmart #Roma #RomaInBici #Natale #bici #bambiniinbici #scuola #genitori #ciclabili #sicurezzastradale
+#StreetSmart #Roma #RomaInBici #mamme #mammeroma #scuola #bambiniinbici #ciclabili #sicurezzastradale #Natale
 
 ## Storia
 
-Slide 1 + sondaggio: «Mandereste vostro figlio a scuola in bici a Roma?» Sì / Mai
+Slide 1 + sondaggio: «Porteresti tuo figlio a scuola in bici a Roma?» Sì / Ho paura
