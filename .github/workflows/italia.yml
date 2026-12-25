@@ -1,10 +1,10 @@
 name: Italia - nuove province
 
-# Ogni notte mappa le prossime 3 province con scripts/italia.py (nessun token, nessuna AI).
+# Due volte al giorno mappa le prossime 40 province con scripts/italia.py (nessun token, nessuna AI).
 # Se un controllo di qualità fallisce la provincia non viene pubblicata e il run diventa rosso (email a Nikolai).
-# Finite tutte, gira solo il lunedì e aggiorna le province più vecchie.
+# Finite tutte, gira solo il lunedì e aggiorna le 3 province più vecchie.
 on:
-  # due orari: GitHub a volte salta le esecuzioni programmate; il secondo lavora solo se quel giorno non è uscito nulla
+  # due orari: GitHub a volte salta le esecuzioni programmate; a Italia finita il secondo lavora solo se quel giorno non è uscito nulla
   schedule:
     - cron: '23 2 * * *'
     - cron: '41 13 * * *'
@@ -15,7 +15,7 @@ on:
     inputs:
       n:
         description: Quante province
-        default: '3'
+        default: '40'
 
 concurrency: italia
 
@@ -26,7 +26,7 @@ permissions:
 jobs:
   italia:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with:
@@ -38,12 +38,13 @@ jobs:
       - name: Mappa le prossime province
         id: build
         env:
-          N: ${{ inputs.n || '3' }}
+          N: ${{ inputs.n || '40' }}
         run: |
           left=$(python -c "import json;p=json.load(open('scripts/italia_province.json'));i=json.load(open('italia/index.json'));print(sum(x[0] not in i for x in p))")
           if [ "$left" = 0 ] && [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$(date +%u)" != 1 ]; then echo "Italia completa: aggiornamento solo il lunedì"; exit 0; fi
           today=$(python -c "import json,datetime;i=json.load(open('italia/index.json'));t=str(datetime.date.today());print(sum(v['data']==t for v in i.values()))")
-          if [ "$today" != 0 ] && [ "$GITHUB_EVENT_NAME" = schedule ]; then echo "Province di oggi già fatte"; exit 0; fi
+          if [ "$left" = 0 ]; then N=3; fi
+          if [ "$left" = 0 ] && [ "$today" != 0 ] && [ "$GITHUB_EVENT_NAME" = schedule ]; then echo "Province di oggi già fatte"; exit 0; fi
           python scripts/italia.py --next "$N"
       - name: Pubblica
         if: ${{ !cancelled() }}

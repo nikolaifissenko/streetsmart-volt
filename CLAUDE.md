@@ -362,7 +362,7 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   col suo sì. Numeri usati: oltre 15.000 strade, circa 600 controllate da ciclisti. Strategia estero: nessuna città straniera
   finché non c'è un cliente pagante in Italia o un partner locale con almeno 10 ciclisti che segnalano; poi UNA città test
   (idee: Marsiglia, Siviglia, Valencia, mercati non studiati). I civici ANNCSU coprono solo l'Italia
-- **Dopo**: app nativa per **iPhone** (telefono di Nikolai in bici): unica via per la voce a schermo bloccato. Serve account Apple Developer
+- **Rimandata il 25 dic 2026** ("lascia stare la voce"): app nativa per **iPhone** (telefono di Nikolai in bici): unica via per la voce a schermo bloccato. Serve account Apple Developer
   (~99 €/anno); poi Casa/Lavoro, tappe, condivisione dell'arrivo, velocità.
 
 ## Monetizzazione
@@ -662,7 +662,7 @@ inglese ("Italian ~~Driving~~ Cycling Survival Guide").
 ## Tutta Italia (dal 24 dic 2026)
 Richiesta di Nikolai: mappare tutta l'Italia da soli, a piccoli lotti, consumando pochi token.
 - **Automatico, zero token**: `.github/workflows/italia.yml` (attivo solo quando è su main) ogni notte (02:23 UTC, riserva 13:41 perché GitHub a volte salta; parte anche se cambiano le regole) lancia
-  `python scripts/italia.py --next 3`: 3 province nell'ordine di `scripts/italia_province.json` (110, prima le città grandi),
+  `python scripts/italia.py --next 40` (dal 25 dic 2026, prima 3; di nuovo 3 a Italia finita): province nell'ordine di `scripts/italia_province.json` (110, prima le città grandi),
   commit su main e avvio di Pages. Finite tutte, gira solo il lunedì e rigenera le più vecchie. Controllo fallito = provincia non
   pubblicata e run rosso; la notte dopo viene ritentata per prima
 - **Fonte**: estratti provinciali OSM Italia `osmit-estratti.wmcloud.org` (giornalieri, ODbL), non Overpass; Geofabrik è bloccato
