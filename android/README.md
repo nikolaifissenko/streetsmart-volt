@@ -89,7 +89,7 @@ aggiornamento; se persi, si chiede a Play il reset della chiave di caricamento.
   - Posizione **approssimativa**: condivisa (geocoder Photon/Nominatim), funzionalità dell'app,
     non memorizzata da noi, facoltativa.
   - Posizione **precisa**: raccolta solo con le segnalazioni (punto scelto sulla mappa, oppure posizione
-    GPS quando si preme il bottone 📣 durante la navigazione), funzionalità dell'app, facoltativa.
+    GPS quando si preme il bottone 📣, anche per le segnalazioni dal vivo, visibili a tutti e a scadenza), funzionalità dell'app, facoltativa.
     Il GPS usato per percorso e navigazione resta sul dispositivo.
   - Informazioni personali → **Nome** e **Altri ID** (username Instagram): raccolti, facoltativi,
     funzionalità dell'app e comunicazioni con lo sviluppatore.

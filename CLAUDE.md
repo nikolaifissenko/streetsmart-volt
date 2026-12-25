@@ -230,6 +230,13 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   `python scripts/collegamenti.py [città|all]` (~1 min) confronta i tile con OSM e scrive `collegamenti/<città>.json`: tratti mancanti e
   sensi unici corretti segmento per segmento, usati SOLO per i percorsi, non disegnati in mappa. **Rilanciarlo dopo ogni build,
   riconciliazione o `oneway.py`.** Più lunghi del 5% rispetto alla rete completa: da 14 a 2 su 40
+- **Segnalazioni dal vivo** (25 dic 2026, `live.js` + Worker `/live`, `/live/vote`): buca 30 giorni, cantiere 14, ostacolo 1, auto sulla
+  ciclabile 2 ore; ogni conferma le prolunga. Bottone 📣 sulla mappa e nel navigatore, solo dalla posizione GPS; avviso a voce 200 m
+  prima e "c'è ancora?" dopo. Spariscono con 1 "non c'è più" di chi l'ha messa o 2 di altri; max 15 azioni l'ora per connessione;
+  stesso tipo entro 40 m = conferma. In KV `STATS` (`live:<cella 0,5°>`), nessun binding nuovo. **Non cambiano mai il colore delle strade.**
+  Il bottone compare solo se il Worker risponde: **Nikolai deve incollare `worker/src/index.js` in Cloudflare → Edit code → Deploy**.
+  Limiti: KV gratuito 1.000 scritture al giorno (~500 azioni), due invii nella stessa zona nello stesso minuto possono sovrascriversi (se
+  cresce: D1). Il nuovo Worker conta anche le navigazioni (`nav`), prima rifiutate
 - **Navigatore passo-passo** (21 dic 2026, `nav.js`, caricato dopo lo script principale e ne usa i globali `routeOpts`,
   `routeCurMode`, `dijkstra`, `routeGraph`, `routeEnd`, `routeVehicle`): bottone verde "▶ Avvia navigazione" nel pannello
   del percorso (Google Maps diventa secondario, bordo blu). Mappa a tutto schermo che segue il GPS (`watchPosition`),
@@ -311,7 +318,7 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   Segnala/Sentinelle per città senza quelle feature (vedi sezione Altre città)
 - **Brand**: palette travertino (#EDE8DF), font EB Garamond + Inter
 - **Colori mappa**: nero=#1a1a1a, rosso=#e53935, giallo=#e6940a, blu=#1976D2, verde=#27AE60
-- **PWA**: manifest.json + sw.js (cache `streetsmart-v59`, bump ad ogni cambio
+- **PWA**: manifest.json + sw.js (cache `streetsmart-v60`, bump ad ogni cambio
   significativo di struttura file, altrimenti utenti che tornano sul sito
   vedono asset/tile vecchi), dark mode automatico
 - **Caricamento tile**: ogni tile fetcha con retry (3 tentativi). Se un tile fallisce
@@ -355,8 +362,8 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   col suo sì. Numeri usati: oltre 15.000 strade, circa 600 controllate da ciclisti. Strategia estero: nessuna città straniera
   finché non c'è un cliente pagante in Italia o un partner locale con almeno 10 ciclisti che segnalano; poi UNA città test
   (idee: Marsiglia, Siviglia, Valencia, mercati non studiati). I civici ANNCSU coprono solo l'Italia
-- **Dopo**: segnalazioni live a un tocco con scadenza (cantiere, auto sulla ciclabile, buca) via Worker +
-  KV/D1 con moderazione; app nativa solo se serve navigazione in background o iOS store.
+- **Dopo**: app nativa per **iPhone** (telefono di Nikolai in bici): unica via per la voce a schermo bloccato. Serve account Apple Developer
+  (~99 €/anno); poi Casa/Lavoro, tappe, condivisione dell'arrivo, velocità.
 
 ## Monetizzazione
 - **Landing B2B**: `api.html` — posizionamento: "Il layer di pericolosità ciclistica per la tua app"

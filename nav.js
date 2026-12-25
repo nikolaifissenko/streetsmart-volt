@@ -490,7 +490,7 @@ function navExitTap() {
   NAV.exitTimer = setTimeout(() => { NAV.exitArm = false; b.textContent = t('nav.exit'); b.classList.remove('armed'); }, 3000);
 }
 function navStop() {
-  navPocket(false); navFree(false); navAudio('auto');
+  navPocket(false); navFree(false); navAudio('auto'); liveAskClose(); setTimeout(liveRotate, 0);
   NAV.on = false; NAV.exitArm = false; navRepClose(); navRepFlush();
   const eb = document.getElementById('nav-exit'); eb.textContent = t('nav.exit'); eb.classList.remove('armed');
   if (NAV.watch !== null && NAV.watch !== undefined) { navigator.geolocation.clearWatch(NAV.watch); NAV.watch = null; }
@@ -763,6 +763,7 @@ function navUpdate() {
     const dk = 'd' + Math.round(nextD.from);
     if (!NAV.said[dk]) { NAV.said[dk] = 1; navSay(t('nav.dangerAhead', { d: navSayDist(nextD.from - s), n: nextD.name || '' }), false, 'danger'); navBuzz(300); }
   } else chip.style.display = 'none';
+  liveNav(s); // segnalazioni dal vivo (live.js)
   // tempo residuo: velocità nominale del mezzo, corretta dal ritmo reale degli ultimi minuti (semafori inclusi)
   const kmh = routeKmh(), nom = kmh / 3.6;
   let v = nom;
@@ -820,17 +821,18 @@ function navColorFromSpeech(txt) {
 function navRepOpen() {
   if (!NAV.r || !NAV.pos) return;
   const k = Math.min(NAV.idx, NAV.nm.length - 1), name = NAV.nm[k] || '';
-  if (!name) return navToast(t('nav.repNoStreet'));
+  if (!name && !LIVE.on) return navToast(t('nav.repNoStreet'));
   NAV.rep = { name, cur: NAV.r.cls[k] || '', pos: NAV.pos.slice() };
   const sh = document.getElementById('nav-sheet');
   sh.innerHTML = `<button class="x" onclick="navRepClose()" aria-label="${t('nav.close')}">&times;</button>
-    <h4>${t('nav.repQ', { n: esc(name) })}</h4>
+    <h4>${name ? t('nav.repQ', { n: esc(name) }) : t('live.title')}</h4>
     <div class="sub">${NAV.rep.cur ? t('nav.repNow', { c: t('color.' + NAV.rep.cur + '.desc') }) : ''}</div>
+    ${LIVE.on ? liveGrid() : ''}<div${name ? '' : ' style="display:none"'}>
     <div class="hint" id="nav-rep-hint">${navRecog() ? t('nav.repListen') : t('nav.repTap')}</div>
-    <div class="nav-cols">${NAV_COLS.map(c => `<button class="c-${c}${c === NAV.rep.cur ? ' cur' : ''}" style="background:${COLORS[c].stroke}${c === 'giallo' ? ';color:#2E2820' : ''}" onclick="navRepSend('${c}')">${t('color.' + c + '.desc')}</button>`).join('')}</div>`;
+    <div class="nav-cols">${NAV_COLS.map(c => `<button class="c-${c}${c === NAV.rep.cur ? ' cur' : ''}" style="background:${COLORS[c].stroke}${c === 'giallo' ? ';color:#2E2820' : ''}" onclick="navRepSend('${c}')">${t('color.' + c + '.desc')}</button>`).join('')}</div></div>`;
   sh.style.display = '';
   clearTimeout(NAV.repTimer); NAV.repTimer = setTimeout(navRepClose, 15000); // si chiude da solo: niente da toccare
-  navRepListen();
+  if (name) navRepListen();
 }
 function navRecog() { return window.SpeechRecognition || window.webkitSpeechRecognition || null; }
 function navRepListen() {
