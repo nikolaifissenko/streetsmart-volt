@@ -69,10 +69,12 @@ function navBuild(r) {
   const P = r.path, n = P.length, D = new Float64Array(n);
   for (let i = 1; i < n; i++) D[i] = D[i - 1] + navDist(P[i - 1], P[i]);
   NAV.D = D;
-  const nm = []; let last = '';
+  const nm = [];
   const clean = x => (x || '').replace(/\s*\(.*\)\s*$/, '').trim(); // "Via X (tratto …)" → "Via X"
-  for (let k = 0; k < r.names.length; k++) { const c = clean(r.names[k]); if (c) last = c; nm[k] = c || last; }
+  for (let k = 0; k < r.names.length; k++) nm[k] = clean(r.names[k]);
+  // tratti senza nome (rampe, bretelle): si annuncia la via a cui portano, non quella appena lasciata
   for (let k = r.names.length - 1, nx = ''; k >= 0; k--) { if (nm[k]) nx = nm[k]; else nm[k] = nx; }
+  for (let k = 1; k < nm.length; k++) nm[k] = nm[k] || nm[k - 1];
   // rotonde e piazze circolari attraversate: "prendi la N-esima uscita", al posto delle svolte lungo l'anello
   const rb = navRoundabouts(r, D, nm);
   const inRb = at => rb.some(x => at >= x.from - 25 && at <= x.to + 25);

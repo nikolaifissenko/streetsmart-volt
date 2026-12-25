@@ -65,6 +65,32 @@ def usable(t):
     return True
 
 
+RURAL_NOTE = "strada extraurbana senza limite indicato: di norma 90 km/h, senza ciclabile"
+
+
+def rural_flags(ways, built, mids):
+    """Fuori dai centri abitati: né dentro un'area edificata, né con strade residenziali o tante vie diverse attorno (~150 m)."""
+    town = set()
+    if built:
+        town = {int(i) for i in shapely.STRtree(built).query(mids, predicate="intersects")[0]}
+    near, names = defaultdict(set), defaultdict(set)
+    for i, (t, p) in enumerate(ways):
+        if t["highway"] in ("residential", "living_street", "pedestrian"):
+            for q in p:
+                near[(round(q[1] / 0.002), round(q[2] / 0.0015))].add(i)
+        if t.get("name"):
+            for q in p:
+                names[(round(q[1] / 0.002), round(q[2] / 0.0015))].add(t["name"])
+    out = []
+    for i, m in enumerate(mids):
+        x, y = round(m.x / 0.002), round(m.y / 0.0015)
+        around = [(x + a, y + b) for a in (-1, 0, 1) for b in (-1, 0, 1)]
+        streets = set().union(*(near.get(k, ()) for k in around)) - {i}
+        other = set().union(*(names.get(k, ()) for k in around)) - {ways[i][0].get("name")}
+        out.append(i not in town and len(streets) < 3 and len(other) < 4)
+    return out
+
+
 def ow_of(t):
     if t.get("oneway") not in ("yes", "true", "1", "-1") and t.get("junction") not in ("roundabout", "circular"):
         return 0
@@ -76,7 +102,7 @@ def ow_of(t):
 class Reader(osmium.SimpleHandler):
     def __init__(self):
         super().__init__()
-        self.ways, self.comuni, self.uses = [], {}, Counter()
+        self.ways, self.comuni, self.uses, self.built = [], {}, Counter(), []
         self.fab = osmium.geom.WKBFactory()
 
     def way(self, w):
@@ -89,6 +115,11 @@ class Reader(osmium.SimpleHandler):
             self.uses.update({p[0] for p in pts})
 
     def area(self, a):
+        if a.tags.get("landuse") in ("residential", "commercial", "retail", "industrial"):
+            try:
+                self.built.append(wkb.loads(self.fab.create_multipolygon(a), hex=True))
+            except RuntimeError:
+                pass  # poligono disegnato male su OSM
         if a.tags.get("boundary") == "administrative" and a.tags.get("admin_level") == "8":
             istat = a.tags.get("ref:ISTAT")
             if istat:
@@ -154,12 +185,17 @@ def pack(path, code, all_comuni=False, taken=()):
     owner = {}
     for wi, pi in zip(*tree.query(mids, predicate="intersects")):
         owner.setdefault(int(wi), ids[int(pi)])
+    rural = rural_flags(r.ways, r.built, mids)
     groups = defaultdict(list)
     for i, (t, p) in enumerate(r.ways):
         ist = owner.get(i)
         if not ist or (ist in CURATED and not all_comuni):
             continue
         res = classify_street(t)
+        # regola approvata da Nikolai (25 dic 2026): provinciali fuori città senza limite indicato = rosse
+        if (res[0] == "giallo" and rural[i] and not re.search(r"\d", t.get("maxspeed", "")) and t.get("lit") != "yes"
+                and (t["highway"].startswith("tertiary") or re.match(r"(SP|SR|SS)", t.get("ref", "")))):
+            res = ("rosso", 4, RURAL_NOTE) + tuple(res[3:])
         if t["highway"].endswith("_link") and not t.get("name"):
             t = {**t, "name": "Svincolo"}
         name, ref = (t.get("name") or "").strip(), (t.get("ref") or "").strip()

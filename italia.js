@@ -87,5 +87,5 @@ const ITALIA = (() => {
     choose(c, index); showToast(T.here.replace('{c}', c[0]));
     return true;
   }
-  return { open, features, auto };
+  return { open, features, auto, decode };
 })();

@@ -56,6 +56,7 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   tratti e LATI diversi della stessa strada (Colombo lato centro/lato EUR, San Gregorio lato Fori,
   Laurentina, Prenestina...) non si perdono. Delimitarli geograficamente richiederebbe la
   classificazione per tratto OSM (non fatta: niente estensioni inventate)
+- Il vecchio workflow "Build GeoJSON" (usava `build.py`, si bloccava per ore) è stato tolto il 25 dic 2026: Roma si rigenera con `build_fast.py`
 - **Import OSM**: `python scripts/import_osm_bulk.py`
 - **Municipi** (dicembre 2026): `python scripts/fix_municipi_osm.py` riassegna municipio/quartiere
   alle strade da import OSM (id > 576) coi confini reali OSM (admin_level=10), pesando la lunghezza
@@ -221,6 +222,14 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   (stesso URL in `STATS_URL`). Per leggere i conteggi: `GET /stats` con una API key di `API_KEYS`. **`report.html`**: report "strade pericolose attorno a un indirizzo"
   (Roma, raggio 500 m/1/2 km, % per colore, tabella strade rosse/nere con metri e verifiche, stampa → PDF; link
   condivisibile `?lat&lng&r&label`), linkato da api.html (card "Aziende e mobility manager"). Prodotto per mobility manager
+- **Percorsi rifatti (25 dic 2026, richiesta di Nikolai; vale più dei pesi e nomi scritti sopra)**: **Più veloce** = solo distanza,
+  ignora i colori (+30 m virtuali a ogni cambio di via, niente zig-zag); **Equilibrato** = penalità 10%; **Tranquillo** (ex "Più sicuro")
+  = verdi/blu/gialle. Pesi: verde 1, blu 1,15, giallo 1,25, rosso 6, nero 14. Media su 30 tragitti di Roma: rosse/nere 51% / 22% / 8%.
+  Termini→Viale Europa 28/31/44 min (prima il più veloce era 37). Causa vera dei giri inutili: ai tile curati mancano le strade senza
+  nome (rampe, bretelle, ciclabili) e i sensi unici valevano per linee intere (3 m sbagliati = 2 km in più).
+  `python scripts/collegamenti.py [città|all]` (~1 min) confronta i tile con OSM e scrive `collegamenti/<città>.json`: tratti mancanti e
+  sensi unici corretti segmento per segmento, usati SOLO per i percorsi, non disegnati in mappa. **Rilanciarlo dopo ogni build,
+  riconciliazione o `oneway.py`.** Più lunghi del 5% rispetto alla rete completa: da 14 a 2 su 40
 - **Navigatore passo-passo** (21 dic 2026, `nav.js`, caricato dopo lo script principale e ne usa i globali `routeOpts`,
   `routeCurMode`, `dijkstra`, `routeGraph`, `routeEnd`, `routeVehicle`): bottone verde "▶ Avvia navigazione" nel pannello
   del percorso (Google Maps diventa secondario, bordo blu). Mappa a tutto schermo che segue il GPS (`watchPosition`),
@@ -302,7 +311,7 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   Segnala/Sentinelle per città senza quelle feature (vedi sezione Altre città)
 - **Brand**: palette travertino (#EDE8DF), font EB Garamond + Inter
 - **Colori mappa**: nero=#1a1a1a, rosso=#e53935, giallo=#e6940a, blu=#1976D2, verde=#27AE60
-- **PWA**: manifest.json + sw.js (cache `streetsmart-v58`, bump ad ogni cambio
+- **PWA**: manifest.json + sw.js (cache `streetsmart-v59`, bump ad ogni cambio
   significativo di struttura file, altrimenti utenti che tornano sul sito
   vedono asset/tile vecchi), dark mode automatico
 - **Caricamento tile**: ogni tile fetcha con retry (3 tentativi). Se un tile fallisce
@@ -645,7 +654,7 @@ inglese ("Italian ~~Driving~~ Cycling Survival Guide").
 
 ## Tutta Italia (dal 24 dic 2026)
 Richiesta di Nikolai: mappare tutta l'Italia da soli, a piccoli lotti, consumando pochi token.
-- **Automatico, zero token**: `.github/workflows/italia.yml` (attivo solo quando è su main) ogni notte (02:23 UTC) lancia
+- **Automatico, zero token**: `.github/workflows/italia.yml` (attivo solo quando è su main) ogni notte (02:23 UTC, riserva 13:41 perché GitHub a volte salta; parte anche se cambiano le regole) lancia
   `python scripts/italia.py --next 3`: 3 province nell'ordine di `scripts/italia_province.json` (110, prima le città grandi),
   commit su main e avvio di Pages. Finite tutte, gira solo il lunedì e rigenera le più vecchie. Controllo fallito = provincia non
   pubblicata e run rosso; la notte dopo viene ritentata per prima
@@ -660,7 +669,7 @@ Richiesta di Nikolai: mappare tutta l'Italia da soli, a piccoli lotti, consumand
   segnalazioni dei comuni non curati vanno lì, poi `python scripts/italia.py <Provincia>`
 - **App**: `italia.js`, voce "Altro comune…" nel selettore; col GPS fuori dalle 4 città passa da sola al comune giusto. Roma,
   Napoli, Bologna e Milano restano i dataset curati, esclusi da `italia/`
-- **Aperto**: (1) regole extraurbane da approvare: una terziaria senza limite indicato è gialla anche se fuori città vale 90 km/h;
+- **Aperto**: (1) FATTO 25 dic: terziarie e provinciali fuori dai centri abitati senza limite indicato = rosse (`rural_flags`, approvato);
   (2) dai comuni confinanti le 4 città curate appaiono vuote; (3) civici ANNCSU solo nelle 4 città (altrove Photon); (4) niente
   percorsi tra città lontane. Mai dire "verificate" per questi dati: sono classificazione automatica
 

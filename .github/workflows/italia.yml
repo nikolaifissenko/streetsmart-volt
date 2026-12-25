@@ -4,8 +4,13 @@ name: Italia - nuove province
 # Se un controllo di qualità fallisce la provincia non viene pubblicata e il run diventa rosso (email a Nikolai).
 # Finite tutte, gira solo il lunedì e aggiorna le province più vecchie.
 on:
+  # due orari: GitHub a volte salta le esecuzioni programmate; il secondo lavora solo se quel giorno non è uscito nulla
   schedule:
     - cron: '23 2 * * *'
+    - cron: '41 13 * * *'
+  push:  # se cambiano le regole si riparte subito con le prossime province
+    branches: [main]
+    paths: ['scripts/italia.py', '.github/workflows/italia.yml']
   workflow_dispatch:
     inputs:
       n:
@@ -37,6 +42,8 @@ jobs:
         run: |
           left=$(python -c "import json;p=json.load(open('scripts/italia_province.json'));i=json.load(open('italia/index.json'));print(sum(x[0] not in i for x in p))")
           if [ "$left" = 0 ] && [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$(date +%u)" != 1 ]; then echo "Italia completa: aggiornamento solo il lunedì"; exit 0; fi
+          today=$(python -c "import json,datetime;i=json.load(open('italia/index.json'));t=str(datetime.date.today());print(sum(v['data']==t for v in i.values()))")
+          if [ "$today" != 0 ] && [ "$GITHUB_EVENT_NAME" = schedule ]; then echo "Province di oggi già fatte"; exit 0; fi
           python scripts/italia.py --next "$N"
       - name: Pubblica
         if: ${{ !cancelled() }}
