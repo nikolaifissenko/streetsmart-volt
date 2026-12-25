@@ -429,7 +429,7 @@
     .route-opt.on { border-color: #1A73E8; background: #1A73E812; }
     @media (prefers-color-scheme: dark) { .route-opt, .route-veh button { color: #E8E0D4; border-color: #4A4038; } .route-veh button.on { background: #E8E0D4; color: #252119; border-color: #E8E0D4; } .route-opt small { color: #B0A595; } }
     .route-links { display: flex; justify-content: center; gap: 6px; margin-top: 6px; white-space: nowrap; color: #A09080; }
-    .route-links button { background: none; border: none; color: #5A5048; font-size: 0.85rem; font-weight: 600; text-decoration: underline; cursor: pointer; padding: 4px; }
+    .route-links :is(button, a) { background: none; font-family: 'Inter', sans-serif; border: none; color: #5A5048; font-size: 0.85rem; font-weight: 600; text-decoration: underline; cursor: pointer; padding: 4px; }
     .route-gmaps { display: block; text-align: center; margin-top: 10px; padding: 13px; border-radius: 14px; background: #1A73E8; color: #fff !important; font-weight: 700; font-size: 1.05rem; text-decoration: none; }
     .route-gmaps-note { text-align: center; font-size: 0.75rem; opacity: 0.7; margin-top: 4px; }
     .route-panel.min .route-gmaps-note { display: none; }
@@ -448,7 +448,7 @@
       .route-input { background: #1A1712; color: #EDE8DF; border-color: #4A4238; }
       .route-sugg button { background: #3A3530; color: #EDE8DF; }
       .route-mini-btn { background: #3A3530; color: #EDE8DF; }
-      .route-links button { color: #CFC5B8; }
+      .route-links :is(button, a) { color: #CFC5B8; }
       .btn-geolocate.active { background: #EDE8DF; }
       .btn-geolocate.active svg { stroke: #252119; }
     }
@@ -1276,6 +1276,7 @@ function switchView(name) {
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
   document.querySelectorAll('.nav-item').forEach(n => { n.classList.remove('active'); n.setAttribute('aria-selected', 'false'); });
   document.getElementById('view-' + name).classList.add('active');
+  if (typeof homeView === 'function') homeView(name); // home.js loads later (#segnala links switch before it)
   const activeTab = document.querySelector(`.nav-item[data-view="${name}"]`);
   activeTab.classList.add('active');
   activeTab.setAttribute('aria-selected', 'true');
@@ -1335,6 +1336,11 @@ mapInstance.on('click', e => {
   if (tgt && (!tgt.isConnected || tgt.closest('.route-panel, .btn-route-big'))) return;
   mapInstance.closePopup(); routeClick(e.latlng);
 });
+// a tap right on a street opens its popup and never reaches the map: while choosing a point it must be the point
+function routeStreetClick(e) {
+  if (!routeMode || routeCur !== null || Date.now() < routeIgnoreUntil || document.body.classList.contains('nav-mode')) return;
+  mapInstance.closePopup(); routeClick(e.latlng);
+}
 document.getElementById('route-input').addEventListener('input', () => routeSuggest());
 // Enter = first suggestion (like a search box)
 document.getElementById('route-input').addEventListener('keydown', e => {
@@ -1417,7 +1423,7 @@ function rebuildMapLayer() {
     style: styleFeature,
     filter: function(feature) { return activeFilters.has(feature.properties.classificazione); },
     onEachFeature: function(feature, layer) {
-      layer.bindPopup(makePopup(feature.properties), { maxWidth: 280 });
+      layer.bindPopup(makePopup(feature.properties), { maxWidth: 280 }); layer.on('click', routeStreetClick);
       const cls = feature.properties.classificazione;
       if (!layersByClass[cls]) layersByClass[cls] = [];
       layersByClass[cls].push(layer);
@@ -1951,7 +1957,7 @@ function toggleRouteMode(force) {
   document.body.classList.toggle('route-mode', routeMode);
   mapInstance.invalidateSize();
   if (routeMode) { mapInstance.closePopup(); resetRoute(); cityList().forEach(c => CIVICI.load(c).catch(() => {})); }
-  else { clearRouteLayers(); routePendingDest = null; }
+  else { clearRouteLayers(); routePendingDest = null; routeLocating = false; if (window.homeChips) { savePlace = null; homeChips(); } } // also runs at startup, before home.js
 }
 
 function clearRouteLayers() {
@@ -1978,15 +1984,17 @@ function routeDot(nid, kind) {
 
 // Partenza = posizione GPS in automatico; se non c'è (o la si vuole cambiare) si scrive o si tocca la mappa
 function routeAskState() {
-  const hasStart = routeStart !== null;
-  document.querySelector('#route-panel .route-title').textContent = t(hasStart ? 'route.title' : 'route.titleStart');
+  const hasStart = routeStart !== null, asksDest = hasStart || routeLocating;
+  document.querySelector('#route-panel .route-title').textContent = t(asksDest ? 'route.title' : 'route.titleStart');
   const inp = document.getElementById('route-input');
-  inp.placeholder = t(hasStart ? 'route.inputPh' : 'route.inputPhStart');
+  const typed = inp.value; // the GPS fix must not wipe what is being typed
+  inp.placeholder = t(asksDest ? 'route.inputPh' : 'route.inputPhStart');
   inp.value = ''; document.getElementById('route-sugg').innerHTML = '';
   const from = document.getElementById('route-from');
   from.style.display = hasStart ? '' : 'none';
   if (hasStart) from.innerHTML = `&#128205; ${t('route.from')}: <b>${esc(routeStartLabel)}</b> <button onclick="routeChangeStart()">${t('route.change')}</button>`;
-  routeShowRecent();
+  if (hasStart && typed && document.activeElement === inp) { inp.value = typed; routeSuggest(); } else routeShowRecent();
+  homeAsk(); homeChips();
 }
 // Last destinations (per city), shown when the search box is empty: one tap for daily trips
 function routeRecentGet() { try { return JSON.parse(localStorage.getItem('ssRouteRecent') || '[]'); } catch (e) { return []; } }
@@ -1997,7 +2005,7 @@ function routeRecentSave(nome, c, exact) {
 }
 function routeShowRecent() {
   const box = document.getElementById('route-sugg');
-  if (routeStart === null || document.getElementById('route-input').value.trim()) return;
+  if ((routeStart === null && !routeLocating) || document.getElementById('route-input').value.trim()) return;
   const l = routeRecentGet().filter(r => r.city === currentCity).slice(0, 3);
   if (!l.length) return;
   box.innerHTML = `<div class="route-sugg-head">${t('route.recent')}</div>`;
@@ -2005,18 +2013,20 @@ function routeShowRecent() {
     b.onclick = () => routeToFeature({ properties: { nome: r.n }, geometry: { type: 'Point', coordinates: r.c } }, r.e);
     box.appendChild(b); });
 }
+let routeLocSeq = 0, routeLocating = false; // GPS on its way: what is chosen meanwhile is the destination, not the start
 let routeStartLabel = '', routeEndLabel = '', routePendingDest = null;
 function routeToId(id) {
   const f = allGeoFeatures && allGeoFeatures.features.find(x => x.properties.id === id);
   if (!f) return;
   mapInstance.closePopup();
   toggleRouteMode(true);
-  routePendingDest = f;
+  if (routeStart !== null) return routeToFeature(f, f.exact);
+  routePendingDest = f; homeAsk();
 }
 function routeSetStart(nid, label) {
-  routeStart = nid; routeStartLabel = label;
+  routeStart = nid; routeStartLabel = label; routeLocating = false;
   routeDot(nid, label === t('route.myPos') ? 'gps' : 'start');
-  routeAskState(); routeMsg('route.orTap');
+  routeAskState(); routeMsg(innerWidth > 600 ? 'route.orTap' : ''); // on phones there is a button for it
   if (routePendingDest) { const f = routePendingDest; routePendingDest = null; routeToFeature(f, f.exact); }
 }
 function routeSwap() {
@@ -2027,22 +2037,31 @@ function routeSwap() {
   routeEndLabel = sl; routeDestPoint = null; routeGo(s0);
 }
 function routeChangeStart() {
-  clearRouteLayers(); routeAskState(); routeMsg('route.askStart');
+  routeLocating = false; clearRouteLayers(); routeAskState(); routeMsg('route.askStart');
   document.getElementById('route-input').focus();
 }
 function resetRoute() {
   clearRouteLayers();
   document.getElementById('route-result').innerHTML = '';
   document.getElementById('route-ask').style.display = '';
+  routeLocating = !!navigator.geolocation;
   routeAskState();
   routeMsg('route.locating');
-  if (!navigator.geolocation || !routeEnsureGraph()) { routeMsg('route.tapStart'); return; }
+  const noFix = () => { routeLocating = false; if (routeMode && routeStart === null) { const f = routePendingDest; routePendingDest = null; routeAskState(); routePendingDest = f; routeMsg('route.tapStart'); } };
+  if (!navigator.geolocation) { noFix(); return; }
+  const seq = ++routeLocSeq;
+  const locate = () => {
+  if (seq !== routeLocSeq || !routeMode || routeStart !== null) return;
+  if (!routeEnsureGraph()) { setTimeout(locate, 300); return; } // streets still loading: wait instead of giving up
+  if (document.getElementById('route-input').value) routeSuggest(); // typed before the streets were there
   navigator.geolocation.getCurrentPosition(pos => {
     if (!routeMode || routeStart !== null) return;
     const nid = nearestNode(routeGraph, pos.coords.longitude, pos.coords.latitude);
-    if (nid < 0) { routeMsg('route.tapStart'); return; }
+    if (nid < 0) { noFix(); return; }
     routeSetStart(nid, t('route.myPos'));
-  }, () => { if (routeMode && routeStart === null) routeMsg('route.tapStart'); }, { timeout: 8000 });
+  }, noFix, { timeout: 8000, maximumAge: 10000, enableHighAccuracy: true });
+  };
+  locate();
 }
 
 function routeClick(latlng) {
@@ -2051,6 +2070,7 @@ function routeClick(latlng) {
   const nid = nearestNode(routeGraph, latlng.lng, latlng.lat);
   if (nid < 0) { routeMsg('route.tooFar'); return; }
   if (routeStart !== null && routeEnd !== null) { resetRoute(); }
+  if (savePlace || (routeStart === null && routeLocating)) { routeToFeature({ properties: { nome: t('route.mapPoint') }, geometry: { type: 'Point', coordinates: [latlng.lng, latlng.lat] } }, [latlng.lat, latlng.lng]); return; }
   if (routeStart === null) { routeSetStart(nid, t('route.mapPoint')); return; }
   routeEndLabel = t('route.mapPoint');
   routeGo(nid);
@@ -2211,8 +2231,10 @@ function routeToFeature(f, exact) {
   document.getElementById('route-input').value = f.properties.nome;
   const nid = nearestNode(routeGraph, c[0], c[1]);
   if (nid < 0) { routeMsg('route.noRoute'); return; }
+  if (savePlace) homeSave(f.properties.nome, c, exact);
+  if (routeStart === null && routeLocating) { f.exact = exact; routePendingDest = f; homeAsk(); routeMsg('route.locating'); return; }
   if (routeStart === null) { routeSetStart(nid, f.properties.nome); return; }
-  routeEndLabel = f.properties.nome; routeRecentSave(f.properties.nome, c, exact);
+  routeEndLabel = f.properties.nome; if (f.properties.nome !== t('route.mapPoint')) routeRecentSave(f.properties.nome, c, exact);
   routeGo(nid);
 }
 
@@ -2291,7 +2313,7 @@ function routeOpenGmaps(a) {
   // part k is opened by the link itself; then the same button moves on to the next part
   setTimeout(() => {
     if (routeGmapsLeg < routeGmapsLegs.length - 1) routeGmapsLeg++;
-    a.href = routeGmapsLegs[routeGmapsLeg]; a.innerHTML = '&#129517; ' + routeGmapsBtn();
+    a.href = routeGmapsLegs[routeGmapsLeg]; if (routeGmapsLegs.length > 1) a.innerHTML = routeGmapsBtn();
   }, 300);
 }
 function routeShare(btn) {
@@ -2503,7 +2525,8 @@ function showRouteOption(mode, fit) {
        <div class="route-danger" id="route-danger"${routeDangerOpen ? '' : ' style="display:none"'}>${dg.html}</div>`
     : `<div class="route-sum" style="color:${col[0]};background:${col[1]}">&#9989; ${t('route.sumSafe', { p: st.pctSafe })} &middot; ${t('route.sumNone')}</div>`;
   document.getElementById('route-ask').style.display = 'none';
-  document.querySelector('#route-panel .route-title').textContent = `${st.min} min · ${st.km} km`;
+  document.querySelector('#route-panel .route-title').innerHTML = `${st.min} min · ${st.km} km<small>${homeArrive(st.min)}</small>`;
+  document.getElementById('route-panel').classList.remove('ask', 'pick');
   document.getElementById('route-result').innerHTML = `
     <div class="route-fromto">&#128205; ${esc(routeStartLabel)} <span>&rarr;</span> &#127937; ${esc(routeEndLabel || t('route.arrive'))}</div>
     <div class="route-veh">${ROUTE_VEHICLES.map(([k, , ic]) => `<button class="${k === routeVehicle ? 'on' : ''}" onclick="routeSetVehicle('${k}')">${ic} ${t('route.veh.' + k)}</button>`).join('')}<button class="prof-btn${withKids() ? ' on' : ''}" onclick="openProfile()" aria-label="${t('prof.title')}">${withKids() ? '&#128118;' : '&#128100;'}</button></div>
@@ -2511,11 +2534,9 @@ function showRouteOption(mode, fit) {
     ${opts}${opts && !fit ? `<div class="route-mode-desc">${t('route.modeDesc.' + mode)}</div>` : ''}
     ${sum}
     <button class="route-nav-start" onclick="navStart()">&#9654;&#xFE0E; ${t('nav.start')}</button>
-    <a class="route-gmaps" href="${routeGmapsLink}" target="_blank" rel="noopener" onclick="routeOpenGmaps(this)">&#129517; ${routeGmapsBtn()}</a>
-    ${routeGmapsStops ? `<div class="route-gmaps-note">${t(routeGmapsStops === 1 ? 'route.gmapsStop1' : 'route.gmapsStops', { n: routeGmapsStops })}</div>` : ''}
     ${routeWalkBit ? `<div class="route-msg">&#128694; ${t('route.walkBit')}</div>` : ''}
     ${routeVehicle === 'mono' && r.byCls.nero ? `<div class="route-msg">&#128694; ${t('route.monoNero')}</div>` : ''}
-    <div class="route-links"><button onclick="routeShare(this)">${t('route.share')}</button><span>&middot;</span><button onclick="routeSwap()">${t('route.swap')}</button><span>&middot;</span><button onclick="resetRoute()">${t('route.new')}</button></div>`;
+    <div class="route-links"><button onclick="routeShare(this)">${t('route.share')}</button><span>&middot;</span><button onclick="routeSwap()">${t('route.swap')}</button><span>&middot;</span><a href="${routeGmapsLink}" target="_blank" rel="noopener" onclick="routeOpenGmaps(this)">Google Maps</a></div>`;
   document.body.classList.add('route-shown');
   document.getElementById('route-min').style.display = '';
   routeCollapse(document.getElementById('route-panel').classList.contains('min'));
@@ -2589,7 +2610,7 @@ function loadCity(cityKey) {
           return activeFilters.has(cls);
         },
         onEachFeature: function(feature, layer) {
-          layer.bindPopup(makePopup(feature.properties), { maxWidth: 280 });
+          layer.bindPopup(makePopup(feature.properties), { maxWidth: 280 }); layer.on('click', routeStreetClick);
           const cls = feature.properties.classificazione;
           if (!layersByClass[cls]) layersByClass[cls] = [];
           layersByClass[cls].push(layer);
@@ -3058,6 +3079,7 @@ console.log('StreetSmart v7');
 <script src="italia.js"></script>
 <script src="nav.js"></script>
 <script src="live.js"></script>
+<script src="home.js"></script>
 <script src="civici.js"></script>
 </body>
 </html>
