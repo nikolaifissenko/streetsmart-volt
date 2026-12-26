@@ -245,6 +245,9 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   - **Dopo OGNI modifica ai dati curati** (`build_fast.py`, riconciliazioni, `oneway.py`, `build_city.py`): `python scripts/collegamenti.py`,
     poi **`python scripts/unica.py celle`** (4 s), altrimenti l'app mostra i dati vecchi: legge `celle/`, non più `tiles/` (che restano per API,
     report e build). `unica.py panorama` (~3 min, 28 MB) solo ogni tanto: appesantisce git. Bumpare `sw.js`
+  - **Nomi dei comuni** sulla mappa come Google (`drawNames()` in `italia.js`, zoom <14, mai sovrapposti, nascosti mentre il navigatore segue):
+    da `italia/nomi.json`, fatto da `unica.py nomi` (10 s, solo se cambiano comuni). Centro = punto con più strade (quello di `comuni.json` era
+    spostato di 4-5 km in molte città), usato anche dalla ricerca dei comuni
   - Da lontano i colori pericolosi stanno sopra i verdi apposta; il giallo non si vede sotto lo zoom 8
 - **Tappe e arrivo condiviso** (26 dic 2026, `trip.js`): fino a 3 tappe ("+ Tappa" nel risultato), messe da sole dove allungano meno, ✕ per
   toglierle; tutti i calcoli passano da `routeSolve()` (partenza → `routeVia` → arrivo), anche il ricalcolo del navigatore. In navigazione la
@@ -345,7 +348,7 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   Segnala/Sentinelle per città senza quelle feature (vedi sezione Altre città)
 - **Brand**: palette travertino (#EDE8DF), font EB Garamond + Inter
 - **Colori mappa**: nero=#1a1a1a, rosso=#e53935, giallo=#e6940a, blu=#1976D2, verde=#27AE60
-- **PWA**: manifest.json + sw.js (cache `streetsmart-v63`, bump ad ogni cambio
+- **PWA**: manifest.json + sw.js (cache `streetsmart-v64`, bump ad ogni cambio
   significativo di struttura file, altrimenti utenti che tornano sul sito
   vedono asset/tile vecchi), dark mode automatico
 - **Caricamento tile**: ogni tile fetcha con retry (3 tentativi). Se un tile fallisce

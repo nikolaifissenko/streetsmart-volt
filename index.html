@@ -55,6 +55,13 @@
     .logo-icon { flex-shrink: 0; }
     .logo-title { font-family: 'EB Garamond', serif; font-size: 1.4rem; font-weight: 700; color: #2E2820; letter-spacing: 0.02em; }
     .logo-subtitle { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #A09080; }
+    @media (min-width: 601px) { .btn-mobile-close { display: none !important; } }
+    .leaflet-names-pane { pointer-events: none; }
+    body.nav-mode:not(.nav-ov) .leaflet-names-pane { display: none; }
+    .town-name span { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; font: 600 11px Inter, sans-serif; color: #2E2820;
+      text-shadow: 0 0 2px #fff, 0 0 2px #fff, 0 0 3px #fff, 0 0 4px #fff, 0 0 5px #fff; }
+    .town-name.t1 span { font-size: 12.5px; } .town-name.t2 span { font-size: 14px; font-weight: 700; } .town-name.t3 span { font-size: 16px; font-weight: 700; }
+    @media (prefers-color-scheme: dark) { .town-name span { color: #fff; text-shadow: 0 0 2px #000, 0 0 2px #000, 0 0 3px #000, 0 0 4px #000, 0 0 5px #000; } }
     .city-select { font: 600 0.68rem Inter, sans-serif; color: #7A6F65; letter-spacing: 0.12em; text-transform: uppercase; }
 
     .stats-bar { display: flex; gap: 20px; flex-wrap: wrap; }
@@ -650,7 +657,6 @@
       display: flex; align-items: center; gap: 8px; font-size: 0.75rem; padding: 3px 0;
     }
 
-    @media (min-width: 769px) { .btn-mobile-close { display: none; } }
     /* ── DARK MODE ── */
     @media (prefers-color-scheme: dark) {
       body { background: #1a1714; color: #D5CBBF; }

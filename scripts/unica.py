@@ -3,6 +3,7 @@
 
     python scripts/unica.py celle        # dopo ogni modifica ai dati di Roma/Napoli/Bologna/Milano e collegamenti.py (~10 s)
     python scripts/unica.py panorama     # mappa colorata da lontano (~2 min); basta ogni tanto, pesa sulla storia git
+    python scripts/unica.py nomi         # nomi dei comuni sulla mappa (~20 s); solo se cambiano comuni o province
 
 celle/    dataset curati divisi in celle da 0,1 gradi come italia/, così l'app scarica solo la zona che si guarda:
           celle/<città>/<cella>.json {"f": [[proprietà, [linee], [versi]]], "add": [...], "ow": [...]} (add/ow da collegamenti/)
@@ -151,5 +152,49 @@ def panorama(only=None):
         print(len(jobs), "lavori,", round(sum(pool.imap_unordered(render, jobs)) / 1e6, 1), "MB")
 
 
+
+# in Sardegna OSM scrive "sardo/italiano": sulla mappa l'italiano; altrove il primo nome
+def label(n, istat):
+    if "/" not in n:
+        return n
+    p = [x.strip() for x in n.split("/")]
+    return p[-1] if istat[:3] in ("090", "091", "092", "095") or istat[:3] >= "111" else p[0]
+
+
+def dense(f):
+    seen = defaultdict(set)
+    for sid, _, _, _, _, lines, *_ in json.loads(Path(f).read_text(encoding="utf-8"))["s"]:
+        for ln in lines:
+            for x, y in decode(ln):
+                seen[sid[:6], round(x * 200), round(y * 200)].add(sid)
+    return {k: len(v) for k, v in seen.items()}
+
+
+def nomi():
+    """italia/nomi.json: [nome, lat, lon, peso, istat]; il punto è dove le strade sono più fitte, non il centro del territorio."""
+    bins = defaultdict(Counter)
+    with Pool(4) as pool:
+        for d in pool.imap_unordered(dense, sorted(str(f) for f in (ROOT / "italia").glob("*/*.json")), 20):
+            for (c, x, y), n in d.items():
+                bins[c][x, y] += n
+    capo = {n for _, n, _ in json.loads((ROOT / "scripts/italia_province.json").read_text(encoding="utf-8"))}
+    capo |= {"Reggio Emilia", "Reggio nell'Emilia", "Reggio di Calabria", "Forlì", "Cesena", "Pesaro", "Urbino", "Massa", "Carrara", "Monza", "Aosta",
+             "Bolzano", "Bozen - Bolzano", "Bolzano - Bozen", "Barletta", "Andria", "Trani", "Verbania", "Olbia", "Carbonia", "Matera"}
+    regione = {"Torino", "Aosta", "Genova", "Venezia", "Trento", "Trieste", "Firenze", "Ancona", "Perugia", "L'Aquila", "Campobasso", "Bari", "Potenza",
+               "Catanzaro", "Palermo", "Cagliari"}
+    out = []
+    for n, _, la, lo, istat, k, _ in json.loads((ROOT / "italia/comuni.json").read_text(encoding="utf-8")):
+        b, t = bins.get(istat), label(n, istat)
+        if b:
+            near = [(i, j, 4 - i * i - j * j) for i in (-1, 0, 1) for j in (-1, 0, 1)]
+            x, y = max(sorted(b), key=lambda p: sum(b.get((p[0] + i, p[1] + j), 0) * w for i, j, w in near))
+            la, lo = round(y / 200, 3), round(x / 200, 3)
+        if t == "Venezia":
+            la, lo = 45.4375, 12.3358  # le strade più fitte sono in terraferma
+        out.append([t, la, lo, k * (16 if t in regione else 4 if t in capo else 1), istat])
+    print(len(out), "comuni;", "capoluoghi non trovati:", sorted(capo - {o[0] for o in out}))
+    dump(ROOT / "italia/nomi.json", sorted(out, key=lambda o: (-o[3], o[4])))
+
+
 if __name__ == "__main__":
-    {"celle": celle, "panorama": panorama}[sys.argv[1]]()
+    {"nomi": nomi, "celle": celle, "panorama": panorama}[sys.argv[1]]()
