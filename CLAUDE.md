@@ -236,6 +236,13 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   `localStorage.ssPlaces`. Ora di arrivo accanto a min e km; Google Maps ridotto a link. Computer: invariato (bottone verde).
   Corretti: scegliendo la meta prima del GPS diventava la partenza (`routeLocating`), il GPS cancellava il testo in scrittura, strade non
   ancora caricate = "non trovo la tua posizione". In `index.html` le funzioni di `home.js` non esistono ancora durante l'avvio
+- **Tappe e arrivo condiviso** (26 dic 2026, `trip.js`): fino a 3 tappe ("+ Tappa" nel risultato), messe da sole dove allungano meno, ✕ per
+  toglierle; tutti i calcoli passano da `routeSolve()` (partenza → `routeVia` → arrivo), anche il ricalcolo del navigatore. In navigazione la
+  tappa è un'istruzione a voce, vale come raggiunta entro 25 m, "Salta tappa" nella panoramica 🗺️; la proiezione GPS non supera la prossima
+  tappa (andata e ritorno sulla stessa via). Con tappe, Google Maps riceve solo quelle. **Condividi l'arrivo** (bottone sopra 🔒): link
+  `arrivo.html#codice.orario.meta`, orario aggiornato dal Worker `/trip` (solo codice, orario, stato: mai posizione né meta; ~5 scritture a
+  viaggio). Senza Worker aggiornato la pagina mostra l'orario previsto all'invio
+- **"Per aziende" tolto dall'app** (26 dic 2026, richiesta di Nikolai): `api.html` resta online ma si raggiunge solo dal link diretto
 - **Verifica percorsi** (25 dic 2026): nei casi peggiori di Roma e Napoli "Più veloce" è lungo quanto BRouter profilo `fastbike` (da -4% a +5%).
   Il profilo `shortest` è più corto solo perché usa scale e sentieri pedonali: non usarlo come riferimento
 - **Segnalazioni dal vivo** (25 dic 2026, `live.js` + Worker `/live`, `/live/vote`): buca 30 giorni, cantiere 14, ostacolo 1, auto sulla
@@ -326,7 +333,7 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   Segnala/Sentinelle per città senza quelle feature (vedi sezione Altre città)
 - **Brand**: palette travertino (#EDE8DF), font EB Garamond + Inter
 - **Colori mappa**: nero=#1a1a1a, rosso=#e53935, giallo=#e6940a, blu=#1976D2, verde=#27AE60
-- **PWA**: manifest.json + sw.js (cache `streetsmart-v61`, bump ad ogni cambio
+- **PWA**: manifest.json + sw.js (cache `streetsmart-v62`, bump ad ogni cambio
   significativo di struttura file, altrimenti utenti che tornano sul sito
   vedono asset/tile vecchi), dark mode automatico
 - **Caricamento tile**: ogni tile fetcha con retry (3 tentativi). Se un tile fallisce

@@ -220,7 +220,7 @@
     .prof-tease button { border: none; background: none; color: inherit; font: 600 0.78rem 'Inter', sans-serif; padding: 8px 10px; cursor: pointer; text-align: left; }
     .prof-tease button:first-child { flex: 1; }
     .prof-kids { margin: 0 0 6px; }
-    @media (max-height: 740px) { .route-result:has(.prof-tease, .prof-kids) .route-fromto { display: none; } .prof-tease button { padding: 5px 10px; } }
+    @media (max-height: 740px) { .prof-tease button { padding: 5px 10px; } }
     .route-veh button.prof-btn { flex: 0 0 38px; }
     .route-panel.danger-open :is(.prof-tease, .prof-kids) { display: none; }
     @media (prefers-color-scheme: dark) { .welcome-card .prof-row button { border-color: #4A4038; } .welcome-card .prof-links button { color: #B0A595; } .prof-tease { color: #E8E0D4; background: #1A73E833; } }
@@ -729,9 +729,7 @@
     }
   </style>
   <script src="analytics.js" defer></script>
-<style>html.android-app .b2b-link { display: none !important; }</style>
 <script>
-/* App Google Play (TWA): niente link commerciale "Per aziende". Il sito e la PWA lo mantengono. */
 (function () {
   var on = /[?&]app=android/.test(location.search) || document.referrer.indexOf('android-app://com.streetsmartnav.app') === 0;
   try { if (on) sessionStorage.setItem('ssAndroidApp', '1'); else on = sessionStorage.getItem('ssAndroidApp') === '1'; } catch (e) { /* storage bloccato */ }
@@ -762,7 +760,6 @@
     <div class="stat"><span class="stat-num" id="stat-danger">—</span><span class="stat-label" data-i18n="stat.danger">pericolose</span></div>
     <div class="stat"><span class="stat-num" id="stat-safe">—</span><span class="stat-label" data-i18n="stat.safe">sicure</span></div>
   </div>
-  <a href="api.html" class="b2b-link" data-i18n="nav.business" style="font-size:0.72rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#F7F2EA;background:#27AE60;padding:6px 14px;border-radius:8px;text-decoration:none;white-space:nowrap;">Per aziende</a>
 </header>
 
 <!-- ════════ TOP TAB NAV ════════ -->
@@ -879,7 +876,7 @@
     <div class="map-legend"><div><i style="background:#27AE60"></i><span data-i18n="color.verde.desc"></span></div><div><i style="background:#1976D2"></i><span data-i18n="color.blu.desc"></span></div><div><i style="background:#e6940a"></i><span data-i18n="color.giallo.desc"></span></div><div><i style="background:#e53935"></i><span data-i18n="color.rosso.desc"></span></div><div><i style="background:#1a1a1a"></i><span data-i18n="color.nero.desc"></span></div></div>
     <button class="btn-route-big" id="btn-route" onclick="toggleRouteMode(true)">&#128690; <span data-i18n="route.bigButton">Portami lì in sicurezza</span></button>
     <div class="route-panel" id="route-panel" style="display:none;">
-      <div class="route-head"><span class="route-title" data-i18n="route.title" onclick="if(routeCur)routeCollapse()">Dove vuoi andare?</span><button class="route-mini-btn" id="route-min" style="display:none" onclick="routeCollapse()" aria-label="Riduci">&#9660;</button><button class="route-close" onclick="toggleRouteMode(false)" aria-label="Chiudi">&times;</button></div>
+      <div class="route-head"><span class="route-title" data-i18n="route.title" onclick="if(routeCur)routeCollapse()">Dove vuoi andare?</span><button class="route-mini-btn" id="route-min" style="display:none" onclick="routeCollapse()" aria-label="Riduci">&#9660;</button><button class="route-close" onclick="routeClose()" aria-label="Chiudi">&times;</button></div>
       <div id="route-ask">
         <div class="route-from" id="route-from" style="display:none"></div>
         <input type="text" class="route-input" id="route-input" autocomplete="off" data-i18n-placeholder="route.inputPh" placeholder="Via e numero civico, o un luogo">
@@ -1046,7 +1043,7 @@ document.documentElement.lang = LANG;
 const I18N = {
   it: {
     'stat.total': 'strade', 'stat.mapped': 'su mappa', 'stat.verified': 'verificate', 'stat.danger': 'pericolose', 'stat.safe': 'sicure',
-    'nav.business': 'Per aziende', 'nav.aria': 'Navigazione principale',
+    'nav.aria': 'Navigazione principale',
     'nav.mappa': 'Mappa', 'nav.segnala': 'Segnala', 'nav.sentinelle': 'Sentinelle',
     'install.text': 'Installa StreetSmart sul tuo telefono', 'install.btn': 'Installa',
     'install.ios': 'Per averla come app: tocca Condividi ⬆︎ e poi "Aggiungi alla schermata Home"',
@@ -1133,7 +1130,7 @@ const I18N = {
   },
   en: {
     'stat.total': 'streets', 'stat.mapped': 'mapped', 'stat.verified': 'verified', 'stat.danger': 'dangerous', 'stat.safe': 'safe',
-    'nav.business': 'For businesses', 'nav.aria': 'Main navigation',
+    'nav.aria': 'Main navigation',
     'nav.mappa': 'Map', 'nav.segnala': 'Report', 'nav.sentinelle': 'Sentinels',
     'install.text': 'Install StreetSmart on your phone', 'install.btn': 'Install',
     'install.ios': 'To get it as an app: tap Share ⬆︎ then "Add to Home Screen"',
@@ -1338,7 +1335,7 @@ mapInstance.on('click', e => {
 });
 // a tap right on a street opens its popup and never reaches the map: while choosing a point it must be the point
 function routeStreetClick(e) {
-  if (!routeMode || routeCur !== null || Date.now() < routeIgnoreUntil || document.body.classList.contains('nav-mode')) return;
+  if (!routeMode || (routeCur !== null && !routeAdding) || Date.now() < routeIgnoreUntil || document.body.classList.contains('nav-mode')) return;
   mapInstance.closePopup(); routeClick(e.latlng);
 }
 document.getElementById('route-input').addEventListener('input', () => routeSuggest());
@@ -1806,6 +1803,7 @@ function trackRoute() { try { if (STATS_URL && navigator.sendBeacon) navigator.s
 let routeExtra = { add: [], ow: [] };
 const ROUTE_TURN = 30; // metres added when changing street: a zig-zag through side streets is not faster
 let routeGraph = null, routeMode = false, routeStart = null, routeEnd = null, routeLayer = null;
+let routeVia = [], routeAdding = false; // intermediate stops [{ n: label, nid }], see trip.js
 
 function haversine(a, b) {
   const R = 6371000, toR = Math.PI / 180;
@@ -1965,7 +1963,8 @@ function clearRouteLayers() {
   const rp = document.getElementById('route-panel'); rp.classList.remove('min', 'danger-open');
   document.getElementById('route-min').style.display = 'none';
   if (routeLayer) { mapInstance.removeLayer(routeLayer); routeLayer = null; }
-  routeStart = routeEnd = null;
+  routeStart = routeEnd = null; routeVia = []; routeAdding = false;
+  document.getElementById('route-result').style.display = '';
 }
 
 // start: blue dot = your GPS position, dark dot = a chosen start; arrival: flag pin (no permanent labels, they overlapped)
@@ -2030,11 +2029,11 @@ function routeSetStart(nid, label) {
   if (routePendingDest) { const f = routePendingDest; routePendingDest = null; routeToFeature(f, f.exact); }
 }
 function routeSwap() {
-  const s0 = routeStart, e0 = routeEnd, sl = routeStartLabel, el = routeEndLabel;
+  const s0 = routeStart, e0 = routeEnd, sl = routeStartLabel, el = routeEndLabel, via = routeVia.slice().reverse();
   if (s0 === null || e0 === null) return;
   clearRouteLayers();
   routeStart = e0; routeStartLabel = el; routeDot(e0, 'start');
-  routeEndLabel = sl; routeDestPoint = null; routeGo(s0);
+  routeEndLabel = sl; routeDestPoint = null; routeVia = via; routeGo(s0);
 }
 function routeChangeStart() {
   routeLocating = false; clearRouteLayers(); routeAskState(); routeMsg('route.askStart');
@@ -2066,13 +2065,12 @@ function resetRoute() {
 
 function routeClick(latlng) {
   if (!routeEnsureGraph()) return;
-  routeDestPoint = [latlng.lat, latlng.lng];
   const nid = nearestNode(routeGraph, latlng.lng, latlng.lat);
   if (nid < 0) { routeMsg('route.tooFar'); return; }
-  if (routeStart !== null && routeEnd !== null) { resetRoute(); }
-  if (savePlace || (routeStart === null && routeLocating)) { routeToFeature({ properties: { nome: t('route.mapPoint') }, geometry: { type: 'Point', coordinates: [latlng.lng, latlng.lat] } }, [latlng.lat, latlng.lng]); return; }
+  if (routeStart !== null && routeEnd !== null && !routeAdding) { resetRoute(); }
+  if (savePlace || routeAdding || (routeStart === null && routeLocating)) { routeToFeature({ properties: { nome: t('route.mapPoint') }, geometry: { type: 'Point', coordinates: [latlng.lng, latlng.lat] } }, [latlng.lat, latlng.lng]); return; }
   if (routeStart === null) { routeSetStart(nid, t('route.mapPoint')); return; }
-  routeEndLabel = t('route.mapPoint');
+  routeDestPoint = [latlng.lat, latlng.lng]; routeEndLabel = t('route.mapPoint');
   routeGo(nid);
 }
 
@@ -2217,7 +2215,7 @@ function routeSuggest() {
 
 function routeToFeature(f, exact) {
   routeIgnoreUntil = Date.now() + 600;
-  if (routeStart !== null) routeDestPoint = exact || null;
+  if (routeStart !== null && !routeAdding) routeDestPoint = exact || null;
   document.getElementById('route-sugg').innerHTML = '';
   if (!routeEnsureGraph()) return;
   const g = f.geometry;
@@ -2234,6 +2232,7 @@ function routeToFeature(f, exact) {
   if (savePlace) homeSave(f.properties.nome, c, exact);
   if (routeStart === null && routeLocating) { f.exact = exact; routePendingDest = f; homeAsk(); routeMsg('route.locating'); return; }
   if (routeStart === null) { routeSetStart(nid, f.properties.nome); return; }
+  if (routeAdding) { if (f.properties.nome !== t('route.mapPoint')) routeRecentSave(f.properties.nome, c, exact); viaInsert(f.properties.nome, nid); return; }
   routeEndLabel = f.properties.nome; if (f.properties.nome !== t('route.mapPoint')) routeRecentSave(f.properties.nome, c, exact);
   routeGo(nid);
 }
@@ -2260,6 +2259,9 @@ function gmapsLink(r) {
     if (last && last.name === N[k]) last.b = D[k + 1];
     else runs.push({ name: N[k], a: D[k], b: D[k + 1] });
   }
+  const ll = q => q[0].toFixed(6) + ',' + q[1].toFixed(6);
+  const base = 'https://www.google.com/maps/dir/?api=1&travelmode=bicycling&origin=' + ll(P[0]) + '&destination=' + ll(routeDestPoint || P[P.length - 1]);
+  if (r.stops && r.stops.length) return [base + '&waypoints=' + encodeURIComponent(r.stops.map(x => ll(P[x.i])).join('|'))]; // the rider's own stops
   const cands = [];
   const ref = routeShort && routeShort !== r ? routeShort.path : null;
   if (ref) {
@@ -2300,8 +2302,7 @@ function gmapsLink(r) {
   }
   chosen.sort((x, y) => x - y);
   routeGmapsStops = chosen.length;
-  const ll = q => q[0].toFixed(6) + ',' + q[1].toFixed(6);
-  let u = 'https://www.google.com/maps/dir/?api=1&travelmode=bicycling&origin=' + ll(P[0]) + '&destination=' + ll(routeDestPoint || P[P.length - 1]);
+  let u = base;
   if (chosen.length) u += '&waypoints=' + encodeURIComponent(chosen.map(d => ll(at(d))).join('|'));
   return [u];
 }
@@ -2340,7 +2341,7 @@ const routeKmh = () => withKids() ? KIDS_KMH[routeVehicle] : (ROUTE_VEHICLES.fin
 // never gives a more dangerous route than "Più sicuro" without it (also used by the navigator when it reroutes)
 function kidsRoute(r, from, maxLen, walk) {
   if (!withKids() || !r) return r;
-  const x = dijkstra(routeGraph, from, routeEnd, 1, walk, 2.5);
+  const x = routeSolve(routeGraph, from, 1, walk, 2.5);
   return x && x.total <= maxLen && routeStats(x).pctSafe > routeStats(r).pctSafe ? x : r;
 }
 let profDraft = {};
@@ -2400,14 +2401,14 @@ function routeMaxLen(f) {
 function computeRoute(track = true) {
   const G = routeGraph;
   const all = {};
-  for (const [k, a] of ROUTE_MODES) all[k] = dijkstra(G, routeStart, routeEnd, a);
+  for (const [k, a] of ROUTE_MODES) all[k] = routeSolve(G, routeStart, a);
   routeWalkBit = false;
   if (!all.safe) {
     // nessun percorso rispettando i sensi unici (dati incompleti, vicoli): ripiego con un tratto a piedi
-    for (const [k, a] of ROUTE_MODES) all[k] = dijkstra(G, routeStart, routeEnd, a, true);
+    for (const [k, a] of ROUTE_MODES) all[k] = routeSolve(G, routeStart, a, true);
     routeWalkBit = !!all.safe;
   }
-  if (!all.safe) { routeMsg('route.noRoute'); return; }
+  if (!all.safe) { routeMsg('route.noRoute'); return false; }
   // Time caps (requests dic 2026), where possible: at most +20 min over the fastest; under 20 min if the fastest
   // is; under 1 hour if the fastest is (else at most +15%). An option that is too long is recomputed with a lower
   // safety penalty until it fits (binary search, few Dijkstra runs)
@@ -2416,7 +2417,7 @@ function computeRoute(track = true) {
     if (!all[k] || all[k].total <= maxLen) continue;
     let lo = 0, hi = a, best = all.fast;
     for (let it = 0; it < 5; it++) {
-      const mid = (lo + hi) / 2, r = dijkstra(G, routeStart, routeEnd, mid, routeWalkBit);
+      const mid = (lo + hi) / 2, r = routeSolve(G, routeStart, mid, routeWalkBit);
       if (r && r.total <= maxLen) { best = r; lo = mid; } else hi = mid;
     }
     all[k] = best;
@@ -2438,6 +2439,7 @@ function computeRoute(track = true) {
   if (same[pref] && same[pref] !== 'fast') { routeOpts[pref] = routeOpts[same[pref]]; delete routeOpts[same[pref]]; }
   showRouteOption(routeOpts[pref] ? pref : 'fast', true);
   if (track) trackRoute();
+  return true;
 }
 function routeStats(r) {
   const danger = r.total ? Math.round(100 * ((r.byCls.rosso || 0) + (r.byCls.nero || 0)) / r.total) : 0;
@@ -2512,6 +2514,7 @@ function showRouteOption(mode, fit) {
     i = j;
   }
   routeLayer.eachLayer(l => { if (l instanceof L.CircleMarker) l.bringToFront(); });
+  viaDraw();
   const st = routeStats(r); routeCur = st;
   const col = st.pctSafe >= 80 ? ['#1E8E4E', '#27AE601F'] : st.pctSafe >= 60 ? ['#9A6606', '#e6940a24'] : ['#C62828', '#e539351F'];
   routeGmapsLegs = gmapsLink(r); routeGmapsLeg = 0; routeGmapsLink = routeGmapsLegs[0];
@@ -2528,7 +2531,7 @@ function showRouteOption(mode, fit) {
   document.querySelector('#route-panel .route-title').innerHTML = `${st.min} min · ${st.km} km<small>${homeArrive(st.min)}</small>`;
   document.getElementById('route-panel').classList.remove('ask', 'pick');
   document.getElementById('route-result').innerHTML = `
-    <div class="route-fromto">&#128205; ${esc(routeStartLabel)} <span>&rarr;</span> &#127937; ${esc(routeEndLabel || t('route.arrive'))}</div>
+    <div class="route-fromto${routeVia.length ? ' has-via' : ''}"><button class="via via-add" onclick="viaAsk()">${t('stop.add')}</button>&#128205; ${esc(routeStartLabel)} <span>&rarr;</span> ${viaRow()}&#127937; ${esc(routeEndLabel || t('route.arrive'))}</div>
     <div class="route-veh">${ROUTE_VEHICLES.map(([k, , ic]) => `<button class="${k === routeVehicle ? 'on' : ''}" onclick="routeSetVehicle('${k}')">${ic} ${t('route.veh.' + k)}</button>`).join('')}<button class="prof-btn${withKids() ? ' on' : ''}" onclick="openProfile()" aria-label="${t('prof.title')}">${withKids() ? '&#128118;' : '&#128100;'}</button></div>
     ${profileRow()}
     ${opts}${opts && !fit ? `<div class="route-mode-desc">${t('route.modeDesc.' + mode)}</div>` : ''}
@@ -3078,7 +3081,7 @@ console.log('StreetSmart v7');
 </script>
 <script src="italia.js"></script>
 <script src="nav.js"></script>
-<script src="live.js"></script>
+<script src="live.js"></script><script src="trip.js"></script>
 <script src="home.js"></script>
 <script src="civici.js"></script>
 </body>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<title>In arrivo in bici · StreetSmart</title>
+<meta property="og:title" content="In arrivo in bici"><meta property="og:description" content="Guarda a che ora arriva: l'orario si aggiorna da solo.">
+<link rel="icon" href="./streetsmart_logo.png">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background: #EDE8DF; color: #2E2820; font-family: Inter, sans-serif; padding: 24px; box-sizing: border-box; }
+  .e { font-size: 3rem; } h1 { font: 700 1.5rem 'EB Garamond', serif; margin: 8px 0 0; overflow-wrap: anywhere; }
+  #big { font: 700 5rem/1.1 'EB Garamond', serif; color: #1E7A44; margin: 10px 0 0; } #sub { font-size: 1.1rem; font-weight: 600; margin: 4px 0 18px; } #upd { font-size: .9rem; color: #5A5048; max-width: 320px; line-height: 1.5; }
+  a { margin-top: 40px; color: #2E2820; font-size: .9rem; }
+  .bar { position: fixed; left: 0; right: 0; bottom: 0; height: 8px; display: flex; } .bar i { flex: 1; }
+  @media (prefers-color-scheme: dark) { body { background: #1C1914; color: #EDE8DF; } #big { color: #6FD39A; } #upd { color: #CFC5B8; } a { color: #EDE8DF; } }
+</style>
+</head>
+<body>
+<div class="e" id="e">🚲</div><h1 id="h"></h1><div id="big"></div><div id="sub"></div><div id="upd" aria-live="polite"></div>
+<a href="./" id="a"></a>
+<div class="bar"><i style="background:#27AE60"></i><i style="background:#1976D2"></i><i style="background:#e6940a"></i><i style="background:#e53935"></i><i style="background:#1a1a1a"></i></div>
+<script>
+const EN = !/^it/i.test(navigator.language || 'it'), URL_ = 'https://streetsmart-api.nikolai-fissenko1.workers.dev/trip?id=';
+const T = EN ? { to: 'On the way to {n}', on: 'On the way by bike', in: 'in {m} min', now: 'any moment now', upd: 'Updated {m} min ago', updNow: 'Updated just now', old: 'No update for {m} min: the phone may have no signal.', fix: 'Time estimated when the link was sent.', arr: 'Arrived!', arrAt: 'at {h}', end: 'Navigation closed before arriving', endUpd: 'The last expected time is no longer updated.', bad: 'This link is not valid', app: 'StreetSmart: the bike navigator', exp: 'This trip is over.' }
+  : { to: 'In arrivo: {n}', on: 'In arrivo in bici', in: 'tra {m} min', now: 'a momenti', upd: 'Aggiornato {m} min fa', updNow: 'Aggiornato adesso', old: 'Nessun aggiornamento da {m} min: il telefono potrebbe essere senza campo.', fix: "Orario previsto quando è stato inviato il link.", arr: 'Viaggio finito!', arrAt: 'alle {h}', end: "Navigazione chiusa prima dell'arrivo", endUpd: "L'orario previsto non si aggiorna più.", bad: 'Link non valido', app: 'StreetSmart: il navigatore per la bici', exp: 'Questo viaggio è finito.' };
+document.documentElement.lang = EN ? 'en' : 'it';
+const $ = i => document.getElementById(i), f = (k, v) => T[k].replace(/\{(\w)\}/g, (_, x) => v[x]);
+const hm = s => new Date(s * 1000).toLocaleTimeString(EN ? 'en-GB' : 'it-IT', { hour: '2-digit', minute: '2-digit' });
+const p = location.hash.slice(1).split('.'), id = /^[0-9a-f]{18}$/.test(p[0]) ? p[0] : '', eta0 = parseInt(p[1], 36) * 60;
+let name = ''; try { name = decodeURIComponent(p[2] || '').slice(0, 80); } catch (e) {}
+let d = null;
+function draw() {
+  $('a').textContent = T.app;
+  const now = Date.now() / 1000;
+  if (!id || !(Math.abs(eta0 - now) < 30 * 86400)) { $('h').textContent = T.bad; return; }
+  $('h').textContent = name ? f('to', { n: name }) : T.on;
+  const st = d ? d.st : 'go', eta = d ? d.eta : eta0;
+  if (st === 'arr') { $('e').textContent = '🏁'; $('big').textContent = hm(eta); $('sub').textContent = T.arr; $('upd').textContent = ''; return; }
+  if (st === 'end') { $('e').textContent = '✋'; $('big').textContent = ''; $('sub').textContent = T.end; $('upd').textContent = T.endUpd; return; }
+  if (!d && now - eta0 > 3600) { $('big').textContent = ''; $('sub').textContent = T.exp; $('upd').textContent = ''; return; }
+  const m = Math.round((eta - now) / 60), ago = d ? Math.max(0, Math.round((now - d.at) / 60)) : 0;
+  $('big').textContent = hm(eta); $('sub').textContent = m > 0 ? f('in', { m }) : T.now;
+  $('upd').textContent = !d ? T.fix : ago > 15 ? f('old', { m: ago }) : ago < 2 ? T.updNow : f('upd', { m: ago });
+}
+async function load() {
+  if (id && !document.hidden && !(d && d.st !== 'go')) try { const r = await fetch(URL_ + id, { cache: 'no-store' }); if (r.ok) { const x = await r.json(); if (x.eta) d = x; } } catch (e) {}
+  draw();
+}
+draw(); load(); setInterval(load, 60000); document.addEventListener('visibilitychange', load);
+</script>
+</body>
+</html>

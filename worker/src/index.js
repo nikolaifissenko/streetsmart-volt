@@ -244,6 +244,28 @@ async function handleLive(request, env, url) {
   return jsonResponse(list.includes(r) ? { r: livePublic(r) } : { gone: true }, 200);
 }
 
+// Shared arrival time ("Condividi l'arrivo" in the navigator). Stores only a random id, the expected time and a state:
+// never the position or the destination. `k` is a secret kept by the sender, so nobody else can change it; expires by itself.
+async function handleTrip(request, env, url) {
+  if (!env.STATS) return jsonResponse({ error: 'STATS binding missing' }, 503);
+  if (request.method === 'GET') {
+    const id = url.searchParams.get('id') || '';
+    const r = /^[0-9a-f]{18}$/.test(id) && (await env.STATS.get(`trip:${id}`, 'json'));
+    return r ? jsonResponse({ eta: r.eta, st: r.st, at: r.at }, 200, { 'Cache-Control': 'no-store' }) : jsonResponse({ error: 'not found' }, 404);
+  }
+  let b;
+  try { b = JSON.parse((await request.text()).slice(0, 300)) || {}; } catch (e) { return jsonResponse({ error: 'bad json' }, 400); }
+  const now = Math.floor(Date.now() / 1000);
+  if (!/^[0-9a-f]{18}$/.test(String(b.id)) || !/^[0-9a-f]{18}$/.test(String(b.k)) || !['go', 'arr', 'end'].includes(b.st)
+    || !Number.isInteger(b.eta) || Math.abs(b.eta - now) > 86400) return jsonResponse({ error: 'bad trip' }, 400);
+  const old = await env.STATS.get(`trip:${b.id}`, 'json');
+  if (old && old.k !== b.k) return jsonResponse({ error: 'forbidden' }, 403);
+  if (old && old.st !== 'go') return jsonResponse({ ok: true }, 200); // already over
+  if (old && b.st === 'go' && now - old.at < 60) return jsonResponse({ error: 'too soon' }, 429);
+  await env.STATS.put(`trip:${b.id}`, JSON.stringify({ k: b.k, eta: b.eta, st: b.st, at: now }), { expirationTtl: b.st === 'go' ? Math.max(3600, b.eta - now + 3600) : 3600 });
+  return jsonResponse({ ok: true }, 200);
+}
+
 export default {
   async fetch(request, env) {
     if (request.method === 'OPTIONS') {
@@ -266,6 +288,10 @@ export default {
 
     if ((url.pathname === '/live' && ['GET', 'POST'].includes(request.method)) || (url.pathname === '/live/vote' && request.method === 'POST')) {
       return handleLive(request, env, url);
+    }
+
+    if (url.pathname === '/trip' && ['GET', 'POST'].includes(request.method)) {
+      return handleTrip(request, env, url);
     }
 
     if (url.pathname === '/stats' && request.method === 'GET') {

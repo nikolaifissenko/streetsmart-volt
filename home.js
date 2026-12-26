@@ -101,11 +101,11 @@ function homeSave(nome, c, exact) {
 function homePick() { document.getElementById('route-input').blur(); document.getElementById('route-panel').classList.add('pick'); routeMsg('home.tapMap'); }
 // stato del pannello: ricerca a tutto schermo, oppure foglio in basso mentre si cerca la posizione / si mostra il percorso
 function homeAsk() {
-  const panel = document.getElementById('route-panel'), ask = routeMode && routeCur === null && !routePendingDest;
+  const panel = document.getElementById('route-panel'), ask = routeMode && (routeCur === null || routeAdding) && !routePendingDest;
   panel.classList.toggle('ask', ask); panel.classList.remove('pick');
   document.getElementById('route-ask').classList.toggle('waiting', !!routePendingDest);
-  if (savePlace) {
-    document.querySelector('#route-panel .route-title').textContent = t(savePlace === 'home' ? 'home.setHome' : 'home.setWork');
+  if (savePlace || routeAdding) {
+    document.querySelector('#route-panel .route-title').textContent = t(savePlace === 'home' ? 'home.setHome' : savePlace ? 'home.setWork' : 'stop.title');
     document.getElementById('route-from').style.display = 'none';
   }
 }

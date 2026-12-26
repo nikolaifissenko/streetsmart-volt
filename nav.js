@@ -125,6 +125,7 @@ function navBuild(r) {
     k = j;
   }
   NAV.idx = 0; NAV.along = 0; NAV.said = {};
+  viaNavBuild(); // tappe (trip.js)
 }
 // Anelli chiusi e circolari nei dati (perimetro 60-700 m, circolarità 4πA/P², soglie sotto): rotonde e piazze
 // che si girano attorno. Calcolati una volta per città; le parti di una stessa via vengono unite prima del controllo
@@ -198,7 +199,7 @@ function navType(d) {
 }
 const NAV_ARROW = { straight: 0, slightRight: 45, slightLeft: -45, right: 90, left: -90, sharpRight: 135, sharpLeft: -135 };
 function navIcon(type) {
-  if (type === 'arrive') return '<svg viewBox="0 0 24 24" width="44" height="44"><path d="M6 3v18M6 4h11l-2.5 3.5L17 11H6" fill="#fff" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>';
+  if (type === 'arrive' || type === 'stop') return '<svg viewBox="0 0 24 24" width="44" height="44"><path d="M6 3v18M6 4h11l-2.5 3.5L17 11H6" fill="#fff" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>';
   if (type === 'roundabout') return '<svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-7A5 5 0 1 0 7 10H2.5"/><path d="M5.5 7L2.5 10l3 3"/></svg>';
   if (type === 'uturn') return '<svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21V9a5 5 0 0 1 10 0v4"/><path d="M14 10l4 4 4-4"/></svg>';
   const r = NAV_ARROW[type] || 0;
@@ -206,6 +207,7 @@ function navIcon(type) {
 }
 function navInstr(m) {
   if (m.type === 'arrive') return t('nav.arrive');
+  if (m.type === 'stop') return t('stop.nav', { n: m.name });
   if (m.type === 'roundabout') {
     const ord = LANG === 'en' ? m.exit + ([, 'st', 'nd', 'rd'][m.exit % 10 > 3 || Math.floor(m.exit / 10) === 1 ? 0 : m.exit % 10] || 'th') : m.exit + 'ª';
     const at = m.ring && !/rotatoria|rotonda/i.test(m.ring) ? t('nav.rbAt', { p: m.ring }) : t('nav.rb');
@@ -356,6 +358,8 @@ function navUI() {
       <button class="nav-btn" id="nav-ov" onclick="navOverview()" aria-label="${t('nav.overview')}">&#128506;&#65039;</button>
     </div>
     <button class="nav-lock" id="nav-lock" onclick="navPocket(true)" aria-label="${t('nav.pocket')}">&#128274;</button>
+    <button class="nav-lock" id="nav-share" onclick="tripShare()" aria-label="${t('trip.share')}"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="13" r="8"/><path d="M10 8.5V13l3 2M16 3h5v5M21 3l-5 5"/></svg></button>
+    <button class="nav-skip" id="nav-skip" onclick="viaSkip()"></button>
     <button class="nav-rep" id="nav-rep" onclick="navRepOpen()" aria-label="${t('nav.rep')}">&#128227;</button>
     <div class="nav-sheet" id="nav-sheet" style="display:none"></div>
     <div class="nav-toast" id="nav-toast" style="display:none"></div>
@@ -386,6 +390,7 @@ function navLayout() {
   const me = document.getElementById('nav-me'); me.style.left = g.sx + 'px'; me.style.top = g.sy + 'px';
   document.getElementById('nav-attr').style.bottom = g.barBot + 4 + 'px';
   document.getElementById('nav-rep').style.bottom = document.getElementById('nav-lock').style.bottom = g.barBot + 26 + 'px';
+  document.getElementById('nav-share').style.bottom = g.barBot + 92 + 'px'; document.getElementById('nav-skip').style.bottom = g.barBot + 26 + 'px';
   navLayout2();
   mapInstance.invalidateSize({ pan: false });
   if (NAV.pos && NAV.follow) mapInstance.setView(NAV.pos, NAV.zoom, { animate: false });
@@ -436,7 +441,7 @@ function navStart() {
   document.getElementById('nav-safety-no').onclick = () => { md.remove(); navAudio('auto'); };
 }
 function navGo() {
-  Object.assign(NAV, { on: true, follow: true, offCount: 0, lastReroute: 0, rerouted: false, zoom: 17, panDur: 1, lastFixT: 0, hist: [], exitArm: false });
+  Object.assign(NAV, { on: true, follow: true, offCount: 0, lastReroute: 0, rerouted: false, zoom: 17, panDur: 1, lastFixT: 0, hist: [], exitArm: false, arrived: false, viaPassed: false, eta: 0, lastPos: null });
   document.body.classList.add('nav-mode'); document.body.classList.remove('nav-ov');
   document.getElementById('nav-modal').style.display = 'none';
   document.getElementById('nav-ov').innerHTML = '&#128506;&#65039;';
@@ -491,7 +496,7 @@ function navExitTap() {
 }
 function navStop() {
   navPocket(false); navFree(false); navAudio('auto'); liveAskClose(); setTimeout(liveRotate, 0);
-  NAV.on = false; NAV.exitArm = false; navRepClose(); navRepFlush();
+  NAV.on = false; NAV.exitArm = false; tripSend('end'); setTimeout(viaNavEnd, 0); navRepClose(); navRepFlush();
   const eb = document.getElementById('nav-exit'); eb.textContent = t('nav.exit'); eb.classList.remove('armed');
   if (NAV.watch !== null && NAV.watch !== undefined) { navigator.geolocation.clearWatch(NAV.watch); NAV.watch = null; }
   if (NAV.sim) { clearInterval(NAV.sim); NAV.sim = null; }
@@ -537,13 +542,16 @@ function navOnPos(pos) {
   const c = pos.coords, p = [c.latitude, c.longitude], now = Date.now();
   // la mappa scorre in continuo: ogni spostamento dura quanto l'intervallo tra due posizioni GPS
   if (NAV.lastFixT) NAV.panDur = Math.max(0.3, Math.min(1.2, (now - NAV.lastFixT) / 1000));
-  NAV.lastFixT = now; NAV.acc = c.accuracy || 30;
+  NAV.lastFixT = now; NAV.acc = c.accuracy || 30; NAV.lastPos = p;
+  viaNavPass(p);
   if (document.getElementById('nav-gps').style.display !== 'none') navGpsCheck();
   const P = NAV.r.path, D = NAV.D;
   // proiezione sul percorso, cercando prima vicino all'ultimo punto (niente salti indietro su strade parallele)
   let best = { d: Infinity, s: 0, i: 0 };
   const scan = (from, to) => {
-    for (let i = Math.max(0, from); i < Math.min(P.length - 1, to); i++) {
+    // mai oltre la prossima tappa né prima dell'ultima fatta: andata e ritorno sulla stessa via non si confondono
+    const cap = NAV.stops.length ? NAV.stops[0].i : P.length - 1;
+    for (let i = Math.max(NAV.minIdx, from); i < Math.min(P.length - 1, to, Math.max(cap, NAV.minIdx + 1)); i++) {
       const a = P[i], b = P[i + 1], kx = Math.cos(a[0] * navR) * 111320, ky = 110540;
       const bx = (b[1] - a[1]) * kx, by = (b[0] - a[0]) * ky, px = (p[1] - a[1]) * kx, py = (p[0] - a[0]) * ky;
       const L2 = bx * bx + by * by, f = L2 ? Math.max(0, Math.min(1, (px * bx + py * by) / L2)) : 0;
@@ -579,14 +587,14 @@ function navReroute(p) {
   const G = routeGraph, s = nearestNode(G, p[1], p[0]);
   const a = (ROUTE_MODES.find(([k]) => k === routeCurMode) || ROUTE_MODES[0])[1];
   // stessi tetti di tempo del pianificatore (routeMaxLen): prima il ricalcolo "più sicuro" poteva allungare molto il giro
-  let walk = false, r = s >= 0 ? dijkstra(G, s, routeEnd, a) : null;
-  if (!r && s >= 0) { r = dijkstra(G, s, routeEnd, a, true); walk = !!r; }
+  let walk = false, r = s >= 0 ? routeSolve(G, s, a) : null;
+  if (!r && s >= 0) { r = routeSolve(G, s, a, true); walk = !!r; }
   if (r && a > 0) {
-    const fast = dijkstra(G, s, routeEnd, 0, walk);
+    const fast = routeSolve(G, s, 0, walk);
     if (fast && r.total > routeMaxLen(fast.total)) {
       const maxLen = routeMaxLen(fast.total); let lo = 0, hi = a, best = fast;
       for (let it = 0; it < 5; it++) {
-        const mid = (lo + hi) / 2, x = dijkstra(G, s, routeEnd, mid, walk);
+        const mid = (lo + hi) / 2, x = routeSolve(G, s, mid, walk);
         if (x && x.total <= maxLen) { best = x; lo = mid; } else hi = mid;
       }
       r = best;
@@ -733,7 +741,7 @@ function navUpdate() {
   NAV.zoom = dist < 250 ? 17 : dist > 600 ? 16 : NAV.zoom;
   // svolta lontana: "Segui <via attuale>" con freccia dritta, come Waze
   const curName = NAV.nm[Math.min(NAV.idx, NAV.nm.length - 1)];
-  const far = curName && dist > 400 && m.type !== 'arrive';
+  const far = curName && dist > 400 && !['arrive', 'stop'].includes(m.type);
   document.getElementById('nav-icon').innerHTML = navIcon(far ? 'straight' : m.type);
   document.getElementById('nav-d').textContent = navFmtDist(dist);
   const txt = far ? t('nav.follow', { n: curName }) : navInstr(m), te = document.getElementById('nav-txt');
@@ -770,12 +778,13 @@ function navUpdate() {
   const h = NAV.hist, dt = h.length > 1 ? (h[h.length - 1][0] - h[0][0]) / 1000 : 0;
   if (dt > 90 && h[h.length - 1][1] - h[0][1] > 150) v = Math.max(0.6 * nom, Math.min(1.4 * nom, (h[h.length - 1][1] - h[0][1]) / dt));
   const rem = Math.max(0, total - s), min = Math.max(1, Math.round(rem / v / 60));
-  const eta = new Date(Date.now() + min * 60000);
+  const eta = new Date(Date.now() + min * 60000); NAV.eta = +eta; tripSend('go');
   document.getElementById('nav-eta-t').textContent = eta.toLocaleTimeString(LANG === 'en' ? 'en-GB' : 'it-IT', { hour: '2-digit', minute: '2-digit' });
   document.getElementById('nav-eta-s').textContent = `${min} ${t('nav.min')} · ${navFmtDist(rem)}`;
   navLayout2();
 }
 function navArrive() {
+  NAV.arrived = true; tripSend('arr');
   navPocket(false); if (!NAV.follow) navOverview();
   navSay(t('nav.arrived'), false, 'clear'); navBuzz([200, 100, 200, 100, 400]);
   const md = document.getElementById('nav-modal');
