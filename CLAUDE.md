@@ -259,7 +259,9 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   ciclabile 2 ore; ogni conferma le prolunga. Bottone 📣 sulla mappa e nel navigatore, solo dalla posizione GPS; avviso a voce 200 m
   prima e "c'è ancora?" dopo. Spariscono con 1 "non c'è più" di chi l'ha messa o 2 di altri; max 15 azioni l'ora per connessione;
   stesso tipo entro 40 m = conferma. In KV `STATS` (`live:<cella 0,5°>`), nessun binding nuovo. **Non cambiano mai il colore delle strade.**
-  Il bottone compare solo se il Worker risponde: **Nikolai deve incollare `worker/src/index.js` in Cloudflare → Edit code → Deploy**.
+  Il bottone compare solo se il Worker risponde. **Attivo dal 26 dic 2026** (con `/trip`), provato sul sito vero; se cambia `worker/src/index.js`
+  Nikolai deve reincollarlo in Cloudflare → Edit code → Deploy (link raw GitHub del file: il più semplice per lui). Chi segnala e poi cambia
+  rete (IP) conta come un'altra persona: per togliere la sua segnalazione servono 2 "non c'è più".
   Limiti: KV gratuito 1.000 scritture al giorno (~500 azioni), due invii nella stessa zona nello stesso minuto possono sovrascriversi (se
   cresce: D1). Il nuovo Worker conta anche le navigazioni (`nav`), prima rifiutate
 - **Navigatore passo-passo** (21 dic 2026, `nav.js`, caricato dopo lo script principale e ne usa i globali `routeOpts`,
