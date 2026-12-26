@@ -1,14 +1,13 @@
-/* italia.js — tutti i comuni d'Italia già mappati (dati: scripts/italia.py, cartella italia/).
-   Carica solo le celle da 0,1° attorno al comune scelto: strade dei comuni vicini comprese, così i
-   percorsi attraversano i confini. Usa i globali di index.html: CITIES, LANG, loadCity, esc, haversine. */
+/* italia.js — mappa unica d'Italia: nessuna città da scegliere, si carica solo la zona che si guarda.
+   Dati in celle da 0,1°: celle/<città>/ (Roma, Napoli, Bologna, Milano curate) + italia/<provincia>/ (automatiche),
+   tutte generate da scripts/unica.py e scripts/italia.py. Da lontano si vedono le immagini di panorama/.
+   allGeoFeatures = strade sullo schermo; ITALIA.net = strade del percorso (può essere molto più grande). */
+Object.assign(I18N.it, { 'it.town': 'comune', 'it.far': 'È troppo lontano per un percorso in bici: massimo {n} km in linea d\'aria.', 'it.zoom': 'Avvicinati con la mappa per vedere l\'elenco delle strade.', 'it.offline': 'Non riesco a caricare le strade. Controlla la connessione.' });
+Object.assign(I18N.en, { 'it.town': 'town', 'it.far': 'Too far for a bike route: {n} km at most as the crow flies.', 'it.zoom': 'Zoom in on the map to see the list of streets.', 'it.offline': "Can't load the streets. Check your connection." });
 const ITALIA = (() => {
-  const T = LANG === 'en'
-    ? { title: 'Choose your town', ph: 'Town name…', none: 'Not mapped yet. We add new provinces every day.', streets: 'streets', close: 'Close', here: 'You are in {c}: showing its streets', done: '{p} provinces out of 110 mapped. Automatic classification from OpenStreetMap: ride with care.' }
-    : { title: 'Scegli il tuo comune', ph: 'Nome del comune…', none: 'Non ancora mappato. Aggiungiamo nuove province ogni giorno.', streets: 'strade', close: 'Chiudi', here: 'Sei a {c}: ecco le sue strade', done: '{p} province su 110 mappate. Classificazione automatica da OpenStreetMap: pedala con attenzione.' };
   const CLS = ['', 'verde', 'blu', 'giallo', 'rosso', 'nero'];
-  let ready = null;
-  const init = () => ready || (ready = Promise.all(['index', 'comuni'].map(f => fetchJsonWithRetry('./italia/' + f + '.json')))
-    .then(([index, comuni]) => ({ index, comuni })).catch(e => { ready = null; throw e; }));
+  const NEAR = 12, MAX_CELLS = 40, MAX_KM = 90; // da questo zoom strade vere, prima immagini; celle insieme sullo schermo; percorsi
+  const CURATED = { roma: 13000, napoli: 6000, bologna: 6000, milano: 8000 }; // raggio indicativo del comune (m)
 
   function decode(s) {
     const out = []; let i = 0, la = 0, lo = 0;
@@ -17,75 +16,169 @@ const ITALIA = (() => {
     return out;
   }
 
-  // una strada divisa tra più celle torna una sola feature
-  function unpack(cells) {
-    const by = new Map();
-    cells.forEach(d => d.s.forEach(([sid, nome, score, n, lanes, lines, ow, nb, nt]) => {
-      let f = by.get(sid);
-      if (!f) by.set(sid, f = { type: 'Feature', properties: { id: 'SS-' + sid, nome, quartiere: d.c[sid.slice(0, 6)], classificazione: CLS[score],
-        score, note: d.n[n], n_corsie: String(lanes), n_testimonianze: String(nt || 0), ow: [], nb: [] }, geometry: { type: 'MultiLineString', coordinates: [] } });
-      lines.forEach((l, i) => { f.geometry.coordinates.push(decode(l)); f.properties.ow.push(ow ? ow[i] : 0); f.properties.nb.push(nb ? nb[i] : 0); });
+  /* ── celle ── */
+  let idx = null, starting = null, towns = null;
+  const init = () => starting || (starting = Promise.all(['italia', 'celle'].map(d => fetchJsonWithRetry(`./${d}/index.json`))).then(([it, cu]) => {
+    const cells = new Map(), add = (dir, d) => d.celle.forEach(c => { if (!cells.has(c)) cells.set(c, []); cells.get(c).push(`./${dir}/${c}.json`); });
+    Object.entries(it).forEach(([p, d]) => add('italia/' + p, d)); Object.entries(cu).forEach(([p, d]) => add('celle/' + p, d));
+    const sum = k => Object.values(it).concat(Object.values(cu)).reduce((a, d) => a + (d[k] || 0), 0);
+    return (idx = { cells, streets: sum('strade'), verified: sum('verificate'), date: Object.values(it).map(d => d.data).sort().pop() });
+  }).catch(e => { starting = null; throw e; }));
+  const loadTowns = () => towns || (towns = fetchJsonWithRetry('./italia/comuni.json').then(l => (towns.list = l.map(c => ({ n: c[0], lat: c[2], lng: c[3], k: c[5], b: c[6], q: normName(c[0]) }))
+    .concat(Object.keys(CURATED).map(k => ({ n: CITIES[k].label, lat: CITY_CENTERS[k][0], lng: CITY_CENTERS[k][1], k: 1e6, cur: k, q: normName(CITIES[k].label) }))))).catch(e => { towns = null; throw e; }));
+
+  const cache = new Map(); // url → Promise; le più vecchie si buttano
+  function cell(url) {
+    let p = cache.get(url);
+    if (p) cache.delete(url);
+    else { p = fetchJsonWithRetry(url).then(unpack); p.catch(() => cache.delete(url)); }
+    cache.set(url, p);
+    if (cache.size > 160) cache.delete(cache.keys().next().value);
+    return p;
+  }
+  function unpack(d) {
+    if (d.f) return { add: d.add, ow: d.ow, features: d.f.map(([p, lines, ow]) => ({ type: 'Feature', properties: { note: '', quartiere: '', ...p, ow: ow || 0 }, geometry: { type: 'MultiLineString', coordinates: lines.map(decode) } })) };
+    return { add: [], ow: [], features: d.s.map(([sid, nome, score, n, lanes, lines, ow, nb, nt]) => ({ type: 'Feature', properties: { id: 'SS-' + sid, nome, quartiere: d.c[sid.slice(0, 6)],
+      classificazione: CLS[score], score, note: d.n[n], n_corsie: String(lanes), n_testimonianze: String(nt || 0), ow: ow || 0, nb: nb || 0 }, geometry: { type: 'MultiLineString', coordinates: lines.map(decode) } })) };
+  }
+  // una strada divisa tra più celle torna una sola
+  function merge(parts) {
+    const by = new Map(), list = v => n => Array.isArray(v) ? v : Array(n).fill(v || 0);
+    parts.forEach(d => d.features.forEach(f => {
+      const o = by.get(f.properties.id);
+      if (!o) { by.set(f.properties.id, f); return; }
+      const a = o.geometry.coordinates, b = f.geometry.coordinates, join = k => list(o.properties[k])(a.length).concat(list(f.properties[k])(b.length));
+      by.set(f.properties.id, { type: 'Feature', properties: { ...o.properties, ow: join('ow'), nb: join('nb') }, geometry: { type: 'MultiLineString', coordinates: a.concat(b) } });
     }));
-    return [...by.values()];
+    return { type: 'FeatureCollection', features: [...by.values()] };
   }
 
-  async function features(city) {
-    const { index } = await init(), [s, w, n, e] = city.bbox, want = new Set();
-    for (let a = Math.floor(s * 10); a <= Math.floor(n * 10); a++) for (let b = Math.floor(w * 10); b <= Math.floor(e * 10); b++) want.add(a + '_' + b);
-    const urls = Object.entries(index).flatMap(([p, d]) => d.celle.filter(c => want.has(c)).map(c => `./italia/${p}/${c}.json`));
-    const res = await Promise.allSettled(urls.map(u => fetchJsonWithRetry(u)));
-    const ok = res.filter(r => r.status === 'fulfilled').map(r => r.value);
-    if (!ok.length) throw new Error(t('map.noZonesLoaded'));
-    if (ok.length < res.length) showToast(t('toast.tilesFailed', { n: res.length - ok.length }));
-    return unpack(ok);
+  /* ── quello che si vede ── */
+  mapInstance.createPane('streets').style.zIndex = 390; // sotto il percorso e i segnaposti
+  mapInstance.createPane('far').style.zIndex = 380;
+  const canvas = L.canvas({ pane: 'streets', padding: 0.3, tolerance: 6 }); // migliaia di linee: molto più leggero di SVG
+  const ITALY = L.latLngBounds([35.4, 6.5], [47.2, 18.7]);
+  const far = L.tileLayer('./panorama/{z}/{x}/{y}.webp', { pane: 'far', tileSize: 512, zoomOffset: -1, minZoom: 5, maxNativeZoom: 11, maxZoom: 19, bounds: ITALY,
+    errorTileUrl: 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7' });
+  mainGeoLayer = L.layerGroup();
+  const shown = new Map(); // url → { d, l }
+  let seq = 0, timer = null;
+  const loader = (on, html) => { const el = document.getElementById('map-loader'); clearTimeout(loader.t); if (!on) return el.classList.add('hidden');
+    loader.t = setTimeout(() => { el.innerHTML = html || '<div class="spinner"></div><span>' + t('map.loading') + '</span>'; el.classList.remove('hidden'); }, html ? 0 : 400); };
+  const layerOf = d => L.geoJSON({ type: 'FeatureCollection', features: d.features }, { renderer: canvas, pane: 'streets', style: styleFeature,
+    filter: f => activeFilters.has(f.properties.classificazione),
+    onEachFeature: (f, l) => { l.bindPopup(() => makePopup(f.properties), { maxWidth: 280 }); l.on('click', routeStreetClick); } });
+  function urlsIn(s, w, n, e) {
+    const out = [];
+    for (let a = Math.floor(s * 10); a <= Math.floor(n * 10); a++) for (let b = Math.floor(w * 10); b <= Math.floor(e * 10); b++) out.push(...(idx.cells.get(a + '_' + b) || []));
+    return out;
   }
+  const farOn = on => { if (on && activeFilters.size === CLS.length - 1) far.addTo(mapInstance); else far.remove(); };
+  async function update() {
+    if (typeof NAV !== 'undefined' && NAV.on && !NAV.free) return;
+    if (!idx) return;
+    const me = ++seq, b = mapInstance.getBounds(), p = 0.012;
+    const urls = mapInstance.getZoom() >= NEAR ? urlsIn(b.getSouth() - p, b.getWest() - p, b.getNorth() + p, b.getEast() + p) : null;
+    if (!urls || urls.length > MAX_CELLS) { farOn(true); mainGeoLayer.remove(); loader(false); return; }
+    if (urls.some(u => !shown.has(u))) loader(true);
+    let failed = 0;
+    await Promise.all(urls.map(u => shown.has(u) ? 0 : cell(u).then(d => {
+      if (me !== seq || shown.has(u)) return;
+      const l = layerOf(d); shown.set(u, { d, l }); mainGeoLayer.addLayer(l);
+    }, () => { failed++; })));
+    if (me !== seq) return;
+    loader(false);
+    if (failed) showToast(t('it.offline'));
+    const keep = new Set(urls); let changed = !allGeoFeatures || keep.size !== update.n; update.n = keep.size;
+    // le celle uscite dallo schermo restano finché non sono troppe: tornare indietro è immediato
+    if (shown.size > MAX_CELLS) for (const [u, x] of shown) if (!keep.has(u)) { mainGeoLayer.removeLayer(x.l); shown.delete(u); changed = true; }
+    if (typeof NAV !== 'undefined' && NAV.on && !NAV.free) return;
+    if (!mapInstance.hasLayer(mainGeoLayer)) mainGeoLayer.addTo(mapInstance);
+    mainGeoLayer.eachLayer(l => l.setStyle(styleFeature));
+    farOn(false);
+    if (changed || shown.size !== update.s) { update.s = shown.size; allGeoFeatures = merge([...shown.values()].map(x => x.d)); panel(); }
+  }
+  function panel() { // filtri ed elenco: quello che c'è sullo schermo
+    const counts = {}; currentFeatures = allGeoFeatures.features;
+    currentFeatures.forEach(f => { const c = f.properties.classificazione; counts[c] = (counts[c] || 0) + 1; });
+    buildFilters(counts);
+    const q = document.getElementById('desktop-search').value;
+    if (q) filterStreetList(q); else buildStreetList(sortFeatures(currentFeatures, currentSort));
+  }
+  function redraw() { // filtri cambiati
+    for (const x of shown.values()) { mainGeoLayer.removeLayer(x.l); x.l = layerOf(x.d); mainGeoLayer.addLayer(x.l); }
+    update();
+  }
+  const findLayer = id => { for (const x of shown.values()) { const l = x.l.getLayers().find(y => y.feature.properties.id === id); if (l) return l; } return null; };
 
-  function choose(c, index) {
-    const key = 'it' + c[4];
-    if (!CITIES[key]) {
-      CITIES[key] = { label: c[0], istat: c[4], bbox: c[6], updated: index[c[1]].data, zoneLabel: '', hasZoneStats: false, communityFeatures: true };
-      const o = document.createElement('option'); o.value = key; o.textContent = c[0];
-      const sel = document.getElementById('city-select'); sel.insertBefore(o, sel.querySelector('[value="altro"]'));
+  /* ── strade per calcolare i percorsi: le celle lungo la linea partenza → tappe → arrivo ── */
+  const net = { type: 'FeatureCollection', features: [] };
+  let cover = new Set();
+  function needed(pts) {
+    const out = new Set(), KX = 111.32 * Math.cos(pts[0][1] * Math.PI / 180), KY = 110.54;
+    for (let i = 0; i < Math.max(1, pts.length - 1); i++) {
+      const a = pts[i], b = pts[i + 1] || a, len = haversine(a, b) / 1000, m = 4 + len * 0.08, n = Math.max(1, Math.ceil(len / 2));
+      for (let k = 0; k <= n; k++) { const x = a[0] + (b[0] - a[0]) * k / n, y = a[1] + (b[1] - a[1]) * k / n; urlsIn(y - m / KY, x - m / KX, y + m / KY, x + m / KX).forEach(u => out.add(u)); }
     }
-    close(); loadCity(key);
+    return out;
+  }
+  async function prep(pts) {
+    await init();
+    for (let i = 1; i < pts.length; i++) if (haversine(pts[i - 1], pts[i]) > MAX_KM * 1000) throw new Error('far');
+    const want = needed(pts);
+    if (routeGraph && [...want].every(u => cover.has(u))) return;
+    const res = await Promise.allSettled([...want].map(cell)), ok = res.filter(r => r.status === 'fulfilled').map(r => r.value);
+    if (!ok.length && want.size) throw new Error('offline');
+    if (ok.length < want.size) showToast(t('it.offline'));
+    const at = i => i === null ? null : routeGraph.coords[i], old = [at(routeStart), at(routeEnd), routeVia.map(v => at(v.nid))];
+    net.features = merge(ok).features; net.v = (net.v || 0) + 1;
+    routeExtra = { add: ok.flatMap(d => d.add), ow: ok.flatMap(d => d.ow) };
+    routeGraph = buildRouteGraph();
+    cover = new Set([...want].filter((u, i) => res[i].status === 'fulfilled'));
+    const again = c => c && nearestNode(routeGraph, c[0], c[1]); // i numeri dei nodi cambiano: si ritrovano per coordinate
+    if (old[0]) routeStart = again(old[0]); if (old[1]) routeEnd = again(old[1]); routeVia.forEach((v, i) => { v.nid = again(old[2][i]); });
   }
 
-  const close = () => { const d = document.getElementById('italia-pick'); if (d) d.remove(); };
-  async function open() {
-    close();
-    const d = document.createElement('div');
-    d.id = 'italia-pick'; d.className = 'welcome'; d.style.display = 'flex';
-    d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true');
-    d.innerHTML = `<div class="welcome-card it-card"><h2>${T.title}</h2><input id="italia-q" type="search" autocomplete="off" placeholder="${T.ph}" aria-label="${T.title}"><div id="italia-res"></div><p id="italia-note"></p><button id="italia-x">${T.close}</button></div>`;
-    d.onclick = e => { if (e.target === d || e.target.id === 'italia-x') close(); };
-    document.body.appendChild(d);
-    const q = d.querySelector('#italia-q'), box = d.querySelector('#italia-res'); q.focus();
-    let data;
-    try { data = await init(); } catch (e) { box.textContent = t('map.error', { msg: e.message }); return; }
-    d.querySelector('#italia-note').textContent = T.done.replace('{p}', Object.keys(data.index).length);
-    const show = () => {
-      const s = normName(q.value); box.innerHTML = '';
-      if (s.length < 2) return;
-      const hit = data.comuni.map(c => [c, normName(c[0])]).filter(([, n]) => n.startsWith(s) || n.includes(' ' + s))
-        .sort((a, b) => (b[1] === s) - (a[1] === s) || b[1].startsWith(s) - a[1].startsWith(s) || b[0][5] - a[0][5]).slice(0, 6);
-      if (!hit.length) box.textContent = T.none;
-      hit.forEach(([c]) => { const b = document.createElement('button'); b.className = 'it-hit';
-        b.innerHTML = `${esc(c[0])}<small>${esc(data.index[c[1]].nome)} · ${c[5].toLocaleString()} ${T.streets}</small>`;
-        b.onclick = () => choose(c, data.index); box.appendChild(b); });
-    };
-    q.oninput = show;
-    q.onkeydown = e => { if (e.key === 'Enter') { const b = box.querySelector('button'); if (b) b.click(); } };
+  /* ── luoghi ── */
+  const nearCurated = (lat, lng, r) => Object.keys(CURATED).find(k => haversine([lng, lat], [CITY_CENTERS[k][1], CITY_CENTERS[k][0]]) < (r || CURATED[k]));
+  function place(lat, lng) { // nome del comune, per le segnalazioni: quello della strada più vicina, altrimenti dal riquadro
+    let best = null, bd = 0.005 ** 2; const cz = Math.cos(lat * Math.PI / 180);
+    for (const f of (allGeoFeatures ? allGeoFeatures.features : []).concat(net.features)) for (const l of f.geometry.coordinates) for (const p of l) {
+      const x = (p[0] - lng) * cz, y = p[1] - lat, q = x * x + y * y; if (q < bd) { bd = q; best = f.properties; }
+    }
+    if (best) return { ROM: 'Roma', NAP: 'Napoli', BOL: 'Bologna', MIL: 'Milano' }[best.id.slice(3, 6)] || best.quartiere;
+    const d = c => haversine([lng, lat], [c.lng, c.lat]), k = nearCurated(lat, lng);
+    const c = ((towns && towns.list) || []).filter(c => c.b && lat >= c.b[0] && lng >= c.b[1] && lat <= c.b[2] && lng <= c.b[3]).sort((a, b) => d(a) - d(b))[0];
+    if (k && (!c || d(c) > d({ lat: CITY_CENTERS[k][0], lng: CITY_CENTERS[k][1] }) / 2)) return CITIES[k].label;
+    return c ? c.n : '';
   }
+  async function findTowns(q) {
+    await loadTowns(); const s = normName(q); if (s.length < 2) return [];
+    return towns.list.filter(c => c.q.startsWith(s)).sort((a, b) => (b.q === s) - (a.q === s) || b.k - a.k).slice(0, 4);
+  }
+  const goTown = c => mapInstance.setView([c.lat, c.lng], 14);
 
-  // GPS fuori da Roma: passa da solo al comune giusto, se è mappato. true = città cambiata
-  async function auto(lat, lng) {
-    if (Object.values(CITY_CENTERS).some(([a, b]) => haversine([lng, lat], [b, a]) < 12000)) return false;
-    const { index, comuni } = await init();
-    const c = comuni.filter(({ 6: [s, w, n, e] }) => lat >= s && lat <= n && lng >= w && lng <= e)
-      .sort((a, b) => haversine([lng, lat], [a[3], a[2]]) - haversine([lng, lat], [b[3], b[2]]))[0];
-    if (!c || currentCity !== 'roma' || routeMode) return false;
-    choose(c, index); showToast(T.here.replace('{c}', c[0]));
-    return true;
+  /* ── avvio: ultima zona guardata, altrimenti tutta l'Italia; poi il GPS ── */
+  function start() {
+    mapInstance.setMinZoom(5);
+    let v = null; try { v = JSON.parse(localStorage.getItem('ssView')); } catch (e) {}
+    if (v && v.length === 3 && v.every(Number.isFinite) && ITALY.contains([v[0], v[1]])) mapInstance.setView([v[0], v[1]], v[2], { animate: false });
+    else mapInstance.fitBounds([[36.6, 6.7], [47.05, 18.5]], { animate: false });
+    farOn(true);
+    mapInstance.on('moveend', () => {
+      clearTimeout(timer); timer = setTimeout(update, 120);
+      if (!NAV.on) { const c = mapInstance.getCenter(); localStorage.setItem('ssView', JSON.stringify([+c.lat.toFixed(4), +c.lng.toFixed(4), mapInstance.getZoom()])); }
+    });
+    buildFilters({}); loader(false);
+    document.getElementById('street-list').innerHTML = `<div class="no-geom-note">${t('it.zoom')}</div>`;
+    init().then(i => {
+      document.getElementById('stat-total').textContent = i.streets.toLocaleString(LANG === 'en' ? 'en-GB' : 'it-IT');
+      document.getElementById('stat-verified').textContent = i.verified;
+      document.getElementById('no-geom-note').textContent = t('meta.updated', { d: new Date(i.date + 'T12:00:00').toLocaleDateString(LANG === 'en' ? 'en-GB' : 'it-IT') });
+      update(); setTimeout(() => loadTowns().catch(() => {}), 1500);
+    }).catch(() => loader(true, `<span style="color:#e53935">${t('it.offline')}</span>`));
+    geolocateOnLoad();
   }
-  return { open, features, auto, decode };
+  addEventListener('DOMContentLoaded', start);
+  return { decode, prep, net, update, redraw, findLayer, place, findTowns, goTown, nearCurated, MAX_KM, bounds: ITALY };
 })();

@@ -218,7 +218,10 @@ def pack(path, code, all_comuni=False, taken=()):
             votes[w[0][0]] += w[5]
         win = max(votes, key=lambda k: (round(votes[k]), DANGER_ORDER[k]))
         res = max((w for w in ws if w[0][0] == win), key=lambda w: w[5])[0]
-        sid = f"{ist}-" + hashlib.sha1(f"{name}|{extra}".encode()).hexdigest()[:7]
+        h = hashlib.sha1(f"{name}|{extra}".encode()).hexdigest()
+        sid = f"{ist}-{h[:7]}"
+        if sid in seen:  # rarissimo: due nomi diversi con le stesse 7 cifre (Gela, Via Sicani)
+            sid = f"{ist}-{h[:10]}"
         if sid in seen:
             raise SystemExit(f"id doppio {sid} ({name})")
         seen.add(sid)

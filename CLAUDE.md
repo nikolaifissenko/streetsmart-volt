@@ -236,6 +236,16 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   `localStorage.ssPlaces`. Ora di arrivo accanto a min e km; Google Maps ridotto a link. Computer: invariato (bottone verde).
   Corretti: scegliendo la meta prima del GPS diventava la partenza (`routeLocating`), il GPS cancellava il testo in scrittura, strade non
   ancora caricate = "non trovo la tua posizione". In `index.html` le funzioni di `home.js` non esistono ancora durante l'avvio
+- **MAPPA UNICA D'ITALIA** (26 dic 2026, richiesta di Nikolai; vale più di tutto ciò che questo file dice su selettore città, `loadCity`,
+  "Tutte le città", "Altro comune", tile per municipio nella PWA e soglie di path SVG per gli screenshot). Nessuna città da scegliere:
+  `italia.js` carica solo le celle da 0,1° sullo schermo (zoom ≥12, canvas), da lontano mostra `panorama/` (immagini WebP). `allGeoFeatures` =
+  strade sullo schermo, `ITALIA.net` = strade del percorso (`ITALIA.prep()`: celle lungo partenza → tappe → arrivo, max 90 km in linea
+  d'aria): i percorsi attraversano comuni e province. Avvio: ultima zona (`ssView`) o tutta Italia, poi GPS. La ricerca trova i comuni. `routePrep()`
+  prima di ogni `nearestNode`: i numeri dei nodi cambiano quando il grafo si allarga
+  - **Dopo OGNI modifica ai dati curati** (`build_fast.py`, riconciliazioni, `oneway.py`, `build_city.py`): `python scripts/collegamenti.py`,
+    poi **`python scripts/unica.py celle`** (4 s), altrimenti l'app mostra i dati vecchi: legge `celle/`, non più `tiles/` (che restano per API,
+    report e build). `unica.py panorama` (~3 min, 28 MB) solo ogni tanto: appesantisce git. Bumpare `sw.js`
+  - Da lontano i colori pericolosi stanno sopra i verdi apposta; il giallo non si vede sotto lo zoom 8
 - **Tappe e arrivo condiviso** (26 dic 2026, `trip.js`): fino a 3 tappe ("+ Tappa" nel risultato), messe da sole dove allungano meno, ✕ per
   toglierle; tutti i calcoli passano da `routeSolve()` (partenza → `routeVia` → arrivo), anche il ricalcolo del navigatore. In navigazione la
   tappa è un'istruzione a voce, vale come raggiunta entro 25 m, "Salta tappa" nella panoramica 🗺️; la proiezione GPS non supera la prossima
@@ -333,7 +343,7 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   Segnala/Sentinelle per città senza quelle feature (vedi sezione Altre città)
 - **Brand**: palette travertino (#EDE8DF), font EB Garamond + Inter
 - **Colori mappa**: nero=#1a1a1a, rosso=#e53935, giallo=#e6940a, blu=#1976D2, verde=#27AE60
-- **PWA**: manifest.json + sw.js (cache `streetsmart-v62`, bump ad ogni cambio
+- **PWA**: manifest.json + sw.js (cache `streetsmart-v63`, bump ad ogni cambio
   significativo di struttura file, altrimenti utenti che tornano sul sito
   vedono asset/tile vecchi), dark mode automatico
 - **Caricamento tile**: ogni tile fetcha con retry (3 tentativi). Se un tile fallisce
@@ -692,8 +702,8 @@ Richiesta di Nikolai: mappare tutta l'Italia da soli, a piccoli lotti, consumand
 - **App**: `italia.js`, voce "Altro comune…" nel selettore; col GPS fuori dalle 4 città passa da sola al comune giusto. Roma,
   Napoli, Bologna e Milano restano i dataset curati, esclusi da `italia/`
 - **Aperto**: (1) FATTO 25 dic: terziarie e provinciali fuori dai centri abitati senza limite indicato = rosse (`rural_flags`, approvato);
-  (2) dai comuni confinanti le 4 città curate appaiono vuote; (3) civici ANNCSU solo nelle 4 città (altrove Photon); (4) niente
-  percorsi tra città lontane. Mai dire "verificate" per questi dati: sono classificazione automatica
+  (2) FATTO 26 dic (mappa unica); (3) civici ANNCSU solo nelle 4 città (altrove Photon); (4) percorsi
+  fino a 90 km in linea d'aria. Mai dire "verificate" per questi dati: sono classificazione automatica
 
 ## Concorrenza — stressinbici.it
 Mappa nazionale gratuita/open-source dello stress ciclistico (LTS 1-4,
@@ -748,6 +758,8 @@ civici.js / civici/      — Ricerca indirizzi con numero civico (dati ANNCSU), 
 scripts/civici.py       — Scarica e rigenera i civici
 nav.js                  — Navigatore passo-passo (stile Waze), vedi PWA
 tiles/index.json        — elenco slug municipio
+italia.js / celle/ / panorama/ — mappa unica d'Italia (scripts/unica.py)
+trip.js / arrivo.html    — tappe e arrivo condiviso
 tiles/municipio-*.geojson — GeoJSON per municipio, servito dalla PWA
 data/master/            — CSV source of truth + cache
 scripts/build_fast.py   — Build GeoJSON (batch, principale)

@@ -55,16 +55,7 @@
     .logo-icon { flex-shrink: 0; }
     .logo-title { font-family: 'EB Garamond', serif; font-size: 1.4rem; font-weight: 700; color: #2E2820; letter-spacing: 0.02em; }
     .logo-subtitle { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #A09080; }
-    .city-select {
-      font-family: 'Inter', sans-serif; font-size: 0.68rem; font-weight: 600;
-      letter-spacing: 0.1em; text-transform: uppercase; color: #A09080;
-      background: transparent
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='6' viewBox='0 0 8 6'%3E%3Cpath d='M0 0l4 6 4-6z' fill='%23A09080'/%3E%3C/svg%3E")
-        no-repeat right center;
-      border: none; cursor: pointer; padding: 0 12px 0 0;
-      -webkit-appearance: none; appearance: none;
-    }
-    .city-select:focus { outline: none; color: #3A3530; }
+    .city-select { font: 600 0.68rem Inter, sans-serif; color: #7A6F65; letter-spacing: 0.12em; text-transform: uppercase; }
 
     .stats-bar { display: flex; gap: 20px; flex-wrap: wrap; }
     .stat { display: flex; flex-direction: column; align-items: center; min-width: 40px; }
@@ -376,7 +367,7 @@
     .route-head { display: flex; justify-content: space-between; align-items: center; }
     .route-title { font-family: 'EB Garamond', serif; font-size: 1.15rem; font-weight: 600; }
     .route-close { background: none; border: none; font-size: 1.6rem; line-height: 1; cursor: pointer; color: #7A6F65; padding: 4px 8px; margin: -4px -8px -4px 0; }
-    body.route-shown #map .leaflet-overlay-pane path:not(.ss-route) { opacity: 0.3; }
+    body.route-shown #map :is(.leaflet-streets-pane, .leaflet-far-pane) { opacity: 0.35; }
     body.route-shown .map-legend { display: none; }
     .route-mini-btn { margin-left: auto; margin-right: 6px; background: #EDE8DF; border: none; border-radius: 50%; width: 32px; height: 32px; font-size: 0.8rem; color: #5A5048; cursor: pointer; }
     .route-panel.min #route-result > :not(.route-gmaps) { display: none; }
@@ -402,6 +393,7 @@
     .route-rep { background: none; border: none; padding: 0; font: inherit; font-size: 0.75rem; color: #7A6F65; text-decoration: underline; cursor: pointer; }
     .route-cbar { display: flex; width: 100%; height: 5px; border-radius: 3px; overflow: hidden; margin-top: 4px; }
     .ss-pin svg { display: block; filter: drop-shadow(0 1px 2px rgba(0,0,0,.45)); }
+    @media (max-width: 600px) { body:has(.leaflet-popup) .map-legend { visibility: hidden; } }
     .route-fromto { font-size: 0.8rem; color: #5A5048; margin: 2px 0 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .route-fromto span { color: #A09080; margin: 0 2px; }
     .route-mode-desc { font-size: 0.74rem; color: #5A5048; margin: -4px 0 6px; text-align: center; }
@@ -655,22 +647,16 @@
     .sort-btn.active { background: #3A3530; color: #F7F2EA; }
 
     /* ── MUNICIPIO STATS ── */
-    .muni-stats { display: flex; flex-direction: column; gap: 3px; }
-    .muni-row {
       display: flex; align-items: center; gap: 8px; font-size: 0.75rem; padding: 3px 0;
     }
-    .muni-name { flex: 1; color: #3A3530; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .muni-bar-wrap { width: 60px; height: 5px; background: #DDD6CA; border-radius: 3px; overflow: hidden; flex-shrink: 0; }
-    .muni-bar-fill { height: 100%; border-radius: 3px; }
-    .muni-count { font-size: 0.68rem; color: #A09080; font-weight: 500; min-width: 20px; text-align: right; }
 
+    @media (min-width: 769px) { .btn-mobile-close { display: none; } }
     /* ── DARK MODE ── */
     @media (prefers-color-scheme: dark) {
       body { background: #1a1714; color: #D5CBBF; }
       header { background: #252119; border-bottom-color: #3A3530; }
       .logo-title { color: #EDE8DF; }
       .city-select { color: #7A6F65; }
-      .city-select option { background: #252119; color: #EDE8DF; }
       .tab-nav { background: #252119; border-bottom-color: #3A3530; }
       .nav-item { color: #7A6F65; }
       .nav-item:hover, .nav-item.active { color: #EDE8DF; border-bottom-color: #EDE8DF; }
@@ -714,8 +700,6 @@
       .sort-btn.active { background: #EDE8DF; color: #1a1714; }
       .no-geom-note { border-top-color: #3A3530; }
       .legend-row { color: #D5CBBF; }
-      .muni-name { color: #D5CBBF; }
-      .muni-bar-wrap { background: #3A3530; }
       .btn-share-popup { background: #1a1714; border-color: #3A3530; color: #D5CBBF; }
       .btn-segnala-popup { background: #2E2820; color: #E8E0D4; border-color: #4A4038; }
       #view-sentinelle { background: #1a1714; }
@@ -744,21 +728,12 @@
     <img class="logo-icon" src="logo-header.png" width="40" height="40" alt="StreetSmart" />
     <div>
       <div class="logo-title">StreetSmart</div>
-      <select class="city-select" id="city-select" onclick="event.stopPropagation()" onchange="onCityChange(this.value)">
-        <option value="roma">Roma</option>
-        <option value="napoli">Napoli</option>
-        <option value="bologna">Bologna</option>
-        <option value="milano">Milano</option>
-        <option value="tutte" data-i18n="city.tutte">Tutte le città</option>
-        <option value="altro" data-i18n="city.altro">Altro comune…</option>
-      </select>
+      <div class="city-select" data-i18n="city.italia">Tutta Italia</div>
     </div>
   </div>
   <div class="stats-bar">
     <div class="stat"><span class="stat-num" id="stat-total">—</span><span class="stat-label" data-i18n="stat.total">strade</span></div>
     <div class="stat" id="stat-verified-wrap"><span class="stat-num" id="stat-verified">—</span><span class="stat-label" data-i18n="stat.verified">verificate</span></div>
-    <div class="stat"><span class="stat-num" id="stat-danger">—</span><span class="stat-label" data-i18n="stat.danger">pericolose</span></div>
-    <div class="stat"><span class="stat-num" id="stat-safe">—</span><span class="stat-label" data-i18n="stat.safe">sicure</span></div>
   </div>
 </header>
 
@@ -827,7 +802,7 @@
 <div class="view active" id="view-mappa">
   <div class="mobile-toolbar" id="mobile-toolbar">
     <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-    <input type="text" class="search-input" id="mobile-search" data-i18n-placeholder="search.placeholder" placeholder="Cerca via o indirizzo...">
+    <input type="text" class="search-input" id="mobile-search" data-i18n-placeholder="search.placeholder" placeholder="Cerca comune, via o indirizzo…">
     <button class="btn-mobile-filter" id="btn-mobile-filter" onclick="toggleMobileSidebar()">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="11" y1="18" x2="13" y2="18"/></svg>
       <span data-i18n="sidebar.filters">Filtri</span>
@@ -836,7 +811,7 @@
   <aside class="sidebar" id="sidebar">
     <div class="search-wrap">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      <input type="text" class="search-input" id="desktop-search" data-i18n-placeholder="search.placeholder" placeholder="Cerca via o indirizzo...">
+      <input type="text" class="search-input" id="desktop-search" data-i18n-placeholder="search.placeholder" placeholder="Cerca comune, via o indirizzo…">
       <span class="search-count" id="search-count"></span>
     </div>
     <div id="search-address"></div>
@@ -853,10 +828,6 @@
         <div class="legend-row"><div class="legend-swatch" style="background:#1976D2"></div><span data-i18n="legend.blu">Blu — ZTL / pedonale</span><span class="legend-score">2/5</span></div>
         <div class="legend-row"><div class="legend-swatch" style="background:#27AE60"></div><span data-i18n="legend.verde">Verde — ciclabile presente</span><span class="legend-score">1/5</span></div>
       </div>
-    </div>
-    <div class="sidebar-section" id="muni-section" style="display:none;">
-      <h3 data-i18n="sidebar.byDistrict">Per municipio</h3>
-      <div class="muni-stats" id="muni-stats"></div>
     </div>
     <div class="sidebar-section" style="flex:1;overflow:hidden;display:flex;flex-direction:column;padding-bottom:0;">
       <h3 data-i18n="sidebar.streetsOnMap">Strade su mappa</h3>
@@ -1048,7 +1019,7 @@ const I18N = {
     'install.text': 'Installa StreetSmart sul tuo telefono', 'install.btn': 'Installa',
     'install.ios': 'Per averla come app: tocca Condividi ⬆︎ e poi "Aggiungi alla schermata Home"',
     'privacy.link': 'Privacy', 'welcome.title': 'Pedala più sicuro', 'welcome.colors': 'Ogni strada ha un colore in base a quanto è pericolosa in bici:', 'welcome.route': 'Premi il bottone verde <b>🚲 Portami lì in sicurezza</b>: ti diamo il percorso che evita le strade pericolose.', 'welcome.go': 'Inizia',
-    'search.placeholder': 'Cerca via o indirizzo...', 'sidebar.filters': 'Filtri',
+    'search.placeholder': 'Cerca comune, via o indirizzo…', 'sidebar.filters': 'Filtri',
     'sidebar.filterByClass': 'Filtra per classe', 'sidebar.legend': 'Legenda',
     'legend.nero': 'Nero — pericolosissimo', 'legend.rosso': 'Rosso — trafficato',
     'legend.giallo': 'Giallo — senza ciclabile', 'legend.blu': 'Blu — ZTL / pedonale',
@@ -1126,7 +1097,7 @@ const I18N = {
     'segnala.locationSelected': 'Posizione selezionata',
     'segnala.locationManual': '<strong>Posizione selezionata</strong> &middot; compila i campi manualmente',
     'zone.municipio': 'Municipio', 'zone.zona': 'Zona',
-    'city.tutte': 'Tutte le città', 'city.altro': 'Altro comune…',
+    'city.italia': 'Tutta Italia',
   },
   en: {
     'stat.total': 'streets', 'stat.mapped': 'mapped', 'stat.verified': 'verified', 'stat.danger': 'dangerous', 'stat.safe': 'safe',
@@ -1135,7 +1106,7 @@ const I18N = {
     'install.text': 'Install StreetSmart on your phone', 'install.btn': 'Install',
     'install.ios': 'To get it as an app: tap Share ⬆︎ then "Add to Home Screen"',
     'privacy.link': 'Privacy policy', 'welcome.title': 'Ride safer', 'welcome.colors': 'Every street has a color based on how dangerous it is by bike:', 'welcome.route': 'Tap the green button <b>🚲 Take me there safely</b>: we give you the route that avoids dangerous streets.', 'welcome.go': 'Start',
-    'search.placeholder': 'Search street or address...', 'sidebar.filters': 'Filters',
+    'search.placeholder': 'Search town, street or address…', 'sidebar.filters': 'Filters',
     'sidebar.filterByClass': 'Filter by class', 'sidebar.legend': 'Legend',
     'legend.nero': 'Black — extremely dangerous', 'legend.rosso': 'Red — heavy traffic',
     'legend.giallo': 'Yellow — no bike lane', 'legend.blu': 'Blue — restricted / pedestrian zone',
@@ -1213,7 +1184,7 @@ const I18N = {
     'segnala.locationSelected': 'Location selected',
     'segnala.locationManual': '<strong>Location selected</strong> &middot; fill in the fields manually',
     'zone.municipio': 'District', 'zone.zona': 'Zone',
-    'city.tutte': 'All cities', 'city.altro': 'Other town…',
+    'city.italia': 'All of Italy',
   },
 };
 
@@ -1233,43 +1204,17 @@ function applyStaticI18n() {
 applyStaticI18n();
 
 /* ── CITTÀ ── */
-const CITIES = {
-  roma: {
-    label: 'Roma', tilesBase: './tiles', tilePrefix: 'municipio-',
-    zoneLabel: t('zone.municipio'), hasZoneStats: true, communityFeatures: true,
-  },
-  napoli: {
-    label: 'Napoli', tilesBase: './cities/napoli/tiles', tilePrefix: 'zona-',
-    zoneLabel: t('zone.zona'), hasZoneStats: false, communityFeatures: true,
-  },
-  bologna: {
-    label: 'Bologna', tilesBase: './cities/bologna/tiles', tilePrefix: 'zona-',
-    zoneLabel: t('zone.zona'), hasZoneStats: false, communityFeatures: true,
-  },
-  milano: {
-    label: 'Milano', tilesBase: './cities/milano/tiles', tilePrefix: 'zona-',
-    zoneLabel: t('zone.zona'), hasZoneStats: false, communityFeatures: true,
-  },
-  tutte: {
-    label: 'Tutte le città', cities: ['roma', 'napoli', 'bologna', 'milano'],
-    zoneLabel: t('zone.zona'), hasZoneStats: false, communityFeatures: true,
-  },
-};
-let currentCity = 'roma';
-let addrSeq = 0, addrTimer = null;  // here, not next to addressRow(): loadCity() runs before that point
+// One map for all Italy (italia.js). Only the four curated cities still need a name (house numbers, reports, counters)
+const CITIES = { roma: { label: 'Roma' }, napoli: { label: 'Napoli' }, bologna: { label: 'Bologna' }, milano: { label: 'Milano' } };
+let addrSeq = 0, addrTimer = null;
 
 /* ── NAVIGATION ── */
 let mapInstance = null;
 let userLocationMarker = null;
 let segnalaMap = null;
 let segnalaMapInited = false;
-let cachedGeoData = null;
 
 function switchView(name) {
-  if (['segnala', 'sentinelle'].includes(name) && !CITIES[currentCity].communityFeatures) {
-    showToast(t('toast.noCommunity', { city: CITIES[currentCity].label }));
-    return;
-  }
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
   document.querySelectorAll('.nav-item').forEach(n => { n.classList.remove('active'); n.setAttribute('aria-selected', 'false'); });
   document.getElementById('view-' + name).classList.add('active');
@@ -1291,7 +1236,7 @@ function switchView(name) {
       setTimeout(() => {
         segnalaMap.invalidateSize();
         // città cambiata dall'ultima volta: porta la mappa di Segnala sulla città scelta
-        if (segnalaCity !== currentCity && mainGeoLayer) { segnalaCity = currentCity; segnalaMap.setView(mapInstance.getCenter(), Math.max(13, mapInstance.getZoom())); }
+        if (mapInstance.getZoom() >= 11) segnalaMap.setView(mapInstance.getCenter(), Math.max(13, mapInstance.getZoom()));
       }, 50);
     }
   }
@@ -1357,7 +1302,6 @@ L.tileLayer(tileUrl, {
   maxZoom: 19, maxNativeZoom: 16,
 }).addTo(mapInstance);
 
-let layersByClass = {};
 let activeFilters = new Set(Object.keys(COLORS));
 let mainGeoLayer = null;
 let allGeoFeatures = null;
@@ -1383,9 +1327,9 @@ function altriTratti(p) {
 
 function makePopup(p) {
   const c = COLORS[p.classificazione] || COLORS['giallo'];
-  const city = CITIES[currentCity];
+  const city = { zoneLabel: 'Municipio', communityFeatures: true };
   const zoneValue = p.municipio || p.zona || '';
-  const whereLine = [p.quartiere, zoneValue ? (city.zoneLabel + ' ' + zoneValue) : '']
+  const whereLine = [p.quartiere, zoneValue && !(p.quartiere || '').includes(city.zoneLabel) ? (city.zoneLabel + ' ' + zoneValue) : '']
     .filter(Boolean).join(' &middot; ');
   const dataAttr = 'data-nome="' + (p.nome||'').replace(/"/g,'&quot;') + '" data-quartiere="' + (p.quartiere||'').replace(/"/g,'&quot;') + '" data-municipio="' + zoneValue + '" data-classificazione="' + (p.classificazione||'') + '"';
   const segnalaBtn = city.communityFeatures
@@ -1412,28 +1356,7 @@ function makePopup(p) {
   `;
 }
 
-function rebuildMapLayer() {
-  if (!allGeoFeatures || !mainGeoLayer) return;
-  mapInstance.removeLayer(mainGeoLayer);
-  layersByClass = {};
-  mainGeoLayer = L.geoJSON(allGeoFeatures, {
-    style: styleFeature,
-    filter: function(feature) { return activeFilters.has(feature.properties.classificazione); },
-    onEachFeature: function(feature, layer) {
-      layer.bindPopup(makePopup(feature.properties), { maxWidth: 280 }); layer.on('click', routeStreetClick);
-      const cls = feature.properties.classificazione;
-      if (!layersByClass[cls]) layersByClass[cls] = [];
-      layersByClass[cls].push(layer);
-    },
-    pointToLayer: function(feature, latlng) {
-      const c = COLORS[feature.properties.classificazione] || COLORS['giallo'];
-      return L.circleMarker(latlng, {
-        radius: 8, color: c.stroke, weight: 3,
-        opacity: 0.65, fillColor: c.fill, fillOpacity: 0.3, dashArray: '4,3',
-      });
-    },
-  }).addTo(mapInstance);
-}
+function rebuildMapLayer() { ITALIA.redraw(); }
 
 function styleFeature(feature) {
   const c = COLORS[feature.properties.classificazione] || COLORS['giallo'];
@@ -1446,13 +1369,6 @@ function styleFeature(feature) {
   return { color: c.stroke, weight: w, opacity: 0.75 };
 }
 
-mapInstance.on('zoomend', function() {
-  if (mainGeoLayer) {
-    mainGeoLayer.eachLayer(function(layer) {
-      if (layer.feature && layer.setStyle) layer.setStyle(styleFeature(layer.feature));
-    });
-  }
-});
 
 function buildFilters(counts) {
   const container = document.getElementById('filters');
@@ -1464,12 +1380,12 @@ function buildFilters(counts) {
       .reduce((s,[k]) => s + (counts[k]||0), 0);
     const total = (counts[cls]||0) + aliasCount;
     const item = document.createElement('label');
-    item.className = 'filter-item';
+    item.className = 'filter-item' + (activeFilters.has(cls) ? '' : ' inactive');
     item.innerHTML = `
-      <input type="checkbox" checked />
+      <input type="checkbox" ${activeFilters.has(cls) ? 'checked' : ''} />
       <div class="filter-swatch" style="background:${c.stroke}"></div>
       <span class="filter-label">${LABELS[cls]}</span>
-      <span class="filter-count">${total}</span>
+      <span class="filter-count">${total || ''}</span>
     `;
     item.addEventListener('click', e => {
       e.preventDefault();
@@ -1489,31 +1405,6 @@ const SCORE_MAP = { 'nero': 5, 'rosso': 4, 'giallo': 3, 'blu': 2, 'verde': 1 };
 let currentFeatures = [];
 let currentSort = 'alpha';
 
-function buildMuniStats(features) {
-  const munis = {};
-  features.forEach(f => {
-    const m = f.properties.municipio || 'N/D';
-    if (!munis[m]) munis[m] = { total: 0, danger: 0 };
-    munis[m].total++;
-    if (['nero','rosso'].includes(f.properties.classificazione)) munis[m].danger++;
-  });
-  const sorted = Object.entries(munis).sort((a, b) => b[1].danger - a[1].danger);
-  const maxTotal = Math.max(...sorted.map(([,v]) => v.total), 1);
-  const container = document.getElementById('muni-stats');
-  container.innerHTML = '';
-  sorted.forEach(([name, data]) => {
-    const pct = (data.total / maxTotal * 100).toFixed(0);
-    const dangerPct = data.total ? (data.danger / data.total * 100).toFixed(0) : 0;
-    const color = dangerPct > 60 ? '#e53935' : dangerPct > 30 ? '#e6940a' : '#27AE60';
-    const row = document.createElement('div');
-    row.className = 'muni-row';
-    row.innerHTML = '<span class="muni-name">' + name + '</span>' +
-      '<div class="muni-bar-wrap"><div class="muni-bar-fill" style="width:' + pct + '%;background:' + color + ';"></div></div>' +
-      '<span class="muni-count">' + data.total + '</span>';
-    container.appendChild(row);
-  });
-  document.getElementById('muni-section').style.display = '';
-}
 
 function sortFeatures(features, sort) {
   const sorted = [...features];
@@ -1570,21 +1461,11 @@ function appendStreetItems(list, upTo) {
     `;
     item.addEventListener('mouseenter', () => {
       item.classList.add('highlighted');
-      for (const l of (layersByClass[p.classificazione]||[])) {
-        if (l.feature?.properties?.id === p.id && l.setStyle) {
-          l.setStyle({ weight: 10, opacity: 1 });
-          break;
-        }
-      }
+      const l = ITALIA.findLayer(p.id); if (l) l.setStyle({ weight: 10, opacity: 1 });
     });
     item.addEventListener('mouseleave', () => {
       item.classList.remove('highlighted');
-      for (const l of (layersByClass[p.classificazione]||[])) {
-        if (l.feature?.properties?.id === p.id && l.setStyle) {
-          l.setStyle(styleFeature(f));
-          break;
-        }
-      }
+      const l = ITALIA.findLayer(p.id); if (l) l.setStyle(styleFeature(f));
     });
     item.addEventListener('click', () => {
       const g = f.geometry;
@@ -1595,9 +1476,7 @@ function appendStreetItems(list, upTo) {
       else if (g.type === 'MultiLineString') { const m = g.coordinates[0][Math.floor(g.coordinates[0].length/2)]; center=[m[1],m[0]]; }
       if (center) mapInstance.flyTo(center, 16, { duration: 0.8 });
       setTimeout(() => {
-        for (const l of (layersByClass[p.classificazione]||[])) {
-          if (l.feature?.properties?.id === p.id) { l.openPopup(); break; }
-        }
+        const l = ITALIA.findLayer(p.id); if (l) l.openPopup();
       }, 850);
       const sidebar = document.getElementById('sidebar');
       if (sidebar.classList.contains('mobile-open')) sidebar.classList.remove('mobile-open');
@@ -1642,30 +1521,6 @@ function haversineKm(lat1, lon1, lat2, lon2) {
   return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 }
 
-function showNearbyAlert(lat, lon) {
-  document.querySelectorAll('.nearby-alert').forEach(el => el.remove());
-  if (!cachedGeoData) return;
-  const radius = 1;
-  let danger = 0, safe = 0;
-  cachedGeoData.lines.concat(cachedGeoData.pts || []).forEach(f => {
-    const g = f.geometry; if (!g) return;
-    let clat, clon;
-    if (g.type === 'Point') { clon = g.coordinates[0]; clat = g.coordinates[1]; }
-    else if (g.type === 'LineString') { const m = g.coordinates[Math.floor(g.coordinates.length/2)]; clon = m[0]; clat = m[1]; }
-    else if (g.type === 'MultiLineString') { const m = g.coordinates[0][Math.floor(g.coordinates[0].length/2)]; clon = m[0]; clat = m[1]; }
-    if (haversineKm(lat, lon, clat, clon) <= radius) {
-      if (['nero','rosso'].includes(f.properties.classificazione)) danger++;
-      else safe++;
-    }
-  });
-  if (danger + safe === 0) return;
-  const el = document.createElement('div');
-  el.className = 'nearby-alert';
-  el.innerHTML = '<div class="dot" style="background:#e53935;"></div>' +
-    '<span>' + t('nearby.text', { danger: danger, safe: safe }) + '</span>' +
-    '<button class="close-nearby" onclick="this.parentElement.remove()">✕</button>';
-  document.getElementById('map').appendChild(el);
-}
 
 function geolocateUser() {
   if (!navigator.geolocation) return showToast(t('toast.geoUnsupported'));
@@ -1691,31 +1546,22 @@ function geolocateOnLoad() {
         radius: 8, color: '#4285F4', weight: 2, fillColor: '#4285F4', fillOpacity: 0.5,
       }).addTo(mapInstance).bindPopup(t('map.yourLocation'));
     };
-    // fitBounds() from the just-finished city load may still have an animated
-    // pan/zoom in flight; let it settle before snapping to the user's location,
-    // otherwise its finalize step can silently overwrite this view right after.
-    ITALIA.auto(latlng[0], latlng[1]).catch(() => false).then(moved => setTimeout(applyView, moved ? 2500 : 350));
+    applyView();
   }, () => {});
 }
 
-let segnalaCity = null;
 const CITY_CENTERS = { roma: [41.90, 12.50], napoli: [40.85, 14.27], bologna: [44.49, 11.34], milano: [45.46, 9.19] };
 function segnalaCityLabel() {
-  const city = CITIES[currentCity];
-  if (!city.cities) return city.label;
   const lat = parseFloat(document.getElementById('segnala-lat').value), lng = parseFloat(document.getElementById('segnala-lng').value);
   const c = isNaN(lat) ? segnalaMap.getCenter() : { lat, lng };
-  const best = city.cities.reduce((a, k) => haversine([c.lng, c.lat], [CITY_CENTERS[k][1], CITY_CENTERS[k][0]]) <
-    haversine([c.lng, c.lat], [CITY_CENTERS[a][1], CITY_CENTERS[a][0]]) ? k : a);
-  return CITIES[best].label;
+  return ITALIA.place(c.lat, c.lng);
 }
 function initSegnalaMap() {
   if (segnalaMapInited) return;
   segnalaMapInited = true;
 
-  const c0 = mainGeoLayer ? mapInstance.getCenter() : { lat: 41.9028, lng: 12.4964 };
+  const c0 = mapInstance.getZoom() >= 11 ? mapInstance.getCenter() : { lat: 41.9028, lng: 12.4964 };
   segnalaMap = L.map('segnala-map', { center: [c0.lat, c0.lng], zoom: 13, tap: false });
-  segnalaCity = currentCity;
   const segnalaDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
   L.tileLayer(segnalaDark
     ? 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}'
@@ -1775,11 +1621,6 @@ function initSegnalaMap() {
   }
 }
 
-function onCityChange(cityKey) {
-  if (cityKey === currentCity) return;
-  if (cityKey === 'altro') { document.getElementById('city-select').value = currentCity; ITALIA.open(); return; }
-  loadCity(cityKey);
-}
 
 function fetchJsonWithRetry(url, attemptsLeft) {
   attemptsLeft = attemptsLeft === undefined ? 3 : attemptsLeft;
@@ -1799,7 +1640,8 @@ function fetchJsonWithRetry(url, attemptsLeft) {
 const ROUTE_WEIGHT = { verde: 1.0, blu: 1.15, giallo: 1.25, rosso: 6.0, nero: 14.0 };
 // Anonymous route counter: URL of the commercial API Worker + '/hit' (see worker/src/index.js). Empty = off.
 const STATS_URL = 'https://streetsmart-api.nikolai-fissenko1.workers.dev/hit';
-function trackRoute() { try { if (STATS_URL && navigator.sendBeacon) navigator.sendBeacon(STATS_URL, JSON.stringify({ ev: 'route', city: currentCity })); } catch (e) { /* never block the route */ } }
+const statCity = () => { const c = routeGraph && routeStart !== null ? routeGraph.coords[routeStart] : [0, 0]; return ITALIA.nearCurated(c[1], c[0]) || 'altro'; };
+function trackRoute() { try { if (STATS_URL && navigator.sendBeacon) navigator.sendBeacon(STATS_URL, JSON.stringify({ ev: 'route', city: statCity() })); } catch (e) { /* never block the route */ } }
 let routeExtra = { add: [], ow: [] };
 const ROUTE_TURN = 30; // metres added when changing street: a zig-zag through side streets is not faster
 let routeGraph = null, routeMode = false, routeStart = null, routeEnd = null, routeLayer = null;
@@ -1823,7 +1665,7 @@ function buildRouteGraph() {
   // + stretches missing from the curated tiles (unnamed ramps, links, bike paths): scripts/collegamenti.py
   const extra = routeExtra.add.map(([nome, score, ow, line]) => ({ properties: { nome, ow, classificazione: ['', 'verde', 'blu', 'giallo', 'rosso', 'nero'][score] },
     geometry: { type: 'LineString', coordinates: ITALIA.decode(line) } }));
-  (allGeoFeatures ? allGeoFeatures.features : []).concat(extra).forEach(f => {
+  ITALIA.net.features.concat(extra).forEach(f => {
     const g = f.geometry; if (!g) return;
     const cls = f.properties.classificazione, nm = f.properties.nome === 'Strada senza nome' ? '' : f.properties.nome || (cls === 'verde' ? t('route.bikePath') : '');
     const w = ROUTE_WEIGHT[cls] || 1.25;
@@ -1942,11 +1784,15 @@ function dijkstra(G, s, t, safe, ignoreOneway, dangerK = 1) { // dangerK: extra 
 
 function routeMsg(key, vars) { document.getElementById('route-msg').textContent = key ? t(key, vars) : ''; }
 
-function routeEnsureGraph() {
-  if (!allGeoFeatures) return false;
-  if (!routeGraph) routeGraph = buildRouteGraph();
-  return true;
+// Streets around the trip are loaded first (italia.js), then fn runs; pts = [lng, lat] in travel order
+let routePrepSeq = 0;
+function routePrep(pts, fn) {
+  const seq = ++routePrepSeq; if (routeStart !== null) routeMsg('route.computing');
+  ITALIA.prep(pts).then(() => { if (seq === routePrepSeq && routeMode) fn(); }, e => { if (seq === routePrepSeq) routeMsg(e.message === 'far' ? 'it.far' : 'it.offline', { n: ITALIA.MAX_KM }); });
 }
+const routeRef = () => routeStart !== null ? routeGraph.coords[routeStart] : (c => [c.lng, c.lat])(mapInstance.getCenter()); // where the rider is, for searches
+const anywhere = () => routeStart === null && mapInstance.getZoom() < 10; // no start yet and all Italy on screen: search everywhere
+const nearRef = (c, km) => anywhere() || haversine(routeRef(), c) < km * 1000;
 
 function toggleRouteMode(force) {
   routeMode = typeof force === 'boolean' ? force : !routeMode;
@@ -1954,7 +1800,7 @@ function toggleRouteMode(force) {
   document.getElementById('btn-route').style.display = routeMode ? 'none' : '';
   document.body.classList.toggle('route-mode', routeMode);
   mapInstance.invalidateSize();
-  if (routeMode) { mapInstance.closePopup(); resetRoute(); cityList().forEach(c => CIVICI.load(c).catch(() => {})); }
+  if (routeMode) { mapInstance.closePopup(); resetRoute(); }
   else { clearRouteLayers(); routePendingDest = null; routeLocating = false; if (window.homeChips) { savePlace = null; homeChips(); } } // also runs at startup, before home.js
 }
 
@@ -1998,14 +1844,14 @@ function routeAskState() {
 // Last destinations (per city), shown when the search box is empty: one tap for daily trips
 function routeRecentGet() { try { return JSON.parse(localStorage.getItem('ssRouteRecent') || '[]'); } catch (e) { return []; } }
 function routeRecentSave(nome, c, exact) {
-  const l = routeRecentGet().filter(r => !(r.n === nome && r.city === currentCity));
-  l.unshift({ n: nome, c, e: exact || null, city: currentCity });
+  const l = routeRecentGet().filter(r => !(r.n === nome && haversine(r.c, c) < 20000));
+  l.unshift({ n: nome, c, e: exact || null });
   localStorage.setItem('ssRouteRecent', JSON.stringify(l.slice(0, 12)));
 }
 function routeShowRecent() {
   const box = document.getElementById('route-sugg');
   if ((routeStart === null && !routeLocating) || document.getElementById('route-input').value.trim()) return;
-  const l = routeRecentGet().filter(r => r.city === currentCity).slice(0, 3);
+  const l = routeRecentGet().filter(r => nearRef(r.c, 60)).slice(0, 3);
   if (!l.length) return;
   box.innerHTML = `<div class="route-sugg-head">${t('route.recent')}</div>`;
   l.forEach(r => { const b = document.createElement('button'); b.innerHTML = '&#128338; ' + esc(r.n);
@@ -2051,27 +1897,23 @@ function resetRoute() {
   const seq = ++routeLocSeq;
   const locate = () => {
   if (seq !== routeLocSeq || !routeMode || routeStart !== null) return;
-  if (!routeEnsureGraph()) { setTimeout(locate, 300); return; } // streets still loading: wait instead of giving up
-  if (document.getElementById('route-input').value) routeSuggest(); // typed before the streets were there
   navigator.geolocation.getCurrentPosition(pos => {
     if (!routeMode || routeStart !== null) return;
-    const nid = nearestNode(routeGraph, pos.coords.longitude, pos.coords.latitude);
-    if (nid < 0) { noFix(); return; }
-    routeSetStart(nid, t('route.myPos'));
+    const me = [pos.coords.longitude, pos.coords.latitude], d = routePendingDest && routePendingDest.geometry, seqP = routePrepSeq;
+    ITALIA.prep(d && d.type === 'Point' && haversine(me, d.coordinates) < ITALIA.MAX_KM * 1000 ? [me, d.coordinates] : [me]).then(() => {
+      if (seq !== routeLocSeq || !routeMode || routeStart !== null || seqP !== routePrepSeq) return;
+      const nid = nearestNode(routeGraph, me[0], me[1]);
+      if (nid < 0) { noFix(); return; }
+      routeSetStart(nid, t('route.myPos'));
+    }).catch(() => { noFix(); routeMsg('it.offline'); });
   }, noFix, { timeout: 8000, maximumAge: 10000, enableHighAccuracy: true });
   };
   locate();
 }
 
 function routeClick(latlng) {
-  if (!routeEnsureGraph()) return;
-  const nid = nearestNode(routeGraph, latlng.lng, latlng.lat);
-  if (nid < 0) { routeMsg('route.tooFar'); return; }
-  if (routeStart !== null && routeEnd !== null && !routeAdding) { resetRoute(); }
-  if (savePlace || routeAdding || (routeStart === null && routeLocating)) { routeToFeature({ properties: { nome: t('route.mapPoint') }, geometry: { type: 'Point', coordinates: [latlng.lng, latlng.lat] } }, [latlng.lat, latlng.lng]); return; }
-  if (routeStart === null) { routeSetStart(nid, t('route.mapPoint')); return; }
-  routeDestPoint = [latlng.lat, latlng.lng]; routeEndLabel = t('route.mapPoint');
-  routeGo(nid);
+  if (routeStart !== null && routeEnd !== null && !routeAdding) resetRoute();
+  routeToFeature({ properties: { nome: t('route.mapPoint') }, geometry: { type: 'Point', coordinates: [latlng.lng, latlng.lat] } }, [latlng.lat, latlng.lng]);
 }
 
 function routeGo(nid) {
@@ -2087,23 +1929,26 @@ function normName(x) { return (x || '').normalize('NFD').replace(/[\u0300-\u036f
 // via Photon (OSM geocoder, free, no key, typeahead allowed); Nominatim as fallback if Photon is down.
 let routeSuggTimer = null, routeSuggSeq = 0, routeDestPoint = null;
 function routeCityBox() {
-  const b = mainGeoLayer ? mainGeoLayer.getBounds().pad(0.05) : mapInstance.getBounds();
-  return [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()].map(v => v.toFixed(4));
+  if (anywhere()) return ['6.6', '35.4', '18.6', '47.1'];
+  const [x, y] = routeRef(); // about 75 km around: farther than that is not a bike trip
+  return [x - 0.9, y - 0.68, x + 0.9, y + 0.68].map(v => v.toFixed(4));
 }
+// real streets of other towns are kept (ours are loaded only around the rider); junctions and motorways are not
+const ROADS = /^(trunk|primary|secondary|tertiary|unclassified|residential|living_street|pedestrian|cycleway)$/;
 function routeGeocode(q) {
   // bias results toward the start point (or the map centre): matters in "Tutte le città"
   const [w, s_, e, n] = routeCityBox(), sc = routeStart !== null && routeGraph ? routeGraph.coords[routeStart] : null,
     c = sc ? { lat: sc[1], lng: sc[0] } : mapInstance.getCenter();
-  const photon = `https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&limit=10&lat=${c.lat.toFixed(2)}&lon=${c.lng.toFixed(2)}&bbox=${w},${s_},${e},${n}`;
+  const photon = `https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&limit=10${anywhere() ? '' : `&lat=${c.lat.toFixed(2)}&lon=${c.lng.toFixed(2)}`}&bbox=${w},${s_},${e},${n}`;
   // highway hits (motorway junctions, street pieces) are dropped: streets come from our dataset, and
   // a junction named "Stazione Tiburtina" would send people to the ring road instead of the station
   const isStation = (k, v) => (k === 'railway' && /^(station|halt|stop)$/.test(v)) || (k === 'public_transport' && v === 'station');
-  const fromPhoton = j => j.features.filter(f => f.properties.osm_key !== 'highway').map(f => { const p = f.properties, addr = [p.street, p.housenumber].filter(Boolean).join(' ');
-    return { name: p.name || addr || p.city, sub: [p.name ? addr : '', p.district || p.locality || p.city].filter(Boolean).join(' · '),
+  const fromPhoton = j => j.features.filter(f => f.properties.osm_key !== 'highway' || ROADS.test(f.properties.osm_value)).map(f => { const p = f.properties, addr = [p.street, p.housenumber].filter(Boolean).join(' ');
+    return { name: p.name || addr || p.city, sub: [p.name ? addr : '', p.district || p.locality, p.city !== p.name ? p.city : ''].filter((x, i, a) => x && a.indexOf(x) === i).join(' · '),
       station: isStation(p.osm_key, p.osm_value), house: !!p.housenumber, lat: f.geometry.coordinates[1], lng: f.geometry.coordinates[0] }; });
   const nomi = `https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=10&bounded=1&viewbox=${w},${n},${e},${s_}&q=${encodeURIComponent(q)}`;
-  const fromNomi = j => j.filter(r => r.category !== 'highway').map(r => { const a = r.address || {}, addr = [a.road, a.house_number].filter(Boolean).join(' ');
-    return { name: r.name || addr, sub: [r.name ? addr : '', a.suburb || a.quarter || a.city_district].filter(Boolean).join(' · '),
+  const fromNomi = j => j.filter(r => r.category !== 'highway' || ROADS.test(r.type)).map(r => { const a = r.address || {}, addr = [a.road, a.house_number].filter(Boolean).join(' ');
+    return { name: r.name || addr, sub: [r.name && r.name !== addr ? addr : '', a.suburb || a.quarter || a.city_district, a.city || a.town || a.village].filter(Boolean).join(' · '),
       station: isStation(r.category, r.type), house: !!a.house_number, lat: +r.lat, lng: +r.lon }; });
   const get = (u, f) => fetch(u).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(f);
   // Specific address (a house number in the query): if Photon has no matching civic number, ask Nominatim once
@@ -2116,15 +1961,15 @@ function routeGeocode(q) {
 function routeGeocodeAll(q) {
   const m = q.match(/^\s*stazione\s+(di\s+)?(.+)$/i);
   if (!m) return routeGeocode(q);
-  if (CITIES[currentCity] && CITIES[currentCity].cities) return routeGeocode(q);
-  const city = (CITIES[currentCity] && CITIES[currentCity].label) || '';
+  const r = routeRef(), city = ITALIA.place(r[1], r[0]);
   return Promise.allSettled([routeGeocode(city.replace(/[^\p{L} ]/gu, '').trim() + ' ' + m[2]), routeGeocode(q)])
     .then(rs => rs.filter(r => r.status === 'fulfilled').flatMap(r => r.value));
 }
 let routeEnterWait = false;
-const cityList = () => CITIES[currentCity].cities || [currentCity];
+const cityList = () => ['roma', 'napoli', 'bologna', 'milano'].filter(k => nearRef([CITY_CENTERS[k][1], CITY_CENTERS[k][0]], 40)); // official house numbers
+const localStreets = () => routeStart !== null && ITALIA.net.features.length ? ITALIA.net.features : allGeoFeatures ? allGeoFeatures.features : [];
 function streetLookup(raw, max = 3) {
-  const p = CIVICI.parse(raw), q = CIVICI.tokens(p.street), fs = allGeoFeatures.features;
+  const p = CIVICI.parse(raw), q = CIVICI.tokens(p.street), fs = localStreets();
   if (!q.words.some(w => w.length > 2)) return [];
   if (streetLookup.src !== fs) { streetLookup.src = fs; streetLookup.tok = fs.map(f => CIVICI.tokens(f.properties.nome)); }
   const seen = new Set();
@@ -2142,12 +1987,12 @@ function routeSuggest() {
   box.innerHTML = '';
   clearTimeout(routeSuggTimer);
   if (!q) { routeShowRecent(); return; }
-  if (q.length < 3 || !allGeoFeatures) return;
+  if (q.length < 3) return;
   const words = q.split(/\s+/);
   // dataset streets: ignore the house number ("via del corso 300" → Via del Corso) if OSM has no such civic number
   const wordsL = words.filter(w => !/^\d+[a-z]?$/.test(w));
   const seen = new Set(), cand = [];
-  for (const f of allGeoFeatures.features) {
+  for (const f of localStreets()) {
     const n = normName(f.properties.nome);
     if (!f.geometry || seen.has(n) || !wordsL.every(w => n.includes(w))) continue;
     seen.add(n); cand.push([f, (n === q ? 0 : n.startsWith(q) ? 1 : 2) * 1000 + n.length]);
@@ -2185,7 +2030,7 @@ function routeSuggest() {
       const names = new Set();
       const score = r => { const n = normName(r.name);
         return (n === q ? 4 : words.every(w => n.includes(w)) ? 2 : 0) + (r.station && wantStation ? 5 : 0) + (r.house && hasNum ? 3 : 0); };
-      const geo = list.filter(r => r.name && !names.has(normName(r.name)) && names.add(normName(r.name)))
+      const geo = list.filter(r => r.name && !names.has(normName(r.name + r.sub)) && names.add(normName(r.name + r.sub)))
         .map(r => ({ r, sc: score(r) })).sort((a, b) => b.sc - a.sc).slice(0, 5);
       const fpt = f => { const g = f.geometry, c0 = g.type === 'Point' ? g.coordinates : g.type === 'LineString' ? g.coordinates[0] : g.coordinates[0][0]; return c0; };
       const local = hits.filter(f => !list.some(r => normName(r.name) === normName(f.properties.nome) &&
@@ -2215,10 +2060,8 @@ function routeSuggest() {
 
 function routeToFeature(f, exact) {
   routeIgnoreUntil = Date.now() + 600;
-  if (routeStart !== null && !routeAdding) routeDestPoint = exact || null;
   document.getElementById('route-sugg').innerHTML = '';
-  if (!routeEnsureGraph()) return;
-  const g = f.geometry;
+  const g = f.geometry, nome = f.properties.nome, onMap = nome === t('route.mapPoint');
   let c;
   if (g.type === 'Point') c = g.coordinates;
   else {
@@ -2226,15 +2069,20 @@ function routeToFeature(f, exact) {
     const line = lines.reduce((a, b) => b.length > a.length ? b : a);
     c = line[Math.floor(line.length / 2)];
   }
-  document.getElementById('route-input').value = f.properties.nome;
-  const nid = nearestNode(routeGraph, c[0], c[1]);
-  if (nid < 0) { routeMsg('route.noRoute'); return; }
-  if (savePlace) homeSave(f.properties.nome, c, exact);
+  document.getElementById('route-input').value = nome;
+  if (savePlace) homeSave(nome, c, exact);
   if (routeStart === null && routeLocating) { f.exact = exact; routePendingDest = f; homeAsk(); routeMsg('route.locating'); return; }
-  if (routeStart === null) { routeSetStart(nid, f.properties.nome); return; }
-  if (routeAdding) { if (f.properties.nome !== t('route.mapPoint')) routeRecentSave(f.properties.nome, c, exact); viaInsert(f.properties.nome, nid); return; }
-  routeEndLabel = f.properties.nome; if (f.properties.nome !== t('route.mapPoint')) routeRecentSave(f.properties.nome, c, exact);
-  routeGo(nid);
+  const at = i => routeGraph.coords[i];
+  const pts = routeStart === null ? [c] : [at(routeStart), ...routeVia.map(v => at(v.nid)), c, ...(routeAdding && routeEnd !== null ? [at(routeEnd)] : [])];
+  routePrep(pts, () => {
+    const nid = nearestNode(routeGraph, c[0], c[1]);
+    if (nid < 0) { routeMsg(onMap ? 'route.tooFar' : 'route.noRoute'); return; }
+    if (routeStart === null) { routeSetStart(nid, nome); return; }
+    if (!onMap) routeRecentSave(nome, c, exact);
+    if (routeAdding) { viaInsert(nome, nid); return; }
+    routeDestPoint = exact || null; routeEndLabel = nome;
+    routeGo(nid);
+  });
 }
 
 // Export to Google Maps: waypoints placed mid-edge where the safe route leaves the shortest one
@@ -2487,7 +2335,7 @@ function routeDangerList(r) {
   const list = Object.entries(by).filter(([, m]) => m >= 30).sort((a, b) => b[1] - a[1]);
   routeDangerPts = list.map(([n]) => pts[n]);
   routeDangerInfo = list.map(([n]) => [n, worst[n]]);
-  const canReport = CITIES[currentCity].communityFeatures;
+  const canReport = true;
   const items = list.slice(0, 5).map(([n, m], i) => `<li><button class="route-dlink" onclick="routeZoomDanger(${i})">${esc(n)}</button> &middot; ${Math.round(m / 10) * 10} m${canReport && n !== '?' ? ` &middot; <button class="route-rep" onclick="routeReport(${i})">${t('route.report')}</button>` : ''}</li>`).join('');
   const more = list.length > 5 ? `<li>${t('route.dangerMore', { n: list.length - 5 })}</li>` : '';
   return { n: list.length, html: `<div>${t('route.dangerTap')}</div><ul>${items}${more}</ul><div>${t('route.dangerTip')}</div>` };
@@ -2546,151 +2394,6 @@ function showRouteOption(mode, fit) {
   if (fit) routeFit(r.path, 17);
 }
 
-function loadCity(cityKey) {
-  const city = CITIES[cityKey];
-  currentCity = cityKey;
-  document.getElementById('city-select').value = cityKey;
-
-  if (mainGeoLayer) { mapInstance.removeLayer(mainGeoLayer); mainGeoLayer = null; }
-  if (typeof toggleRouteMode === 'function') toggleRouteMode(false);
-  routeGraph = null;
-  layersByClass = {};
-  activeFilters = new Set(Object.keys(COLORS));
-  document.getElementById('search-count').textContent = ''; addressRow('');
-  document.getElementById('desktop-search').value = '';
-  document.getElementById('mobile-search').value = '';
-  document.getElementById('muni-section').style.display = 'none';
-  document.getElementById('map-loader').classList.remove('hidden');
-  document.getElementById('map-loader').innerHTML = '<div class="spinner"></div><span>' + t('map.loading') + '</span>';
-  document.querySelectorAll('.nav-item[data-view="segnala"], .nav-item[data-view="sentinelle"]')
-    .forEach(n => n.classList.toggle('disabled', !city.communityFeatures));
-  if (!city.communityFeatures && ['segnala', 'sentinelle'].includes(location.hash.replace('#', ''))) {
-    switchView('mappa');
-  }
-
-  const citiesToLoad = city.cities ? city.cities.map(k => CITIES[k]) : [city];
-
-  const links = Promise.all((city.istat ? [] : city.cities || [cityKey]).map(k => fetch('./collegamenti/' + k + '.json').then(x => x.ok ? x.json() : null).catch(() => null)));
-  Promise.allSettled(citiesToLoad.map(c => c.istat ? ITALIA.features(c) :
-    fetchJsonWithRetry(c.tilesBase + '/index.json')
-      .then(slugs => Promise.allSettled(slugs.map(s =>
-        fetchJsonWithRetry(c.tilesBase + '/' + c.tilePrefix + encodeURIComponent(s) + '.geojson')
-      )))
-      .then(results => {
-        const tiles = results.filter(r => r.status === 'fulfilled').map(r => r.value);
-        const failedCount = results.length - tiles.length;
-        if (failedCount > 0) showToast(t('toast.tilesFailed', { n: failedCount }));
-        return tiles.flatMap(t => t.features);
-      })
-  ))
-    .then(results => {
-      if (currentCity !== cityKey) return null;  // another city was chosen while this one was loading
-      const anyOk = results.some(r => r.status === 'fulfilled');
-      if (!anyOk) throw new Error(t('map.noZonesLoaded'));
-      const features = results.filter(r => r.status === 'fulfilled').flatMap(r => r.value);
-      return { features };
-    })
-    .then(async gj => {
-      if (!gj) return;
-      const extra = (await links).filter(Boolean);
-      if (currentCity !== cityKey) return;
-      routeExtra = { add: extra.flatMap(x => x.add), ow: extra.flatMap(x => x.ow) }; routeGraph = null;
-      const total = gj.features.length;
-      const withGeom = gj.features.filter(f => f.geometry !== null);
-      const withoutGeom = gj.features.filter(f => f.geometry === null);
-      const lines = withGeom.filter(f => f.geometry.type === 'LineString' || f.geometry.type === 'MultiLineString');
-      const pts = withGeom.filter(f => f.geometry.type === 'Point');
-
-      const counts = {};
-      withGeom.forEach(f => { const cls = f.properties.classificazione; counts[cls] = (counts[cls]||0)+1; });
-
-      allGeoFeatures = { type: 'FeatureCollection', features: lines.concat(pts) };
-
-      mainGeoLayer = L.geoJSON(allGeoFeatures, {
-        style: styleFeature,
-        filter: function(feature) {
-          const cls = feature.properties.classificazione;
-          return activeFilters.has(cls);
-        },
-        onEachFeature: function(feature, layer) {
-          layer.bindPopup(makePopup(feature.properties), { maxWidth: 280 }); layer.on('click', routeStreetClick);
-          const cls = feature.properties.classificazione;
-          if (!layersByClass[cls]) layersByClass[cls] = [];
-          layersByClass[cls].push(layer);
-        },
-        pointToLayer: function(feature, latlng) {
-          const c = COLORS[feature.properties.classificazione] || COLORS['giallo'];
-          return L.circleMarker(latlng, {
-            radius: 8, color: c.stroke, weight: 3,
-            opacity: 0.65, fillColor: c.fill, fillOpacity: 0.3, dashArray: '4,3',
-          });
-        },
-      }).addTo(mapInstance);
-
-      buildFilters(counts);
-      currentFeatures = withGeom;
-      buildStreetList(sortFeatures(withGeom, currentSort));
-      if (city.hasZoneStats) buildMuniStats(withGeom);
-
-      const danger = withGeom.filter(f => ['nero','rosso'].includes(f.properties.classificazione)).length;
-      const safe = withGeom.filter(f => f.properties.classificazione === 'verde').length;
-      function animateCount(el, target, cls) {
-        el.classList.remove('danger', 'safe');
-        if (cls) el.classList.add(cls);
-        let current = 0;
-        const step = Math.max(1, Math.floor(target / 30));
-        const interval = setInterval(() => {
-          current = Math.min(current + step, target);
-          el.textContent = current;
-          if (current >= target) clearInterval(interval);
-        }, 25);
-      }
-      animateCount(document.getElementById('stat-total'), total);
-      const verifiedCount = withGeom.filter(f => isVerified(f.properties)).length;
-      document.getElementById('stat-verified-wrap').style.display = verifiedCount ? '' : 'none';
-      animateCount(document.getElementById('stat-verified'), verifiedCount, 'safe');
-      animateCount(document.getElementById('stat-danger'), danger, 'danger');
-      animateCount(document.getElementById('stat-safe'), safe, 'safe');
-      const noGeomEl = document.getElementById('no-geom-note');
-      const noGeomText = withoutGeom.length ? t('noGeom.note', { n: withoutGeom.length }) : '';
-      noGeomEl.textContent = noGeomText;
-      if (!city.cities) {
-        const loadedCity = currentCity;
-        (city.istat ? Promise.resolve({ updated: city.updated }) : fetch(city.tilesBase + '/meta.json').then(r => r.ok ? r.json() : null)).then(m => {
-          if (!m || !m.updated || currentCity !== loadedCity) return;
-          const d = new Date(m.updated + 'T12:00:00').toLocaleDateString(LANG === 'en' ? 'en-GB' : 'it-IT');
-          noGeomEl.textContent = [t('meta.updated', { d }), noGeomText].filter(Boolean).join(' · ');
-        }).catch(() => {});
-      }
-
-      const allCoords = [];
-      withGeom.forEach(f => {
-        const g = f.geometry;
-        if (g.type === 'Point') allCoords.push([g.coordinates[1], g.coordinates[0]]);
-        else if (g.type === 'LineString') g.coordinates.forEach(([ln,la]) => allCoords.push([la,ln]));
-        else if (g.type === 'MultiLineString') g.coordinates.forEach(seg => seg.forEach(([ln,la]) => allCoords.push([la,ln])));
-      });
-      if (city.bbox) mapInstance.fitBounds([[city.bbox[0], city.bbox[1]], [city.bbox[2], city.bbox[3]]]);
-      else if (allCoords.length) mapInstance.fitBounds(allCoords, { padding: [20,20] });
-
-      cachedGeoData = { lines, pts, allCoords };
-      document.getElementById('map-loader').classList.add('hidden');
-      if (document.getElementById('view-segnala').classList.contains('active')) {
-        initSegnalaMap();
-      }
-      if (!hasAutoGeolocated) {
-        hasAutoGeolocated = true;
-        geolocateOnLoad();
-      }
-    })
-    .catch(err => {
-      document.getElementById('map-loader').innerHTML =
-        '<span style="color:#e53935;">' + t('map.error', { msg: err.message }) + '</span>';
-    });
-}
-
-let hasAutoGeolocated = false;
-loadCity('roma');
 
 // Contatore Sentinelle: unica fonte sentinelle.json (attive confermate / posti)
 function renderSentinelle(d) {
@@ -2719,6 +2422,11 @@ let allFeatures = [];
 function addressRow(query) {
   const box = document.getElementById('search-address'), seq = ++addrSeq;
   clearTimeout(addrTimer); box.innerHTML = '';
+  if (query.trim().length > 1) ITALIA.findTowns(query).then(l => { if (seq !== addrSeq) return;
+    l.reverse().forEach(c => { const b = document.createElement('button'); b.innerHTML = `&#128205; ${esc(c.n)}<small>${t('it.town')}</small>`;
+      b.onclick = () => { document.getElementById('sidebar').classList.remove('mobile-open'); ['desktop-search', 'mobile-search'].forEach(i => { document.getElementById(i).value = ''; });
+        filterStreetList(''); if (window.homeMenu) homeMenu(false); ITALIA.goTown(c); };
+      box.prepend(b); }); }).catch(() => {});
   if (!/\d/.test(query)) return;
   addrTimer = setTimeout(() => CIVICI.search(query, cityList()).then(l => {
     if (seq !== addrSeq) return;
@@ -2746,7 +2454,7 @@ function filterStreetList(query) {
     const quarter = (f.properties.quartiere || '').toLowerCase();
     return name.includes(q) || quarter.includes(q);
   });
-  if (!filtered.length && allGeoFeatures && q.length > 3) {  // address with a number, abbreviations, typos
+  if (!filtered.length && q.length > 3) {  // address with a number, abbreviations, typos
     const names = new Set(streetLookup(query, 20).map(f => f.properties.nome));
     filtered = currentFeatures.filter(f => names.has(f.properties.nome));
   }
@@ -2784,9 +2492,9 @@ function showToast(msg) {
 
 function shareStreet(name) {
   const url = window.location.origin + window.location.pathname;
-  const text = name + ' — StreetSmart Roma';
+  const text = name + ' — StreetSmart';
   if (navigator.share) {
-    navigator.share({ title: 'StreetSmart Roma', text: text, url: url }).catch(() => {});
+    navigator.share({ title: 'StreetSmart', text: text, url: url }).catch(() => {});
   } else {
     navigator.clipboard.writeText(text + ' ' + url).then(() => {
       showToast(t('toast.linkCopied'));
@@ -2794,13 +2502,6 @@ function shareStreet(name) {
   }
 }
 
-function resetMapView() {
-  if (cachedGeoData && cachedGeoData.allCoords.length) {
-    mapInstance.flyToBounds(cachedGeoData.allCoords, { padding: [20, 20], duration: 0.8 });
-  } else {
-    mapInstance.flyTo([41.9028, 12.4964], 12, { duration: 0.8 });
-  }
-}
 
 function geolocateSegnala() {
   if (!navigator.geolocation) return showToast(t('toast.geoUnsupported'));

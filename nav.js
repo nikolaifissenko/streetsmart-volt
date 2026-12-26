@@ -130,9 +130,9 @@ function navBuild(r) {
 // Anelli chiusi e circolari nei dati (perimetro 60-700 m, circolarità 4πA/P², soglie sotto): rotonde e piazze
 // che si girano attorno. Calcolati una volta per città; le parti di una stessa via vengono unite prima del controllo
 function navRingIndex() {
-  if (NAV.ringsFor === allGeoFeatures) return NAV.ringKey;
+  if (NAV.ringsFor === ITALIA.net.v) return NAV.ringKey;
   const key = c => c[0].toFixed(6) + ',' + c[1].toFixed(6), ringKey = new Map(); NAV.ringName = [];
-  (allGeoFeatures ? allGeoFeatures.features : []).forEach(f => {
+  ITALIA.net.features.forEach(f => {
     const g = f.geometry; if (!g) return;
     let parts = (g.type === 'LineString' ? [g.coordinates] : g.type === 'MultiLineString' ? g.coordinates : []).map(l => l.slice());
     // unisce le parti che si toccano agli estremi (una rotonda su OSM è spesso divisa in più way)
@@ -155,7 +155,7 @@ function navRingIndex() {
       l.forEach(c => { const k = key(c); if (!ringKey.has(k)) ringKey.set(k, id); });
     });
   });
-  NAV.ringsFor = allGeoFeatures; NAV.ringKey = ringKey;
+  NAV.ringsFor = ITALIA.net.v; NAV.ringKey = ringKey;
   return ringKey;
 }
 function navRoundabouts(r, D, nm) {
@@ -413,7 +413,7 @@ function navCorridor(r) {
     for (let j = i; j <= Math.min(P.length - 1, i + 12); j++) { a = Math.min(a, P[j][0]); b = Math.min(b, P[j][1]); c = Math.max(c, P[j][0]); d = Math.max(d, P[j][1]); }
     boxes.push([a - By, b - Bx, c + By, d + Bx]);
   }
-  const feats = (allGeoFeatures ? allGeoFeatures.features : []).filter(f => {
+  const feats = ITALIA.net.features.filter(f => {
     if (!f.geometry) return false;
     if (!f._bb) { let a = Infinity, b = Infinity, c = -Infinity, d = -Infinity;
       const walk = x => { if (typeof x[0] === 'number') { b = Math.min(b, x[0]); a = Math.min(a, x[1]); d = Math.max(d, x[0]); c = Math.max(c, x[1]); } else x.forEach(walk); };
@@ -480,7 +480,7 @@ function navGo() {
   }, { enableHighAccuracy: true, maximumAge: 1000, timeout: 20000 });
   try { trackNav(); } catch (e) {}
 }
-function trackNav() { if (STATS_URL && navigator.sendBeacon) navigator.sendBeacon(STATS_URL, JSON.stringify({ ev: 'nav', city: currentCity })); }
+function trackNav() { if (STATS_URL && navigator.sendBeacon) navigator.sendBeacon(STATS_URL, JSON.stringify({ ev: 'nav', city: statCity() })); }
 function navInstrNow() {
   const m = NAV.man[0];
   if (NAV.firstName && m && m.at > 60) return t('nav.follow', { n: NAV.firstName });
@@ -514,7 +514,7 @@ function navStop() {
   if (NAV.marker) { mapInstance.removeLayer(NAV.marker); NAV.marker = null; }
   if (NAV.corr) { mapInstance.removeLayer(NAV.corr); NAV.corr = null; }
   if (NAV.done) { mapInstance.removeLayer(NAV.done); NAV.done = null; }
-  if (NAV.hadMain && mainGeoLayer && !mapInstance.hasLayer(mainGeoLayer)) mainGeoLayer.addTo(mapInstance);
+  ITALIA.update();
   if (routeLayer) routeLayer.eachLayer(l => l.bringToFront && l.bringToFront()); // sopra le strade appena riaggiunte
   Object.entries(NAV.saved || {}).forEach(([h, on]) => { if (on) mapInstance[h].enable(); });
   if (routeLayer) routeLayer.eachLayer(l => { if (l instanceof L.CircleMarker) {
@@ -582,9 +582,12 @@ function navOnPos(pos) {
   navDone();
   navUpdate();
 }
-function navReroute(p) {
+function navReroute(p, retried) {
   NAV.lastReroute = Date.now();
   const G = routeGraph, s = nearestNode(G, p[1], p[0]);
+  if (s < 0 && !retried) { // uscito dalla zona caricata: si scaricano le strade attorno e si riprova
+    ITALIA.prep([[p[1], p[0]], ...routeVia.map(v => G.coords[v.nid]), G.coords[routeEnd]]).then(() => { if (NAV.on) navReroute(NAV.lastPos || p, true); }, () => {}); return;
+  }
   const a = (ROUTE_MODES.find(([k]) => k === routeCurMode) || ROUTE_MODES[0])[1];
   // stessi tetti di tempo del pianificatore (routeMaxLen): prima il ricalcolo "più sicuro" poteva allungare molto il giro
   let walk = false, r = s >= 0 ? routeSolve(G, s, a) : null;
@@ -674,7 +677,7 @@ function navFree(on) {
     const show = () => {
       if (!NAV.free) return;
       if (NAV.ptr && NAV.ptr.size) { NAV.mainTimer = setTimeout(show, 200); return; }
-      if (NAV.hadMain && mainGeoLayer && !mapInstance.hasLayer(mainGeoLayer)) { mainGeoLayer.addTo(mapInstance); if (routeLayer) routeLayer.eachLayer(l => l.bringToFront && l.bringToFront()); if (NAV.done) NAV.done.bringToFront(); }
+      ITALIA.update();
     };
     NAV.mainTimer = setTimeout(show, 250);
   } else {
@@ -872,10 +875,7 @@ function navToast(msg) {
 function navRepSend(c) {
   const rep = NAV.rep; if (!rep) return;
   NAV.rep = null; navRepClose();
-  const city = CITIES[currentCity];
-  const label = city.cities ? city.cities.reduce((a, k) => haversine([rep.pos[1], rep.pos[0]], [CITY_CENTERS[k][1], CITY_CENTERS[k][0]]) <
-    haversine([rep.pos[1], rep.pos[0]], [CITY_CENTERS[a][1], CITY_CENTERS[a][0]]) ? k : a) : city.label;
-  const data = { form_type: 'segnalazione', fonte: 'navigatore', citta: CITIES[label] ? CITIES[label].label : label, strada: rep.name, classificazione: c,
+  const data = { form_type: 'segnalazione', fonte: 'navigatore', citta: ITALIA.place(rep.pos[0], rep.pos[1]), strada: rep.name, classificazione: c,
     latitudine: rep.pos[0].toFixed(6), longitudine: rep.pos[1].toFixed(6),
     note: `Dal navigatore, in bici, ${new Date().toISOString().slice(0, 16).replace('T', ' ')}` + (rep.cur && rep.cur !== c ? ` (sulla mappa era ${rep.cur})` : '') };
   const q = JSON.parse(localStorage.getItem('ssNavReports') || '[]'); q.push(data);

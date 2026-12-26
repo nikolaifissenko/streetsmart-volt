@@ -71,7 +71,7 @@ function homeView(name) { // chiamata da switchView: le altre schede tengono l'i
   homeMenu(false);
 }
 function homeChips() {
-  const p = placesGet(), last = routeRecentGet().find(r => r.city === currentCity && !Object.values(p).some(x => x.n === r.n));
+  const p = placesGet(), last = routeRecentGet().find(r => nearRef(r.c, 60) && !Object.values(p).some(x => x.n === r.n));
   const chip = k => `<button class="${p[k] ? '' : 'unset'}" onclick="homePlace('${k}')">${PLACES[k]} ${t('home.' + k)}</button>`;
   document.getElementById('home-chips').innerHTML = chip('home') + chip('work') + (last ? '<button id="home-last"></button>' : '');
   if (last) { const b = document.getElementById('home-last'); b.textContent = '🕘 ' + last.n; b.onclick = () => homeGo(last); }
