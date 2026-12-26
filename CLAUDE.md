@@ -469,11 +469,11 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
     aspettare che Cioffi (Lime) accetti il collegamento e scrivergli con
     lo stesso approccio una volta connesso.
 
-- **Risposte bloccate dal filtro SpamEnMoins** (scoperto il 24 dic 2026): il 18 dicembre tre persone di Roma Mobilità hanno
-  scritto sulla proposta Mobility Manager, ma il filtro antispam le ha bloccate e non sono in Gmail (contenuto non letto).
-  Da fare da Nikolai: sbloccarle da "stuck mail" e scorrere i bloccati fino a metà settembre (Dott, Lime, Comune); poi
-  leggerle e preparare la risposta. Bloccate anche notifiche Formspree: 1 dal form Sentinelle (18 dic) e 3 segnalazioni (18, 19, 21
-  dic): per il task mensile usare l'export dalla dashboard Formspree, NON le email. Il filtro sembra spento dal 22 dicembre
+- **Filtro SpamEnMoins** (risolto il 26 dic 2026): attivo solo dal 7 al 21 dicembre circa (nessun riepilogo prima né dopo). Aveva bloccato le
+  risposte di Roma Mobilità, ora lette: propongono una call; risposta inviata il 26 dic con tre date (7, 8, 11 gennaio alle 10, in calendario
+  come "DA CONFERMARE"), promemoria il 4 gennaio. Nei riepiloghi nessuna risposta bloccata di Dott, Lime, La Capitale o FIAB: non hanno
+  risposto. Bloccate anche notifiche Formspree (1 Sentinelle, 18 dic; 3 segnalazioni, 18, 19, 21 dic): per il task mensile usare
+  l'export dalla dashboard Formspree, NON le email
 - **Stato a dic 2026** (prima della scoperta sopra): nessuna risposta da Dott, Lime, Comune (il Comune ha solo chiuso il ticket URP:
   "email già inviata alla Direttrice Zelinotti"). Follow-up inviati il 18 dic 2026 (Giaretta, Cioffi+Landau, Zelinotti), più una
   proposta all'Ufficio Mobility Manager di Area (`mobility-manager@romamobilita.it`, Roma Servizi per
