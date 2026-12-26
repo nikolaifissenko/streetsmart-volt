@@ -710,6 +710,11 @@ Richiesta di Nikolai: mappare tutta l'Italia da soli, a piccoli lotti, consumand
   (2) FATTO 26 dic (mappa unica); (3) civici ANNCSU solo nelle 4 città (altrove Photon); (4) percorsi
   fino a 90 km in linea d'aria. Mai dire "verificate" per questi dati: sono classificazione automatica
 
+- **Verifica della qualità dei colori** (26 dic 2026): `scripts/campione.py` ha estratto 200 punti a caso (pesati sui metri, per colore:
+  70 gialli, 50 rossi, 35 verdi, 25 neri, 20 blu; escluse le 4 città curate) → `verifica/` (streetsmartnav.com/verifica/, non linkata).
+  Si giudica con Street View senza vedere il nostro colore; risposte solo nel browser, da esportare in CSV. **Non rilanciare
+  `campione.py` a verifica iniziata.** Stato: da compilare. Finché non c'è il risultato, mai dichiarare una percentuale di precisione
+
 ## Concorrenza — stressinbici.it
 Mappa nazionale gratuita/open-source dello stress ciclistico (LTS 1-4,
 progetto LTSBikePlan di Maurizio Napolitano/TOP-IX), copre tutta Italia

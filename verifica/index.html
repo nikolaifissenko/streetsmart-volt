@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>StreetSmart: verifica dei colori</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:560px;padding:16px;background:#EDE8DF;color:#1a1a1a;font:16px/1.45 Inter,system-ui,sans-serif}
+h1{font:600 26px/1.2 'EB Garamond',Georgia,serif;margin:14px 0 2px}
+.muted{color:#5d574c;font-size:14px}
+#bar{height:6px;background:#d6cfc1;border-radius:3px;margin:8px 0}#bar i{display:block;height:100%;background:#1a1a1a;border-radius:3px}
+a.go,button{display:block;width:100%;min-height:48px;border-radius:10px;border:1px solid #b9b09e;background:#fff;color:#1a1a1a;font:inherit;text-align:left;padding:10px 14px;margin:8px 0;cursor:pointer;text-decoration:none}
+a.go{background:#1a1a1a;color:#fff;text-align:center;font-weight:600}a.alt{background:none;color:#1a1a1a;font-weight:400}
+button.c{border-left:14px solid var(--k)}button.on{outline:3px solid #1a1a1a}
+button small{display:block;color:#5d574c}
+.row{display:flex;gap:8px}.row>*{flex:1;text-align:center}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:6px 4px;border-bottom:1px solid #cfc7b7;text-align:right}td:first-child,th:first-child{text-align:left}
+details{margin-top:18px}summary{cursor:pointer;padding:10px 0;font-weight:600}
+</style></head><body>
+<div class="muted" id="cnt"></div><div id="bar"><i></i></div>
+<main id="q"></main>
+<details id="res"><summary>Risultati finora</summary><div id="out"></div>
+<div class="row"><button id="csv">Scarica CSV</button><button id="cp">Copia CSV</button></div></details>
+<script>
+const COL={verde:['#27AE60','Sicura','Pista o corsia riservata alle bici, qui'],blu:['#1976D2','Tranquilla','Pedonale, ZTL o quasi senza auto'],giallo:['#e6940a','Attenzione','Strada normale, traffico moderato, senza ciclabile'],rosso:['#e53935','Pericolosa','Molto traffico o auto veloci, senza ciclabile'],nero:['#1a1a1a','Da evitare','Più corsie ad alta velocità']};
+const ORD=Object.keys(COL),KEY='ssVerifica',$=i=>document.getElementById(i);
+let D,A={},i=0;try{A=JSON.parse(localStorage[KEY]||'{}')}catch(e){}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+// chiave = punto, non numero: se il campione cambia, le risposte vecchie non finiscono su altre strade
+const k=p=>p.id+'@'+p.lat+','+p.lon;
+function show(){
+  const P=D.punti,p=P[i],done=P.filter(x=>A[k(x)]).length;
+  $('cnt').textContent=`Strada ${p.n} di ${P.length} · ${done} fatte`;
+  document.querySelector('#bar i').style.width=100*done/P.length+'%';
+  // il nome non deve suggerire il colore
+  const nome=/^(Pista ciclabile|Strada senza nome)$/.test(p.nome)?'Strada senza nome':p.nome;
+  const ll=p.lat+','+p.lon;
+  $('q').innerHTML=`<h1>${esc(nome)}</h1><div class="muted">${esc(p.comune)} (${esc(p.provincia)})</div>
+  <a class="go" target="_blank" rel="noopener" href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${ll}&heading=${p.dir}">Guarda con Street View</a>
+  <a class="go alt" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${ll}">Punto esatto sulla mappa</a>
+  <p>Che colore le daresti, in questo punto?</p>`+ORD.map(c=>`<button class="c${A[k(p)]===c?' on':''}" style="--k:${COL[c][0]}" data-c="${c}">${COL[c][1]}<small>${COL[c][2]}</small></button>`).join('')+
+  `<button class="${A[k(p)]==='nv'?'on':''}" data-c="nv">Non si può valutare<small>Niente Street View o strada non riconoscibile</small></button>
+  <div class="row"><button data-m="-1">← Indietro</button><button data-m="1">Avanti →</button></div>`;
+  results();
+}
+$('q').onclick=e=>{const b=e.target.closest('button');if(!b)return;const n=D.punti.length;
+  if(b.dataset.m)i=(i+ +b.dataset.m+n)%n;
+  else{A[k(D.punti[i])]=b.dataset.c;try{localStorage[KEY]=JSON.stringify(A)}catch(e){alert('Il browser non salva le risposte: scarica il CSV prima di uscire.')}
+    for(let s=1;s<=n;s++){const j=(i+s)%n;if(!A[k(D.punti[j])]){i=j;break}}}
+  show();scrollTo(0,0)};
+function stats(){
+  const tot=ORD.reduce((s,c)=>s+D.km[c],0),R=ORD.map(c=>{const v=D.punti.filter(p=>p.colore===c&&ORD.includes(A[k(p)]));
+    return{c,w:D.km[c]/tot,n:v.length,ok:v.filter(p=>A[k(p)]===c).length,low:v.filter(p=>ORD.indexOf(A[k(p)])>ORD.indexOf(c)).length}});
+  if(R.some(r=>r.n<2))return{R};
+  // media pesata sui km; margine 95% con la correzione (x+1)/(n+2), così 0 errori non dà margine zero
+  const f=x=>{const e=R.reduce((s,r)=>s+r.w*r[x]/r.n,0),se=Math.sqrt(R.reduce((s,r)=>{const q=(r[x]+1)/(r.n+2);return s+r.w*r.w*q*(1-q)/r.n},0));return[e,1.96*se]};
+  return{R,ok:f('ok'),low:f('low')};
+}
+function results(){
+  const s=stats(),pc=x=>Math.round(x*100)+'%';
+  $('out').innerHTML=(s.ok?`<p><b>Colori giusti: ${pc(s.ok[0])}</b> (± ${Math.round(s.ok[1]*100)} punti)<br><b>Più pericolose di come le mostriamo: ${pc(s.low[0])}</b> (± ${Math.round(s.low[1]*100)} punti)</p><p class="muted">Pesato sui km reali di ogni colore.</p>`:'<p class="muted">Servono almeno 2 risposte per ogni colore.</p>')+
+  '<table><tr><th>Nostro colore</th><th>Controllate</th><th>Giuste</th><th>Più pericolose</th></tr>'+s.R.map(r=>`<tr><td>${r.c}</td><td>${r.n}</td><td>${r.ok}</td><td>${r.low}</td></tr>`).join('')+'</table>';
+}
+function csv(){const q=v=>'"'+String(v).replace(/"/g,'""')+'"';
+  return'n,id,nome,comune,lat,lon,colore_nostro,colore_verificato\n'+D.punti.filter(p=>A[k(p)]).map(p=>[p.n,p.id,p.nome,p.comune,p.lat,p.lon,p.colore,A[k(p)]].map(q).join(',')).join('\n')}
+$('csv').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv()],{type:'text/csv'}));a.download='verifica_colori.csv';a.click()};
+$('cp').onclick=e=>navigator.clipboard.writeText(csv()).then(()=>e.target.textContent='Copiato',()=>e.target.textContent='Copia non riuscita');
+fetch('campione.json').then(r=>r.json()).then(d=>{D=d;const f=D.punti.findIndex(p=>!A[k(p)]);i=f<0?0:f;show()}).catch(()=>$('q').textContent='Campione non caricato: ricarica la pagina.');
+</script></body></html>

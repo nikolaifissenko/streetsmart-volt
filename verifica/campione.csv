@@ -1,0 +1,201 @@
+n,id,nome,comune,provincia,lat,lon,dir,colore,motivo
+1,SS-015205-507b3c0,Pista ciclabile,Segrate,Milano,45.48779,9.3007,88,verde,ciclabile presente (da OpenStreetMap)
+2,SS-078017-e1b39aa,Strada Provinciale 237 Bisignano-Santa Sofia d'Epiro,Bisignano,Cosenza,39.52549,16.27034,131,rosso,"strada extraurbana senza limite indicato: di norma 90 km/h, senza ciclabile"
+3,SS-026077-13df0a0,Via Fratta,San Zenone degli Ezzelini,Treviso,45.7912,11.83103,254,giallo,strada urbana senza ciclabile
+4,SS-048017-7fe84a0,Piazza di Santa Maria Nuova,Firenze,Firenze,43.77315,11.25953,307,blu,zona pedonale / living street
+5,SS-020052-daeee29,Via De Amicis,Roncoferraro,Mantova,45.13145,10.96451,114,rosso,strada secondaria trafficata
+6,SS-026063-f12c782,Via Sambughè,Preganziol,Treviso,45.59961,12.20563,317,giallo,strada urbana senza ciclabile
+7,SS-095043-108324b,Strada senza nome,Arriora/Riola Sardo,Oristano,40.0054,8.51686,104,giallo,strada urbana senza ciclabile
+8,SS-091051-3965a13,Svincolo,Nùgoro/Nuoro,Nuoro,40.30955,9.30478,245,rosso,strada principale trafficata (1 corsie)
+9,SS-056035-418beb3,Via Aurelia,Montalto di Castro,Viterbo,42.3997,11.50898,291,nero,"strada ad alta velocità (primary, 90 km/h)"
+10,SS-050022-2332937,Strada Statale Tosco-Romagnola,Montopoli in Val d'Arno,Pisa,43.68253,10.74529,58,rosso,strada principale trafficata (2 corsie)
+11,SS-025029-ddf7ad4,Via Triches,Limana,Belluno,46.0774,12.18323,28,rosso,"strada extraurbana senza limite indicato: di norma 90 km/h, senza ciclabile"
+12,SS-058022-38e2113,Via Torretta,Castel Gandolfo,Roma,41.73488,12.63211,224,giallo,strada urbana senza ciclabile (2 corsie)
+13,SS-053003-15002c7,Strada Provinciale Capalbio,Capalbio,Grosseto,42.43341,11.41992,183,rosso,strada secondaria trafficata (2 corsie)
+14,SS-043046-e705969,Strada Provinciale 112 San Liberato,San Ginesio,Macerata,43.04793,13.24865,217,rosso,"strada extraurbana senza limite indicato: di norma 90 km/h, senza ciclabile"
+15,SS-012046-0cfec34,Via Cesare Battisti,Castiglione Olona,Varese,45.75427,8.87687,347,rosso,strada principale trafficata (2 corsie)
+16,SS-027042-4f7a68e,Pista ciclabile,Venezia,Venezia,45.40479,12.36697,213,verde,ciclabile presente (da OpenStreetMap)
+17,SS-089006-04b8ac1,Via Dante Alighieri,Carlentini,Siracusa,37.27341,15.01713,60,giallo,strada urbana senza ciclabile
+18,SS-030023-cb349ab,Via Julia Augusta,Cervignano del Friuli,Udine,45.85263,13.3211,195,giallo,strada urbana senza ciclabile (2 corsie)
+19,SS-073015-e00c6b5,Strada senza nome,Massafra,Taranto,40.61471,17.09279,357,giallo,strada urbana senza ciclabile
+20,SS-076053-35f6740,Strada senza nome,Muro Lucano,Potenza,40.73633,15.51634,76,giallo,strada urbana senza ciclabile
+21,SS-058058-9d36d6f,Via dei Papaveri Rossi,Mazzano Romano,Roma,42.20741,12.39747,19,giallo,strada urbana senza ciclabile
+22,SS-069028-f8c8d10,Pista ciclabile,Cupello,Chieti,42.02899,14.71726,134,verde,ciclabile presente (da OpenStreetMap)
+23,SS-001078-ec80d17,Via Giovanni XXIII,Chieri,Torino,45.00646,7.82847,187,giallo,strada urbana senza ciclabile (1 corsie)
+24,SS-032006-918c499,Strada del Friuli,Trieste,Trieste,45.69593,13.74203,331,rosso,strada secondaria trafficata (2 corsie)
+25,SS-081006-e2a4ca8,Strada senza nome,Castelvetrano,Trapani,37.68296,12.79548,110,blu,zona pedonale / living street
+26,SS-009003-5e8e3c4,Via alla Ferrovia,Albissola Marina,Savona,44.32828,8.50219,60,giallo,strada urbana senza ciclabile
+27,SS-009021-4e93a76,Pista ciclabile,Castelvecchio di Rocca Barbena,Savona,44.12998,8.13901,332,verde,ciclabile presente (da OpenStreetMap)
+28,SS-016220-c491330,Via Lungobrembo,Treviolo,Bergamo,45.68631,9.59262,191,giallo,strada urbana senza ciclabile
+29,SS-048025-293e1d8,Strada senza nome,Londa,Firenze,43.87374,11.62151,226,giallo,strada urbana senza ciclabile
+30,SS-086018-6eb90ed,Strada provinciale Bivio SS575 Ciappulla-Affillo-Prosta,Troina,Enna,37.74928,14.64857,58,rosso,"strada extraurbana senza limite indicato: di norma 90 km/h, senza ciclabile"
+31,SS-001272-cca9f0d,Pista ciclabile,Torino,Torino,45.04179,7.67963,45,verde,ciclabile presente (da OpenStreetMap)
+32,SS-030098-e8900c5,Pista ciclabile,Ruda,Udine,45.85035,13.38706,310,verde,ciclabile presente (da OpenStreetMap)
+33,SS-004210-8fb4c08,Via Cinzara,San Michele Mondovì,Cuneo,44.36366,7.90147,93,giallo,strada urbana senza ciclabile
+34,SS-080061-ef20efc,Strada senza nome,Polistena,Reggio Calabria,38.40539,16.08579,119,giallo,strada urbana senza ciclabile
+35,SS-087032-b897e47,Strada senza nome,Palagonia,Catania,37.36624,14.75837,348,giallo,strada urbana senza ciclabile
+36,SS-028004-5bcbb69,Pista ciclabile,Anguillara Veneta,Padova,45.15074,11.87594,10,verde,ciclabile presente (da OpenStreetMap)
+37,SS-060085-3ae14b7,strada provinciale 278 via Maria tronco 1,Veroli,Frosinone,41.67061,13.44575,70,rosso,strada secondaria trafficata
+38,SS-060088-6f67b80,Strada senza nome,Villa Latina,Frosinone,41.61249,13.8407,336,giallo,strada urbana senza ciclabile
+39,SS-021111-4e4eb9e,Strada senza nome,Vahrn - Varna,Bolzano,46.73433,11.63936,351,giallo,strada urbana senza ciclabile
+40,SS-045003-de1ca6d,Via Carbonera,Carrara,Massa-Carrara,44.06685,10.10897,174,giallo,strada urbana senza ciclabile
+41,SS-037026-d3ebbfd,Via Casolana,Fontanelice,Bologna,44.24287,11.58007,80,nero,"strada ad alta velocità (secondary, 90 km/h)"
+42,SS-034020-4575dc0,Strada senza nome,Medesano,Parma,44.72562,10.09257,16,giallo,strada urbana senza ciclabile
+43,SS-005104-2d62136,Strada senza nome,Serole,Asti,44.53949,8.25786,33,giallo,strada urbana senza ciclabile
+44,SS-021008-9289e3a,Pista ciclabile,Bolzano - Bozen,Bolzano,46.4763,11.30869,164,verde,ciclabile presente (da OpenStreetMap)
+45,SS-071004-9316198,Strada Provinciale 28 Pedegarganica,Apricena,Foggia,41.73053,15.50705,23,rosso,strada secondaria trafficata (2 corsie)
+46,SS-102006-7b95a95,SP82,Cessaniti,Vibo Valentia,38.64441,16.03896,111,rosso,"strada extraurbana senza limite indicato: di norma 90 km/h, senza ciclabile"
+47,SS-008055-115f396,Corso Giuseppe Mazzini,Sanremo,Imperia,43.8208,7.8192,288,rosso,strada principale trafficata (2 corsie)
+48,SS-027042-529810e,Fondamenta Santa Caterina,Venezia,Venezia,45.48835,12.41377,139,blu,zona pedonale / living street
+49,SS-020030-47cc119,Ciclabile Mantova-Grazie,Mantova,Mantova,45.15452,10.74598,262,verde,ciclabile presente (da OpenStreetMap)
+50,SS-050038-943a6ba,Pista ciclabile,Vicopisano,Pisa,43.68128,10.56571,76,verde,ciclabile presente (da OpenStreetMap)
+51,SS-092051-9f222fe,Via Santu Lianu,Quartu Sant'Aleni/Quartu Sant'Elena,Cagliari,39.22395,9.32186,234,rosso,"strada extraurbana senza limite indicato: di norma 90 km/h, senza ciclabile"
+52,SS-024064-c82c7d8,Pista ciclabile,Montegalda,Vicenza,45.46472,11.65178,48,verde,ciclabile presente (da OpenStreetMap)
+53,SS-079061-d71162d,Via Roma,Guardavalle,Catanzaro,38.5058,16.50125,190,giallo,strada urbana senza ciclabile
+54,SS-070069-e88734b,Strada senza nome,San Martino in Pensilis,Campobasso,41.82479,15.03074,265,rosso,"strada extraurbana senza limite indicato: di norma 90 km/h, senza ciclabile"
+55,SS-003159-c36f6ed,Piazza Santa Rita,Vicolungo,Novara,45.46743,8.46144,305,blu,zona pedonale / living street
+56,SS-061052-44dff31,Strada senza nome,Mondragone,Caserta,41.13088,13.90687,305,blu,zona pedonale / living street
+57,SS-078020-2748da1,Strada senza nome,Buonvicino,Cosenza,39.68355,15.87474,357,giallo,strada urbana senza ciclabile
+58,SS-040050-1074440,SP43,Verghereto,Forlì-Cesena,43.8384,12.05676,192,rosso,strada secondaria trafficata
+59,SS-017001-9c05946,Strada statale 343 Asolana,Acquafredda,Brescia,45.31113,10.41779,165,rosso,strada principale trafficata (2 corsie)
+60,SS-064075-25058f9,Via Appia,Pratola Serra,Avellino,40.98839,14.86436,47,rosso,strada principale trafficata (2 corsie)
+61,SS-021047-7903391,SS244,Marèo - Enneberg - Marebbe,Bolzano,46.73129,11.88158,293,nero,"strada ad alta velocità (primary, 90 km/h)"
+62,SS-083054-92f6e1a,Strada Provinciale 60 di Monforte San Giorgio,Monforte San Giorgio,Messina,38.16981,15.3656,185,giallo,strada urbana senza ciclabile (2 corsie)
+63,SS-023071-4c837ce,Tangenziale Sud,San Giovanni Lupatoto,Verona,45.40094,11.0228,82,nero,"strada ad alta velocità (trunk, 80 km/h)"
+64,SS-101010-83d9c82,Strada senza nome,Crotone,Crotone,39.03637,17.02041,288,giallo,strada urbana senza ciclabile
+65,SS-083062-4fbf1bc,Strada statale di Sella Mandrazzi,Novara di Sicilia,Messina,38.02479,15.13158,140,rosso,strada secondaria trafficata (2 corsie)
+66,SS-065091-f1eb2e9,Strada senza nome,Perdifumo,Salerno,40.28945,15.01268,32,giallo,strada urbana senza ciclabile
+67,SS-040008-6844c60,Via Quadrelli,Cesenatico,Forlì-Cesena,44.19913,12.39706,55,blu,zona pedonale / living street
+68,SS-010052-55f1838,Strada senza nome,Rovegno,Genova,44.55414,9.31405,128,blu,zona pedonale / living street
+69,SS-029001-5c28a00,Strada Regionale di Adria,Adria,Rovigo,45.06102,12.03841,91,nero,"strada ad alta velocità (primary, 90 km/h)"
+70,SS-036019-8587b06,Pista ciclabile,Maranello,Modena,44.53184,10.87326,196,verde,ciclabile presente (da OpenStreetMap)
+71,SS-053004-16cc116,Strada Comunale di Montenero,Castel del Piano,Grosseto,42.9407,11.46839,297,giallo,strada urbana senza ciclabile (2 corsie)
+72,SS-005116-ad32f1c,Strada statale 456 del Turchino,Vigliano d'Asti,Asti,44.82351,8.22198,292,nero,"strada ad alta velocità (primary, 70 km/h)"
+73,SS-086004-ab2a22a,Strada provinciale Barrafranca-SP10,Barrafranca,Enna,37.35014,14.14373,280,rosso,"strada extraurbana senza limite indicato: di norma 90 km/h, senza ciclabile"
+74,SS-008031-7ce9563,Banchina Medaglie d'Oro,Imperia,Imperia,43.87567,8.02629,109,blu,zona pedonale / living street
+75,SS-066037-1ef39f1,Strada Provinciale 60 Marsico-Sannitica,Cocullo,L'Aquila,42.04474,13.78071,140,rosso,strada secondaria trafficata (2 corsie)
+76,SS-017188-dd641b6,Strada senza nome,Travagliato,Brescia,45.54214,10.10522,65,giallo,strada urbana senza ciclabile
+77,SS-072038-9f21212,Strada senza nome,Ruvo di Puglia,Bari,41.11827,16.48379,301,blu,zona pedonale / living street
+78,SS-001300-384bc59,SP151,Villafranca Piemonte,Torino,44.78523,7.47761,90,rosso,"strada extraurbana senza limite indicato: di norma 90 km/h, senza ciclabile"
+79,SS-098051-d7fefe3,Pista ciclabile,Santo Stefano Lodigiano,Lodi,45.11997,9.72508,358,verde,ciclabile presente (da OpenStreetMap)
+80,SS-050026-c0e4517,Cavalcavia di Sant'Ermete Ovest,Pisa,Pisa,43.70071,10.40991,84,giallo,strada urbana senza ciclabile
+81,SS-013138-d8d7310,Via Caio Plinio,Lurate Caccivio,Como,45.76971,8.9879,153,giallo,strada urbana senza ciclabile
+82,SS-063076-c09a878,Via Provinciale Fressuriello,Saviano,Napoli,40.89791,14.49367,48,giallo,strada urbana senza ciclabile
+83,SS-047012-df4a218,Via di Speri,Pescia,Pistoia,43.91256,10.6962,210,giallo,strada urbana senza ciclabile
+84,SS-046017-7a9c945,Via Busdraghi,Lucca,Lucca,43.84591,10.50724,179,blu,zona pedonale / living street
+85,SS-076007-fc89b76,Strada senza nome,Avigliano,Potenza,40.73102,15.7158,231,blu,zona pedonale / living street
+86,SS-109033-4b0f3fd,Strada senza nome,Porto San Giorgio,Fermo,43.16841,13.80507,335,blu,zona pedonale / living street
+87,SS-044021-ed79f5a,Strada Provinciale 212 Quinzano,Force,Ascoli Piceno,42.93878,13.47195,229,rosso,"strada extraurbana senza limite indicato: di norma 90 km/h, senza ciclabile"
+88,SS-068028-40fa500,Via Michelangelo,Pescara,Pescara,42.47101,14.20226,48,rosso,strada secondaria trafficata (2 corsie)
+89,SS-017131-1976002,Strada Statale della Val di Scalve,Paisco Loveno,Brescia,46.06538,10.26179,238,rosso,"strada extraurbana senza limite indicato: di norma 90 km/h, senza ciclabile"
+90,SS-109034-6fd4594,Lungomare Europa,Porto Sant'Elpidio,Fermo,43.27386,13.75072,331,giallo,strada urbana senza ciclabile (2 corsie)
+91,SS-054007-434a4ca,Strada provinciale di Maltignano,Cascia,Perugia,42.70511,13.07093,112,rosso,strada secondaria trafficata
+92,SS-026043-3eb469f,Via Zero Branco,Mogliano Veneto,Treviso,45.59729,12.18304,135,nero,"strada ad alta velocità (secondary, 70 km/h)"
+93,SS-015142-5fbadcf,Cambio Linea 5,Melzo,Milano,45.50968,9.41698,82,verde,ciclabile presente (da OpenStreetMap)
+94,SS-038012-3e39c3b,Pista ciclabile,Masi Torello,Ferrara,44.79525,11.79589,194,verde,ciclabile presente (da OpenStreetMap)
+95,SS-057034-932800e,Strada provinciale 31 Valle Turano,Longone Sabino,Rieti,42.33514,12.89044,316,rosso,"strada extraurbana senza limite indicato: di norma 90 km/h, senza ciclabile"
+96,SS-108035-43c0711,Ciclabile Villoresi,Nova Milanese,Monza e della Brianza,45.58699,9.20057,263,verde,ciclabile presente (da OpenStreetMap)
+97,SS-093035-ad4d393,Via Frattina,Pravisdomini,Pordenone,45.80108,12.66549,64,nero,"strada ad alta velocità (secondary, 70 km/h)"
+98,SS-081011-d2d6957,Pista ciclabile,Marsala,Trapani,37.80757,12.43429,64,verde,ciclabile presente (da OpenStreetMap)
+99,SS-055022-93dd687,CicloPedonale Terni-Narni,Narni,Terni,42.55703,12.58157,230,verde,ciclabile presente (da OpenStreetMap)
+100,SS-005031-f02373f,Strada senza nome,Castelnuovo Don Bosco,Asti,45.0628,7.96888,151,rosso,strada secondaria trafficata
+101,SS-028041-afdafae,Pista ciclabile,Gazzo,Padova,45.5793,11.69115,271,verde,ciclabile presente (da OpenStreetMap)
+102,SS-018177-7140c50,Piazza Ducale,Vigevano,Pavia,45.31737,8.85746,323,blu,zona pedonale / living street
+103,SS-055017-dc51a67,Strada senza nome,Montecastrilli,Terni,42.63785,12.53468,18,giallo,strada urbana senza ciclabile
+104,SS-075002-19bdddf,Strada senza nome,Alessano,Lecce,39.90961,18.32507,240,giallo,strada urbana senza ciclabile
+105,SS-001066-c04fe5a,Strada senza nome,Castellamonte,Torino,45.38016,7.71573,2,giallo,strada urbana senza ciclabile
+106,SS-111048-fe99ea6,Strada Statale 198 di Seui e Lanusei,Nurri,Cagliari,39.74995,9.20532,96,nero,"strada ad alta velocità (primary, 90 km/h)"
+107,SS-015041-43c0711,Ciclabile Villoresi,Busto Garolfo,Milano,45.54116,8.89721,105,verde,ciclabile presente (da OpenStreetMap)
+108,SS-027034-4f0102f,Via Capodistria,San Michele al Tagliamento,Venezia,45.65467,13.07619,268,giallo,strada urbana senza ciclabile
+109,SS-035014-0add189,Via Radici in Monte,Castellarano,Reggio Emilia,44.48816,10.69301,246,giallo,strada urbana senza ciclabile (2 corsie)
+110,SS-072021-93e3fa8,Strada Statale 100 di Gioia del Colle (Bari - Taranto),Gioia del Colle,Bari,40.81539,16.94128,33,nero,"strada ad alta velocità (trunk, 90 km/h)"
+111,SS-022131-1e742cd,SS42,Ossana,Trento,46.30204,10.71046,50,rosso,strada principale trafficata (2 corsie)
+112,SS-082049-b9fa6fa,Strada senza nome,Monreale,Palermo,38.06867,13.31232,187,giallo,strada urbana senza ciclabile
+113,SS-023053-9cf5e23,Pista ciclabile,Nogara,Verona,45.18176,11.02991,102,verde,ciclabile presente (da OpenStreetMap)
+114,SS-073004-21b0b45,SP48,Crispiano,Taranto,40.58768,17.21213,39,rosso,strada secondaria trafficata (2 corsie)
+115,SS-081017-4063554,Strada Provinciale 5 Gibellina - Salaparuta - Poggioreale,Salaparuta,Trapani,37.78954,12.9992,72,rosso,"strada extraurbana senza limite indicato: di norma 90 km/h, senza ciclabile"
+116,SS-017068-0f03384,Strada senza nome,Edolo,Brescia,46.17374,10.34162,154,giallo,strada urbana senza ciclabile
+117,SS-014038-f984f68,Via Provinciale,Lovero,Sondrio,46.22761,10.21939,62,nero,"strada ad alta velocità (tertiary, 70 km/h)"
+118,SS-066048-bccbb00,Strada senza nome,Introdacqua,L'Aquila,42.02451,13.89184,117,giallo,strada urbana senza ciclabile
+119,SS-071046-6073c3c,Strada senza nome,San Giovanni Rotondo,Foggia,41.66977,15.7165,277,giallo,strada urbana senza ciclabile
+120,SS-013095-6f3fa3e,Strada senza nome,Erba,Como,45.80843,9.2254,128,blu,zona pedonale / living street
+121,SS-054024-af5167a,Via del Monte,Gubbio,Perugia,43.35177,12.58307,125,blu,zona pedonale / living street
+122,SS-022139-3b8b02b,Via San Martino,Pergine Valsugana,Trento,46.06148,11.22302,295,giallo,strada urbana senza ciclabile
+123,SS-021050-5810c86,Möltner Straße - Via Meltina,Mölten - Meltina,Bolzano,46.55038,11.25279,347,nero,"strada ad alta velocità (secondary, 90 km/h)"
+124,SS-006033-09e0d22,Strada senza nome,Carpeneto,Alessandria,44.6957,8.61297,241,giallo,strada urbana senza ciclabile
+125,SS-020071-3b69edf,Strada senza nome,Borgo Virgilio,Mantova,45.06958,10.76022,295,giallo,strada urbana senza ciclabile
+126,SS-070033-e443fab,Strada Statale 647 Fondo Valle del Biferno,Lucito,Campobasso,41.72057,14.70598,254,nero,"strada ad alta velocità (primary, 80 km/h)"
+127,SS-086012-ecf2103,Strada senza nome,Nicosia,Enna,37.77072,14.43052,350,giallo,strada urbana senza ciclabile
+128,SS-082001-e48f95a,SP7,Alia,Palermo,37.7988,13.73883,158,rosso,strada secondaria trafficata
+129,SS-101010-b792c09,Strada senza nome,Crotone,Crotone,39.07891,17.12855,296,blu,zona pedonale / living street
+130,SS-076031-2b0b779,Strada senza nome,Fardella,Potenza,40.10705,16.17505,331,giallo,strada urbana senza ciclabile
+131,SS-035046-46a9cf5,Strada Provinciale per Succiso,Ventasso,Reggio Emilia,44.37661,10.19413,129,rosso,strada secondaria trafficata (2 corsie)
+132,SS-090076-3c331b3,Strada Statale 127 bis Settentrionale Sarda,Uri,Sassari,40.63874,8.47721,213,rosso,"strada extraurbana senza limite indicato: di norma 90 km/h, senza ciclabile"
+133,SS-009015-9a4d04b,Strada Val Cummi,Cairo Montenotte,Savona,44.38248,8.2706,233,rosso,"strada extraurbana senza limite indicato: di norma 90 km/h, senza ciclabile"
+134,SS-026077-27ba150,Pista ciclabile,San Zenone degli Ezzelini,Treviso,45.76524,11.84467,175,verde,ciclabile presente (da OpenStreetMap)
+135,SS-099014-ede04f2,Via Budriolo,Rimini,Rimini,44.06722,12.49233,132,giallo,strada urbana senza ciclabile (2 corsie)
+136,SS-035034-0f27d3a,Via Saliceto,Rio Saliceto,Reggio Emilia,44.81622,10.77743,205,giallo,strada urbana senza ciclabile
+137,SS-056001-ffd0909,Strada di Lutinano,Acquapendente,Viterbo,42.73617,11.89762,288,giallo,strada urbana senza ciclabile
+138,SS-035005-d2b9e55,Strada Provinciale 62Rvar Cispadana,Boretto,Reggio Emilia,44.89139,10.53243,87,nero,"strada ad alta velocità (trunk, 90 km/h)"
+139,SS-015158-0b92bee,Strada comunale per Doresano,Noviglio,Milano,45.37317,9.05951,300,giallo,strada urbana senza ciclabile
+140,SS-035008-8891a9e,Tratto argine impraticabile,Cadelbosco di Sopra,Reggio Emilia,44.80209,10.60259,33,verde,ciclabile presente (da OpenStreetMap)
+141,SS-040016-92c86f5,Via Giuseppe Verdi,Gatteo,Forlì-Cesena,44.16861,12.43247,258,giallo,strada urbana senza ciclabile
+142,SS-089017-3e82c0e,Strada senza nome,Siracusa,Siracusa,36.99162,15.22049,292,rosso,strada principale trafficata
+143,SS-079069-95bda23,SP167,Maida,Catanzaro,38.86309,16.31396,165,rosso,strada secondaria trafficata
+144,SS-039014-bae4011,Pista ciclabile,Ravenna,Ravenna,44.38267,12.19958,135,verde,ciclabile presente (da OpenStreetMap)
+145,SS-091019-70046f2,Strada senza nome,Elini,Ogliastra,39.9124,9.60751,122,nero,"strada ad alta velocità (unclassified, 90 km/h)"
+146,SS-024105-f1b5944,Via dei Quartieri,Thiene,Vicenza,45.70176,11.489,41,giallo,strada urbana senza ciclabile (2 corsie)
+147,SS-074007-a91a198,Strada Statale 379 Egnazia e delle Terme di Torre Canne,Fasano,Brindisi,40.83371,17.41301,272,nero,"strada ad alta velocità (trunk, 110 km/h)"
+148,SS-037041-e54891a,Via della Rocca,Monterenzio,Bologna,44.33644,11.41118,120,rosso,"strada extraurbana senza limite indicato: di norma 90 km/h, senza ciclabile"
+149,SS-037038-ebcbfb0,Via E. Grazioli,Minerbio,Bologna,44.6309,11.48938,217,giallo,strada urbana senza ciclabile (2 corsie)
+150,SS-057049-014b6c4,Strada Statale 578 Salto Cicolana,Pescorocchiano,Rieti,42.22643,13.19578,168,nero,"strada ad alta velocità (trunk, 90 km/h)"
+151,SS-051004-1eb1a7f,Via Nazionale,Bibbiena,Arezzo,43.72953,11.81066,96,giallo,strada urbana senza ciclabile
+152,SS-047007-0ce33be,Via Sovigno,Marliana,Pistoia,43.93874,10.80025,56,rosso,"strada extraurbana senza limite indicato: di norma 90 km/h, senza ciclabile"
+153,SS-036027-81ad01e,Pista ciclabile,Nonantola,Modena,44.69217,11.04829,22,verde,ciclabile presente (da OpenStreetMap)
+154,SS-079023-8f37c65,Strada Statale 106 Jonica Variante A,Catanzaro,Catanzaro,38.86259,16.64254,73,nero,"strada ad alta velocità (trunk, 90 km/h)"
+155,SS-042049-7eb4c8b,Strada senza nome,Staffolo,Ancona,43.42441,13.17633,76,giallo,strada urbana senza ciclabile
+156,SS-090043-ef3719f,Strada senza nome,Muros,Sassari,40.69122,8.61752,90,giallo,strada urbana senza ciclabile (2 corsie)
+157,SS-067023-6881e08,Strada Provinciale 42A di Altavilla,Crognaleto,Teramo,42.55966,13.54867,27,rosso,"strada extraurbana senza limite indicato: di norma 90 km/h, senza ciclabile"
+158,SS-028060-4e055fe,Via Montà,Padova,Padova,45.42889,11.84585,137,rosso,strada secondaria trafficata (2 corsie)
+159,SS-065155-e252527,Strada Scorrimento Veloce Fondo Valle Sele,Valva,Salerno,40.7228,15.24779,343,nero,"strada ad alta velocità (trunk, 80 km/h)"
+160,SS-003047-7e6815b,Via Giacomo Matteotti,Cavallirio,Novara,45.66254,8.39481,51,rosso,strada secondaria trafficata (2 corsie)
+161,SS-111004-42f9468,Strada senza nome,Barrali,Cagliari,39.47725,9.10923,4,giallo,strada urbana senza ciclabile
+162,SS-070017-d24679f,Strada senza nome,Cercemaggiore,Campobasso,41.47649,14.74895,312,giallo,strada urbana senza ciclabile
+163,SS-055004-50fcfbb,Strada Castel dell'Aquila,Amelia,Terni,42.60798,12.43559,176,rosso,strada secondaria trafficata (2 corsie)
+164,SS-075008-b41b82a,Via Vicinale del Pigno,Bagnolo del Salento,Lecce,40.15086,18.34948,351,giallo,strada urbana senza ciclabile
+165,SS-021108-6f2da74,Pista ciclabile,Ahrntal - Valle Aurina,Bolzano,47.0164,12.03047,61,verde,ciclabile presente (da OpenStreetMap)
+166,SS-093053-ccab4e8,Via Grava,Valvasone Arzene,Pordenone,46.00235,12.81268,241,rosso,"strada extraurbana senza limite indicato: di norma 90 km/h, senza ciclabile"
+167,SS-024087-8856b76,Pista ciclabile,Rosà,Vicenza,45.72703,11.73151,98,verde,ciclabile presente (da OpenStreetMap)
+168,SS-111063-15b5464,Pista ciclabile,Santu Giuanni Suèrgiu/San Giovanni Suergiu,Sulcis Iglesiente,39.10633,8.52837,61,verde,ciclabile presente (da OpenStreetMap)
+169,SS-093041-3db5374,Via Carbona,San Vito al Tagliamento,Pordenone,45.90975,12.88616,276,giallo,strada urbana senza ciclabile
+170,SS-022006-a0cce6e,Viale delle Magnolie,Arco,Trento,45.91868,10.88492,99,blu,zona pedonale / living street
+171,SS-090009-9467e68,Strada Statale 729 Sassari - Olbia,Belchidda/Berchidda,Gallura Nord-Est Sardegna,40.80242,9.27961,229,nero,strada ad alta velocità (trunk)
+172,SS-063048-207ab23,Via Nuova Metropolitana,Mugnano di Napoli,Napoli,40.91076,14.21892,349,giallo,strada urbana senza ciclabile
+173,SS-068041-fd51ab2,Via Prati,Spoltore,Pescara,42.45997,14.1372,220,giallo,strada urbana senza ciclabile (1 corsie)
+174,SS-012033-d71162d,Via Roma,Carnago,Varese,45.72262,8.83939,274,giallo,strada urbana senza ciclabile
+175,SS-081008-d789d5f,Via Elio Vittorini,Erice,Trapani,38.00659,12.62357,261,giallo,strada urbana senza ciclabile
+176,SS-061057-2695ed8,Via Matese,Piedimonte Matese,Caserta,41.35562,14.35478,10,rosso,strada secondaria trafficata (2 corsie)
+177,SS-065116-ddf58fe,Giardini La Carnale,Salerno,Salerno,40.67087,14.78073,193,blu,zona pedonale / living street
+178,SS-072006-affd53c,Via Giovanni Amendola,Bari,Bari,41.10082,16.88834,167,verde,ciclabile presente (da OpenStreetMap)
+179,SS-034015-25f2ecf,Strada senza nome,Fontanellato,Parma,44.89706,10.16383,128,rosso,"strada extraurbana senza limite indicato: di norma 90 km/h, senza ciclabile"
+180,SS-076072-bb2e709,Strada Statale 401 dell'Alto Ofanto e del Vulture,Ruvo del Monte,Potenza,40.90393,15.51718,234,rosso,strada principale trafficata (2 corsie)
+181,SS-040012-1da462f,Viale del Tricolore,Forlì,Forlì-Cesena,44.23626,12.04322,267,nero,"strada ad alta velocità (trunk, 90 km/h)"
+182,SS-076048-a8c8bdd,Strada Statale 658 Potenza-Melfi,Melfi,Potenza,41.07851,15.60728,183,nero,strada ad alta velocità (trunk)
+183,SS-001191-4613e52,SP23,Pinerolo,Torino,44.87425,7.32328,299,nero,"strada ad alta velocità (primary, 90 km/h)"
+184,SS-029051-5306a6e,Via Argine Po,Villanova Marchesana,Rovigo,44.97933,11.93586,76,giallo,strada urbana senza ciclabile (1 corsie)
+185,SS-070010-d9e62ad,Strada senza nome,Campomarino,Campobasso,41.96001,15.0564,142,blu,zona pedonale / living street
+186,SS-074007-dc163ee,Via degli Scavi,Fasano,Brindisi,40.88192,17.3991,324,rosso,strada secondaria trafficata (2 corsie)
+187,SS-062060-c7b4614,Strada senza nome,San Leucio del Sannio,Benevento,41.09546,14.75277,289,giallo,strada urbana senza ciclabile
+188,SS-042027-4bb516c,Via Gioachino Rossini,Montemarciano,Ancona,43.64909,13.34429,118,verde,ciclabile presente (da OpenStreetMap)
+189,SS-049008-fb3ccf4,Via Arnaccio,Collesalvetti,Livorno,43.60695,10.37305,237,nero,"strada ad alta velocità (secondary, 70 km/h)"
+190,SS-017059-0f1af51,Pista ciclabile,Cologne,Brescia,45.5711,9.96869,311,verde,ciclabile presente (da OpenStreetMap)
+191,SS-039004-62ddc4f,Via Cavina,Brisighella,Ravenna,44.20374,11.68152,61,giallo,strada urbana senza ciclabile
+192,SS-033032-2d001b3,Ciclovia del Trebbia,Piacenza,Piacenza,45.01392,9.63902,225,verde,ciclabile presente (da OpenStreetMap)
+193,SS-016024-becdeea,Sentiero Laudato Sii,Bergamo,Bergamo,45.70504,9.63192,55,verde,ciclabile presente (da OpenStreetMap)
+194,SS-072033-f62e5fd,Via Rosa De Palo,Palo del Colle,Bari,41.06114,16.70448,267,giallo,strada urbana senza ciclabile
+195,SS-030117-6ca948e,Strada senza nome,Tarvisio,Udine,46.4809,13.52176,127,blu,zona pedonale / living street
+196,SS-023001-e8fd83e,Via Casetta,Affi,Verona,45.55024,10.75914,64,giallo,strada urbana senza ciclabile
+197,SS-014061-0855ae9,Sentiero Valtellina,Sondrio,Sondrio,46.15876,9.86683,261,verde,ciclabile presente (da OpenStreetMap)
+198,SS-018017-27fff59,SP203,Borgoratto Mormorolo,Pavia,44.95291,9.1797,125,nero,"strada ad alta velocità (secondary, 70 km/h)"
+199,SS-004029-8fd4918,Pista ciclabile,Bra,Cuneo,44.72554,7.8179,145,verde,ciclabile presente (da OpenStreetMap)
+200,SS-026051-5d786ad,Via Postumia,Oderzo,Treviso,45.75393,12.48092,198,rosso,strada secondaria trafficata
