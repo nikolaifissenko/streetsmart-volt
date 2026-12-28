@@ -1,0 +1,4 @@
+# GitHub Pages (Jekyll) pubblica il sito SENZA questi file: database, script, note, social.
+# Le pagine non hanno front matter, quindi Jekyll le copia così come sono.
+include: [.well-known]
+exclude: [data, scripts, social, worker, android, dist, cities, CLAUDE.md, API.md, "*.csv", "italia/*.csv", "*.py", "*.gz", Gemfile, README.md]

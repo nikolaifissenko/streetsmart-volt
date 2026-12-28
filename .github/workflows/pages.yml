@@ -3,12 +3,9 @@
 # Richiede: Settings → Pages → Source = "GitHub Actions".
 name: Pubblica sito
 
+# OGGI NON ATTIVO: Pages pubblica da branch e i file privati li esclude _config.yml.
+# Si usa solo se un giorno Pages passa a "GitHub Actions" (allora rimettere push/workflow_run).
 on:
-  push:
-    branches: [main]
-  workflow_run:
-    workflows: ["Italia - nuove province"]
-    types: [completed]
   workflow_dispatch:
 
 permissions:
@@ -33,7 +30,7 @@ jobs:
       - name: Copia solo i file pubblici
         run: |
           mkdir _site
-          cp *.html *.js manifest.json sentinelle.json *.png CNAME .nojekyll _site/
+          cp *.html *.js manifest.json sentinelle.json *.png CNAME _site/ && touch _site/.nojekyll
           cp -r .well-known celle panorama italia civici collegamenti tiles libro verifica _site/
           find _site -name '*.csv' -delete
           rm -f _site/CLAUDE.md
