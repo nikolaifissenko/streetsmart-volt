@@ -291,10 +291,10 @@ function navUI() {
   .nav-btn { border: 0; border-radius: 14px; padding: 12px 13px; font-weight: 700; font-size: .95rem; background: #EDE8DF; color: #2E2820; cursor: pointer; }
   .nav-btn.exit { background: #B3261E; color: #fff; }
   .nav-btn.off { opacity: .45; }
-  /* mentre si naviga il percorso deve staccarsi: linea larga nei colori reali, le altre strade sottili e attenuate */
-  body.nav-mode .ss-r-glow { stroke-width: 22px; stroke-opacity: .28; } body.nav-mode .ss-r-case { stroke-width: 16px; }
-  body.nav-mode .ss-r-line { stroke-width: 10px; } body.nav-mode .ss-r-done { stroke-width: 10px; }
-  body.nav-mode .nav-corr { stroke-width: 2.5px; stroke-opacity: .35; }
+  /* mentre si naviga il percorso deve staccarsi: linea larga nei colori reali con contorno blu, le altre strade sottili e attenuate */
+  body.nav-mode .ss-r-glow { stroke: #1A73E8; stroke-width: 26px; stroke-opacity: 1; } body.nav-mode .ss-r-case { stroke-width: 18px; }
+  body.nav-mode .ss-r-line { stroke-width: 12px; } body.nav-mode .ss-r-done { stroke-width: 26px; }
+  body.nav-mode .nav-corr { stroke-width: 2px; stroke-opacity: .25; }
   .nav-voices { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
   .nav-voices button { display: flex; align-items: center; gap: 14px; text-align: left; border: 2px solid transparent; border-radius: 16px; padding: 12px 14px; background: #EDE8DF; color: #2E2820; font: inherit; cursor: pointer; }
   .nav-voices button.cur { border-color: #1A73E8; } .nav-voices i { font-style: normal; font-size: 1.5rem; }
