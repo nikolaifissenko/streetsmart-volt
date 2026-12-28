@@ -97,12 +97,12 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   reindirizza qui (QR stampati inclusi): se il dominio scade si rompono anche i QR. Lezione: il primo tentativo (solo file
   CNAME, nuvole inizialmente arancioni) non ha mai avuto il certificato e il sito è rimasto in http, quindi GPS e PWA
   bloccati; ha funzionato salvando il dominio da Settings → Pages con le nuvole già grigie (certificato in pochi minuti)
-- **Cosa va online** (28 dic 2026): il sito è pubblicato da `.github/workflows/pages.yml` con SOLO i file elencati lì
-  (html/js/png in radice, manifest, sentinelle.json, .well-known, celle, panorama, italia, civici, collegamenti, tiles, libro,
-  verifica; CSV tolti). Database, script, social, worker, CLAUDE.md NON vanno online. **Un nuovo file o cartella che l'app deve
-  scaricare va aggiunto alla lista in `pages.yml`**, altrimenti in produzione dà 404. Prima (Pages da branch) tutto il repo era
-  scaricabile da streetsmartnav.com, CSV e CLAUDE.md compresi. Piano: repository privato (serve GitHub Pro per Pages da privato);
-  le sessioni continuano a lavorare su questo stesso repository, niente cambia per loro
+- **Cosa va online** (28 dic 2026): Pages pubblica da branch con Jekyll, e `_config.yml` (`exclude`) tiene fuori dal sito
+  database e CSV, script, social, worker, android, dist, cities, CLAUDE.md, API.md (verificato: 404). **Non rimettere `.nojekyll`**
+  (disattiverebbe l'esclusione e ripubblicherebbe tutto). Una nuova cartella che inizia con `.` o `_` va in `include`. Prima tutto il
+  repo era scaricabile da streetsmartnav.com. Resta pubblico il repository GitHub (CSV e cronologia): per chiuderlo serve GitHub Pro
+  (~4 $/mese) + visibilità Private; le sessioni continuano su questo stesso repository. `pages.yml` è pronto ma spento (serve solo se
+  Pages passa a "GitHub Actions")
 - **File**: `index.html` — 3 tab (Mappa, Segnala, Sentinelle) + bottone "Per aziende" nell'header
 - **Onboarding Sentinelle**: le iscrizioni arrivano via form Formspree (endpoint `xlgookeg`,
   `form_type=sentinella`) — nessuna integrazione Instagram automatica, quindi ogni nuova
