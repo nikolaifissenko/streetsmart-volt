@@ -88,7 +88,7 @@ function viaNavPass(p) { // tappa raggiunta: vicino al punto, oppure arrivati lÃ
   if (navDist(p, NAV.r.path[x.i]) > 25 && NAV.along < x.at - 10) return;
   NAV.stops.shift(); routeVia = routeVia.filter(v => v !== x.v); NAV.viaPassed = true;
   NAV.minIdx = Math.min(x.i, NAV.r.path.length - 2); NAV.idx = NAV.minIdx; NAV.along = x.at;
-  viaDraw(); viaNavSkip(); navSay(t('stop.reached', { n: x.v.n }), false, 'turn'); navToast(t('stop.reached', { n: x.v.n })); navBuzz([200, 100, 200]);
+  viaDraw(); viaNavSkip(); navSay(t('stop.reached', { n: x.v.n }), false, 'danger'); navToast(t('stop.reached', { n: x.v.n })); navBuzz([200, 100, 200]);
 }
 function viaNavSkip() {
   const b = document.getElementById('nav-skip'), x = NAV.stops && NAV.stops[0];

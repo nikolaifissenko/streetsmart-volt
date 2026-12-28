@@ -2359,12 +2359,12 @@ function showRouteOption(mode, fit) {
   routeLayer.eachLayer(l => { if (l instanceof L.Polyline && !(l instanceof L.CircleMarker)) routeLayer.removeLayer(l); });
   // thin line (feedback dic 2026: no "sausage") but in the real street colors (feedback: violet was confusing):
   // soft dark glow + white casing + each stretch in its legend color
-  L.polyline(r.path, { color: '#000', weight: 12, opacity: 0.12, lineCap: 'round', lineJoin: 'round', className: 'ss-route' }).addTo(routeLayer);
-  L.polyline(r.path, { color: '#fff', weight: 7, opacity: 1, lineCap: 'round', lineJoin: 'round', className: 'ss-route' }).addTo(routeLayer);
+  L.polyline(r.path, { color: '#000', weight: 12, opacity: 0.12, lineCap: 'round', lineJoin: 'round', className: 'ss-route ss-r-glow' }).addTo(routeLayer);
+  L.polyline(r.path, { color: '#fff', weight: 7, opacity: 1, lineCap: 'round', lineJoin: 'round', className: 'ss-route ss-r-case' }).addTo(routeLayer);
   for (let i = 0; i < r.cls.length;) {
     let j = i; while (j < r.cls.length && r.cls[j] === r.cls[i]) j++;
     const c = COLORS[r.cls[i]] ? COLORS[r.cls[i]].stroke : COLORS.giallo.stroke;
-    L.polyline(r.path.slice(i, j + 1), { color: c, weight: 4, opacity: 1, lineCap: 'round', lineJoin: 'round', className: 'ss-route' }).addTo(routeLayer);
+    L.polyline(r.path.slice(i, j + 1), { color: c, weight: 4, opacity: 1, lineCap: 'round', lineJoin: 'round', className: 'ss-route ss-r-line' }).addTo(routeLayer);
     i = j;
   }
   routeLayer.eachLayer(l => { if (l instanceof L.CircleMarker) l.bringToFront(); });

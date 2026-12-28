@@ -6,7 +6,7 @@
 
 Object.assign(I18N.it, {
   'nav.start': 'Avvia navigazione', 'nav.exit': 'Esci', 'nav.overview': 'Panoramica', 'nav.resume': 'Riprendi',
-  'nav.mute': 'Voce', 'nav.eta': 'arrivo', 'nav.min': 'min', 'nav.km': 'km',
+  'nav.mute': 'Voce', 'nav.vAll': 'Tutte le indicazioni', 'nav.vAllSub': 'Svolte, pericoli e segnalazioni', 'nav.vAlerts': 'Solo avvisi', 'nav.vAlertsSub': 'Pericoli, segnalazioni, ricalcolo e arrivo. Niente svolte', 'nav.vOff': 'Voce spenta', 'nav.vOffSub': 'Solo schermo e vibrazione, se il telefono la supporta', 'nav.eta': 'arrivo', 'nav.min': 'min', 'nav.km': 'km',
   'nav.safetyTitle': 'Prima di partire', 'nav.safetyText': 'Metti il telefono sul manubrio e non toccarlo mentre pedali: la voce ti dice dove girare. Le istruzioni sono un aiuto: segui sempre i cartelli e la strada.', 'nav.safetyOk': 'Ho capito, partiamo',
   'nav.noGps': 'Per navigare serve la posizione GPS: attivala nelle impostazioni del browser.', 'nav.waitGps': 'Cerco il GPS…',
   'nav.turn.right': 'Svolta a destra', 'nav.turn.left': 'Svolta a sinistra', 'nav.turn.slightRight': 'Tieni la destra', 'nav.turn.slightLeft': 'Tieni la sinistra',
@@ -22,7 +22,7 @@ Object.assign(I18N.it, {
 });
 Object.assign(I18N.en, {
   'nav.start': 'Start navigation', 'nav.exit': 'Exit', 'nav.overview': 'Overview', 'nav.resume': 'Resume',
-  'nav.mute': 'Voice', 'nav.eta': 'arrival', 'nav.min': 'min', 'nav.km': 'km',
+  'nav.mute': 'Voice', 'nav.vAll': 'All directions', 'nav.vAllSub': 'Turns, dangers and reports', 'nav.vAlerts': 'Alerts only', 'nav.vAlertsSub': 'Dangers, reports, rerouting and arrival. No turns', 'nav.vOff': 'Voice off', 'nav.vOffSub': 'Screen only, plus vibration if your phone supports it', 'nav.eta': 'arrival', 'nav.min': 'min', 'nav.km': 'km',
   'nav.safetyTitle': 'Before you go', 'nav.safetyText': 'Mount the phone on the handlebar and don\'t touch it while riding: the voice tells you where to turn. Directions are an aid: always follow road signs and traffic.', 'nav.safetyOk': 'Got it, let\'s go',
   'nav.noGps': 'Navigation needs your GPS position: enable it in your browser settings.', 'nav.waitGps': 'Looking for GPS…',
   'nav.turn.right': 'Turn right', 'nav.turn.left': 'Turn left', 'nav.turn.slightRight': 'Keep right', 'nav.turn.slightLeft': 'Keep left',
@@ -39,7 +39,8 @@ Object.assign(I18N.en, {
 
 const NAV = {
   on: false, r: null, D: null, man: [], dangers: [], idx: 0, along: 0, pos: null, acc: 999, heading: 0, rot: 0,
-  follow: true, watch: null, wake: null, muted: localStorage.getItem('ssNavMute') === '1', said: {}, offCount: 0,
+  follow: true, watch: null, wake: null, voiceMode: localStorage.getItem('ssNavVoice') || (localStorage.getItem('ssNavMute') === '1' ? 'off' : 'all'), // all | alerts | off
+  said: {}, offCount: 0,
   lastReroute: 0, marker: null, layer: null, overviewTimer: null, saved: null, sim: null, gotFix: false,
 };
 
@@ -238,7 +239,7 @@ function navVoice() {
 // kind: 'turn' sostituisce un'istruzione di svolta ormai vecchia; 'danger' e le altre si mettono in coda (prima un avviso
 // di pericolo detto mentre la voce parlava andava perso); 'clear' (ricalcolo, arrivo) zittisce tutto il resto
 function navSay(text, force, kind) {
-  if (NAV.muted && !force) return;
+  if (!force && (NAV.voiceMode === 'off' || (NAV.voiceMode === 'alerts' && kind === 'turn'))) return;
   try {
     if (!window.speechSynthesis) return;
     const busy = speechSynthesis.speaking || speechSynthesis.pending;
@@ -290,6 +291,15 @@ function navUI() {
   .nav-btn { border: 0; border-radius: 14px; padding: 12px 13px; font-weight: 700; font-size: .95rem; background: #EDE8DF; color: #2E2820; cursor: pointer; }
   .nav-btn.exit { background: #B3261E; color: #fff; }
   .nav-btn.off { opacity: .45; }
+  /* mentre si naviga il percorso deve staccarsi: linea larga nei colori reali, le altre strade sottili e attenuate */
+  body.nav-mode .ss-r-glow { stroke-width: 22px; stroke-opacity: .28; } body.nav-mode .ss-r-case { stroke-width: 16px; }
+  body.nav-mode .ss-r-line { stroke-width: 10px; } body.nav-mode .ss-r-done { stroke-width: 10px; }
+  body.nav-mode .nav-corr { stroke-width: 2.5px; stroke-opacity: .35; }
+  .nav-voices { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+  .nav-voices button { display: flex; align-items: center; gap: 14px; text-align: left; border: 2px solid transparent; border-radius: 16px; padding: 12px 14px; background: #EDE8DF; color: #2E2820; font: inherit; cursor: pointer; }
+  .nav-voices button.cur { border-color: #1A73E8; } .nav-voices i { font-style: normal; font-size: 1.5rem; }
+  .nav-voices b, .nav-voices small { display: block; } .nav-voices small { opacity: .75; font-size: .82rem; margin-top: 2px; }
+  @media (prefers-color-scheme: dark) { .nav-voices button { background: #3A342C; color: #eee; } }
   .nav-modal { position: absolute; inset: 0; background: rgba(0,0,0,.55); display: flex; align-items: center; justify-content: center; padding: 20px; }
   .nav-card { background: #fff; color: #222; border-radius: 20px; padding: 22px; max-width: 380px; text-align: center; }
   .nav-card h3 { margin: 6px 0 10px; font-family: 'EB Garamond', serif; font-size: 1.6rem; }
@@ -354,7 +364,7 @@ function navUI() {
     <div class="nav-bot" id="nav-bot">
       <button class="nav-btn exit" id="nav-exit" onclick="navExitTap()">${t('nav.exit')}</button>
       <div class="nav-eta"><b id="nav-eta-t" data-l="${t('nav.eta')}"></b><div id="nav-eta-s"></div></div>
-      <button class="nav-btn" id="nav-mute" onclick="navToggleMute()" aria-label="${t('nav.mute')}"></button>
+      <button class="nav-btn" id="nav-mute" onclick="navVoiceOpen()" aria-label="${t('nav.mute')}"></button>
       <button class="nav-btn" id="nav-ov" onclick="navOverview()" aria-label="${t('nav.overview')}">&#128506;&#65039;</button>
     </div>
     <button class="nav-lock" id="nav-lock" onclick="navPocket(true)" aria-label="${t('nav.pocket')}">&#128274;</button>
@@ -366,12 +376,27 @@ function navUI() {
     <div class="nav-modal" id="nav-modal" style="display:none"></div>`;
   document.body.appendChild(ui);
 }
-function navToggleMute() {
-  NAV.muted = !NAV.muted; localStorage.setItem('ssNavMute', NAV.muted ? '1' : '0');
-  if (NAV.muted) try { speechSynthesis.cancel(); } catch (e) {}
+// opzioni voce: tutte le indicazioni / solo avvisi (niente svolte) / spenta
+const NAV_VOICES = [['all', '&#128266;', 'nav.vAll'], ['alerts', '&#9888;&#65039;', 'nav.vAlerts'], ['off', '&#128263;', 'nav.vOff']];
+function navVoiceOpen() {
+  navRepClose();
+  const sh = document.getElementById('nav-sheet');
+  sh.innerHTML = `<button class="x" onclick="navRepClose()" aria-label="${t('nav.close')}">&times;</button><h4>${t('nav.mute')}</h4>
+    <div class="nav-voices">${NAV_VOICES.map(([k, ic, l]) => `<button class="${k === NAV.voiceMode ? 'cur' : ''}" aria-pressed="${k === NAV.voiceMode}" onclick="navVoicePick('${k}')"><i>${ic}</i><span><b>${t(l)}</b><small>${t(l + 'Sub')}</small></span></button>`).join('')}</div>`;
+  sh.style.display = '';
+  NAV.repTimer = setTimeout(navRepClose, 15000);
+}
+function navVoicePick(k) {
+  navVoiceSet(k); navRepClose();
+  if (k !== 'off') navSay(t(NAV_VOICES.find(v => v[0] === k)[2]), true); // conferma a voce: si sente subito se il volume va bene
+  navToast(t(NAV_VOICES.find(v => v[0] === k)[2]));
+}
+function navVoiceSet(k) {
+  NAV.voiceMode = k; localStorage.setItem('ssNavVoice', k);
+  try { speechSynthesis.cancel(); } catch (e) {} NAV.pend = [];
   navMuteBtn();
 }
-function navMuteBtn() { const b = document.getElementById('nav-mute'); b.innerHTML = NAV.muted ? '&#128263;' : '&#128266;'; b.classList.toggle('off', NAV.muted); }
+function navMuteBtn() { const b = document.getElementById('nav-mute'); b.innerHTML = NAV_VOICES.find(v => v[0] === NAV.voiceMode)[1]; b.classList.toggle('off', NAV.voiceMode === 'off'); }
 
 /* ── layout: il contenitore mappa è un quadrato centrato sul punto dell'utente sullo schermo (72% dell'area libera
    tra i pannelli), grande abbastanza da coprire lo schermo a qualunque rotazione. Così la mappa ruota attorno
@@ -422,7 +447,7 @@ function navCorridor(r) {
     return boxes.some(k => q[0] <= k[2] && q[2] >= k[0] && q[1] <= k[3] && q[3] >= k[1]);
   });
   NAV.corr = L.geoJSON({ type: 'FeatureCollection', features: feats }, { interactive: false,
-    style: f => ({ color: (COLORS[f.properties.classificazione] || COLORS.giallo).stroke, weight: 3, opacity: 1 }) }).addTo(mapInstance);
+    style: f => ({ color: (COLORS[f.properties.classificazione] || COLORS.giallo).stroke, weight: 3, opacity: 1, className: 'nav-corr' }) }).addTo(mapInstance);
   NAV.corr.bringToBack();
 }
 
@@ -464,7 +489,7 @@ function navGo() {
   navWakeLock();
   document.addEventListener('visibilitychange', navWakeLock);
   navRepFlush(); // segnalazioni rimaste in coda da un giro senza campo
-  navSay(t('nav.started', { i: navInstrNow() }), false, 'clear');
+  if (NAV.voiceMode === 'all') navSay(t('nav.started', { i: navInstrNow() }), false, 'clear');
   document.getElementById('nav-txt').textContent = t('nav.waitGps');
   document.getElementById('nav-d').textContent = '';
   document.getElementById('nav-icon').innerHTML = navIcon('straight');
@@ -616,7 +641,7 @@ function navReroute(p, retried) {
 // tratto già percorso in grigio, come Waze: si vede subito quanto manca
 function navDone() {
   const P = NAV.r.path, pts = P.slice(0, NAV.idx + 1).concat([navPointAt(NAV.along)]);
-  if (!NAV.done) NAV.done = L.polyline(pts, { color: '#9A948A', weight: 5, opacity: 1, lineCap: 'round', interactive: false, className: 'ss-route' }).addTo(mapInstance);
+  if (!NAV.done) NAV.done = L.polyline(pts, { color: '#9A948A', weight: 5, opacity: 1, lineCap: 'round', interactive: false, className: 'ss-route ss-r-done' }).addTo(mapInstance);
   else NAV.done.setLatLngs(pts);
 }
 
@@ -718,7 +743,7 @@ function navPocket(on) {
   if (!on) { if (old) old.remove(); clearTimeout(NAV.dimTimer); if (NAV.pocket) { NAV.pocket = false; if (NAV.on && NAV.pos) navApply(NAV.pos, false); } return; }
   if (old || !NAV.on) return;
   NAV.pocket = true;
-  const was = NAV.muted; if (was) navToggleMute(); // senza voce la modalità tasca non serve a niente
+  const was = NAV.voiceMode === 'off'; if (was) navVoiceSet('all'); // senza voce la modalità tasca non serve a niente
   const d = document.createElement('div'); d.id = 'nav-pocket';
   d.innerHTML = `<b>&#128274; ${t('nav.pocket')}</b><div>${t('nav.pocketSub')}</div><div id="nav-pocket-w"></div>${was ? `<div>${t('nav.pocketMuted')}</div>` : ''}<div>${t('nav.pocketHold')}</div><div class="bar"><i></i></div>`;
   document.getElementById('nav-ui').appendChild(d);

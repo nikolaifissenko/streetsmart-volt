@@ -309,6 +309,10 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   usare GPS e voce a telefono bloccato: per quello ci vuole l'app nativa. (3) Voce sopra la musica su iPhone con
   `navigator.audioSession = 'transient'` (`navAudio`; 'auto' mentre si usa il microfono). Testato emulando SE/13/Pixel 7 con motore vocale
   finto; **da provare su telefono vero**: musica + voce, schermo che resta acceso in tasca
+  **5° giro (28 dic 2026, richieste di Nikolai)**: (1) il percorso non si distingueva dalle altre strade (stessi colori, 4px contro 3): in
+  navigazione ora è largo 10px con bordo bianco, sempre nei colori reali, e le altre strade sono sottili e al 35% (CSS `body.nav-mode .ss-r-*`,
+  `.nav-corr` in `nav.js`; nel pannello del percorso la linea resta sottile). (2) 🔊 apre le **opzioni voce** (`NAV.voiceMode`,
+  `localStorage.ssNavVoice`): tutte / solo avvisi (tutto tranne le frasi `kind` 'turn') / spenta. Ogni nuova frase va detta col `kind` giusto
 - **Mezzo** (18 dic 2026): nel pannello del percorso tre pulsanti Bici / E-bike / Monopattino (`ROUTE_VEHICLES`,
   `localStorage.ssVehicle`): cambiano la velocità per i minuti (20/30/18 km/h, scelta di Nikolai); col monopattino le strade nere
   (scorrimento veloce, vietate ai monopattini dal Codice della strada) costano ×20 nel Dijkstra e, se restano nel percorso,
@@ -348,7 +352,7 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   Segnala/Sentinelle per città senza quelle feature (vedi sezione Altre città)
 - **Brand**: palette travertino (#EDE8DF), font EB Garamond + Inter
 - **Colori mappa**: nero=#1a1a1a, rosso=#e53935, giallo=#e6940a, blu=#1976D2, verde=#27AE60
-- **PWA**: manifest.json + sw.js (cache `streetsmart-v64`, bump ad ogni cambio
+- **PWA**: manifest.json + sw.js (cache `streetsmart-v65`, bump ad ogni cambio
   significativo di struttura file, altrimenti utenti che tornano sul sito
   vedono asset/tile vecchi), dark mode automatico
 - **Caricamento tile**: ogni tile fetcha con retry (3 tentativi). Se un tile fallisce
