@@ -122,7 +122,7 @@ async function liveSend(k, p) {
   try {
     const { r } = await livePost('', { t: k, lat: +p[0].toFixed(5), lng: +p[1].toFixed(5) });
     LIVE.items.set(r.id, { ...r, mine: Date.now() }); liveMarkVoted(r.id); liveDraw();
-    liveToast(t('live.thanks')); if (NAV.on) { navSay(t('live.thanks'), false, 'danger'); navBuzz(80); }
+    liveToast(t('live.thanks')); if (NAV.on) navBuzz(80); // niente voce: abbasserebbe la musica
   } catch (e) { liveToast(t(e.message === 'limit' ? 'live.limit' : 'live.err')); }
 }
 async function liveVote(id, ok) {

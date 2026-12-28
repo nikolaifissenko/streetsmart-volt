@@ -17,7 +17,7 @@ Object.assign(I18N.it, {
   'nav.m': '{n} metri', 'nav.kmv': '{n} chilometri', 'nav.close': 'Chiudi', 'nav.lockNote': 'Telefono in tasca o in borsa? Tocca 🔒: lo schermo diventa nero ma la voce continua. Non premere il tasto laterale: a telefono bloccato la navigazione si ferma.',
   'nav.pocket': 'Modalità tasca', 'nav.pocketSub': 'La voce ti guida anche con la musica. Non premere il tasto laterale.', 'nav.pocketHold': 'Tieni premuto per tornare alla mappa', 'nav.pocketOn': 'Modalità tasca attiva', 'nav.pocketNoWake': '⚠️ Questo telefono può spegnere lo schermo da solo: allunga il blocco automatico nelle impostazioni.', 'nav.pocketMuted': 'La voce era spenta: l\'ho riaccesa',
   'nav.walk': 'Qui scendi e porta la bici a mano', 'nav.rep': 'Segnala', 'nav.repQ': 'Com\'è {n}?', 'nav.repNow': 'Ora sulla mappa: {c}',
-  'nav.repListen': '🎤 Dimmi il colore… oppure tocca', 'nav.repTap': 'Tocca un colore', 'nav.repNoHear': 'Non ho capito: tocca un colore', 'nav.repThanks': 'Grazie! {n}: {c}. La verificheremo.',
+  'nav.repListen': '🎤 Dimmi il colore… oppure tocca', 'nav.repTap': 'Tocca un colore', 'nav.repMic': '🎤 A voce (ferma la musica)', 'nav.repNoHear': 'Non ho capito: tocca un colore', 'nav.repThanks': 'Grazie! {n}: {c}. La verificheremo.',
   'nav.repQueued': 'Salvata: la invio appena c\'è campo', 'nav.repSay': 'Grazie, segnalata', 'nav.repNoStreet': 'Nessuna strada qui da segnalare', 'nav.rb': 'Alla rotonda', 'nav.rbAt': 'In {p}', 'nav.rbExit': '{at} prendi la {x} uscita', 'nav.rbExitOnto': '{at} prendi la {x} uscita su {n}', 'nav.exitSure': 'Esci?', 'nav.cancel': 'Annulla', 'nav.gpsWeak': 'GPS debole',
 });
 Object.assign(I18N.en, {
@@ -33,7 +33,7 @@ Object.assign(I18N.en, {
   'nav.m': '{n} meters', 'nav.kmv': '{n} kilometers', 'nav.close': 'Close', 'nav.lockNote': 'Phone in your pocket or bag? Tap 🔒: the screen goes black but the voice keeps going. Do not press the side button: when the phone is locked, navigation stops.',
   'nav.pocket': 'Pocket mode', 'nav.pocketSub': 'The voice guides you, even with music on. Do not press the side button.', 'nav.pocketHold': 'Press and hold to return to the map', 'nav.pocketOn': 'Pocket mode on', 'nav.pocketNoWake': '⚠️ This phone may turn its screen off by itself: set a longer auto-lock in Settings.', 'nav.pocketMuted': 'Voice was off: I turned it back on',
   'nav.walk': 'Get off and walk the bike here', 'nav.rep': 'Report', 'nav.repQ': 'How is {n}?', 'nav.repNow': 'Now on the map: {c}',
-  'nav.repListen': '🎤 Say the color… or tap', 'nav.repTap': 'Tap a color', 'nav.repNoHear': 'Didn\'t catch that: tap a color', 'nav.repThanks': 'Thanks! {n}: {c}. We\'ll check it.',
+  'nav.repListen': '🎤 Say the color… or tap', 'nav.repTap': 'Tap a color', 'nav.repMic': '🎤 By voice (stops music)', 'nav.repNoHear': 'Didn\'t catch that: tap a color', 'nav.repThanks': 'Thanks! {n}: {c}. We\'ll check it.',
   'nav.repQueued': 'Saved: it will be sent when you have signal', 'nav.repSay': 'Thanks, reported', 'nav.repNoStreet': 'No street here to report', 'nav.rb': 'At the roundabout', 'nav.rbAt': 'At {p}', 'nav.rbExit': '{at}, take the {x} exit', 'nav.rbExitOnto': '{at}, take the {x} exit onto {n}', 'nav.exitSure': 'Exit?', 'nav.cancel': 'Cancel', 'nav.gpsWeak': 'Weak GPS',
 });
 
@@ -126,6 +126,7 @@ function navBuild(r) {
     k = j;
   }
   NAV.idx = 0; NAV.along = 0; NAV.said = {};
+  NAV.E = [0]; for (let k = 0; k < n; k++) NAV.E.push(NAV.E[k] + (r.climbs[k] || 0) * SALITE.K());
   viaNavBuild(); // tappe (trip.js)
 }
 // Anelli chiusi e circolari nei dati (perimetro 60-700 m, circolarità 4πA/P², soglie sotto): rotonde e piazze
@@ -326,6 +327,7 @@ function navUI() {
   body.nav-mode .leaflet-tooltip { display: none; }
   .nav-sheet h4 { margin: 0 0 2px; font-size: 1.15rem; padding-right: 30px; } .nav-sheet .sub { font-size: .85rem; opacity: .7; margin-bottom: 10px; }
   .nav-sheet .hint { font-weight: 700; margin: 6px 0 10px; color: #1A73E8; }
+  .rep-mic { display: inline-block; margin-left: 8px; border: 1.5px solid currentColor; border-radius: 14px; background: transparent; color: inherit; font: 600 .82rem Inter, sans-serif; padding: 7px 12px; cursor: pointer; }
   .nav-cols { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
   .nav-cols button { border: 0; border-radius: 16px; padding: 18px 2px 10px; color: #fff; font-weight: 800; font-size: .74rem; line-height: 1.1; overflow-wrap: anywhere; hyphens: auto; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; min-height: 78px; justify-content: flex-end; }
   .nav-cols button.cur { outline: 3px solid #1A73E8; outline-offset: 2px; }
@@ -466,7 +468,7 @@ function navStart() {
   document.getElementById('nav-safety-no').onclick = () => { md.remove(); navAudio('auto'); };
 }
 function navGo() {
-  Object.assign(NAV, { on: true, follow: true, offCount: 0, lastReroute: 0, rerouted: false, zoom: 17, panDur: 1, lastFixT: 0, hist: [], exitArm: false, arrived: false, viaPassed: false, eta: 0, lastPos: null });
+  Object.assign(NAV, { on: true, follow: true, offCount: 0, lastReroute: 0, rerouted: false, zoom: 17, panDur: 1, lastFixT: 0, hist: [], trk: [], course: null, exitArm: false, arrived: false, viaPassed: false, eta: 0, lastPos: null });
   document.body.classList.add('nav-mode'); document.body.classList.remove('nav-ov');
   document.getElementById('nav-modal').style.display = 'none';
   document.getElementById('nav-ov').innerHTML = '&#128506;&#65039;';
@@ -595,13 +597,19 @@ function navOnPos(pos) {
   };
   scan(NAV.idx - 3, NAV.idx + 80);
   if (best.d > 40) scan(0, P.length);
-  const tol = Math.min(60, Math.max(30, NAV.acc * 0.8));
-  if (best.d > tol && NAV.acc < 60) {
+  // direzione di marcia vera, dagli ultimi metri fatti (o dal GPS se la dà): serve al ricalcolo
+  if (!NAV.trk.length || navDist(NAV.trk[NAV.trk.length - 1], p) > 4) NAV.trk.push(p);
+  if (NAV.trk.length > 12) NAV.trk.shift();
+  const from = NAV.trk.slice().reverse().find(q => navDist(q, p) >= 12);
+  if (c.heading != null && !isNaN(c.heading) && (c.speed || 0) > 1.5) NAV.course = c.heading; else if (from) NAV.course = navBearing(from, p);
+  const tol = Math.min(60, Math.max(25, NAV.acc * 1.2));
+  if (best.d > tol && NAV.acc >= 60) return; // posizione troppo imprecisa: né avanti né ricalcolo
+  if (best.d > tol) {
     NAV.offCount++;
-    // fuori percorso: freccia sulla posizione reale; dopo 2 letture consecutive si ricalcola
-    if (c.heading != null && !isNaN(c.heading) && (c.speed || 0) > 1) NAV.heading = c.heading;
+    // fuori percorso: freccia sulla posizione reale; dopo 3 letture consecutive si ricalcola
+    if (NAV.course !== null) NAV.heading = NAV.course;
     navApply(p, true);
-    if (NAV.offCount >= 2 && now - NAV.lastReroute > 6000) navReroute(p);
+    if (NAV.offCount >= 3 && now - NAV.lastReroute > 6000) navReroute(p);
     return;
   }
   NAV.offCount = 0;
@@ -610,40 +618,75 @@ function navOnPos(pos) {
   // fermi al semaforo il GPS "balla": la direzione cambia solo se ci si è mossi davvero
   const ahead = navBearing(snap, navPointAt(NAV.along + 25));
   if (!NAV.pos || navDist(NAV.pos, snap) > 1.5 || NAV.heading === undefined) NAV.heading = ahead;
-  NAV.hist.push([now, NAV.along]);
+  NAV.hist.push([now, navEff(NAV.along)]);
   while (NAV.hist.length && now - NAV.hist[0][0] > 180000) NAV.hist.shift();
   navApply(snap, true);
   navDone();
   navUpdate();
 }
+// Punto di partenza del ricalcolo: la posizione SULLA strada, non l'incrocio più vicino (che può essere alle spalle o su una
+// parallela). Un verso opposto a quello di marcia costa NAV_UTURN metri: si torna indietro solo se conviene davvero
+const NAV_UTURN = 250;
+const navOff = (a, b, course) => Math.abs(((navBearing([a[1], a[0]], [b[1], b[0]]) - course) % 360 + 540) % 360 - 180);
+// inversione nei primi metri (anche saltando sulla carreggiata opposta): dijkstra la fa pagare una volta sola
+const navOpposite = (G, u, v, course) => navOff(G.coords[u], G.coords[v], course) > 135;
+function navSeeds(G, p, course) {
+  if (!G.comp) routeComponents(G);
+  const cx = Math.floor(p[1] / G.cell), cy = Math.floor(p[0] / G.cell), kx = Math.cos(p[0] * navR) * 111320, ky = 110540, R = Math.max(40, Math.min(80, NAV.acc * 1.5));
+  let out = [], dmin = Infinity;
+  for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) (G.grid.get((cx + dx) + ',' + (cy + dy)) || []).forEach(a => {
+    if (!G.main.has(G.comp[a])) return;
+    const A = G.coords[a], ax = (A[0] - p[1]) * kx, ay = (A[1] - p[0]) * ky;
+    G.adj[a].forEach(([b, len, w, cls, nm, wrong, climb = 0, up = 0]) => {
+      const B = G.coords[b], bx = (B[0] - A[0]) * kx, by = (B[1] - A[1]) * ky, l2 = bx * bx + by * by;
+      const f = l2 ? Math.max(0, Math.min(1, -(ax * bx + ay * by) / l2)) : 0, d = Math.hypot(ax + f * bx, ay + f * by);
+      if (d > R) return;
+      dmin = Math.min(dmin, d);
+      const off = course === null ? 0 : navOff(A, B, course);
+      out.push({ d, j: b, len: len * (1 - f), w, cls, nm, wrong, climb: climb * (1 - f), up: up * (1 - f),
+        extra: d * 3 + (off > 120 ? NAV_UTURN : off > 60 ? 40 : 0), pt: [A[1] + (B[1] - A[1]) * f, A[0] + (B[0] - A[0]) * f] });
+    });
+  });
+  out = out.filter(q => q.d <= dmin + 15);
+  return out.length ? { seeds: out, course } : null;
+}
+// metri equivalenti in piano fino a s (salite comprese): per l'ora di arrivo
+function navEff(s) {
+  const k = Math.min(NAV.idx, NAV.E.length - 2), seg = NAV.D[k + 1] - NAV.D[k];
+  return s + NAV.E[k] + (seg > 0 ? Math.max(0, Math.min(1, (s - NAV.D[k]) / seg)) : 0) * (NAV.E[k + 1] - NAV.E[k]);
+}
 function navReroute(p, retried) {
   NAV.lastReroute = Date.now();
-  const G = routeGraph, s = nearestNode(G, p[1], p[0]);
-  if (s < 0 && !retried) { // uscito dalla zona caricata: si scaricano le strade attorno e si riprova
+  const G = routeGraph, node = nearestNode(G, p[1], p[0]), s = node < 0 ? -1 : navSeeds(G, p, NAV.course) || node;
+  if (s === -1 && !retried) { // uscito dalla zona caricata: si scaricano le strade attorno e si riprova
     ITALIA.prep([[p[1], p[0]], ...routeVia.map(v => G.coords[v.nid]), G.coords[routeEnd]]).then(() => { if (NAV.on) navReroute(NAV.lastPos || p, true); }, () => {}); return;
   }
   const a = (ROUTE_MODES.find(([k]) => k === routeCurMode) || ROUTE_MODES[0])[1];
   // stessi tetti di tempo del pianificatore (routeMaxLen): prima il ricalcolo "più sicuro" poteva allungare molto il giro
-  let walk = false, r = s >= 0 ? routeSolve(G, s, a) : null;
-  if (!r && s >= 0) { r = routeSolve(G, s, a, true); walk = !!r; }
+  let walk = false, r = s !== -1 ? routeSolve(G, s, a) : null;
+  if (!r && s !== -1) { r = routeSolve(G, s, a, true); walk = !!r; }
   if (r && a > 0) {
     const fast = routeSolve(G, s, 0, walk);
-    if (fast && r.total > routeMaxLen(fast.total)) {
-      const maxLen = routeMaxLen(fast.total); let lo = 0, hi = a, best = fast;
+    if (fast && r.eff > routeMaxLen(fast.eff)) {
+      const maxLen = routeMaxLen(fast.eff); let lo = 0, hi = a, best = fast;
       for (let it = 0; it < 5; it++) {
         const mid = (lo + hi) / 2, x = routeSolve(G, s, mid, walk);
-        if (x && x.total <= maxLen) { best = x; lo = mid; } else hi = mid;
+        if (x && x.eff <= maxLen) { best = x; lo = mid; } else hi = mid;
       }
       r = best;
     }
-    if (fast && routeCurMode === 'safe') r = kidsRoute(r, s, routeMaxLen(fast.total), walk);
+    if (fast && routeCurMode === 'safe') r = kidsRoute(r, s, routeMaxLen(fast.eff), walk);
   }
   if (!r) { navSay(t('nav.rerouteFail'), false, 'clear'); document.getElementById('nav-txt').textContent = t('nav.rerouteFail'); return; }
   navSay(t('nav.reroute'), false, 'clear'); navBuzz(60);
-  routeStart = s; routeOpts[routeCurMode] = r; NAV.rerouted = true;
+  routeStart = node; routeOpts[routeCurMode] = r; NAV.rerouted = true;
   showRouteOption(routeCurMode, false); // ridisegna la linea (pannello nascosto durante la navigazione)
   if (routeLayer) routeLayer.eachLayer(l => { if (l instanceof L.CircleMarker) l.setStyle({ opacity: 0, fillOpacity: 0 }); });
-  navBuild(r); navCorridor(r); NAV.offCount = 0; NAV.hist = [];
+  navBuild(r); navCorridor(r); NAV.offCount = 0;
+  // il percorso nuovo parte alle spalle: va detto, altrimenti si continua dritti e si ricalcola all'infinito
+  if (NAV.course !== null && r.total > 60 && Math.abs(((navBearing(r.path[0], navPointAt(20)) - NAV.course) % 360 + 540) % 360 - 180) > 120
+    && !(NAV.man[0] && NAV.man[0].at < 20)) NAV.man.unshift({ at: 15, type: 'uturn', name: '' });
+  NAV.hist = [];
   if (NAV.done) { mapInstance.removeLayer(NAV.done); NAV.done = null; }
   navOnPos({ coords: { latitude: p[0], longitude: p[1], accuracy: NAV.acc } });
 }
@@ -814,12 +857,13 @@ function navUpdate() {
   let v = nom;
   const h = NAV.hist, dt = h.length > 1 ? (h[h.length - 1][0] - h[0][0]) / 1000 : 0;
   if (dt > 90 && h[h.length - 1][1] - h[0][1] > 150) v = Math.max(0.6 * nom, Math.min(1.4 * nom, (h[h.length - 1][1] - h[0][1]) / dt));
-  const rem = Math.max(0, total - s), min = Math.max(1, Math.round(rem / v / 60));
+  const rem = Math.max(0, navEffEnd() - navEff(s)), min = Math.max(1, Math.round(rem / v / 60));
   const eta = new Date(Date.now() + min * 60000); NAV.eta = +eta; tripSend('go');
   document.getElementById('nav-eta-t').textContent = eta.toLocaleTimeString(LANG === 'en' ? 'en-GB' : 'it-IT', { hour: '2-digit', minute: '2-digit' });
-  document.getElementById('nav-eta-s').textContent = `${min} ${t('nav.min')} · ${navFmtDist(rem)}`;
+  document.getElementById('nav-eta-s').textContent = `${min} ${t('nav.min')} · ${navFmtDist(Math.max(0, total - s))}`;
   navLayout2();
 }
+const navEffEnd = () => NAV.D[NAV.D.length - 1] + NAV.E[NAV.E.length - 1];
 function navArrive() {
   NAV.arrived = true; tripSend('arr');
   navPocket(false); if (!NAV.follow) navOverview();
@@ -874,15 +918,16 @@ function navRepOpen() {
     <h4>${name ? t('nav.repQ', { n: esc(name) }) : t('live.title')}</h4>
     <div class="sub">${NAV.rep.cur ? t('nav.repNow', { c: t('color.' + NAV.rep.cur + '.desc') }) : ''}</div>
     ${LIVE.on ? liveGrid() : ''}<div${name ? '' : ' style="display:none"'}>
-    <div class="hint" id="nav-rep-hint">${navRecog() ? t('nav.repListen') : t('nav.repTap')}</div>
+    <div class="hint" id="nav-rep-hint">${t('nav.repTap')}${navRecog() ? ` <button class="rep-mic" onclick="navRepListen()">${t('nav.repMic')}</button>` : ''}</div>
     <div class="nav-cols">${NAV_COLS.map(c => `<button class="c-${c}${c === NAV.rep.cur ? ' cur' : ''}" style="background:${COLORS[c].stroke}${c === 'giallo' ? ';color:#2E2820' : ''}" onclick="navRepSend('${c}')">${t('color.' + c + '.desc')}</button>`).join('')}</div></div>`;
   sh.style.display = '';
   clearTimeout(NAV.repTimer); NAV.repTimer = setTimeout(navRepClose, 15000); // si chiude da solo: niente da toccare
-  if (name) navRepListen();
 }
 function navRecog() { return window.SpeechRecognition || window.webkitSpeechRecognition || null; }
 function navRepListen() {
   const R = navRecog(); if (!R) return;
+  // solo se richiesto: aprire il microfono ferma la musica (iPhone)
+  document.getElementById('nav-rep-hint').textContent = t('nav.repListen'); clearTimeout(NAV.repTimer); NAV.repTimer = setTimeout(navRepClose, 15000);
   navAudio('auto'); // il microfono non funziona con una sessione di sola riproduzione
   try {
     try { speechSynthesis.cancel(); } catch (e) {} // la voce del navigatore non deve finire nel microfono
@@ -908,14 +953,14 @@ function navToast(msg) {
 }
 function navRepSend(c) {
   const rep = NAV.rep; if (!rep) return;
-  NAV.rep = null; navRepClose();
+  const spoken = !!NAV.rec; NAV.rep = null; navRepClose();
   const data = { form_type: 'segnalazione', fonte: 'navigatore', citta: ITALIA.place(rep.pos[0], rep.pos[1]), strada: rep.name, classificazione: c,
     latitudine: rep.pos[0].toFixed(6), longitudine: rep.pos[1].toFixed(6),
     note: `Dal navigatore, in bici, ${new Date().toISOString().slice(0, 16).replace('T', ' ')}` + (rep.cur && rep.cur !== c ? ` (sulla mappa era ${rep.cur})` : '') };
   const q = JSON.parse(localStorage.getItem('ssNavReports') || '[]'); q.push(data);
   localStorage.setItem('ssNavReports', JSON.stringify(q));
   navToast(t('nav.repThanks', { n: rep.name, c: t('color.' + c + '.desc') }));
-  navSay(t('nav.repSay'), false, 'danger'); navBuzz(80);
+  if (spoken) navSay(t('nav.repSay'), false, 'danger'); navBuzz(80); // toccando basta la scritta: la voce abbasserebbe la musica
   navRepFlush();
 }
 async function navRepFlush() {

@@ -1019,7 +1019,7 @@ document.documentElement.lang = LANG;
 
 const I18N = {
   it: {
-    'stat.total': 'strade', 'stat.mapped': 'su mappa', 'stat.verified': 'verificate', 'stat.danger': 'pericolose', 'stat.safe': 'sicure',
+    'route.up': '{n} m di salita', 'stat.total': 'strade', 'stat.mapped': 'su mappa', 'stat.verified': 'verificate', 'stat.danger': 'pericolose', 'stat.safe': 'sicure',
     'nav.aria': 'Navigazione principale',
     'nav.mappa': 'Mappa', 'nav.segnala': 'Segnala', 'nav.sentinelle': 'Sentinelle',
     'install.text': 'Installa StreetSmart sul tuo telefono', 'install.btn': 'Installa',
@@ -1106,7 +1106,7 @@ const I18N = {
     'city.italia': 'Tutta Italia',
   },
   en: {
-    'stat.total': 'streets', 'stat.mapped': 'mapped', 'stat.verified': 'verified', 'stat.danger': 'dangerous', 'stat.safe': 'safe',
+    'route.up': '{n} m climb', 'stat.total': 'streets', 'stat.mapped': 'mapped', 'stat.verified': 'verified', 'stat.danger': 'dangerous', 'stat.safe': 'safe',
     'nav.aria': 'Main navigation',
     'nav.mappa': 'Map', 'nav.segnala': 'Report', 'nav.sentinelle': 'Sentinels',
     'install.text': 'Install StreetSmart on your phone', 'install.btn': 'Install',
@@ -1304,7 +1304,7 @@ const tileUrl = isDark
   ? 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}'
   : 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}';
 L.tileLayer(tileUrl, {
-  attribution: 'Esri, HERE, Garmin, &copy; <a href="https://www.openstreetmap.org/">OpenStreetMap</a> contributors, civici ANNCSU (CC BY 4.0)',
+  attribution: 'Esri, HERE, Garmin, &copy; <a href="https://www.openstreetmap.org/">OpenStreetMap</a> contributors, civici ANNCSU (CC BY 4.0), altitudini Copernicus EU-DEM',
   maxZoom: 19, maxNativeZoom: 16,
 }).addTo(mapInstance);
 
@@ -1744,14 +1744,22 @@ function nearNodes(G, i, r) {
     });
   return out;
 }
+// s = node id, or { seeds, pt } from navSeeds() (nav.js): a position along a street, with the direction of travel.
+// Climbs always count, in every option: SALITE (salite.js)
 function dijkstra(G, s, t, safe, ignoreOneway, dangerK = 1) { // dangerK: extra weight on red/black streets only
+  const seeds = s.seeds, K = SALITE.K();
   const n = G.coords.length, dist = new Float64Array(n).fill(Infinity), prev = new Int32Array(n).fill(-1);
   const pcls = new Array(n), heap = [];
   const push = (d, v) => { heap.push([d, v]); let i = heap.length - 1; while (i > 0) { const p = (i - 1) >> 1; if (heap[p][0] <= heap[i][0]) break; [heap[p], heap[i]] = [heap[i], heap[p]]; i = p; } };
   const pop = () => { const top = heap[0], last = heap.pop(); if (heap.length) { heap[0] = last; let i = 0; for (;;) { const l = 2 * i + 1, r = l + 1; let m = i; if (l < heap.length && heap[l][0] < heap[m][0]) m = l; if (r < heap.length && heap[r][0] < heap[m][0]) m = r; if (m === i) break; [heap[m], heap[i]] = [heap[i], heap[m]]; i = m; } } return top; };
   // short walk-on/walk-off links (≤80 m, cost ×1.5) from the chosen point to nearby nodes
-  const NEAR = 80, src = new Map(nearNodes(G, s, NEAR)), dst = new Map(nearNodes(G, t, NEAR));
-  src.set(s, 0); dst.set(t, 0);
+  const NEAR = 80, src = new Map(seeds ? [] : nearNodes(G, s, NEAR)), dst = new Map(nearNodes(G, t, NEAR));
+  if (!seeds) src.set(s, 0); dst.set(t, 0);
+  if (seeds) for (const q of seeds) {
+    if (q.wrong && !ignoreOneway) continue;
+    const c = q.len * (1 + safe * (q.w - 1)) * (q.wrong ? 10 : 1) + q.climb * K + q.extra;
+    if (c < dist[q.j]) { dist[q.j] = c; pcls[q.j] = [q.len, q.cls, q.nm, q.climb, q.up, q.pt]; push(c, q.j); }
+  }
   for (const [j, d] of src) { dist[j] = d * 1.5; push(dist[j], j); }
   let best = Infinity, bestU = -1;
   while (heap.length) {
@@ -1759,33 +1767,36 @@ function dijkstra(G, s, t, safe, ignoreOneway, dangerK = 1) { // dangerK: extra 
     if (d > dist[u]) continue;
     if (d >= best) break;
     if (dst.has(u) && d + dst.get(u) * 1.5 < best) { best = d + dst.get(u) * 1.5; bestU = u; }
-    for (const [v, len, w, cls, nm, wrongWay] of G.adj[u]) {
+    for (const [v, len, w, cls, nm, wrongWay, climb = 0, up = 0] of G.adj[u]) {
       if (wrongWay && !ignoreOneway) continue;
       // fallback with no legal route: a wrong-way stretch (bike walked) only where unavoidable, never cheap on
       // main roads (red/black/green); before, the fallback ignored every one-way street on the whole route
       const ww = wrongWay ? (cls === 'rosso' || cls === 'nero' || cls === 'verde' ? 50 : 10) : 1;
       const nd = d + len * (1 + safe * (w - 1) * (cls === 'rosso' || cls === 'nero' ? dangerK : 1)) * (cls === 'nero' && routeVehicle === 'mono' ? 20 : 1) * ww
-        + (nm && pcls[u] && pcls[u][2] && pcls[u][2] !== nm ? ROUTE_TURN : 0);
-      if (nd < dist[v]) { dist[v] = nd; prev[v] = u; pcls[v] = [len, cls, nm]; push(nd, v); }
+        + (nm && pcls[u] && pcls[u][2] && pcls[u][2] !== nm ? ROUTE_TURN : 0)
+        + climb * K + (seeds && s.course !== null && dist[u] < 80 && navOpposite(G, u, v, s.course) ? NAV_UTURN : 0);
+      if (nd < dist[v]) { dist[v] = nd; prev[v] = u; pcls[v] = [len, cls, nm, climb, up]; push(nd, v); }
     }
   }
   if (bestU < 0) return null;
-  const path = [], byCls = {}, names = [], cls = [], lens = [];
-  let total = 0;
-  const seg = (len, c, nm) => { total += len; byCls[c] = (byCls[c] || 0) + len; names.push(nm); cls.push(c); lens.push(len); };
+  const path = [], byCls = {}, names = [], cls = [], lens = [], climbs = [];
+  let total = 0, up = 0;
+  const seg = (len, c, nm, cl, u) => { total += len; up += u; climbs.push(cl); byCls[c] = (byCls[c] || 0) + len; names.push(nm); cls.push(c); lens.push(len); };
   if (bestU !== t) { path.push([G.coords[t][1], G.coords[t][0]]); }
   let v = bestU;
   for (; v !== -1; v = prev[v]) {
     path.push([G.coords[v][1], G.coords[v][0]]);
-    if (pcls[v]) seg(pcls[v][0], pcls[v][1], pcls[v][2]);
+    if (pcls[v]) seg(...pcls[v]);
   }
   const srcNode = (() => { let x = bestU; while (prev[x] !== -1) x = prev[x]; return x; })();
-  if (srcNode !== s) path.push([G.coords[s][1], G.coords[s][0]]);
-  path.reverse(); names.reverse(); cls.reverse(); lens.reverse();
+  if (seeds) path.push(pcls[srcNode][5]);
+  else if (srcNode !== s) path.push([G.coords[s][1], G.coords[s][0]]);
+  path.reverse(); names.reverse(); cls.reverse(); lens.reverse(); climbs.reverse();
   // the walk-on/off links take the class of the street they join
-  if (srcNode !== s) { const c = cls[0] || 'giallo', nm = names[0] || ''; cls.unshift(c); names.unshift(nm); lens.unshift(src.get(srcNode)); total += src.get(srcNode); byCls[c] = (byCls[c] || 0) + src.get(srcNode); }
-  if (bestU !== t) { const c = cls[cls.length - 1] || 'giallo', nm = names[names.length - 1] || ''; cls.push(c); names.push(nm); lens.push(dst.get(bestU)); total += dst.get(bestU); byCls[c] = (byCls[c] || 0) + dst.get(bestU); }
-  return { path, names, cls, lens, total, byCls };
+  if (!seeds && srcNode !== s) { climbs.unshift(0); const c = cls[0] || 'giallo', nm = names[0] || ''; cls.unshift(c); names.unshift(nm); lens.unshift(src.get(srcNode)); total += src.get(srcNode); byCls[c] = (byCls[c] || 0) + src.get(srcNode); }
+  if (bestU !== t) { climbs.push(0); const c = cls[cls.length - 1] || 'giallo', nm = names[names.length - 1] || ''; cls.push(c); names.push(nm); lens.push(dst.get(bestU)); total += dst.get(bestU); byCls[c] = (byCls[c] || 0) + dst.get(bestU); }
+  // eff = flat metres that take the same time: minutes and time caps use it
+  return { path, names, cls, lens, climbs, total, up, eff: total + K * climbs.reduce((a, b) => a + b, 0), byCls };
 }
 
 function routeMsg(key, vars) { document.getElementById('route-msg').textContent = key ? t(key, vars) : ''; }
@@ -2196,7 +2207,7 @@ const routeKmh = () => withKids() ? KIDS_KMH[routeVehicle] : (ROUTE_VEHICLES.fin
 function kidsRoute(r, from, maxLen, walk) {
   if (!withKids() || !r) return r;
   const x = routeSolve(routeGraph, from, 1, walk, 2.5);
-  return x && x.total <= maxLen && routeStats(x).pctSafe > routeStats(r).pctSafe ? x : r;
+  return x && x.eff <= maxLen && routeStats(x).pctSafe > routeStats(r).pctSafe ? x : r;
 }
 let profDraft = {};
 function openProfile() {
@@ -2266,13 +2277,13 @@ function computeRoute(track = true) {
   // Time caps (requests dic 2026), where possible: at most +20 min over the fastest; under 20 min if the fastest
   // is; under 1 hour if the fastest is (else at most +15%). An option that is too long is recomputed with a lower
   // safety penalty until it fits (binary search, few Dijkstra runs)
-  const maxLen = routeMaxLen(all.fast.total);
+  const maxLen = routeMaxLen(all.fast.eff);
   for (const [k, a] of ROUTE_MODES) {
-    if (!all[k] || all[k].total <= maxLen) continue;
+    if (!all[k] || all[k].eff <= maxLen) continue;
     let lo = 0, hi = a, best = all.fast;
     for (let it = 0; it < 5; it++) {
       const mid = (lo + hi) / 2, r = routeSolve(G, routeStart, mid, routeWalkBit);
-      if (r && r.total <= maxLen) { best = r; lo = mid; } else hi = mid;
+      if (r && r.eff <= maxLen) { best = r; lo = mid; } else hi = mid;
     }
     all[k] = best;
   }
@@ -2284,7 +2295,7 @@ function computeRoute(track = true) {
   const same = {};
   for (const [k] of ROUTE_MODES) {
     const r = all[k]; if (!r) continue;
-    const twin = Object.keys(routeOpts).find(j => Math.abs(routeOpts[j].total - r.total) / routeOpts[j].total < 0.03
+    const twin = Object.keys(routeOpts).find(j => Math.abs(routeOpts[j].eff - r.eff) / routeOpts[j].eff < 0.03
       && Math.abs(routeStats(routeOpts[j]).pctSafe - routeStats(r).pctSafe) < 5);
     if (twin) same[k] = twin; else routeOpts[k] = r;
   }
@@ -2297,7 +2308,7 @@ function computeRoute(track = true) {
 }
 function routeStats(r) {
   const danger = r.total ? Math.round(100 * ((r.byCls.rosso || 0) + (r.byCls.nero || 0)) / r.total) : 0;
-  return { pctSafe: 100 - danger, min: Math.max(1, Math.round(r.total / 1000 / routeKmh() * 60)),
+  return { pctSafe: 100 - danger, min: Math.max(1, Math.round(r.eff / 1000 / routeKmh() * 60)), up: Math.round(r.up / 5) * 5,
     km: (r.total / 1000).toFixed(1).replace('.', LANG === 'en' ? '.' : ',') };
 }
 const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -2382,7 +2393,7 @@ function showRouteOption(mode, fit) {
        <div class="route-danger" id="route-danger"${routeDangerOpen ? '' : ' style="display:none"'}>${dg.html}</div>`
     : `<div class="route-sum" style="color:${col[0]};background:${col[1]}">&#9989; ${t('route.sumSafe', { p: st.pctSafe })} &middot; ${t('route.sumNone')}</div>`;
   document.getElementById('route-ask').style.display = 'none';
-  document.querySelector('#route-panel .route-title').innerHTML = `${st.min} min · ${st.km} km<small>${homeArrive(st.min)}</small>`;
+  document.querySelector('#route-panel .route-title').innerHTML = `${st.min} min · ${st.km} km<small>${homeArrive(st.min)}${st.up >= 10 ? ` &middot; <span style="white-space:nowrap" title="${t('route.up', { n: st.up })}">&#8599; ${st.up} m</span>` : ''}</small>`;
   document.getElementById('route-panel').classList.remove('ask', 'pick');
   document.getElementById('route-result').innerHTML = `
     <div class="route-fromto${routeVia.length ? ' has-via' : ''}"><button class="via via-add" onclick="viaAsk()">${t('stop.add')}</button>&#128205; ${esc(routeStartLabel)} <span>&rarr;</span> ${viaRow()}&#127937; ${esc(routeEndLabel || t('route.arrive'))}</div>
@@ -2794,6 +2805,7 @@ console.log('StreetSmart v7');
   });
 })();
 </script>
+<script src="salite.js"></script>
 <script src="italia.js"></script>
 <script src="nav.js"></script>
 <script src="live.js"></script><script src="trip.js"></script>

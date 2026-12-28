@@ -29,13 +29,13 @@ const VIA_MAX = 3;
 
 /* ── percorso a tratte: partenza → tappe → arrivo ── */
 function routeSolve(G, s, safe, walk, dangerK) {
-  const ids = [s, ...routeVia.map(v => v.nid), routeEnd], out = { path: [], names: [], cls: [], lens: [], total: 0, byCls: {}, stops: [] };
+  const ids = [s, ...routeVia.map(v => v.nid), routeEnd], out = { path: [], names: [], cls: [], lens: [], climbs: [], total: 0, up: 0, eff: 0, byCls: {}, stops: [] };
   for (let i = 0; i < ids.length - 1; i++) {
     const r = dijkstra(G, ids[i], ids[i + 1], safe, walk, dangerK);
     if (!r) return null;
     r.path.forEach((p, k) => { if (k || !i) out.path.push(p); }); // l'inizio di una tratta è la fine della precedente
-    for (const k of ['names', 'cls', 'lens']) for (const x of r[k]) out[k].push(x);
-    out.total += r.total;
+    for (const k of ['names', 'cls', 'lens', 'climbs']) for (const x of r[k]) out[k].push(x);
+    out.total += r.total; out.up += r.up; out.eff += r.eff;
     for (const c in r.byCls) out.byCls[c] = (out.byCls[c] || 0) + r.byCls[c];
     if (i < routeVia.length) out.stops.push({ i: out.path.length - 1, v: routeVia[i] });
   }

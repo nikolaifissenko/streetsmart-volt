@@ -148,15 +148,16 @@ const ITALIA = (() => {
   async function prep(pts) {
     await init();
     for (let i = 1; i < pts.length; i++) if (haversine(pts[i - 1], pts[i]) > MAX_KM * 1000) throw new Error('far');
-    const want = needed(pts);
-    if (routeGraph && [...want].every(u => cover.has(u))) return;
+    const want = needed(pts), ele = SALITE.load(pts); // altitudini (salite.js), in parallelo alle strade
+    if (routeGraph && [...want].every(u => cover.has(u))) { await ele; return; }
     const res = await Promise.allSettled([...want].map(cell)), ok = res.filter(r => r.status === 'fulfilled').map(r => r.value);
     if (!ok.length && want.size) throw new Error('offline');
     if (ok.length < want.size) showToast(t('it.offline'));
     const at = i => i === null ? null : routeGraph.coords[i], old = [at(routeStart), at(routeEnd), routeVia.map(v => at(v.nid))];
     net.features = merge(ok).features; net.v = (net.v || 0) + 1;
     routeExtra = { add: ok.flatMap(d => d.add), ow: ok.flatMap(d => d.ow) };
-    routeGraph = buildRouteGraph();
+    await ele;
+    routeGraph = buildRouteGraph(); SALITE.apply(routeGraph);
     cover = new Set([...want].filter((u, i) => res[i].status === 'fulfilled'));
     const again = c => c && nearestNode(routeGraph, c[0], c[1]); // i numeri dei nodi cambiano: si ritrovano per coordinate
     if (old[0]) routeStart = again(old[0]); if (old[1]) routeEnd = again(old[1]); routeVia.forEach((v, i) => { v.nid = again(old[2][i]); });
