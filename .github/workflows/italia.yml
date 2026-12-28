@@ -58,5 +58,5 @@ jobs:
           git commit -qm "Italia: nuove province mappate"
           git pull -q --rebase origin main
           git push -q origin HEAD:main
-          # i push fatti con il token di Actions non avviano da soli la pubblicazione di GitHub Pages
-          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          # pubblicazione: con Pages da "GitHub Actions" la fa pages.yml (workflow_run); il comando sotto serve solo finché Pages è da branch
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || true
