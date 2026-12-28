@@ -122,7 +122,7 @@ function navBuild(r) {
     if (r.cls[k] !== 'rosso' && r.cls[k] !== 'nero') { k++; continue; }
     let j = k; while (j < r.cls.length && (r.cls[j] === 'rosso' || r.cls[j] === 'nero')) j++;
     const len = D[Math.min(j, n - 1)] - D[k];
-    if (len >= 40) NAV.dangers.push({ from: D[k], to: D[Math.min(j, n - 1)], name: nm[k] || '' });
+    if (len >= 40) NAV.dangers.push({ from: D[k], to: D[Math.min(j, n - 1)], name: navMainName(D[k], Math.min(D[k] + 200, D[Math.min(j, n - 1)])) || nm[k] || '' });
     k = j;
   }
   NAV.idx = 0; NAV.along = 0; NAV.said = {};
@@ -506,9 +506,18 @@ function navGo() {
   try { trackNav(); } catch (e) {}
 }
 function trackNav() { if (STATS_URL && navigator.sendBeacon) navigator.sendBeacon(STATS_URL, JSON.stringify({ ev: 'nav', city: statCity() })); }
+// via da nominare tra due punti del percorso: quella con più metri (non la piazza che si sta per lasciare)
+function navMainName(from, to) {
+  const m = {}; let best = '';
+  for (let k = 0; k < NAV.nm.length && NAV.D[k] < to; k++) {
+    const len = Math.min(to, NAV.D[k + 1]) - Math.max(from, NAV.D[k]), n = NAV.nm[k];
+    if (len > 0 && n) { m[n] = (m[n] || 0) + len; if (!best || m[n] > m[best]) best = n; }
+  }
+  return best;
+}
 function navInstrNow() {
   const m = NAV.man[0];
-  if (NAV.firstName && m && m.at > 60) return t('nav.follow', { n: NAV.firstName });
+  if (NAV.firstName && m && m.at > 60) return t('nav.follow', { n: navMainName(0, m.at) || NAV.firstName });
   return m ? navInstr(m) : '';
 }
 // "Esci" va toccato due volte: un tocco accidentale (buca, guanto) non deve chiudere la navigazione mentre pedali
@@ -768,7 +777,7 @@ function navUpdate() {
   // zoom: più vicino quando arriva la svolta, più largo sui rettilinei lunghi (si vede più avanti)
   NAV.zoom = dist < 250 ? 17 : dist > 600 ? 16 : NAV.zoom;
   // svolta lontana: "Segui <via attuale>" con freccia dritta, come Waze
-  const curName = NAV.nm[Math.min(NAV.idx, NAV.nm.length - 1)];
+  const curName = navMainName(s, Math.min(m.at, s + 400)) || NAV.nm[Math.min(NAV.idx, NAV.nm.length - 1)];
   const far = curName && dist > 400 && !['arrive', 'stop'].includes(m.type);
   document.getElementById('nav-icon').innerHTML = navIcon(far ? 'straight' : m.type);
   document.getElementById('nav-d').textContent = navFmtDist(dist);
@@ -792,7 +801,7 @@ function navUpdate() {
   const inD = NAV.dangers.find(d => s >= d.from && s < d.to);
   const nextD = NAV.dangers.find(d => d.from > s && d.from - s <= 150);
   top.classList.toggle('danger', !!inD);
-  if (inD) { chip.textContent = '⚠️ ' + t('nav.dangerNow', { n: inD.name || '?' }); chip.style.display = ''; }
+  if (inD) { chip.textContent = '⚠️ ' + t('nav.dangerNow', { n: navMainName(s, Math.min(inD.to, s + 200)) || inD.name || '?' }); chip.style.display = ''; }
   else if (nextD) {
     chip.textContent = '⚠️ ' + t('nav.dangerChip', { d: navFmtDist(nextD.from - s) }) + (nextD.name ? ' · ' + nextD.name : '');
     chip.style.display = '';

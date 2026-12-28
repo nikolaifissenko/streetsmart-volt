@@ -313,6 +313,10 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   navigazione ora è largo 12px nei colori reali con bordo bianco e contorno blu #1A73E8 (26px in tutto), e le altre strade sono sottili e al 25% (CSS `body.nav-mode .ss-r-*`,
   `.nav-corr` in `nav.js`; nel pannello del percorso la linea resta sottile). (2) 🔊 apre le **opzioni voce** (`NAV.voiceMode`,
   `localStorage.ssNavVoice`): tutte / solo avvisi (tutto tranne le frasi `kind` 'turn') / spenta. Ogni nuova frase va detta col `kind` giusto
+  **6° giro (28 dic 2026)**: (1) "Segui <via>" e "Tratto pericoloso" nominano la via con più metri davanti (`navMainName`), non la piazza che si
+  sta lasciando. (2) **Aggiornamento automatico**: al ritorno in primo piano l'app cerca una versione nuova e si ricarica da sola, mai durante
+  navigazione, percorso o moduli (serve sempre il bump di `sw.js`). (3) **Campo debole**: dopo 4 s `sw.js` usa la copia salvata; gli errori
+  404/500 non sovrascrivono più le copie buone
 - **Mezzo** (18 dic 2026): nel pannello del percorso tre pulsanti Bici / E-bike / Monopattino (`ROUTE_VEHICLES`,
   `localStorage.ssVehicle`): cambiano la velocità per i minuti (20/30/18 km/h, scelta di Nikolai); col monopattino le strade nere
   (scorrimento veloce, vietate ai monopattini dal Codice della strada) costano ×20 nel Dijkstra e, se restano nel percorso,
@@ -352,7 +356,7 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   Segnala/Sentinelle per città senza quelle feature (vedi sezione Altre città)
 - **Brand**: palette travertino (#EDE8DF), font EB Garamond + Inter
 - **Colori mappa**: nero=#1a1a1a, rosso=#e53935, giallo=#e6940a, blu=#1976D2, verde=#27AE60
-- **PWA**: manifest.json + sw.js (cache `streetsmart-v66`, bump ad ogni cambio
+- **PWA**: manifest.json + sw.js (cache `streetsmart-v67`, bump ad ogni cambio
   significativo di struttura file, altrimenti utenti che tornano sul sito
   vedono asset/tile vecchi), dark mode automatico
 - **Caricamento tile**: ogni tile fetcha con retry (3 tentativi). Se un tile fallisce

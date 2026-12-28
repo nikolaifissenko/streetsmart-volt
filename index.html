@@ -2738,10 +2738,18 @@ document.addEventListener('keydown', e => {
 
 /* ── SERVICE WORKER ── */
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.getRegistrations().then(regs => {
-    regs.forEach(r => r.unregister());
-  }).then(() => {
-    navigator.serviceWorker.register('./sw.js');
+  // An installed app left in the background never reloads by itself: look for a new version whenever it comes back,
+  // then reload, but never while navigating, planning a route or filling in a form
+  const hadWorker = !!navigator.serviceWorker.controller;
+  let newVersion = false;
+  const busy = () => document.body.classList.contains('nav-mode') || routeMode || !document.getElementById('view-mappa').classList.contains('active') || /INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName);
+  const applyUpdate = () => { if (newVersion && !busy()) location.reload(); };
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadWorker) { newVersion = true; applyUpdate(); } });
+  navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then(reg => {
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState !== 'visible') return;
+      if (newVersion) applyUpdate(); else reg.update().catch(() => {});
+    });
   }).catch(() => {});
 }
 console.log('StreetSmart v7');
