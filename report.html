@@ -156,10 +156,10 @@ function analyze(ll, label) {
     <div class="bar">${ORDER.filter(c => byCls[c]).map(c => `<i style="flex:${byCls[c]};background:${COLORS[c]}"></i>`).join('')}</div>
     <div class="legend">${ORDER.map(c => `<span><i style="background:${COLORS[c]}"></i>${LABEL[c]} ${pct(c)}%</span>`).join('')}</div>
     <h2>Strade da evitare o da affrontare con attenzione</h2>
-    ${list.length ? `<table><tr><th>Strada</th><th>Livello</th><th>Metri nell'area</th><th>Verifica</th></tr>
+    ${list.length ? `<table><tr><th>Strada</th><th>Livello</th><th>Metri di carreggiata nell'area*</th><th>Verifica</th></tr>
       ${list.slice(0, 25).map(s => `<tr><td>${esc(s.nome)}${s.note ? `<div style="font-size:.75rem;color:#7A6F65">${esc(s.note.split('\n')[0]).slice(0, 140)}</div>` : ''}</td>
         <td><span class="tag" style="background:${COLORS[s.cls]}">${LABEL[s.cls]}</span></td>
-        <td>${Math.round(s.m / 10) * 10}</td><td>${s.ver ? s.ver + (s.ver === 1 ? ' segnalazione' : ' segnalazioni') : 'automatica'}</td></tr>`).join('')}</table>`
+        <td>${Math.round(s.m / 10) * 10}</td><td>${s.ver ? s.ver + (s.ver === 1 ? ' segnalazione' : ' segnalazioni') : 'automatica'}</td></tr>`).join('')}</table><p style="font-size:12px;opacity:.7">* Somma di tutte le carreggiate, complanari e rampe con quel nome: su un'arteria a più carreggiate supera il diametro del cerchio.</p>`
       : '<p class="empty">Nessuna strada pericolosa in quest\'area.</p>'}
     <p class="noprint" style="margin-top:18px;font-size:.85rem">Per il percorso più sicuro da casa a qui: <a href="./">apri la mappa StreetSmart</a>.</p>`;
   history.replaceState(null, '', `?lat=${ll.lat.toFixed(5)}&lng=${ll.lng.toFixed(5)}&r=${R}${label ? '&label=' + encodeURIComponent(label) : ''}`);
