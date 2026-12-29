@@ -211,7 +211,7 @@ it.far|Trop loin pour un trajet à vélo : {n} km maximum à vol d'oiseau.|Demas
 it.zoom|Zoome sur la carte pour voir la liste des rues.|Acerca el mapa para ver la lista de calles.|Karte vergrößern, um die Straßenliste zu sehen.
 it.offline|Impossible de charger les rues. Vérifie ta connexion.|No se pueden cargar las calles. Revisa la conexión.|Straßen können nicht geladen werden. Verbindung prüfen.
 nav.start|Démarrer|Iniciar navegación|Navigation starten
-nav.exit|Quitter|Salir|Ende
+nav.exit|Fin|Salir|Ende
 nav.overview|Vue d'ensemble|Vista general|Übersicht
 nav.resume|Reprendre|Reanudar|Fortsetzen
 nav.mute|Voix|Voz|Stimme
