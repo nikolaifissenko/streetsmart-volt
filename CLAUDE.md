@@ -524,6 +524,8 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   tm@romamobilita.it "su suggerimento del Presidente Zannola" (indirizzo dei bollettini, nessuno generale sul sito).
 
 ## Contenuti social
+- **Messaggio per i tester in russo** (29 dic 2026): `social/messaggio-tester-ru.md`, WhatsApp con spiegazione e installazione
+  (iPhone/Android), preparato per il manager di Orange Fox (tour). In attesa del suo parere sul navigatore. L'app non è in russo: esce in inglese
 - **Carousel "Logica Italiota"** (settembre 2026): 10 slide satiriche — comportamenti
   car-centric (doppia fila, ingorgo, tagliare le strisce pedonali, correre in città
   in auto) ricevono un timbro verde "APPROVATO" con pollice in su; mobilità
