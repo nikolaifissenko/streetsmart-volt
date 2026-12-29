@@ -1,6 +1,7 @@
 /* salite.js — altitudini per i percorsi. Fonte: Terrain Tiles su AWS Open Data (in Italia EU-DEM di Copernicus, 25 m), senza chiave.
    Si scaricano solo i riquadri lungo il tragitto. Se non arrivano, il percorso si calcola lo stesso, come se fosse in piano.
-   Ogni arco del grafo riceve e[6] = metri di salita "pesati" (oltre il 6% contano di più) ed e[7] = metri di salita reali. */
+   Ogni arco del grafo riceve e[6] = metri di salita "pesati" (oltre il 6% contano di più) , e[7] = metri di salita reali,
+   e[8] = salita pesata sulla pendenza, per scegliere la strada. */
 const SALITE = (() => {
   const URL_ = 'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/', S = 256, tiles = new Map();
   let queue = Promise.resolve(); // un caricamento alla volta: uno vecchio e più piccolo non deve sostituire quello nuovo
@@ -56,16 +57,18 @@ const SALITE = (() => {
   }
   // su ponti e gallerie l'altitudine del terreno non è quella della strada
   const FLAT = /^(ponte|viadotto|cavalcavia|galleria|traforo|sottopass|sottovia|sovrappass|tunnel)/i;
+  const STEEP = 25; // scelta della strada: oltre il 4% ogni metro di salita pesa sempre di più (10% = 2,5 volte): meglio lunga e dolce
   function apply(G) {
     if (!M || !G || G.ele === M) return;
     G.ele = M; const H = Float32Array.from(G.coords, c => at(c[0], c[1]));
     G.adj.forEach((l, a) => l.forEach(e => {
-      const len = e[1], n = Math.max(1, Math.round(len / 60)), A = G.coords[a], B = G.coords[e[0]]; let c = 0, up = 0;
+      const len = e[1], n = Math.max(1, Math.round(len / 60)), A = G.coords[a], B = G.coords[e[0]]; let c = 0, up = 0, st = 0;
       if (!FLAT.test(e[4] || '')) for (let k = 0, h = H[a]; k < n; k++) {
         const q = k === n - 1 ? H[e[0]] : at(A[0] + (B[0] - A[0]) * (k + 1) / n, A[1] + (B[1] - A[1]) * (k + 1) / n), dz = q - h, g = dz / (len / n), d = dz - 0.007 * len / n; h = q;
-        if (d > 0) { up += d; c += d * (1 + Math.max(0, Math.min(g, 0.2) - 0.06) * 10); } // sotto lo 0,7% è rumore dei dati
+        if (d > 0) { up += d; c += d * (1 + Math.max(0, Math.min(g, 0.2) - 0.06) * 10); st += d * (1 + Math.max(0, Math.min(g, 0.2) - 0.04) * STEEP); } // sotto lo 0,7% è rumore dei dati
       }
-      e[6] = c; e[7] = up;
+      if (c !== c || H[a] !== H[a] || H[e[0]] !== H[e[0]]) { c = up = 0; st = len * 0.03; } // altitudine ignota: non va scambiata per pianura
+      e[6] = c; e[7] = up; e[8] = st;
     }));
   }
   // mai più di 5 s di attesa: se i dati arrivano dopo valgono dal calcolo successivo
@@ -75,5 +78,7 @@ const SALITE = (() => {
   }
   // un metro di salita costa quanto K metri in piano (stime: gambe, motore, bambini a bordo)
   const K = () => routeVehicle === 'ebike' ? 6 : routeVehicle === 'mono' ? 10 : withKids() ? 30 : 20;
-  return { load, apply, K, at: (lng, lat) => M ? at(lng, lat) : NaN };
+  // nella SCELTA della strada la bici senza motore evita le salite più di quanto costino in minuti (richiesta di Nikolai)
+  const KR = () => routeVehicle === 'bici' ? 3 * K() : K();
+  return { load, apply, K, KR, at: (lng, lat) => M ? at(lng, lat) : NaN };
 })();

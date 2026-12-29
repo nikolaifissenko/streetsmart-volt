@@ -1012,9 +1012,10 @@
 
 <!-- ════════ BOTTOM NAV ════════ -->
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="lang.js"></script>
 <script>
 /* ── I18N ── */
-const LANG = (navigator.language || navigator.userLanguage || 'it').toLowerCase().startsWith('en') ? 'en' : 'it';
+// LANG, LOCALE: lang.js
 document.documentElement.lang = LANG;
 
 const I18N = {
@@ -1195,7 +1196,7 @@ const I18N = {
 };
 
 function t(key, vars) {
-  let str = (I18N[LANG] && I18N[LANG][key]) ?? (I18N.it[key] ?? key);
+  let str = (I18N[LANG] || I18N_EXTRA[LANG])[key] ?? I18N.en[key] ?? I18N.it[key] ?? key;
   if (vars) for (const k in vars) str = str.replace('{' + k + '}', vars[k]);
   return str;
 }
@@ -1649,6 +1650,7 @@ const STATS_URL = 'https://streetsmart-api.nikolai-fissenko1.workers.dev/hit';
 const statCity = () => { const c = routeGraph && routeStart !== null ? routeGraph.coords[routeStart] : [0, 0]; return ITALIA.nearCurated(c[1], c[0]) || 'altro'; };
 function trackRoute() { try { if (STATS_URL && navigator.sendBeacon) navigator.sendBeacon(STATS_URL, JSON.stringify({ ev: 'route', city: statCity() })); } catch (e) { /* never block the route */ } }
 let routeExtra = { add: [], ow: [] };
+const ROUTE_WAIT_S = 5; // average wait at an important crossing (estimate: OSM lights are not in our data); minutes only, not the choice
 const ROUTE_TURN = 30; // metres added when changing street: a zig-zag through side streets is not faster
 let routeGraph = null, routeMode = false, routeStart = null, routeEnd = null, routeLayer = null;
 let routeVia = [], routeAdding = false; // intermediate stops [{ n: label, nid }], see trip.js
@@ -1747,7 +1749,9 @@ function nearNodes(G, i, r) {
 // s = node id, or { seeds, pt } from navSeeds() (nav.js): a position along a street, with the direction of travel.
 // Climbs always count, in every option: SALITE (salite.js)
 function dijkstra(G, s, t, safe, ignoreOneway, dangerK = 1) { // dangerK: extra weight on red/black streets only
-  const seeds = s.seeds, K = SALITE.K();
+  const seeds = s.seeds, K = SALITE.K(), gentle = routeGentle / (1 + 4 * safe); // K = minutes
+  // choice of streets: from the plain cost in minutes (gentle 0) to "avoid steep climbs" (1); less in the quiet option, safety first
+  const KS = SALITE.KR() * gentle, KC = K * (1 - gentle);
   const n = G.coords.length, dist = new Float64Array(n).fill(Infinity), prev = new Int32Array(n).fill(-1);
   const pcls = new Array(n), heap = [];
   const push = (d, v) => { heap.push([d, v]); let i = heap.length - 1; while (i > 0) { const p = (i - 1) >> 1; if (heap[p][0] <= heap[i][0]) break; [heap[p], heap[i]] = [heap[i], heap[p]]; i = p; } };
@@ -1757,7 +1761,7 @@ function dijkstra(G, s, t, safe, ignoreOneway, dangerK = 1) { // dangerK: extra 
   if (!seeds) src.set(s, 0); dst.set(t, 0);
   if (seeds) for (const q of seeds) {
     if (q.wrong && !ignoreOneway) continue;
-    const c = q.len * (1 + safe * (q.w - 1)) * (q.wrong ? 10 : 1) + q.climb * K + q.extra;
+    const c = q.len * (1 + safe * (q.w - 1)) * (q.wrong ? 10 : 1) + q.climb * KC + q.steep * KS + q.extra;
     if (c < dist[q.j]) { dist[q.j] = c; pcls[q.j] = [q.len, q.cls, q.nm, q.climb, q.up, q.pt]; push(c, q.j); }
   }
   for (const [j, d] of src) { dist[j] = d * 1.5; push(dist[j], j); }
@@ -1767,36 +1771,42 @@ function dijkstra(G, s, t, safe, ignoreOneway, dangerK = 1) { // dangerK: extra 
     if (d > dist[u]) continue;
     if (d >= best) break;
     if (dst.has(u) && d + dst.get(u) * 1.5 < best) { best = d + dst.get(u) * 1.5; bestU = u; }
-    for (const [v, len, w, cls, nm, wrongWay, climb = 0, up = 0] of G.adj[u]) {
+    for (const [v, len, w, cls, nm, wrongWay, climb = 0, up = 0, steep = 0] of G.adj[u]) {
       if (wrongWay && !ignoreOneway) continue;
       // fallback with no legal route: a wrong-way stretch (bike walked) only where unavoidable, never cheap on
       // main roads (red/black/green); before, the fallback ignored every one-way street on the whole route
       const ww = wrongWay ? (cls === 'rosso' || cls === 'nero' || cls === 'verde' ? 50 : 10) : 1;
       const nd = d + len * (1 + safe * (w - 1) * (cls === 'rosso' || cls === 'nero' ? dangerK : 1)) * (cls === 'nero' && routeVehicle === 'mono' ? 20 : 1) * ww
         + (nm && pcls[u] && pcls[u][2] && pcls[u][2] !== nm ? ROUTE_TURN : 0)
-        + climb * K + (seeds && s.course !== null && dist[u] < 80 && navOpposite(G, u, v, s.course) ? NAV_UTURN : 0);
+        + climb * KC + steep * KS + (seeds && s.course !== null && dist[u] < 80 && navOpposite(G, u, v, s.course) ? NAV_UTURN : 0);
       if (nd < dist[v]) { dist[v] = nd; prev[v] = u; pcls[v] = [len, cls, nm, climb, up]; push(nd, v); }
     }
   }
   if (bestU < 0) return null;
-  const path = [], byCls = {}, names = [], cls = [], lens = [], climbs = [];
-  let total = 0, up = 0;
+  const path = [], byCls = {}, names = [], cls = [], lens = [], climbs = [], waits = [];
+  let total = 0, up = 0, lastWait = -Infinity;
+  const WAIT = ROUTE_WAIT_S * routeKmh() / 3.6; // seconds → flat metres
   const seg = (len, c, nm, cl, u) => { total += len; up += u; climbs.push(cl); byCls[c] = (byCls[c] || 0) + len; names.push(nm); cls.push(c); lens.push(len); };
   if (bestU !== t) { path.push([G.coords[t][1], G.coords[t][0]]); }
   let v = bestU;
   for (; v !== -1; v = prev[v]) {
     path.push([G.coords[v][1], G.coords[v][0]]);
-    if (pcls[v]) seg(...pcls[v]);
+    if (pcls[v]) {
+      // likely traffic light: the route meets another red/black street (crossings within 100 m count once)
+      const light = v !== bestU && total - lastWait > 100 && G.adj[v].length > 2 && G.adj[v].some(e => (e[3] === 'rosso' || e[3] === 'nero') && e[4] && e[4] !== pcls[v][2]);
+      if (light) lastWait = total;
+      waits.push(light ? WAIT : 0); seg(...pcls[v]);
+    }
   }
   const srcNode = (() => { let x = bestU; while (prev[x] !== -1) x = prev[x]; return x; })();
   if (seeds) path.push(pcls[srcNode][5]);
   else if (srcNode !== s) path.push([G.coords[s][1], G.coords[s][0]]);
-  path.reverse(); names.reverse(); cls.reverse(); lens.reverse(); climbs.reverse();
+  path.reverse(); names.reverse(); cls.reverse(); lens.reverse(); climbs.reverse(); waits.reverse();
   // the walk-on/off links take the class of the street they join
-  if (!seeds && srcNode !== s) { climbs.unshift(0); const c = cls[0] || 'giallo', nm = names[0] || ''; cls.unshift(c); names.unshift(nm); lens.unshift(src.get(srcNode)); total += src.get(srcNode); byCls[c] = (byCls[c] || 0) + src.get(srcNode); }
-  if (bestU !== t) { climbs.push(0); const c = cls[cls.length - 1] || 'giallo', nm = names[names.length - 1] || ''; cls.push(c); names.push(nm); lens.push(dst.get(bestU)); total += dst.get(bestU); byCls[c] = (byCls[c] || 0) + dst.get(bestU); }
+  if (!seeds && srcNode !== s) { climbs.unshift(0); waits.unshift(0); const c = cls[0] || 'giallo', nm = names[0] || ''; cls.unshift(c); names.unshift(nm); lens.unshift(src.get(srcNode)); total += src.get(srcNode); byCls[c] = (byCls[c] || 0) + src.get(srcNode); }
+  if (bestU !== t) { climbs.push(0); waits.push(0); const c = cls[cls.length - 1] || 'giallo', nm = names[names.length - 1] || ''; cls.push(c); names.push(nm); lens.push(dst.get(bestU)); total += dst.get(bestU); byCls[c] = (byCls[c] || 0) + dst.get(bestU); }
   // eff = flat metres that take the same time: minutes and time caps use it
-  return { path, names, cls, lens, climbs, total, up, eff: total + K * climbs.reduce((a, b) => a + b, 0), byCls };
+  return { path, names, cls, lens, climbs, waits, total, up, eff: total + K * climbs.reduce((a, b) => a + b, 0) + waits.reduce((a, b) => a + b, 0), byCls };
 }
 
 function routeMsg(key, vars) { document.getElementById('route-msg').textContent = key ? t(key, vars) : ''; }
@@ -2263,9 +2273,16 @@ function routeMaxLen(f) {
   // ...but safety is always worth a few minutes: at least +5 min over the fastest, even past the 20/60 min marks
   return Math.max(f + 5 * perMin, Math.min(f + 20 * perMin, f <= 20 * perMin ? 20 * perMin : f <= 60 * perMin ? 60 * perMin : f * 1.15));
 }
+let routeGentle = 1; // how much steep climbs are avoided on this trip (also used when the navigator reroutes)
 function computeRoute(track = true) {
   const G = routeGraph;
   const all = {};
+  // a gentler climb may cost at most 2 minutes or 12% more than the really fastest route
+  routeGentle = 0; const base = routeSolve(G, routeStart, 0);
+  if (base) for (const g of [1, 0.4, 0.15, 0]) {
+    routeGentle = g; const r = g ? routeSolve(G, routeStart, 0) : base;
+    if (r && r.eff <= base.eff + Math.max(2 * routeKmh() * 1000 / 60, base.eff * 0.12)) break;
+  }
   for (const [k, a] of ROUTE_MODES) all[k] = routeSolve(G, routeStart, a);
   routeWalkBit = false;
   if (!all.safe) {

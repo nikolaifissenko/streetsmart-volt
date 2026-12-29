@@ -196,9 +196,9 @@ const ITALIA = (() => {
     buildFilters({}); loader(false); loadNames().then(drawNames).catch(() => {});
     document.getElementById('street-list').innerHTML = `<div class="no-geom-note">${t('it.zoom')}</div>`;
     init().then(i => {
-      document.getElementById('stat-total').textContent = i.streets.toLocaleString(LANG === 'en' ? 'en-GB' : 'it-IT');
+      document.getElementById('stat-total').textContent = i.streets.toLocaleString(LOCALE);
       document.getElementById('stat-verified').textContent = i.verified;
-      document.getElementById('no-geom-note').textContent = t('meta.updated', { d: new Date(i.date + 'T12:00:00').toLocaleDateString(LANG === 'en' ? 'en-GB' : 'it-IT') });
+      document.getElementById('no-geom-note').textContent = t('meta.updated', { d: new Date(i.date + 'T12:00:00').toLocaleDateString(LOCALE) });
       update(); setTimeout(() => loadTowns().catch(() => {}), 1500);
     }).catch(() => loader(true, `<span style="color:#e53935">${t('it.offline')}</span>`));
     geolocateOnLoad();

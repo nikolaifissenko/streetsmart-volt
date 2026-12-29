@@ -126,7 +126,7 @@ function navBuild(r) {
     k = j;
   }
   NAV.idx = 0; NAV.along = 0; NAV.said = {};
-  NAV.E = [0]; for (let k = 0; k < n; k++) NAV.E.push(NAV.E[k] + (r.climbs[k] || 0) * SALITE.K());
+  NAV.E = [0]; for (let k = 0; k < n; k++) NAV.E.push(NAV.E[k] + (r.climbs[k] || 0) * SALITE.K() + (r.waits[k] || 0));
   viaNavBuild(); // tappe (trip.js)
 }
 // Anelli chiusi e circolari nei dati (perimetro 60-700 m, circolarità 4πA/P², soglie sotto): rotonde e piazze
@@ -211,7 +211,7 @@ function navInstr(m) {
   if (m.type === 'arrive') return t('nav.arrive');
   if (m.type === 'stop') return t('stop.nav', { n: m.name });
   if (m.type === 'roundabout') {
-    const ord = LANG === 'en' ? m.exit + ([, 'st', 'nd', 'rd'][m.exit % 10 > 3 || Math.floor(m.exit / 10) === 1 ? 0 : m.exit % 10] || 'th') : m.exit + 'ª';
+    const ord = ORDINAL(m.exit);
     const at = m.ring && !/rotatoria|rotonda/i.test(m.ring) ? t('nav.rbAt', { p: m.ring }) : t('nav.rb');
     return t(m.name && m.name !== m.ring ? 'nav.rbExitOnto' : 'nav.rbExit', { at, x: ord, n: m.name });
   }
@@ -232,7 +232,7 @@ function navSayDist(d) {
 function navVoice() {
   if (NAV.voice) return NAV.voice;
   const vs = window.speechSynthesis ? speechSynthesis.getVoices() : [];
-  const c = vs.filter(v => v.lang.toLowerCase().replace('_', '-').startsWith(LANG === 'en' ? 'en' : 'it'));
+  const c = vs.filter(v => v.lang.toLowerCase().replace('_', '-').startsWith(LANG));
   // voci migliori prima (Google/Siri/"enhanced"), poi quelle locali (funzionano anche senza rete)
   NAV.voice = c.find(v => /google|enhanced|premium|siri|alice|federica|luca|samantha/i.test(v.name)) || c.find(v => v.localService) || c[0] || null;
   return NAV.voice;
@@ -253,7 +253,7 @@ function navSay(text, force, kind) {
     }
     const mk = (txt, k) => {
       const u = new SpeechSynthesisUtterance(txt), v = navVoice();
-      u.lang = LANG === 'en' ? 'en-US' : 'it-IT'; u.rate = 1.02; if (v) u.voice = v;
+      u.lang = LANG === 'en' ? 'en-US' : LOCALE; u.rate = 1.02; if (v) u.voice = v;
       u.onstart = () => { NAV.sayKind = k || ''; NAV.pend = NAV.pend.filter(x => x !== u); };
       if (k !== 'turn') NAV.pend.push(u);
       speechSynthesis.speak(u);
@@ -637,13 +637,13 @@ function navSeeds(G, p, course) {
   for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) (G.grid.get((cx + dx) + ',' + (cy + dy)) || []).forEach(a => {
     if (!G.main.has(G.comp[a])) return;
     const A = G.coords[a], ax = (A[0] - p[1]) * kx, ay = (A[1] - p[0]) * ky;
-    G.adj[a].forEach(([b, len, w, cls, nm, wrong, climb = 0, up = 0]) => {
+    G.adj[a].forEach(([b, len, w, cls, nm, wrong, climb = 0, up = 0, steep = 0]) => {
       const B = G.coords[b], bx = (B[0] - A[0]) * kx, by = (B[1] - A[1]) * ky, l2 = bx * bx + by * by;
       const f = l2 ? Math.max(0, Math.min(1, -(ax * bx + ay * by) / l2)) : 0, d = Math.hypot(ax + f * bx, ay + f * by);
       if (d > R) return;
       dmin = Math.min(dmin, d);
       const off = course === null ? 0 : navOff(A, B, course);
-      out.push({ d, j: b, len: len * (1 - f), w, cls, nm, wrong, climb: climb * (1 - f), up: up * (1 - f),
+      out.push({ d, j: b, len: len * (1 - f), w, cls, nm, wrong, climb: climb * (1 - f), up: up * (1 - f), steep: steep * (1 - f),
         extra: d * 3 + (off > 120 ? NAV_UTURN : off > 60 ? 40 : 0), pt: [A[1] + (B[1] - A[1]) * f, A[0] + (B[0] - A[0]) * f] });
     });
   });
@@ -859,7 +859,7 @@ function navUpdate() {
   if (dt > 90 && h[h.length - 1][1] - h[0][1] > 150) v = Math.max(0.6 * nom, Math.min(1.4 * nom, (h[h.length - 1][1] - h[0][1]) / dt));
   const rem = Math.max(0, navEffEnd() - navEff(s)), min = Math.max(1, Math.round(rem / v / 60));
   const eta = new Date(Date.now() + min * 60000); NAV.eta = +eta; tripSend('go');
-  document.getElementById('nav-eta-t').textContent = eta.toLocaleTimeString(LANG === 'en' ? 'en-GB' : 'it-IT', { hour: '2-digit', minute: '2-digit' });
+  document.getElementById('nav-eta-t').textContent = eta.toLocaleTimeString(LOCALE, { hour: '2-digit', minute: '2-digit' });
   document.getElementById('nav-eta-s').textContent = `${min} ${t('nav.min')} · ${navFmtDist(Math.max(0, total - s))}`;
   navLayout2();
 }
@@ -895,12 +895,12 @@ function navSimulate() {
    finisce nel normale flusso di riconciliazione: la mappa non cambia subito. Senza campo resta in coda
    (localStorage.ssNavReports) e parte al prossimo invio o all'uscita dalla navigazione ── */
 const NAV_COLS = ['verde', 'blu', 'giallo', 'rosso', 'nero'];
-const NAV_COL_WORDS = { // parole riconosciute a voce (IT + EN), anche le descrizioni della legenda
-  verde: ['verde', 'green', 'sicura', 'sicuro', 'ciclabile', 'safe', 'bike lane'],
-  blu: ['blu', 'blue', 'azzurro', 'azzurra', 'tranquilla', 'tranquillo', 'pedonale', 'ztl', 'quiet'],
-  giallo: ['giallo', 'gialla', 'yellow', 'attenzione', 'caution', 'careful'],
-  rosso: ['rosso', 'rossa', 'red', 'pericolosa', 'pericoloso', 'dangerous', 'danger'],
-  nero: ['nero', 'nera', 'black', 'da evitare', 'evitare', 'avoid', 'pericolosissima', 'pericolosissimo'],
+const NAV_COL_WORDS = { // parole riconosciute a voce (IT, EN, FR, ES, DE), anche le descrizioni della legenda
+  verde: ['verde', 'green', 'sicura', 'sicuro', 'ciclabile', 'safe', 'bike lane', 'vert', 'verte', 'sûre', 'segura', 'grün', 'sicher'],
+  blu: ['blu', 'blue', 'azzurro', 'azzurra', 'tranquilla', 'tranquillo', 'pedonale', 'ztl', 'quiet', 'calm', 'bleu', 'bleue', 'calme', 'azul', 'tranquila', 'blau', 'ruhig'],
+  giallo: ['giallo', 'gialla', 'yellow', 'attenzione', 'caution', 'careful', 'jaune', 'attention', 'amarillo', 'amarilla', 'atención', 'gelb', 'vorsicht'],
+  rosso: ['rosso', 'rossa', 'red', 'pericolosa', 'pericoloso', 'dangerous', 'danger', 'rouge', 'dangereuse', 'dangereux', 'rojo', 'roja', 'peligrosa', 'rot', 'gefährlich'],
+  nero: ['nero', 'nera', 'black', 'da evitare', 'evitare', 'avoid', 'pericolosissima', 'pericolosissimo', 'noir', 'noire', 'à éviter', 'negro', 'negra', 'evitar', 'schwarz', 'meiden'],
 };
 function navColorFromSpeech(txt) {
   txt = ' ' + txt.toLowerCase().replace(/[.,!?]/g, ' ').replace(/\s+/g, ' ') + ' ';
@@ -932,7 +932,7 @@ function navRepListen() {
   try {
     try { speechSynthesis.cancel(); } catch (e) {} // la voce del navigatore non deve finire nel microfono
     const rec = new R(); NAV.rec = rec;
-    rec.lang = LANG === 'en' ? 'en-US' : 'it-IT'; rec.interimResults = false; rec.maxAlternatives = 3;
+    rec.lang = LANG === 'en' ? 'en-US' : LOCALE; rec.interimResults = false; rec.maxAlternatives = 3;
     rec.onresult = ev => {
       const alts = [...ev.results[0]].map(a => a.transcript);
       const c = alts.map(navColorFromSpeech).find(Boolean);

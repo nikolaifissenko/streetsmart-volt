@@ -29,12 +29,12 @@ const VIA_MAX = 3;
 
 /* ── percorso a tratte: partenza → tappe → arrivo ── */
 function routeSolve(G, s, safe, walk, dangerK) {
-  const ids = [s, ...routeVia.map(v => v.nid), routeEnd], out = { path: [], names: [], cls: [], lens: [], climbs: [], total: 0, up: 0, eff: 0, byCls: {}, stops: [] };
+  const ids = [s, ...routeVia.map(v => v.nid), routeEnd], out = { path: [], names: [], cls: [], lens: [], climbs: [], waits: [], total: 0, up: 0, eff: 0, byCls: {}, stops: [] };
   for (let i = 0; i < ids.length - 1; i++) {
     const r = dijkstra(G, ids[i], ids[i + 1], safe, walk, dangerK);
     if (!r) return null;
     r.path.forEach((p, k) => { if (k || !i) out.path.push(p); }); // l'inizio di una tratta è la fine della precedente
-    for (const k of ['names', 'cls', 'lens', 'climbs']) for (const x of r[k]) out[k].push(x);
+    for (const k of ['names', 'cls', 'lens', 'climbs', 'waits']) for (const x of r[k]) out[k].push(x);
     out.total += r.total; out.up += r.up; out.eff += r.eff;
     for (const c in r.byCls) out.byCls[c] = (out.byCls[c] || 0) + r.byCls[c];
     if (i < routeVia.length) out.stops.push({ i: out.path.length - 1, v: routeVia[i] });
@@ -117,7 +117,7 @@ function tripShare() {
   const eta = tripEta(), n = routeEndLabel && routeEndLabel !== t('route.mapPoint') ? routeEndLabel : '';
   const T = TRIP || { id: tripRnd(), k: tripRnd(), sent: 0, at: 0 };
   const url = location.origin + location.pathname.replace(/[^/]*$/, '') + 'arrivo.html#' + [T.id, Math.round(eta / 60000).toString(36), encodeURIComponent(n).replace(/[.!'()*]/g, c => '%' + c.charCodeAt(0).toString(16))].join('.');
-  const text = t(n ? 'trip.text' : 'trip.textNo', { n, h: new Date(eta).toLocaleTimeString(LANG === 'en' ? 'en-GB' : 'it-IT', { hour: '2-digit', minute: '2-digit' }) });
+  const text = t(n ? 'trip.text' : 'trip.textNo', { n, h: new Date(eta).toLocaleTimeString(LOCALE, { hour: '2-digit', minute: '2-digit' }) });
   const ok = msg => { if (!NAV.on) return; TRIP = T; document.getElementById('nav-share').classList.add('on'); navToast(t(msg)); tripSend('go', true); };
   if (navigator.share) navigator.share({ title: 'StreetSmart', text, url }).then(() => ok('trip.on'), () => {}); // annullato: non parte nulla
   else if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text + ' ' + url).then(() => ok('trip.copied'), () => prompt('', url));

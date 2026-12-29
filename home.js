@@ -109,4 +109,4 @@ function homeAsk() {
     document.getElementById('route-from').style.display = 'none';
   }
 }
-const homeArrive = min => t('home.arr', { h: new Date(Date.now() + min * 60000).toLocaleTimeString(LANG === 'en' ? 'en-GB' : 'it-IT', { hour: '2-digit', minute: '2-digit' }) });
+const homeArrive = min => t('home.arr', { h: new Date(Date.now() + min * 60000).toLocaleTimeString(LOCALE, { hour: '2-digit', minute: '2-digit' }) });

@@ -332,6 +332,15 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   in piano. I dati contengono i palazzi: filtro minimo 3×3 + media 5×5, poi si ignora lo 0,7%. 1 m di salita = 20 m in piano (bici), 6 e-bike, 10
   monopattino, 30 con bambini, di più oltre il 6% (`SALITE.K`, stime da tarare in strada). `r.total` = metri veri, `r.eff` = metri equivalenti: minuti e
   tetti di tempo usano `eff`. "↗ N m" accanto all'orario. "Più veloce" quindi non è più solo distanza. Google Maps le salite le calcola a modo suo
+  **Pendenza** (29 dic 2026, richiesta di Nikolai: meno salite e meno ripide): la SCELTA della strada usa `e[8]` (oltre il 4% la salita pesa sempre di più,
+  10% = 2,5 volte) e ×3 per la bici non elettrica (`SALITE.KR`); i minuti restano su `SALITE.K`. `routeGentle` (1 → 0,4 → 0,15 → 0) garantisce al massimo
+  +2 min o +12% sul percorso davvero più rapido (senza: Palermo da 7,8 a 17,6 km). In "Tranquillo" pesa meno: prima la sicurezza (Napoli scendeva da 82% a
+  59%). Altitudine ignota = trattata come salita, non come pianura. Provato in 13 città; altitudini scaricate al momento per tutta Italia, nessun file nostro
+- **Semafori** (29 dic 2026): non sono nei nostri dati; 5 s medi (`ROUTE_WAIT_S`) a ogni incrocio con un'altra strada rossa/nera (uno ogni 100 m), cioè
+  1-2 min su 4-10 km a Roma, come osservato da Nikolai. Solo minuti (`r.waits`), non scelta della strada
+- **Lingue** (29 dic 2026, `lang.js`, vale più della voce "Localizzazione IT/EN"): lingua del telefono tra IT, EN, FR, ES, DE per testi, voce, orari e
+  colori detti a voce; ogni altra lingua → inglese (prima → italiano). FR/ES/DE in una tabella unica `chiave|fr|es|de`: **ogni testo nuovo va aggiunto
+  anche lì**, altrimenti esce in inglese. Traduzioni non riviste da madrelingua. Note delle strade, `arrivo.html` (IT/EN), privacy e report non tradotti
 - **Mezzo** (18 dic 2026): nel pannello del percorso tre pulsanti Bici / E-bike / Monopattino (`ROUTE_VEHICLES`,
   `localStorage.ssVehicle`): cambiano la velocità per i minuti (20/30/18 km/h, scelta di Nikolai); col monopattino le strade nere
   (scorrimento veloce, vietate ai monopattini dal Codice della strada) costano ×20 nel Dijkstra e, se restano nel percorso,
@@ -371,7 +380,7 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   Segnala/Sentinelle per città senza quelle feature (vedi sezione Altre città)
 - **Brand**: palette travertino (#EDE8DF), font EB Garamond + Inter
 - **Colori mappa**: nero=#1a1a1a, rosso=#e53935, giallo=#e6940a, blu=#1976D2, verde=#27AE60
-- **PWA**: manifest.json + sw.js (cache `streetsmart-v68`, bump ad ogni cambio
+- **PWA**: manifest.json + sw.js (cache `streetsmart-v69`, bump ad ogni cambio
   significativo di struttura file, altrimenti utenti che tornano sul sito
   vedono asset/tile vecchi), dark mode automatico
 - **Caricamento tile**: ogni tile fetcha con retry (3 tentativi). Se un tile fallisce
@@ -792,6 +801,7 @@ scripts/civici.py       — Scarica e rigenera i civici
 nav.js                  — Navigatore passo-passo (stile Waze), vedi PWA
 tiles/index.json        — elenco slug municipio
 italia.js / celle/ / panorama/ — mappa unica d'Italia (scripts/unica.py)
+lang.js                  — lingua del telefono e testi FR/ES/DE
 salite.js                — altitudini per i percorsi
 trip.js / arrivo.html    — tappe e arrivo condiviso
 tiles/municipio-*.geojson — GeoJSON per municipio, servito dalla PWA
