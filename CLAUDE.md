@@ -528,7 +528,8 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   reel al posto della storia "Il sistema": navigatore, screenshot reale, 5 colori con le parole dell'app, streetsmartnav.com. Testi dentro le zone
   sicure di Instagram (circa 215 px liberi in alto, 300 in basso)
   **Versione video** `chiusura.mp4` (3 s, 1080×1920, 30 fps, traccia audio muta): gancio "Il Waze delle bici" scelto da Nikolai il 30 dic 2026 (supera la
-  regola "Waze solo nella caption" per questo video). Rifarla: `cattura.js` (navigatore vero) → `monta.js` (scena in `video.html`) → ffmpeg
+  regola "Waze solo nella caption" per questo video). `chiusura-navigatore.mp4` = stesso video col titolo "Il navigatore per la bici", per inserzioni,
+  Google Play e aziende (Waze è un marchio). Rifarla: `cattura.js` (navigatore vero) → `monta.js` (scena in `video.html`) → ffmpeg
 - **Messaggio per i tester in russo** (29 dic 2026): `social/messaggio-tester-ru.md`, WhatsApp con spiegazione e installazione
   (iPhone/Android), preparato per il manager di Orange Fox (tour). In attesa del suo parere sul navigatore. L'app non è in russo: esce in inglese
 - **Carousel "Logica Italiota"** (settembre 2026): 10 slide satiriche — comportamenti
