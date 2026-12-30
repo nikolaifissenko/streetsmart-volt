@@ -524,6 +524,8 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   tm@romamobilita.it "su suggerimento del Presidente Zannola" (indirizzo dei bollettini, nessuno generale sul sito).
 
 ## Contenuti social
+- **Annuncio navigatore** (30 dic 2026): `social/2027-01-lancio-navigatore/`, carosello IG 5 slide + caption + storia. Sostituisce
+  `2026-12-lancio-app/` (mai pubblicato, superato). Uscita proposta martedì 12 gennaio 2027; "Ma sei matto?" slitta al 19. Da confermare da Nikolai
 - **Copertine reel col navigatore** (30 dic 2026): `social/2027-01-copertine-reel/`, sostituisce il solo POV nel traffico: telefono sul manubrio con
   schermo VERDE (prompt Gemini nel README), poi `monta.py foto.jpg N uscita.png` ci mette il navigatore vero e il titolo (metodo di ripiego).
   **Poi deciso da Nikolai**: niente fascia né titolo sulla foto, e la mappa sul telefono deve mostrare la via della foto (`schermo-*.png`, prompt nel README)

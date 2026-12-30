@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8">
+<!-- Render: server locale 8123 nella root, Playwright 1080x1350, ?s=1..5 -->
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,700;1,700&family=Inter:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}body{width:1080px;height:1350px;overflow:hidden;background:#EDE8DF;color:#2E2820;font-family:Inter,sans-serif;position:relative}
+section{display:none;position:absolute;inset:0;padding:64px 80px}section.on{display:block}
+.k{display:flex;align-items:center;gap:16px;font:800 24px Inter;letter-spacing:3px;text-transform:uppercase;color:#B8352A}.k img{width:60px}
+h1{margin-top:22px;font:700 88px/1 'EB Garamond',serif;letter-spacing:-1px}h1 em{color:#B8352A}
+.sub{margin-top:18px;font:500 33px/1.35 Inter;color:#5A5048}
+.ph{position:absolute;left:50%;transform:translateX(-50%);padding:13px;border-radius:58px;background:#1E1B17;box-shadow:0 24px 60px rgba(46,40,32,.35)}
+.ph img{display:block;width:100%;border-radius:46px}
+.foto{position:absolute;left:0;top:440px;width:1080px;height:910px;background:url(../2027-01-copertine-reel/copertina-piazza-venezia.jpg) 0 -735px/1080px auto}
+.band{position:absolute;left:0;right:0;bottom:0;height:22px;display:flex;z-index:5}.band i{flex:1}
+.c{background:#fff;border-radius:32px;padding:32px 38px;margin-top:28px;font:500 32px/1.45 Inter}.c h3{font:800 34px Inter;margin-bottom:8px}
+.url{margin-top:52px;text-align:center;font:700 76px 'EB Garamond',serif}
+.q{margin-top:44px;text-align:center;font:700 34px/1.35 Inter;color:#B8352A}
+</style></head><body>
+<section data-s="1"><div class="k"><img src="../../streetsmart_logo.png">Nuovo · Gratis</div>
+<h1 style="font-size:98px;white-space:nowrap">Ho fatto un navigatore<br><em>per la bici.</em></h1><div class="foto"></div></section>
+<section data-s="2"><div class="k"><img src="../../streetsmart_logo.png">Scegli il percorso</div>
+<h1>5 minuti in più, <em>quasi zero strade rosse.</em></h1><div class="ph" style="top:385px;width:480px"><img src="shot-percorso.jpg"></div></section>
+<section data-s="3"><div class="k"><img src="../../streetsmart_logo.png">Ti guida a voce</div>
+<h1>Ti avvisa <em>prima</em> del pericolo.</h1><div class="ph" style="top:385px;width:560px"><img src="../2026-12-chiusura-reel/shot-nav.png"></div></section>
+<section data-s="4"><div class="k"><img src="../../streetsmart_logo.png">Non solo Roma</div>
+<h1>Funziona in <em>tutta Italia.</em></h1><div class="sub">Colori calcolati in automatico: se uno è sbagliato, segnalacelo dall’app.</div>
+<div class="ph" style="top:400px;width:470px"><img src="shot-italia.jpg"></div></section>
+<section data-s="5"><div class="k"><img src="../../streetsmart_logo.png">Gratis, senza registrazione</div>
+<h1>Mettilo sul telefono <em>adesso.</em></h1>
+<div class="c"><h3>iPhone</h3>Apri in Safari → <b>Condividi</b> → <b>Aggiungi alla schermata Home</b></div>
+<div class="c"><h3>Android</h3>Apri in Chrome → <b>Installa</b></div>
+<div class="url">streetsmartnav.com</div><div class="q" style="color:#5A5048;margin-top:6px;font-size:28px">Link in bio</div>
+<div class="q">Qual è la strada che eviti sempre?<br>Scrivila nei commenti.</div></section>
+<div class="band"><i style="background:#27AE60"></i><i style="background:#1976D2"></i><i style="background:#e6940a"></i><i style="background:#e53935"></i><i style="background:#1a1a1a"></i></div>
+<script>document.querySelector(`[data-s="${new URLSearchParams(location.search).get('s')||1}"]`).classList.add('on')</script></body></html>
