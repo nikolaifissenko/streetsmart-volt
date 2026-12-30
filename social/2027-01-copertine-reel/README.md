@@ -54,4 +54,4 @@ Caption:
 
 Risposta pronta: "Tranquillo, te saluto quando te sorpasso." Mai insulti. TikTok: chiusura `chiusura-sito.mp4`.
 Prima: provare il navigatore in bici sul telefono vero (difetti da segnalare entro il 4-5 gennaio) e aprire il link in bio da Instagram.
-Carosello "In bici a Roma? Ma sei matto?" spostato a martedì 19 gennaio (il 12 esce `../2027-01-lancio-navigatore/`) (slide e foto da fare).
+Il carosello "Ma sei matto?" è confluito in `../2027-01-lancio-navigatore/` (12 gennaio).

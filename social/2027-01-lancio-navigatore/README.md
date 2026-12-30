@@ -1,31 +1,39 @@
-# Annuncio navigatore: carosello Instagram, 5 slide (30 dic 2026)
+# Annuncio navigatore: carosello Instagram, 9 slide (30 dic 2026)
 
-Sostituisce `../2026-12-lancio-app/` (grafica e testi superati). `slide-1..5.jpg`, 2160×2700, sorgente `carousel.html`.
-Screenshot veri dell'app; la foto di copertina è generata: attivare l'etichetta "contenuto IA".
-Uscita confermata: martedì 12 gennaio 2027, 18-19, dopo il reel del 7. "Ma sei matto?" slitta al 19.
-Prima: provare il navigatore in bici su un telefono vero.
+Racconto di Nikolai: il Waze per le biciclette → la paura → "ma che sei matto?" → matto è chi sta nel traffico → colori → percorso →
+voce → Sentinelle → installazione. Assorbe il carosello "Ma sei matto?" e sostituisce `../2026-12-lancio-app/`.
+`slide-1..9.jpg`, 2160×2700, sorgente `carousel.html`. Schermate vere dell'app; foto generate: attivare l'etichetta "contenuto IA".
+Uscita confermata: martedì 12 gennaio 2027, 18-19, dopo il reel del 7. Prima: provare il navigatore in bici su un telefono vero.
+"Waze" in copertina è una scelta di Nikolai (marchio altrui): per inserzioni e aziende usare "Il navigatore per la bici".
+Numeri: 610 strade di Roma con segnalazioni di ciclisti; le altre sono automatiche. Mai scrivere che le hanno fatte tutte le Sentinelle.
 
 ## Caption
-Abbiamo creato un navigatore per la bici. 🚲
+Abbiamo creato il Waze per le biciclette. 🚲
 
-Gli altri ti dicono dove girare. Questo ti dice anche dove stare attento.
+Vorresti andare in bici, ma hai paura. Non sai da dove passare. E appena lo dici: «In bici? In Italia? Ma che sei matto?»
 
-🛡️ Scegli tu: più veloce o più tranquillo
-🔊 Ti guida a voce, svolta per svolta
-⚠️ Ti avvisa prima dei tratti pericolosi
-🇮🇹 Funziona in tutta Italia
+Per noi sei matto se stai 40 minuti nel traffico per fare 5 km.
 
-Nella seconda foto c'è un percorso vero, a Roma: 5 minuti in più e un solo tratto pericoloso.
+Così abbiamo dato un colore a ogni strada:
+🟢 Verde: sicura, c'è la ciclabile
+🔵 Blu: tranquilla, ZTL o zona pedonale
+🟡 Giallo: attenzione
+🔴 Rosso: pericolosa
+⚫ Nero: da evitare
 
-È gratis e senza registrazione. Link in bio 👆
+Tu scrivi dove vai. Lui ti guida a voce e ti avvisa prima dei tratti pericolosi.
+
+E chi corregge i colori? Chi quelle strade le fa in bici. Si chiamano Sentinelle: a Roma hanno già controllato oltre 600 strade. Vuoi essere una di loro? Scrivici in DM.
+
+Gratis, senza registrazione, in tutta Italia. Link in bio 👆
 Se si apre dentro Instagram, tocca ··· e poi «Apri nel browser».
 
-Qual è la strada della tua città che eviti sempre? Scrivila qui sotto 👇
+Qual è la strada che ti fa più paura? Scrivila qui sotto 👇
 
 #StreetSmart #RomaInBici #ciclistiurbani #bici #mobilitasostenibile
 
 ## Storia dello stesso giorno
-Slide 1 + adesivo link a https://streetsmartnav.com/ + sondaggio "Useresti un navigatore solo per la bici?" Sì / Lo provo subito
+Slide 3 ("Ma che sei matto?") + sondaggio "Te l'hanno mai detto?" Sempre / Lo dico io. Poi slide 1 + adesivo link a https://streetsmartnav.com/
 
 ## Testo alternativo (slide 1)
 Ciclista nel traffico di Piazza Venezia sotto la pioggia, con il navigatore StreetSmart sul telefono fissato al manubrio.
