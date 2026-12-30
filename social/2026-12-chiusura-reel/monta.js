@@ -1,4 +1,4 @@
-// Fotogrammi del video (30 fps, 3 s). Uso: node monta.js <cartella di cattura.js> <cartella fotogrammi> [navigatore = titolo senza Waze]
+// Fotogrammi del video (30 fps, 3 s). Uso: node monta.js <cartella di cattura.js> <cartella fotogrammi> [navigatore | sito | navigatore-sito] (titolo senza Waze, finale col solo sito)
 const {chromium}=require('playwright'),fs=require('fs');(async()=>{
 const [,,src,out,v]=process.argv,N=90,A=7000,B=24300;fs.mkdirSync(out,{recursive:true});
 const log=JSON.parse(fs.readFileSync(src+'/log.json')),b=await chromium.launch();
