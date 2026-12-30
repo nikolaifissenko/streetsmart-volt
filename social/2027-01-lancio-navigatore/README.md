@@ -6,7 +6,7 @@ Uscita consigliata: martedì 12 gennaio 2027, 18-19, dopo il reel del 7. "Ma sei
 Prima: provare il navigatore in bici su un telefono vero.
 
 ## Caption
-Ho fatto un navigatore per la bici. 🚲
+Abbiamo creato un navigatore per la bici. 🚲
 
 Gli altri ti dicono dove girare. Questo ti dice anche dove stare attento.
 
