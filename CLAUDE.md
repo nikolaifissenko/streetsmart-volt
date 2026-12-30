@@ -527,6 +527,8 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
 - **Copertine reel col navigatore** (30 dic 2026): `social/2027-01-copertine-reel/`, sostituisce il solo POV nel traffico: telefono sul manubrio con
   schermo VERDE (prompt Gemini nel README), poi `monta.py foto.jpg N uscita.png` ci mette il navigatore vero e il titolo. Stato: mancano le foto.
   **Poi deciso da Nikolai**: niente fascia né titolo sulla foto, e la mappa sul telefono deve mostrare la via della foto (`schermo-*.png`, prompt nel README)
+  **Pronte** `copertina-lungotevere.jpg` (reel del 7 gennaio 2027, ragebait romano), `copertina-piazza-venezia.jpg`, `copertina-via-labicana.jpg` (bici tra i
+  binari: sconsigliata). Gemini storpia sempre le scritte sullo schermo: `rimetti_schermo.py` rimette la schermata vera
 - **Chiusura dei reel** (30 dic 2026): `social/2026-12-chiusura-reel/chiusura.png` (2160×3840, sorgente `chiusura.html`), da mettere in fondo a ogni
   reel al posto della storia "Il sistema": navigatore, screenshot reale, 5 colori con le parole dell'app, streetsmartnav.com. Testi dentro le zone
   sicure di Instagram (circa 215 px liberi in alto, 300 in basso)
