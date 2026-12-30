@@ -1,5 +1,5 @@
 """Copertina reel: foto + navigatore vero nello schermo verde + titolo.
-Uso: python monta.py foto.jpg 1 uscita.png   (1..3 = titolo-N.png). Senza verde nella foto aggiunge solo il titolo."""
+Uso: python monta.py foto.jpg 1 uscita.png [schermo.png]   (0 = niente titolo, 1..3 = titolo-N.png). Senza verde nella foto aggiunge solo il titolo."""
 import sys, os
 import numpy as np
 from PIL import Image, ImageFilter, ImageOps
@@ -29,7 +29,7 @@ def quad(m):
     return [inc(sx, su), inc(dx, su), inc(dx, giu), inc(sx, giu)]
 
 if m.sum() > 8000:
-    nav = Image.open(os.path.join(QUI, 'nav.png')).convert('RGB'); nw, nh = nav.size
+    nav = Image.open(os.path.join(QUI, sys.argv[4] if len(sys.argv) > 4 else 'nav.png')).convert('RGB'); nw, nh = nav.size
     dst, src = quad(m), [(0, 0), (nw, 0), (nw, nh), (0, nh)]
     A, B = [], []
     for (x, y), (u, v) in zip(dst, src):
@@ -41,5 +41,7 @@ if m.sum() > 8000:
     mk = Image.fromarray((m * 255).astype('uint8')).filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(1))
     im = Image.composite(schermo, im, mk); print('schermo sostituito', [tuple(round(c) for c in p) for p in dst])
 else: print('nessuno schermo verde: aggiungo solo il titolo')
-t = Image.open(os.path.join(QUI, f'titolo-{n}.png')).convert('RGBA')
-im.paste(t, (0, 0), t); im.save(out)
+if n != '0':
+    t = Image.open(os.path.join(QUI, f'titolo-{n}.png')).convert('RGBA')
+    im.paste(t, (0, 0), t)
+im.save(out)

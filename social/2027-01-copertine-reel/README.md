@@ -1,27 +1,31 @@
-# Copertine reel: POV nel traffico + navigatore
+# Copertine reel: POV nel traffico col navigatore
 
-Idea: resta il POV nel traffico, ma il protagonista è il telefono sul manubrio col navigatore. Lo schermo nella foto è
-VERDE e il navigatore vero (`nav.png`) lo monta `monta.py`: Gemini storpierebbe mappa e scritte.
+Regole di Nikolai (30 dic 2026): solo la foto, NIENTE fascia né titolo; la mappa sul telefono deve mostrare la via della foto.
+Allegare a Gemini la schermata indicata e incollare il prompt. Schermate vere: `schermate.js <luogo> <cartella>` (anche `merulana`),
+con l'ora del telefono coerente con la luce. Inverno 2027; in primavera rifare luoghi, luce, vestiti e schermate.
+Ripiego se Gemini storpia lo schermo: farlo verde e usare `python monta.py foto.jpg 0 uscita.png schermo-X.png` (1..3 aggiunge un titolo).
 
-    python monta.py foto.jpg 1 copertina.png
-
-Titoli (`titolo.html?v=N` → `titolo-N.png`, trasparenti): 1 "Il Waze delle bici." · 2 "Roma in bici. Ora ti avvisa." ·
-3 "Nel traffico, non alla cieca." Se la foto non ha verde (fotogramma vero del reel) lo script mette solo il titolo.
-Il profilo Instagram ritaglia 3:4: si vede da y 240 a y 1680. Titolo 1: solo reel organici (marchio Waze).
-
-## Prompt Gemini (uno alla volta, stessa chat)
-
-### 1 · Lungotevere, ingorgo
+## 1 · Piazza Venezia, pioggia
+Allegare `schermo-piazza-venezia.png`
 ```
-Photorealistic vertical 9:16 photo, first-person POV of a cyclist riding in heavy traffic on the Lungotevere in Rome, late afternoon, warm daylight. In the lower center of the frame: city-bike handlebars with a smartphone in a black handlebar mount, upright, facing the camera, in sharp focus, about one third of the frame width. The phone screen is one completely flat, uniform, pure bright green (#00FF00) rectangle: no icons, no text, no reflections, nothing covering it. Both hands on the grips, anatomically correct, navy jacket sleeves. All around, very close: a city bus at the left elbow, small Italian cars bumper to bumper, a white Rome taxi, scooters squeezing through. Plane trees and the river wall on the side. Traffic drives on the right. Tense, claustrophobic. Smartphone photo look, natural colors, slightly blurred background. The top third is simple sky and tree tops. No other green objects near the phone. No readable text, no logos, no recognizable faces, unreadable plates.
+Use the attached image as the phone screen: reproduce it exactly as it is, same map, same colors, same banners, same text. Do not redraw or reinvent it.
+
+Photorealistic vertical 9:16 photo, first-person POV of a cyclist using a bike navigator on their phone while riding across Piazza Venezia, Rome, in rush-hour traffic, light winter rain, grey afternoon daylight. In the lower center: city-bike handlebars with a smartphone in a black handlebar mount, large, upright, almost frontal to the camera, in sharp focus, about 40% of the frame width. Its screen is on and bright and shows the attached image, filling the whole screen edge to edge, no reflections. Both gloved hands on the wet grips, anatomically correct, not covering the phone. The cyclist rides west across the square towards Via del Plebiscito: the white marble Vittoriano is on the LEFT side, partly blurred by rain, and the brown brick Palazzo Venezia with its tower is ahead. A scooter cuts in just ahead of the front wheel, a white Rome taxi brakes on the right, a bus is very close on the left, red brake lights reflect on the wet cobblestones. Traffic drives on the right. Smartphone photo look, natural colors, background slightly blurred. Full photo from edge to edge: no title, no banner, no frame, no graphics added on top. The only readable text is on the phone screen. No logos, no recognizable faces, unreadable plates.
 ```
 
-### 2 · Pioggia, taglio dello scooter
+## 2 · Lungotevere degli Anguillara, tramonto freddo
+Allegare `schermo-lungotevere.png`
 ```
-Photorealistic vertical 9:16 photo, first-person POV of a cyclist in rush-hour traffic at Piazza Venezia, Rome, light winter rain, grey daylight. In the lower center of the frame: wet city-bike handlebars with a smartphone in a black handlebar mount, upright, facing the camera, in sharp focus, about one third of the frame width. The phone screen is one completely flat, uniform, pure bright green (#00FF00) rectangle: no icons, no text, no raindrops, no reflections, nothing covering it. Both gloved hands on the grips, anatomically correct. A scooter cuts right in front of the front wheel, a white Rome taxi brakes on the right, a bus on the left, red brake lights reflecting on wet asphalt. The white marble Vittoriano blurred in the background. Traffic drives on the right. Smartphone photo look, natural colors. The top third is simple grey sky. No other green objects near the phone. No readable text, no logos, no recognizable faces, unreadable plates.
+Use the attached image as the phone screen: reproduce it exactly as it is, same map, same colors, same banners, same text. Do not redraw or reinvent it.
+
+Photorealistic vertical 9:16 photo, first-person POV of a cyclist using a bike navigator on their phone while riding on Lungotevere degli Anguillara in Trastevere, Rome, stuck in a traffic jam on a cold winter afternoon just before sunset, still daylight, low golden light. In the lower center: city-bike handlebars with a smartphone in a black handlebar mount, large, upright, almost frontal to the camera, in sharp focus, about 40% of the frame width. Its screen is on and bright and shows the attached image, filling the whole screen edge to edge, no reflections. Both hands in dark wool gloves on the grips, anatomically correct, not covering the phone, navy winter jacket sleeves. The stone river wall, tall bare plane trees with no leaves and the Tiber with Tiber Island are on the LEFT side; ochre Trastevere buildings on the right. Very close all around: a city bus, small Italian cars bumper to bumper with red brake lights, a white Rome taxi, scooters with riders in heavy jackets squeezing through, exhaust vapor in the cold air. Traffic drives on the right. Smartphone photo look, natural colors, background slightly blurred. Full photo from edge to edge: no title, no banner, no frame, no graphics added on top. The only readable text is on the phone screen. No logos, no recognizable faces, unreadable plates.
 ```
 
-### 3 · Portiera che si apre
+## 3 · Via Labicana, mattina gelida
+Allegare `schermo-via-labicana.png`
 ```
-Photorealistic vertical 9:16 photo, first-person POV of a cyclist on a busy street near Termini station, Rome, clear winter morning. In the lower center of the frame: city-bike handlebars with a smartphone in a black handlebar mount, upright, facing the camera, in sharp focus, about one third of the frame width. The phone screen is one completely flat, uniform, pure bright green (#00FF00) rectangle: no icons, no text, no reflections, nothing covering it. Both hands on the grips, anatomically correct, navy jacket sleeves. Just ahead on the right a parked car door is swinging open; on the left a delivery van passes very close; double-parked cars, scooters, a white Rome taxi ahead. Traffic drives on the right. Moment of danger, slight motion blur on the vehicles only. Smartphone photo look, natural colors. The top third is simple blue sky and building tops. No other green objects near the phone. No readable text, no logos, no recognizable faces, unreadable plates.
+Use the attached image as the phone screen: reproduce it exactly as it is, same map, same colors, same banners, same text. Do not redraw or reinvent it.
+
+Photorealistic vertical 9:16 photo, first-person POV of a cyclist using a bike navigator on their phone while riding on Via Labicana, Rome, in the morning rush hour, with the Colosseum straight ahead at the end of the street, on a freezing clear winter morning, crisp light, long shadows. In the lower center: city-bike handlebars with a smartphone in a black handlebar mount, large, upright, almost frontal to the camera, in sharp focus, about 40% of the frame width. Its screen is on and bright and shows the attached image, filling the whole screen edge to edge, no reflections. Both hands in mustard wool gloves on the grips, anatomically correct, not covering the phone, dark coat sleeves, end of a scarf visible. Very close all around: a parked car door swinging open just ahead on the right, a delivery van passing on the left, a white Rome taxi braking, scooters, tram tracks in the road, pedestrians in coats and hats on the sidewalk. Traffic drives on the right. Smartphone photo look, natural colors, background slightly blurred. Full photo from edge to edge: no title, no banner, no frame, no graphics added on top. The only readable text is on the phone screen. No logos, no recognizable faces, unreadable plates.
 ```
+
