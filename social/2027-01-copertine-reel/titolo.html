@@ -13,6 +13,6 @@ h1{position:absolute;left:70px;bottom:62px;font:800 128px/.92 'EB Garamond',seri
 <div class="band"><i style="background:#27AE60"></i><i style="background:#1976D2"></i><i style="background:#e6940a"></i><i style="background:#e53935"></i><i style="background:#1a1a1a"></i></div></div>
 <div class="a"><svg viewBox="0 0 24 22"><path d="M12 1 23 21H1Z" fill="#FFC83D" stroke="#FFC83D" stroke-width="2" stroke-linejoin="round"/><path d="M12 8v6M12 17.2v.6" stroke="#1a1a1a" stroke-width="2.4" stroke-linecap="round"/></svg><span></span></div>
 <script>
-const T={1:['Il Waze<br><em>delle bici.</em>','Pericoloso tra 150 m'],2:['Roma in bici.<br><em>Ora ti avvisa.</em>','Pericoloso tra 30 m'],3:['Nel traffico,<br><em>non alla cieca.</em>','Tratto pericoloso']};
+const T={1:['Il Waze<br><em>delle bici.</em>','Pericoloso tra 150 m'],2:['Roma in bici.<br><em>Ora ti avvisa.</em>','Pericoloso tra 150 m'],3:['Nel traffico,<br><em>non alla cieca.</em>','Tratto pericoloso']};
 const [t,a]=T[new URLSearchParams(location.search).get('v')||1];document.querySelector('h1').innerHTML=t;document.querySelector('.a span').textContent=a;
 </script></body></html>
