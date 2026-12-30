@@ -29,3 +29,29 @@ Use the attached image as the phone screen: reproduce it exactly as it is, same 
 Photorealistic vertical 9:16 photo, first-person POV of a cyclist using a bike navigator on their phone while riding on Via Labicana, Rome, in the morning rush hour, with the Colosseum straight ahead at the end of the street, on a freezing clear winter morning, crisp light, long shadows. In the lower center: city-bike handlebars with a smartphone in a black handlebar mount, large, upright, almost frontal to the camera, in sharp focus, about 40% of the frame width. Its screen is on and bright and shows the attached image, filling the whole screen edge to edge, no reflections. Both hands in mustard wool gloves on the grips, anatomically correct, not covering the phone, dark coat sleeves, end of a scarf visible. Very close all around: a parked car door swinging open just ahead on the right, a delivery van passing on the left, a white Rome taxi braking, scooters, tram tracks in the road, pedestrians in coats and hats on the sidewalk. Traffic drives on the right. Smartphone photo look, natural colors, background slightly blurred. Full photo from edge to edge: no title, no banner, no frame, no graphics added on top. The only readable text is on the phone screen. No logos, no recognizable faces, unreadable plates.
 ```
 
+## Copertine finite
+`copertina-lungotevere.jpg` (reel del 7 gennaio), `copertina-piazza-venezia.jpg` (reel dopo), `copertina-via-labicana.jpg`.
+Nikolai le tiene così (30 dic 2026). Labicana: bici tra i binari del tram, i commenti potrebbero attaccarsi a quello.
+Foto generate: attivare l'etichetta "contenuto IA" di Instagram.
+
+## Reel del 7 gennaio 2027 (giovedì, verso le 18-19): ragebait romano
+| Sec | Immagine | Testo a schermo |
+|---|---|---|
+| 0-2 | Coda ferma, clacson | "Aò, ma 'a strada è daa machine!" |
+| 2-6 | Sfila piano tra auto ferme | "Lui: fermo da 20 minuti." |
+| 6-8 | La strada si apre | "Io: quasi arrivato." |
+| 8-12 | Telefono sul manubrio, voce vera del navigatore | "E adesso so pure dove sta il pericolo." |
+| 12-15 | `../2026-12-chiusura-reel/chiusura.mp4` | Il Waze delle bici |
+
+Caption:
+> "'A strada è daa machine." Infatti state tutti fermi. 🚲
+>
+> Io intanto ho fatto un navigatore per le bici: ti guida a voce e ti avvisa prima dei tratti pericolosi. Gratis, link in bio.
+>
+> Chi ha ragione, lui o io? 👇
+>
+> #StreetSmart #Roma #RomaInBici #TrafficoRoma #ciclistiurbani
+
+Risposta pronta: "Tranquillo, te saluto quando te sorpasso." Mai insulti. TikTok: chiusura `chiusura-sito.mp4`.
+Prima: provare il navigatore in bici sul telefono vero (difetti da segnalare entro il 4-5 gennaio) e aprire il link in bio da Instagram.
+Carosello "In bici a Roma? Ma sei matto?" spostato a martedì 12 gennaio (slide e foto da fare).

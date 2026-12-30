@@ -525,10 +525,12 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
 
 ## Contenuti social
 - **Copertine reel col navigatore** (30 dic 2026): `social/2027-01-copertine-reel/`, sostituisce il solo POV nel traffico: telefono sul manubrio con
-  schermo VERDE (prompt Gemini nel README), poi `monta.py foto.jpg N uscita.png` ci mette il navigatore vero e il titolo. Stato: mancano le foto.
+  schermo VERDE (prompt Gemini nel README), poi `monta.py foto.jpg N uscita.png` ci mette il navigatore vero e il titolo (metodo di ripiego).
   **Poi deciso da Nikolai**: niente fascia né titolo sulla foto, e la mappa sul telefono deve mostrare la via della foto (`schermo-*.png`, prompt nel README)
   **Pronte** `copertina-lungotevere.jpg` (reel del 7 gennaio 2027, ragebait romano), `copertina-piazza-venezia.jpg`, `copertina-via-labicana.jpg` (bici tra i
-  binari: sconsigliata). Gemini storpia sempre le scritte sullo schermo: `rimetti_schermo.py` rimette la schermata vera
+  binari del tram; Nikolai le tiene così). Gemini storpia sempre le scritte sullo schermo: `rimetti_schermo.py` rimette la schermata vera.
+  **Piano**: reel giovedì 7 gennaio verso le 18-19 (montaggio e caption nel README), carosello "Ma sei matto?" martedì 12. In primavera: nuove copertine
+  con luoghi, vestiti e schermate di stagione
 - **Chiusura dei reel** (30 dic 2026): `social/2026-12-chiusura-reel/chiusura.png` (2160×3840, sorgente `chiusura.html`), da mettere in fondo a ogni
   reel al posto della storia "Il sistema": navigatore, screenshot reale, 5 colori con le parole dell'app, streetsmartnav.com. Testi dentro le zone
   sicure di Instagram (circa 215 px liberi in alto, 300 in basso)
@@ -647,7 +649,7 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   (travertino, EB Garamond, banda 5 colori) + luminarie nei 5 colori della mappa + disegno a pastello. Scartati: solo
   testo su beige, cartone animato, quaderno a quadretti (fuori brand), "senza morire" e letterina a Babbo Natale.
   Mai promettere "strade sicure": "più tranquille" o "zero strade rosse". Stato: pronto, da pubblicare.
-- **Idea per il 7-8 gennaio 2027**: carousel sulla paura di andare in bici a Roma ("In bici a Roma? Ma sei matto?" →
+- **Idea per il 12 gennaio 2027** (il 7 esce il reel): carousel sulla paura di andare in bici a Roma ("In bici a Roma? Ma sei matto?" →
   mappa → percorso → avvisi → "qual è la strada che ti fa più paura?"). Slide non fatte, serve una foto POV nel traffico.
   "Waze" solo nella caption, mai in copertina (marchio altrui, fa pensare a segnalazioni in tempo reale). Non riusare
   "Hai paura di andare in bici a Roma?": è già il gancio del carousel del libro
