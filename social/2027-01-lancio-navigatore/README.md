@@ -2,7 +2,7 @@
 
 Sostituisce `../2026-12-lancio-app/` (grafica e testi superati). `slide-1..5.jpg`, 2160×2700, sorgente `carousel.html`.
 Screenshot veri dell'app; la foto di copertina è generata: attivare l'etichetta "contenuto IA".
-Uscita consigliata: martedì 12 gennaio 2027, 18-19, dopo il reel del 7. "Ma sei matto?" slitta al 19.
+Uscita confermata: martedì 12 gennaio 2027, 18-19, dopo il reel del 7. "Ma sei matto?" slitta al 19.
 Prima: provare il navigatore in bici su un telefono vero.
 
 ## Caption
