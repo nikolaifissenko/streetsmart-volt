@@ -25,8 +25,10 @@ Tu scrivi dove vai. Lui ti guida a voce e ti avvisa prima dei tratti pericolosi.
 
 E chi corregge i colori? Chi quelle strade le fa in bici. Si chiamano Sentinelle: a Roma hanno già controllato oltre 600 strade. Vuoi essere una di loro? Scrivici in DM.
 
-Gratis, senza registrazione, in tutta Italia. Link in bio 👆
-Se si apre dentro Instagram, tocca ··· e poi «Apri nel browser».
+È una versione alpha: una web app gratuita, senza registrazione, che funziona in tutta Italia. Non è ancora su App Store e Google Play: si installa dal browser, i passi sono nell'ultima slide.
+
+Link in bio 👆 Se si apre dentro Instagram, tocca ··· e poi «Apri nel browser».
+Trovi un errore? Scrivicelo: ci serve proprio questo.
 
 Qual è la strada che ti fa più paura? Scrivila qui sotto 👇
 
