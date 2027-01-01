@@ -90,8 +90,9 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   `python scripts/scarica_segnalazioni.py <scratchpad>/export.csv <dal AAAA-MM-GG>` → `riconcilia_mese.py`; **mai salvare l'export nel repo** (pubblico,
   contiene nomi Instagram). Serve il segreto `ADMIN_KEY` nel Worker (diverso dalle `API_KEYS` dei clienti) e lo stesso valore come segreto di
   rete dell'ambiente Claude (host del Worker, header `X-API-Key`). **Attivo dal 2 gennaio 2027**, provato
-  dal vivo (invio e lettura; una riga può metterci ~1 minuto a comparire). Il segreto di rete NON è ancora salvato (Nikolai ha chiuso il modulo): se la
-  lettura dà 401, chiedere la chiave a Nikolai e passarla solo in `STREETSMART_ADMIN_KEY`, mai nel repo; il task mensile senza segreto non legge l'archivio. Finché ci sono utenti con la versione vecchia controllare anche le email Formspree. Sentinelle e contatti B2B
+  dal vivo (invio e lettura; una riga può metterci ~1 minuto a comparire). Il segreto di rete è salvato
+  nell'ambiente Claude "Nikolai" (2 gennaio 2027): lo script funziona senza chiave. **Task mensile: PRIMA leggere l'archivio con questo script, poi le
+  email Formspree se Gmail è disponibile** (versioni vecchie dell'app, Sentinelle). La chiave non va mai nel repo, che è pubblico; se dà 401, rifare il modulo. Finché ci sono utenti con la versione vecchia controllare anche le email Formspree. Sentinelle e contatti B2B
   restano su Formspree. Data safety di Google Play da allineare a `privacy.html` prima della pubblicazione
 
 - **Cantieri** (regola di Nikolai, 18 dic 2026): a OGNI aggiornamento mensile (task programmato "aggiornamento mensile
