@@ -26,7 +26,7 @@ def main():
         q = urllib.parse.urlencode({"da": da, **({"cursor": cursor} if cursor else {})})
         with urllib.request.urlopen(urllib.request.Request(f"{URL}?{q}", headers=head), timeout=60) as r:
             d = json.load(r)
-        righe += d["submissions"]
+        righe += [r for r in d["submissions"] if r.get("fonte") != "prova"]  # invii di prova
         cursor = d["cursor"]
     righe.sort(key=lambda r: r["_date"])
     with open(sys.argv[1], "w", newline="", encoding="utf-8") as f:

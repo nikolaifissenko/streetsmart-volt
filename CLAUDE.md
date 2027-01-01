@@ -89,8 +89,9 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   `seg:<data>:<id>` per 3 anni) e solo se il Worker non risponde a Formspree (`sendReport()` in `index.html`). Si leggono con
   `python scripts/scarica_segnalazioni.py <scratchpad>/export.csv <dal AAAA-MM-GG>` → `riconcilia_mese.py`; **mai salvare l'export nel repo** (pubblico,
   contiene nomi Instagram). Serve il segreto `ADMIN_KEY` nel Worker (diverso dalle `API_KEYS` dei clienti) e lo stesso valore come segreto di
-  rete dell'ambiente Claude (host del Worker, header `X-API-Key`). **Stato: in attesa che Nikolai incolli il Worker e crei `ADMIN_KEY`**; fino ad allora
-  tutto passa ancora da Formspree. Finché ci sono utenti con la versione vecchia controllare anche le email Formspree. Sentinelle e contatti B2B
+  rete dell'ambiente Claude (host del Worker, header `X-API-Key`). **Attivo dal 2 gennaio 2027**, provato
+  dal vivo (invio e lettura; una riga può metterci ~1 minuto a comparire). Il segreto di rete NON è ancora salvato (Nikolai ha chiuso il modulo): se la
+  lettura dà 401, chiedere la chiave a Nikolai e passarla solo in `STREETSMART_ADMIN_KEY`, mai nel repo; il task mensile senza segreto non legge l'archivio. Finché ci sono utenti con la versione vecchia controllare anche le email Formspree. Sentinelle e contatti B2B
   restano su Formspree. Data safety di Google Play da allineare a `privacy.html` prima della pubblicazione
 
 - **Cantieri** (regola di Nikolai, 18 dic 2026): a OGNI aggiornamento mensile (task programmato "aggiornamento mensile
