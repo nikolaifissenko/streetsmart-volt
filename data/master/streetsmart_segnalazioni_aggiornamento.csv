@@ -184,3 +184,32 @@ data,ora,sentinella,strada,municipio,classificazione,note
 2026-12-24,00:10,@prospectdeiprospect,Via Archiano,II,blu,Strada urbana a senso unico interna a un isolato; poco trafficata
 2026-12-24,00:12,@prospectdeiprospect,Via Avigliana,II,blu,Breve strada a senso unico a salire verso Piazza Sabazio; traffico pressoché assente
 2026-12-24,00:15,@prospectdeiprospect,Via Lazzaro Spallanzani,II,rosso,Strada urbana a due corsie; molto trafficata e stretta per questo ruolo
+2026-12-24,08:22,@prospectdeiprospect,Piazza Verbano,II,rosso,"piazza con larga carreggiata; traffico tendenzialmente intenso, frequente passaggio di autobus"
+2026-12-24,08:23,@prospectdeiprospect,Via Cattaro,II,blu,Breve strada a scendere verso Corso Trieste
+2026-12-24,08:25,@prospectdeiprospect,Via Benaco,II,rosso,Parallela di Via Sebino: traffico da attenzionare specie ad incrocio con Via di Villa Ada
+2026-12-24,08:26,@prospectdeiprospect,Via Lariana,II,blu,Strada a senso unico; generalmente poco trafficata
+2026-12-24,08:28,@prospectdeiprospect,Via Taro,II,giallo,"Strada a senso unico; perpendicolare a Via Sebino e sfocia in Via Salaria, traffico generalmente nella media"
+2026-12-24,08:30,@prospectdeiprospect,Via di Villa Ada,II,giallo,"Strada a doppio senso con spartitraffico; traffico tendenzialmente nella media, ma prestare attenzione ad incrocio con Via Benaco"
+2026-12-24,08:32,@prospectdeiprospect,Via Sabazio,II,giallo,Strada a senso unico a scendere verso Piazza Ledro; generalmente poco trafficata ma prestare particolare attenzione ad incrocio con Via Topino
+2026-12-24,08:34,@prospectdeiprospect,Via Topino,II,rosso,"Strada secondaria trafficata che sfocia su Corso Trieste; traffico tendenzialmente vivace, notevole attenzione all'imbocco su Corso Trieste"
+2026-12-24,08:35,@prospectdeiprospect,Via Bisagno,II,blu,Breve strada che conduce a Piazza Istria; prestare attenzione all'imbocco sulla piazza
+2026-12-24,08:37,@prospectdeiprospect,Via Ufente,II,blu,Breve strada a senso unico che conduce a Piazza Ledro; attenzione all'unione con Via Sabazio nella piazza
+2026-12-24,08:39,@prospectdeiprospect,Via Piediluco,II,blu,"Strada a senso unico a scendere verso Piazza Ledro, generalmente non molto trafficata; attenzione allo svincolo su Via Bacchiglione"
+2026-12-24,08:43,@prospectdeiprospect,Via Nemorense,II,rosso,"Direttrice verso Via Tagliamento e Piazza Sant'Emerenziana: in ora di punta notevole traffico. 5 linee autobus, curva accentuata nel tratto del Parco Nemorense"
+2026-12-24,08:45,@prospectdeiprospect,Piazza San Saturnino,II,blu,"È un parcheggio. Attenzione all'uscita su Via Volsinio, veicoli spesso a velocità sostenute non ben visibili"
+2026-12-24,18:16,"navigatore@41.9,12.453",Via Aurelia,XIII,giallo,"Dal navigatore, in bici, 2026-12-24 18:16 (sulla mappa era nero)"
+2026-12-25,17:22,"navigatore@41.894,12.477",Vicolo Costaguti,I,verde,"Dal navigatore, in bici, 2026-12-25 17:22 (sulla mappa era blu)"
+2026-12-25,21:22,"form@41.898,12.51",Viale di Porta Tiburtina,II,verde,
+2026-12-28,21:17,"navigatore@41.888,12.49",Via di San Gregorio,I,verde,"Dal navigatore, in bici, 2026-12-28 21:17 (sulla mappa era rosso)"
+2026-12-28,21:18,"navigatore@41.884,12.488",Viale Aventino,I,verde,"Dal navigatore, in bici, 2026-12-28 21:18 (sulla mappa era rosso)"
+2026-12-28,21:25,"navigatore@41.87,12.474",pista ciclabile,VI,giallo,"Dal navigatore, in bici, 2026-12-28 21:25 (sulla mappa era verde)"
+2026-12-28,23:35,"navigatore@41.879,12.483",Piazza Albania,I,verde,"Dal navigatore, in bici, 2026-12-28 23:35 (sulla mappa era rosso)"
+2026-12-28,23:35,"navigatore@41.881,12.484",Viale Aventino,I,verde,"Dal navigatore, in bici, 2026-12-28 23:35 (sulla mappa era rosso)"
+2026-12-28,23:38,"navigatore@41.885,12.49",Via di San Gregorio,I,verde,"Dal navigatore, in bici, 2026-12-28 23:38 (sulla mappa era rosso)"
+2026-12-28,23:47,"navigatore@41.896,12.51",Via di Santa Bibiana,I,verde,"Dal navigatore, in bici, 2026-12-28 23:47 (sulla mappa era rosso)"
+2026-12-29,09:00,"navigatore@41.897,12.511",Via di Porta San Lorenzo,I,verde,"Dal navigatore, in bici, 2026-12-29 09:00 (sulla mappa era giallo)"
+2026-12-29,09:03,"navigatore@41.897,12.503",Via Urbano Rattazzi,I,giallo,"Dal navigatore, in bici, 2026-12-29 09:03 (sulla mappa era rosso)"
+2026-12-29,09:07,"navigatore@41.897,12.493",Via Panisperna,I,giallo,"Dal navigatore, in bici, 2026-12-29 09:07 (sulla mappa era blu)"
+2026-12-29,21:26,"navigatore@41.906,12.505",Via San Martino della Battaglia,I,rosso,"Dal navigatore, in bici, 2026-12-29 21:26 (sulla mappa era giallo)"
+2026-12-30,09:59,"navigatore@41.886,12.515",Via Monza,VII,rosso,"Dal navigatore, in bici, 2026-12-30 09:59 (sulla mappa era nero)"
+2026-12-31,09:23,form,Largo Somalia,II,giallo,"Nessuna ciclabile, 1 corsia"

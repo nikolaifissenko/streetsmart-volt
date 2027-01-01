@@ -80,6 +80,9 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   se ≥2 segnalazioni concordi negli **ultimi 3 mesi** (nuove + log, doppioni tolti; richiesta di Nikolai
   21 dic 2026), colore più votato della finestra e più voti delle testimonianze più vecchie (conservativo: dato B2B); conferme → +n_testimonianze; il resto lo elenca "da valutare a
   mano". Tratti omonimi scelti per vicinanza alle coordinate. Stato in `data/master/riconcilia_ultimo.txt`.
+  **Gennaio 2027**: i tocchi anonimi dal navigatore sulla stessa via e colore entro 30 minuti sono UN voto (stesso ciclista; prima un solo giro
+  su Viale Aventino valeva 5 voti). `riconcilia_ultimo.txt` non creato apposta: mancano 3 segnalazioni del 18, 19 e 21 dicembre, bloccate
+  dall'antispam, da leggere nella dashboard Formspree; i doppioni li toglie il log
   Il colore NON cambia in tempo reale dalle segnalazioni anonime (rischio abusi sul dato venduto)
 
 - **Cantieri** (regola di Nikolai, 18 dic 2026): a OGNI aggiornamento mensile (task programmato "aggiornamento mensile
@@ -380,7 +383,7 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   Segnala/Sentinelle per città senza quelle feature (vedi sezione Altre città)
 - **Brand**: palette travertino (#EDE8DF), font EB Garamond + Inter
 - **Colori mappa**: nero=#1a1a1a, rosso=#e53935, giallo=#e6940a, blu=#1976D2, verde=#27AE60
-- **PWA**: manifest.json + sw.js (cache `streetsmart-v69`, bump ad ogni cambio
+- **PWA**: manifest.json + sw.js (cache `streetsmart-v70`, bump ad ogni cambio
   significativo di struttura file, altrimenti utenti che tornano sul sito
   vedono asset/tile vecchi), dark mode automatico
 - **Caricamento tile**: ogni tile fetcha con retry (3 tentativi). Se un tile fallisce

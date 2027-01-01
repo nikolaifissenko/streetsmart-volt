@@ -15,7 +15,9 @@ Regola (conservativa: i dati sono venduti a operatori e Comuni):
 - La via si aggancia per nome al CSV master; se il nome ha più righe ("tratti"), vince
   quella la cui geometria nei tile è più vicina al punto segnalato (lat/lng), se c'è.
 - Doppioni tolti: stessa via + stesso colore + stesso giorno + stessa persona
-  (o, per le segnalazioni anonime del navigatore, stessa cella di ~100 m).
+  (o, per le segnalazioni anonime del navigatore, stessa cella di ~100 m). In più, dal
+  navigatore i tocchi anonimi sulla stessa via e colore entro 30 minuti sono UN voto: è lo
+  stesso ciclista che percorre la via, anche se cambia cella.
 - Voti contati sugli ULTIMI 3 MESI (FINESTRA_GIORNI): le segnalazioni nuove più quelle già
   nel log (`streetsmart_segnalazioni_aggiornamento.csv`) degli ~90 giorni prima, così 1 voto a
   ottobre + 1 a novembre fanno 2. Si rivalutano solo le vie con almeno una segnalazione nuova.
@@ -47,12 +49,17 @@ STATE = ROOT / "data" / "master" / "riconcilia_ultimo.txt"  # data+ora dell'ulti
 SCORES = {"nero": 5, "rosso": 4, "giallo": 3, "blu": 2, "verde": 1}
 MIN_VOTI = 2
 FINESTRA_GIORNI = 91
+STESSO_GIRO_MIN = 30  # tocchi anonimi dal navigatore sulla stessa via entro N minuti = un voto
 
 
 def norm(s):
     s = unicodedata.normalize("NFKD", (s or "").lower()).encode("ascii", "ignore").decode()
     s = re.sub(r"\(.*?\)", " ", s)
     return re.sub(r"[^a-z0-9]+", " ", s).strip()
+
+
+def minuti(data, ora):
+    return dt.datetime.fromisoformat(f"{data} {ora}").timestamp() / 60
 
 
 def pick(r, *keys):
@@ -123,10 +130,13 @@ def main():
     geo = None
 
     # già registrate a mano nel log (es. lette dalle email): non vanno contate due volte
-    gia = set()
+    gia, giri = set(), defaultdict(list)
     if LOG.exists():
         with open(LOG, newline="", encoding="utf-8") as f:
-            gia = {(l["data"], l["ora"], norm(l["strada"]), l["classificazione"]) for l in csv.DictReader(f)}
+            for l in csv.DictReader(f):
+                gia.add((l["data"], l["ora"], norm(l["strada"]), l["classificazione"]))
+                if l["sentinella"].startswith("navigatore") and l["ora"]:
+                    giri[norm(l["strada"]), l["classificazione"]].append(minuti(l["data"], l["ora"]))
 
     altre, assenti, votes, seen, new_log = [], [], defaultdict(list), set(), []
     for rp in reps:
@@ -137,6 +147,12 @@ def main():
             continue  # già riconciliata in un mese precedente
         if rp["ora"] and (rp["data"], rp["ora"], norm(rp["via"]), rp["col"]) in gia:
             continue
+        if rp["fonte"] == "navigatore" and not rp["chi"] and rp["ora"]:
+            t, giro = minuti(rp["data"], rp["ora"]), giri[norm(rp["via"]), rp["col"]]
+            stesso = any(abs(t - x) <= STESSO_GIRO_MIN for x in giro)
+            giro.append(t)
+            if stesso:
+                continue
         cands = by_name.get(norm(rp["via"]))
         if not cands:
             assenti.append(rp)

@@ -57,7 +57,7 @@ SS-ROM-0055,Via Angelo Emo,Prati,giallo,3,senso unico residenziale,no,1,si,2,I,
 SS-ROM-0056,Via Gregorio VII,Aurelio,rosso,4,trafficata ma senso unico tratti,no,2,no,3,I,
 SS-ROM-0057,Via Aurelia (tratto urbano),Aurelio,rosso,4,arteria radiale trafficata,no,4,no,1,I,
 SS-ROM-0058,Via di Porta Cavalleggeri,Municipio Roma XIII,giallo,3,strada secondaria borgo vaticano,no,1,si,2,XIII,
-SS-ROM-0059,Viale Aventino,Aventino,rosso,4,"pista ciclabile separata presente | Ricolorato da verde a rosso in base a 1 segnalazione reale (ultima: 2026-07-20). | Nota utente: ""Non c'è più la ciclabile su questo tratto e il traffico è intenso (ma il marciapiede è ampio ;-) )""",si,4,no,2,I,2026-07-20
+SS-ROM-0059,Viale Aventino,Aventino,verde,1,"pista ciclabile separata presente | Ricolorato da verde a rosso in base a 1 segnalazione reale (ultima: 2026-07-20), che riferiva la ciclabile rimossa in un tratto | Ricolorato da rosso a verde: ciclabile presente lungo tutta la via (OpenStreetMap, 2026), confermata da 2 passaggi in bici (2026-12-28)",si,4,no,4,I,2026-12-28
 SS-ROM-0060,Ciclabile Testaccio (Via Marmorata/area),Testaccio,verde,1,pista ciclabile area Testaccio,si,0,no,3,I,
 SS-ROM-0061,Lungotevere ciclabile (tratto Villa Borghese),Flaminio,verde,1,pista ciclabile separata lungo il Tevere,si,0,no,2,I,
 SS-ROM-0081,Lungotevere ciclabile (tratto Aventino-Ostiense),Testaccio,verde,1,pista ciclabile separata,si,0,no,4,I,
@@ -204,7 +204,7 @@ SS-ROM-0202,Villa Borghese (percorsi interni),Flaminio,verde,1,percorsi ciclabil
 SS-ROM-0203,Viale Regina Elena,Policlinico,rosso,4,rettilineo con tendenza al traffico veloce - segnalazione @metaiyo | Confermato rosso da 1 segnalazione reale (ultima: 2026-06-18).,no,4,no,2,II,2026-06-18
 SS-ROM-0204,Via Tiburtina (tratto San Lorenzo),San Lorenzo,rosso,4,strada stretta traffico lento - segnalazione @metaiyo,no,2,no,1,II,
 SS-ROM-0205,Circonvallazione Tiburtina,San Lorenzo/Verano,nero,5,accesso vietato alle bici multicarreggiata - segnalazione @metaiyo,no,4,no,1,II,
-SS-ROM-0206,Via di Santa Bibiana,Castro Pretorio,rosso,4,breve ma con traffico veloce - segnalazione @metaiyo,no,2,no,1,I,
+SS-ROM-0206,Via di Santa Bibiana,Castro Pretorio,verde,1,"pista ciclabile presente lungo tutta la via (OpenStreetMap, 2026) | Confermato rosso in precedenza: breve ma con traffico veloce (@metaiyo) | Ricolorato da rosso a verde: ciclabile presente, confermata da 1 passaggio in bici (2026-12-28)",si,2,no,2,I,2026-12-28
 SS-ROM-0207,Via di Porta Maggiore,Esquilino,rosso,4,strada trafficata con molte auto in doppia fila - segnalazione @hyperpigno,no,2,no,2,I,2026-06-08
 SS-ROM-0208,Via Prenestina (tratto Mun V),Municipio Roma V,rosso,4,"Ricolorato: oltre Viale Togliatti fino al GRA nessuna ciclabile, arteria trafficata (dic 2026). La segnalazione @hyperpigno (corsia invasa da auto) riguarda il tratto urbano con ciclabile",no,4,no,1,V,
 SS-ROM-0209,Via Erasmo Gattamelata,Prenestino,giallo,3,senso unico senza ciclabile poco traffico fuori ore di punta - segnalazione @hyperpigno,no,1,si,1,V,
@@ -262,7 +262,7 @@ SS-ROM-0260,Corso di Francia,Parioli,nero,5,trappola mortale - segnalazione @met
 SS-ROM-0261,Viale del Muro Torto,Pinciano,nero,5,trappola mortale,no,4,no,2,II,
 SS-ROM-0262,Piazzale delle Provincie,Nomentano,rosso,4,piazza trafficata caotica - segnalazione @metaiyo | Confermato rosso da 1 segnalazione reale (ultima: 2026-06-16).,no,0,no,3,II,2026-06-16
 SS-ROM-0263,Piazzale Aldo Moro,Nomentano,rosso,4,arteria trafficata nessuna ciclabile - segnalazione Nikolai Fissenko | Confermato rosso da 1 segnalazione reale (ultima: 2026-06-18).,no,4,no,2,II,2026-06-18
-SS-ROM-0264,Via di San Gregorio (tratto Circo Massimo-Via Labicana),Aventino,rosso,4,ciclabile assente traffico intenso e veloce - segnalazione @Sim1_71,no,4,no,1,I,
+SS-ROM-0264,Via di San Gregorio (tratto Circo Massimo-Via Labicana),Aventino,verde,1,"pista ciclabile presente lungo tutta la via (OpenStreetMap, 2026) | Ricolorato da rosso a verde: 2 segnalazioni reali negli ultimi 3 mesi (fino al 2026-12-28) | Confermato rosso ad aprile 2026: ciclabile assente, traffico intenso e veloce (@Sim1_71)",si,4,no,3,I,2026-12-28
 SS-ROM-0265,Via di San Gregorio (lato Fori ciclabile),Aventino,verde,1,ciclabile presente su marciapiede - segnalazione @Sim1_71,si,0,no,1,I,
 SS-ROM-0266,Piazza di Porta Capena,Aventino,rosso,4,ciclabile cancellata molti flussi veicolari intersecanti - segnalazione @Sim1_71,no,0,no,1,I,
 SS-ROM-0267,Viale della Piramide Cestia,Ostiense,verde,1,pista ciclabile presente - segnalazione @Sim1_71,si,0,no,1,I,
@@ -1167,7 +1167,7 @@ SS-ROM-1335,Piazza Acilia,Municipio Roma II,giallo,3,strada urbana senza ciclabi
 SS-ROM-1336,Piazza Addis Abeba,Municipio Roma II,giallo,3,strada urbana senza ciclabile (1 corsie),no,1,si,0,II,2026-06-27
 SS-ROM-1337,Piazza Adele Zoagli Mameli,Municipio Roma VIII,giallo,3,strada urbana senza ciclabile (2 corsie),no,2,si,0,VIII,2026-06-27
 SS-ROM-1338,Piazza Alan Turing,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
-SS-ROM-1339,Piazza Albania,Municipio Roma I,rosso,4,strada secondaria trafficata (3 corsie),no,3,si,0,I,2026-06-27
+SS-ROM-1339,Piazza Albania,Municipio Roma I,verde,1,"strada secondaria trafficata (3 corsie) | Ricolorato da rosso a verde: ciclabile presente in piazza (OpenStreetMap), confermata da 1 passaggio in bici (2026-12-28)",si,3,si,1,I,2026-12-28
 SS-ROM-1340,Piazza Alberto Alessio,Municipio Roma X,giallo,3,strada urbana senza ciclabile (1 corsie),no,1,si,0,X,2026-06-27
 SS-ROM-1341,Piazza Alberto Marchesi,Municipio Roma XV,giallo,3,strada urbana senza ciclabile (2 corsie),no,2,no,0,XV,2026-06-27
 SS-ROM-1342,Piazza Albina,Municipio Roma I,giallo,3,strada urbana senza ciclabile,no,2,si,0,I,2026-06-27
@@ -5790,7 +5790,7 @@ SS-ROM-6182,Via Federico Menabrea,Municipio Roma I,giallo,3,strada urbana senza 
 SS-ROM-6183,Via Federico Millosevich,Municipio Roma IV,giallo,3,strada urbana senza ciclabile,no,2,no,0,IV,2026-06-27
 SS-ROM-6184,Via Federico Ozanam,Municipio Roma XII,giallo,3,strada urbana senza ciclabile (2 corsie),no,2,no,0,XII,2026-06-27
 SS-ROM-6185,Via Federico Paolini,Municipio Roma X,giallo,3,strada urbana senza ciclabile (1 corsie),no,1,si,0,X,2026-06-27
-SS-ROM-6186,Via Federico Patetta,Municipio Roma XIII,giallo,3,strada urbana senza ciclabile (2 corsie),no,2,no,0,XIII,2026-06-27
+SS-ROM-6186,Via Federico Patetta,Municipio Roma XIII,giallo,3,strada urbana senza ciclabile (2 corsie) | Cantiere: un tratto chiuso al traffico dal 4 al 22 gennaio 2027 per lavori fognari Acea (RomaToday),no,2,no,0,XIII,2026-06-27
 SS-ROM-6187,Via Federico Rosazza,Municipio Roma XII,giallo,3,strada urbana senza ciclabile (1 corsie),no,1,si,0,XII,2026-06-27
 SS-ROM-6188,Via Federico Sclopis,Municipio Roma I,giallo,3,strada urbana senza ciclabile (1 corsie),no,1,si,0,I,2026-06-27
 SS-ROM-6189,Via Federico Seismit Doda,Municipio Roma IX,giallo,3,strada urbana senza ciclabile (1 corsie),no,1,si,0,IX,2026-06-27
@@ -11023,7 +11023,7 @@ SS-ROM-11553,Via Sabatino Lopez,Municipio Roma XV,giallo,3,strada urbana senza c
 SS-ROM-11554,Via Sabatino Moscati,Municipio Roma XII,giallo,3,strada urbana senza ciclabile,no,2,no,0,XII,2026-06-27
 SS-ROM-11555,Via Sabatino de Ursis,Municipio Roma X,giallo,3,strada urbana senza ciclabile,no,2,si,0,X,2026-06-27
 SS-ROM-11556,Via Sabaudia,Municipio Roma V,giallo,3,strada urbana senza ciclabile (1 corsie),no,1,si,0,V,2026-06-27
-SS-ROM-11557,Via Sabazio,Municipio Roma II,giallo,3,strada urbana senza ciclabile (1 corsie),no,1,si,0,II,2026-06-27
+SS-ROM-11557,Via Sabazio,Municipio Roma II,giallo,3,strada urbana senza ciclabile (1 corsie) | Confermato giallo da 1 segnalazione reale (ultima: 2026-12-24),no,1,si,1,II,2026-12-24
 SS-ROM-11558,Via Sabiniano,Municipio Roma XIII,giallo,3,strada urbana senza ciclabile (2 corsie),no,2,no,0,XIII,2026-06-27
 SS-ROM-11559,Via Sabrata,Municipio Roma II,giallo,3,strada urbana senza ciclabile,no,2,si,0,II,2026-06-27
 SS-ROM-11560,Via Saccomuro,Municipio Roma IV,giallo,3,strada urbana senza ciclabile,no,2,no,0,IV,2026-06-27
@@ -11766,7 +11766,7 @@ SS-ROM-12315,Via Tarano,Municipio Roma XV,giallo,3,strada urbana senza ciclabile
 SS-ROM-12316,Via Tarantasca,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIV,2026-06-27
 SS-ROM-12317,Via Taranto,Municipio Roma VII,nero,5,strada principale 4 corsie senza protezione ciclabile,no,4,si,0,VII,2026-06-27
 SS-ROM-12318,Via Tarcento,Municipio Roma V,giallo,3,strada urbana senza ciclabile,no,2,no,0,V,2026-06-27
-SS-ROM-12319,Via Taro,Municipio Roma II,giallo,3,strada urbana senza ciclabile (1 corsie),no,1,si,0,II,2026-06-27
+SS-ROM-12319,Via Taro,Municipio Roma II,giallo,3,strada urbana senza ciclabile (1 corsie) | Confermato giallo da 1 segnalazione reale (ultima: 2026-12-24),no,1,si,1,II,2026-12-24
 SS-ROM-12320,Via Tarquinio Collatino,Municipio Roma VII,giallo,3,strada urbana senza ciclabile (1 corsie),no,1,si,0,VII,2026-06-27
 SS-ROM-12321,Via Tarquinio Prisco,Municipio Roma VII,giallo,3,strada urbana senza ciclabile (1 corsie),no,1,si,0,VII,2026-06-27
 SS-ROM-12322,Via Tarquinio Vipera,Municipio Roma XII,giallo,3,strada urbana senza ciclabile (1 corsie),no,1,si,0,XII,2026-06-27
@@ -13888,7 +13888,7 @@ SS-ROM-14483,Via della Stazione di Colle Mattia,Municipio Roma VI,giallo,3,strad
 SS-ROM-14484,Via della Stazione di Grottarossa,Municipio Roma XV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XV,2026-06-27
 SS-ROM-14485,Via della Stazione di Monte Mario,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile (2 corsie),no,2,no,0,XIV,2026-06-27
 SS-ROM-14486,Via della Stazione di Montebello,Municipio Roma XV,giallo,3,strada urbana senza ciclabile (2 corsie),no,2,no,0,XV,2026-06-27
-SS-ROM-14487,Via della Stazione di Ostia Antica,Municipio Roma X,giallo,3,strada urbana senza ciclabile,no,2,no,0,X,2026-06-27
+SS-ROM-14487,Via della Stazione di Ostia Antica,Municipio Roma X,giallo,3,strada urbana senza ciclabile | Cantiere: tratto accanto alla stazione chiuso fino al 31 marzo 2027 per la passerella Metromare (IlFaroOnline),no,2,no,0,X,2026-06-27
 SS-ROM-14488,Via della Stazione di Ottavia,Municipio Roma XIV,giallo,3,strada urbana senza ciclabile (1 corsie),no,1,si,0,XIV,2026-06-27
 SS-ROM-14489,Via della Stazione di Pavona,Municipio Roma IX,rosso,4,strada secondaria trafficata (2 corsie),no,2,no,0,IX,2026-06-27
 SS-ROM-14490,Via della Stazione di Prima Porta,Municipio Roma XV,giallo,3,strada urbana senza ciclabile,no,2,no,0,XV,2026-06-27
@@ -14495,7 +14495,7 @@ SS-ROM-15108,Via di Vigna Pia,Municipio Roma XI,blu,2,accesso limitato (ZTL),no,
 SS-ROM-15109,Via di Vigna Rigacci,Municipio Roma XII,giallo,3,strada urbana senza ciclabile (1 corsie),no,1,si,0,XII,2026-06-27
 SS-ROM-15110,Via di Vigna Stelluti,Municipio Roma XV,rosso,4,strada secondaria trafficata (1 corsie),no,1,si,0,XV,2026-06-27
 SS-ROM-15111,Via di Vigna Zega,Municipio Roma XI,giallo,3,strada urbana senza ciclabile,no,2,no,0,XI,2026-06-27
-SS-ROM-15112,Via di Villa Ada,Municipio Roma II,giallo,3,strada urbana senza ciclabile (1 corsie),no,1,si,0,II,2026-06-27
+SS-ROM-15112,Via di Villa Ada,Municipio Roma II,giallo,3,strada urbana senza ciclabile (1 corsie) | Confermato giallo da 1 segnalazione reale (ultima: 2026-12-24),no,1,si,1,II,2026-12-24
 SS-ROM-15113,Via di Villa Albani,Municipio Roma II,giallo,3,strada urbana senza ciclabile,no,2,si,0,II,2026-06-27
 SS-ROM-15114,Via di Villa Alberici,Municipio Roma XIII,giallo,3,strada urbana senza ciclabile,no,2,no,0,XIII,2026-06-27
 SS-ROM-15115,Via di Villa Aquari,Municipio Roma VII,giallo,3,strada urbana senza ciclabile (1 corsie),no,1,si,0,VII,2026-06-27
