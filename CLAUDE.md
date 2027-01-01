@@ -764,6 +764,15 @@ Richiesta di Nikolai: mappare tutta l'Italia da soli, a piccoli lotti, consumand
   Si giudica con Street View senza vedere il nostro colore; risposte solo nel browser, da esportare in CSV. **Non rilanciare
   `campione.py` a verifica iniziata.** Stato: da compilare. Finché non c'è il risultato, mai dichiarare una percentuale di precisione
 
+- **Limiti noti delle regole colore** (`classify_street` in `build_city.py`; da correggere in base ai risultati della verifica, non prima):
+  giallo = colore di riserva (nessun segnale di pericolo su OSM, non "rischio medio"); verde generoso (include corsie condivise con auto
+  o bus e ciclabili su un solo lato); provinciali con 70-90 km/h indicati = nere, senza limite = rosse; niente traffico reale né incidenti.
+  Km per colore (26 dic 2026, 629.000 km senza le 4 città): giallo 67,3%, rosso 23,1%, nero 4,3%, verde 4,1%, blu 1,3%
+- **Cosa è vendibile** (26 dic 2026): la clausola share-alike ODbL riguarda anche il NOSTRO database, perché deriva da OSM (Roma compresa), non
+  solo i dati di stressinbici.it. Quindi niente promesse di dati esclusivi o licenza chiusa finché un avvocato esperto di licenze dati non ha
+  controllato (**da fare prima di firmare contratti**). Da proporre: servizio (API, aggiornamenti, assistenza) e report per Comuni e mobility
+  manager; l'Italia come vetrina. Segnalazioni dei ciclisti: tenerle in un archivio separato può aiutare, da confermare con l'avvocato
+
 ## Concorrenza — stressinbici.it
 Mappa nazionale gratuita/open-source dello stress ciclistico (LTS 1-4,
 progetto LTSBikePlan di Maurizio Napolitano/TOP-IX), copre tutta Italia
