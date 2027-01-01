@@ -95,6 +95,10 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   email Formspree se Gmail è disponibile** (versioni vecchie dell'app, Sentinelle). La chiave non va mai nel repo, che è pubblico; se dà 401, rifare il modulo. Finché ci sono utenti con la versione vecchia controllare anche le email Formspree. Sentinelle e contatti B2B
   restano su Formspree. Data safety di Google Play da allineare a `privacy.html` prima della pubblicazione
 
+- **Aggiornamento automatico del lunedì** (2 gennaio 2027, richiesta di Nikolai; sostituisce il task mensile del 1°, spento): ogni lunedì alle 7:43 segnalazioni
+  dall'archivio + cantieri di Roma; il primo lunedì del mese anche cantieri di Napoli, Bologna, Milano e sensi unici di Roma completi. Gira nella chat in cui è
+  stato creato (se viene archiviata va ricreato). Non legge le email: Sentinelle nuove e segnalazioni dalle versioni vecchie dell'app solo su richiesta
+
 - **Cantieri** (regola di Nikolai, 18 dic 2026): a OGNI aggiornamento mensile (task programmato "aggiornamento mensile
   segnalazioni e cantieri", il 1° del mese) si considerano i cantieri, anche senza segnalazioni nuove: (1) sensi unici
   freschi `oneway.py <città> --refetch`; (2) cantieri attivi da fonti (romamobilita.it, comune.roma.it, stampa, Overpass
