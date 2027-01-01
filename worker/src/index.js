@@ -266,6 +266,40 @@ async function handleTrip(request, env, url) {
   return jsonResponse({ ok: true }, 200);
 }
 
+// Street reports from the PWA (Segnala form + navigator), kept in STATS as `seg:<ISO date>:<random>` for 3 years (privacy.html).
+// Read only with the ADMIN_KEY secret, never with a customer's API key: reports may hold an Instagram name.
+// Without STATS or ADMIN_KEY it answers 503 and the PWA sends the report to Formspree instead, so nothing gets lost.
+const REPORT_FIELDS = { fonte: 20, citta: 80, strada: 120, quartiere: 80, municipio: 60, classificazione: 10, latitudine: 12, longitudine: 12, note: 600, instagram: 60 };
+const REPORT_COLOURS = ['nero', 'rosso', 'giallo', 'blu', 'verde'];
+const REPORT_MAX_PER_HOUR = 40;
+const REPORT_PAGE = 300;
+
+async function handleReport(request, env) {
+  if (!env.STATS || !env.ADMIN_KEY) return jsonResponse({ error: 'reports not configured' }, 503);
+  let b;
+  try { b = JSON.parse((await request.text()).slice(0, 4000)) || {}; } catch (e) { return jsonResponse({ error: 'bad json' }, 400); }
+  const r = {};
+  for (const [k, max] of Object.entries(REPORT_FIELDS)) if (typeof b[k] === 'string' && b[k].trim()) r[k] = b[k].trim().slice(0, max);
+  if (!r.strada || !REPORT_COLOURS.includes(r.classificazione)) return jsonResponse({ error: 'bad report' }, 400);
+  const rl = `rs:${await liveWho(request, env)}`;
+  const used = parseInt((await env.STATS.get(rl)) || '0', 10);
+  if (used >= REPORT_MAX_PER_HOUR) return jsonResponse({ error: 'too many reports' }, 429);
+  r._date = new Date().toISOString();
+  await env.STATS.put(`seg:${r._date}:${crypto.randomUUID().slice(0, 8)}`, JSON.stringify(r), { expirationTtl: 3 * 365 * 86400 });
+  await env.STATS.put(rl, String(used + 1), { expirationTtl: 3600 });
+  return jsonResponse({ ok: true }, 200);
+}
+
+// GET /segnalazioni?da=2027-01-01&cursor=... -> { submissions, cursor }; cursor is null on the last page
+async function handleReportList(request, env, url) {
+  if (!env.STATS || !env.ADMIN_KEY) return jsonResponse({ error: 'reports not configured' }, 503);
+  if (extractApiKey(request) !== env.ADMIN_KEY.trim()) return jsonResponse({ error: 'invalid or missing key' }, 401);
+  const from = `seg:${url.searchParams.get('da') || ''}`;
+  const page = await env.STATS.list({ prefix: 'seg:', limit: REPORT_PAGE, cursor: url.searchParams.get('cursor') || undefined });
+  const rows = await Promise.all(page.keys.filter((k) => k.name >= from).map((k) => env.STATS.get(k.name, 'json')));
+  return jsonResponse({ submissions: rows.filter(Boolean), cursor: page.list_complete ? null : page.cursor }, 200, { 'Cache-Control': 'no-store' });
+}
+
 export default {
   async fetch(request, env) {
     if (request.method === 'OPTIONS') {
@@ -292,6 +326,14 @@ export default {
 
     if (url.pathname === '/trip' && ['GET', 'POST'].includes(request.method)) {
       return handleTrip(request, env, url);
+    }
+
+    if (url.pathname === '/segnala' && request.method === 'POST') {
+      return handleReport(request, env);
+    }
+
+    if (url.pathname === '/segnalazioni' && request.method === 'GET') {
+      return handleReportList(request, env, url);
     }
 
     if (url.pathname === '/stats' && request.method === 'GET') {

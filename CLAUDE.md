@@ -85,6 +85,14 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   dall'antispam, da leggere nella dashboard Formspree; i doppioni li toglie il log
   Il colore NON cambia in tempo reale dalle segnalazioni anonime (rischio abusi sul dato venduto)
 
+- **Segnalazioni dirette, senza email** (1 gennaio 2027, richiesta di Nikolai): l'app le manda al Worker (`POST /segnala`, salvate in KV `STATS` come
+  `seg:<data>:<id>` per 3 anni) e solo se il Worker non risponde a Formspree (`sendReport()` in `index.html`). Si leggono con
+  `python scripts/scarica_segnalazioni.py <scratchpad>/export.csv <dal AAAA-MM-GG>` → `riconcilia_mese.py`; **mai salvare l'export nel repo** (pubblico,
+  contiene nomi Instagram). Serve il segreto `ADMIN_KEY` nel Worker (diverso dalle `API_KEYS` dei clienti) e lo stesso valore come segreto di
+  rete dell'ambiente Claude (host del Worker, header `X-API-Key`). **Stato: in attesa che Nikolai incolli il Worker e crei `ADMIN_KEY`**; fino ad allora
+  tutto passa ancora da Formspree. Finché ci sono utenti con la versione vecchia controllare anche le email Formspree. Sentinelle e contatti B2B
+  restano su Formspree. Data safety di Google Play da allineare a `privacy.html` prima della pubblicazione
+
 - **Cantieri** (regola di Nikolai, 18 dic 2026): a OGNI aggiornamento mensile (task programmato "aggiornamento mensile
   segnalazioni e cantieri", il 1° del mese) si considerano i cantieri, anche senza segnalazioni nuove: (1) sensi unici
   freschi `oneway.py <città> --refetch`; (2) cantieri attivi da fonti (romamobilita.it, comune.roma.it, stampa, Overpass
@@ -383,7 +391,7 @@ Regola: arterie note e strade con 3+ corsie senza ciclabile → rosso, non giall
   Segnala/Sentinelle per città senza quelle feature (vedi sezione Altre città)
 - **Brand**: palette travertino (#EDE8DF), font EB Garamond + Inter
 - **Colori mappa**: nero=#1a1a1a, rosso=#e53935, giallo=#e6940a, blu=#1976D2, verde=#27AE60
-- **PWA**: manifest.json + sw.js (cache `streetsmart-v70`, bump ad ogni cambio
+- **PWA**: manifest.json + sw.js (cache `streetsmart-v71`, bump ad ogni cambio
   significativo di struttura file, altrimenti utenti che tornano sul sito
   vedono asset/tile vecchi), dark mode automatico
 - **Caricamento tile**: ogni tile fetcha con retry (3 tentativi). Se un tile fallisce

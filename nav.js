@@ -970,9 +970,9 @@ async function navRepFlush() {
   const left = [];
   for (const d of q) {
     try {
-      const fd = new FormData(); Object.entries(d).forEach(([k, v]) => fd.append(k, v));
-      const res = await fetch('https://formspree.io/f/mrernnwd', { method: 'POST', body: fd, headers: { Accept: 'application/json' } });
-      if (!res.ok && res.status >= 500) left.push(d); // 4xx: dato rifiutato, inutile riprovare
+      const res = await sendReport(d);
+      // 402/403/429 = limite del piano o troppi invii: si riprova più tardi; altri 4xx: dato rifiutato, inutile riprovare
+      if (!res.ok && (res.status >= 500 || [402, 403, 429].includes(res.status))) left.push(d);
     } catch (e) { left.push(d); }
   }
   localStorage.setItem('ssNavReports', JSON.stringify(left));

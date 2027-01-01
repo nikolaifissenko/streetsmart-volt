@@ -5,5 +5,6 @@ compatibility_date = "2024-11-01"
 # API_KEYS (comma-separated valid keys) is a secret, not a var — never
 # committed here. Set it with:
 #   wrangler secret put API_KEYS
+# ADMIN_KEY (secret, only for Nikolai/Claude, never given to customers) turns on /segnala and /segnalazioni.
 # For local dev, put a test value in worker/.dev.vars (gitignored):
 #   API_KEYS=dev-test-key
